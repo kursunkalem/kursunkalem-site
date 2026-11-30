@@ -42,29 +42,7 @@
       <a class="btn ghost lg" href="#kimler">Size Uygun Olanı Görün</a></div>
     <p class="trust"><span>Kart bilgisi gerekmez</span><span>Kurulum yok</span><span>5–12. sınıf, LGS ve YKS 2027</span></p>
   </div>
-  <div class="shot" aria-label="Örnek uygulama ekranı">
-    <div class="shot-bar"><i></i><i></i><i></i><span>Veli Paneli · Haftalık Özet</span></div>
-    <div class="shot-body">
-      <div class="sum-head"><img src="maskot.svg" alt="" width="44" height="50"/><div><b>Elif’in Bu Haftası</b><small>Örnek · Pazar 20:00</small></div></div>
-      <div class="kpis"><div><b>5 gün</b><small>çalıştı</small></div><div><b>84</b><small>soru çözdü</small></div><div><b>%71</b><small>doğruluk</small></div></div>
-      <div class="bars">
-        <div><span>Çarpanlar ve Katlar</span><i style="--w:86%;--c:#16A34A"></i><em>%86</em></div>
-        <div><span>Veri Analizi</span><i style="--w:74%;--c:#D97706"></i><em>%74</em></div>
-        <div><span>Kareköklü İfadeler</span><i style="--w:61%;--c:#D97706"></i><em>%61</em></div>
-        <div><span>Üslü İfadeler</span><i style="--w:48%;--c:#DC2626"></i><em>%48</em></div>
-      </div>
-      <div class="note-t">💬 Öğretmen notu: “Negatif üsleri tekrar ettik, gelecek hafta pekiştireceğiz.”</div>
-      <p class="tiny">Örnek ekran; isim ve rakamlar temsilidir.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="sec promo" id="tanitim"><div class="wrap promo-in">
-  <div class="promo-txt"><span class="kicker">15 Saniyede Kurşun Kalem</span>
-    <h2>Bugün Dersler Nasıldı? <em>“İyi.”</em></h2>
-    <p class="sub left">O “iyi”nin arkasında ne olduğunu artık tahmin etmenize gerek yok. Öğrenci çalışır, öğretmen yönlendirir, veli her hafta konu konu görür.</p>
-    <a class="btn primary lg" href="https://kursunkalemdijitalegitim-xvbbdzhujuvczy7ux9afh2.streamlit.app/?baslat=veli">Ücretsiz Deneyin</a></div>
-  <div class="phone"><video src="kursunkalem_tanitim.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Kurşun Kalem Dijital Okul tanıtım videosu"></video></div>
+  <div class="phone hero-phone"><video src="kursunkalem_tanitim.mp4" autoplay muted loop playsinline preload="auto" aria-label="Kurşun Kalem Dijital Okul 15 saniyelik tanıtım videosu"></video></div>
 </div></section>
 
 <section class="sec" id="kimler"><div class="wrap">
@@ -174,6 +152,12 @@
 (function () {
   var it = document.getElementById('intro');
   if (it) { it.addEventListener('click', function () { it.remove(); }); }
+  var hv = document.querySelector('.hero-phone video');
+  if (hv && document.documentElement.classList.contains('intro-on')) {
+    var restart = function () { try { hv.currentTime = 0; hv.play(); } catch (e) {} };
+    var tm = setTimeout(restart, 2100);
+    if (it) { it.addEventListener('click', function () { clearTimeout(tm); restart(); }); }
+  }
 })();
 </script>
 </body></html>
