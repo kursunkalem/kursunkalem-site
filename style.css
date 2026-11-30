@@ -485,3 +485,13 @@ h1 em { background-repeat: no-repeat; background-size: 100% 100%; animation: kkM
 .join-cta { display: grid; gap: 10px; } .join .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
 @media (max-width: 960px) { .split, .join { grid-template-columns: 1fr; } }
 .tm-blue { color: #1D4ED8; margin-left: .8rem; }
+
+/* Sade ana sayfa */
+.teacher-strip { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin-top: 22px; padding: 1rem 1.3rem; border-radius: 16px;
+  background: #fff; border: 1px dashed #BFDBFE; color: #334155; text-decoration: none; font-size: .97rem; transition: border-color .15s, transform .15s; }
+.teacher-strip:hover { border-color: #1D4ED8; transform: translateY(-2px); }
+.teacher-strip span { font-size: 1.3rem; } .teacher-strip b { color: #0F172A; }
+.teacher-strip em { font-style: normal; font-weight: 700; color: #1D4ED8; margin-left: auto; }
+.ob-row { margin-top: 2.6rem; padding: 2rem; border-radius: 22px; background: #F8FAFC; border: 1px solid #E2E8F0; scroll-margin-top: 90px; }
+.ob-title { font-size: 1.5rem; line-height: 1.2; margin: .5rem 0 .7rem; }
+@media (max-width: 960px) { .ob-row { padding: 1.3rem; } .teacher-strip em { margin-left: 0; } }
