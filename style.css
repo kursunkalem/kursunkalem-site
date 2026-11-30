@@ -229,3 +229,31 @@ h1 em { background-repeat: no-repeat; background-size: 100% 100%; animation: kkM
   box-shadow: 0 40px 80px -30px rgba(15,23,42,.45); animation: kkUp .8s ease calc(var(--d, 0s) + .3s) both; }
 .phone video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 25px; background: #EFF6FF; }
 @media (prefers-reduced-motion: reduce) { .phone { animation: none; } }
+
+/* Neden Kurşun Kalem? karşılaştırma */
+.vs { max-width: 980px; margin: 0 auto; border: 1px solid #E2E8F0; border-radius: 20px; overflow: hidden; background: #fff;
+  box-shadow: 0 30px 60px -40px rgba(15,23,42,.35); }
+.vs-head, .vs-row { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr; }
+.vs-head { background: #F8FAFC; border-bottom: 1px solid #E2E8F0; }
+.vs-h { padding: 1rem 1.2rem; font-weight: 700; font-size: .95rem; display: flex; align-items: center; gap: .5rem; }
+.vs-h.vs-no { color: #64748B; }
+.vs-h.vs-yes { color: #1D4ED8; background: #EFF6FF; }
+.vs-h img { border-radius: 7px; }
+.vs-row + .vs-row { border-top: 1px solid #F1F5F9; }
+.vs-q { padding: 1.1rem 1.2rem; font-weight: 700; color: #0F172A; font-size: .97rem; }
+.vs-a { padding: 1.1rem 1.2rem; display: flex; gap: .6rem; align-items: flex-start; font-size: .95rem; line-height: 1.5; }
+.vs-a i { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: .75rem; font-weight: 800; margin-top: 1px; }
+.vs-no { color: #64748B; }
+.vs-no i { background: #F1F5F9; color: #94A3B8; }
+.vs-yes { color: #0F172A; background: #F8FBFF; }
+.vs-yes i { background: #DCFCE7; color: #16A34A; }
+.vs-yes b { color: #1D4ED8; }
+.vs-cta { margin-top: 2rem; }
+@media (max-width: 760px) {
+  .vs-head { grid-template-columns: 1fr 1fr; }
+  .vs-head > div:first-child { display: none; }
+  .vs-row { grid-template-columns: 1fr 1fr; }
+  .vs-q { grid-column: 1 / -1; padding-bottom: .2rem; background: #fff; }
+  .vs-a { font-size: .88rem; padding: .7rem .9rem 1rem; }
+  .vs-h { font-size: .85rem; padding: .8rem .9rem; }
+}
