@@ -376,3 +376,14 @@ h1 em { background-repeat: no-repeat; background-size: 100% 100%; animation: kkM
 .pick-li { background: #0F172A; color: #fff; border: 1.5px solid #0F172A; }
 .pick + .trust { margin-top: .8rem; }
 @media (max-width: 520px) { .pick span { flex-basis: 100%; } }
+
+/* Okulla bire bir · Pratik · Hesaplı */
+.values { padding: 8px 0 24px; }
+.values-in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.val { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid #E2E8F0; border-radius: 18px; padding: 1.2rem 1.25rem;
+  box-shadow: 0 20px 40px -30px rgba(15,23,42,.35); }
+.val-ic { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 1.5rem; }
+.val h3 { font-size: 1.08rem; margin-bottom: .3rem; }
+.val p { margin: 0; font-size: .92rem; line-height: 1.55; color: #475569; }
+.val p b { color: #0F172A; }
+@media (max-width: 900px) { .values-in { grid-template-columns: 1fr; gap: 12px; } }
