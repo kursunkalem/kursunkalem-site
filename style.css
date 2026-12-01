@@ -677,7 +677,7 @@ h1 em { background-repeat: no-repeat; background-size: 100% 100%; animation: kkM
 @media (max-width: 520px) { .yk-grid, .yk-grid.dort { grid-template-columns: 1fr; } .yk-alt { min-height: 0; } }
 
 /* Maarif formatında beceri temelli setler */
-.ox-ara { text-align: center; margin: 3rem auto 1.4rem; max-width: 720px; }
+.ox-ara { text-align: center; margin: 1.6rem auto 1.4rem; max-width: 720px; }
 .ox-ara h3 { font-size: 1.6rem; margin: .4rem 0 .3rem; color: #0F172A; }
 .ox-yonerge { border: 1.5px solid #334155; text-align: center; font-weight: 700; font-style: italic; font-size: .92rem; padding: .45rem .8rem; margin: 0 0 1rem; color: #0F172A; }
 .ox-baglam { background: #E3F0DC; border-radius: 16px; padding: 1.2rem 1.4rem; color: #1E293B; line-height: 1.65; margin-bottom: 1.2rem; }
