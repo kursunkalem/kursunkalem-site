@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Kurşun Kalem Dijital Okul · Uygulama</title>
+<meta name="robots" content="noindex"/>
+<link rel="icon" href="/logo.svg" type="image/svg+xml"/>
+<style>
+html,body{margin:0;height:100%;background:#F8FAFC;font-family:Inter,"Segoe UI",Arial,sans-serif}
+#app{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:#fff}
+#yuk{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#F8FAFC;z-index:2;transition:opacity .4s}
+#yuk img{width:84px;animation:b 1.4s ease-in-out infinite}
+#yuk b{font-size:17px;color:#0F172A} #yuk small{font-size:13px;color:#64748B;max-width:300px;text-align:center;line-height:1.5}
+#yuk a{display:none;font-size:14px;font-weight:700;color:#1D4ED8;text-decoration:none;border:1.5px solid #BFDBFE;padding:9px 16px;border-radius:12px;background:#fff}
+@keyframes b{50%{transform:translateY(-8px) rotate(4deg)}}
+</style>
+</head><body>
+<div id="yuk"><img src="/maskot.svg?v=2" alt=""/><b>Uygulama açılıyor…</b>
+<small>İlk açılış birkaç saniye sürebilir.</small><a id="yedek" href="#" target="_blank" rel="noopener">Açılmadı mı? Yeni sekmede açın</a></div>
+<iframe id="app" title="Kurşun Kalem Dijital Okul uygulaması" allow="camera; microphone; clipboard-write; fullscreen"></iframe>
+<script>
+(function(){
+  var APP = "https://kursunkalemdijitalegitim-xvbbdzhujuvczy7ux9afh2.streamlit.app/";
+  var q = new URLSearchParams(location.search);
+  var direkt = new URLSearchParams(q); var dq = direkt.toString();
+  q.set("embed","true"); q.set("embed_options","light_theme");
+  var f = document.getElementById("app"), y = document.getElementById("yuk"), a = document.getElementById("yedek");
+  a.href = APP + (dq ? "?" + dq : "");
+  f.src = APP + "?" + q.toString();
+  f.addEventListener("load", function(){ setTimeout(function(){ y.style.opacity = 0; setTimeout(function(){ y.remove(); }, 400); }, 1200); });
+  setTimeout(function(){ if (a) a.style.display = "inline-block"; }, 9000);
+})();
+</script>
+</body></html>
