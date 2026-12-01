@@ -511,3 +511,74 @@ h1 em { background-repeat: no-repeat; background-size: 100% 100%; animation: kkM
   .founder-wrap { grid-template-columns: 1fr; gap: 36px; }
   .founder-photo { width: min(240px, 70%); justify-self: center; }
 }
+
+/* ===== Giriş bölümü v2 (profesyonel görünüm) ===== */
+.hx { position: relative; overflow: hidden; padding: 72px 0 56px;
+  background: radial-gradient(900px 520px at 88% 10%, #DBEAFE 0, rgba(219,234,254,0) 62%),
+              radial-gradient(600px 360px at 0% 0%, #FEFCE8 0, rgba(254,252,232,0) 70%), #fff; }
+.hx::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background-image: radial-gradient(rgba(29,78,216,.10) 1.2px, transparent 1.4px); background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 45%, #000 100%); mask-image: linear-gradient(90deg, transparent 0, #000 45%, #000 100%); }
+.hx .hero-in { position: relative; grid-template-columns: 1.08fr .92fr; gap: 48px; }
+.hx-eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 700; letter-spacing: .01em; color: #1E3A8A;
+  background: #fff; border: 1px solid #DBEAFE; padding: .35rem .85rem .35rem .65rem; border-radius: 999px; box-shadow: 0 6px 16px -10px rgba(29,78,216,.5); }
+.hx-eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
+.hx h1 { font-size: clamp(2.4rem, 4.6vw, 3.7rem); line-height: 1.04; letter-spacing: -.035em; margin: 1.1rem 0 1.1rem; }
+.hx .lead { font-size: 1.1rem; line-height: 1.65; }
+.hx .btn.lg { padding: .95rem 1.5rem; border-radius: 14px; }
+.hx .btn.primary { box-shadow: 0 14px 30px -12px rgba(29,78,216,.65); }
+.hx .btn svg { width: 16px; height: 16px; }
+.hx-levels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 30rem; margin-top: 1.6rem; }
+.hx-lv { position: relative; display: flex; flex-direction: column; gap: 2px; text-decoration: none; padding: .8rem 2.4rem .8rem 1rem;
+  border-radius: 14px; border: 1px solid #E2E8F0; background: #fff; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.hx-lv b { font-size: .98rem; color: #0F172A; } .hx-lv span { font-size: .8rem; color: #64748B; font-weight: 600; }
+.hx-lv svg { position: absolute; right: 14px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); transition: transform .15s; }
+.hx-lv:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -18px rgba(15,23,42,.45); }
+.hx-lv:hover svg { transform: translate(3px,-50%); }
+.hx-oo { border-left: 4px solid #FACC15; } .hx-oo svg { color: #B45309; }
+.hx-li { border-left: 4px solid #1D4ED8; } .hx-li svg { color: #1D4ED8; }
+.hx-trust { list-style: none; padding: 0; margin: 1.2rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .85rem; color: #64748B; font-weight: 500; }
+.hx-trust li { display: inline-flex; align-items: center; gap: .35rem; }
+.hx-trust svg { width: 15px; height: 15px; color: #16A34A; }
+/* görsel kompozisyon */
+.hx-visual { position: relative; display: grid; place-items: center; min-height: 560px; }
+.hx-blob { position: absolute; width: 360px; height: 460px; border-radius: 48px; transform: rotate(-6deg);
+  background: linear-gradient(150deg, #1D4ED8 0%, #3B82F6 55%, #93C5FD 100%); box-shadow: 0 40px 80px -40px rgba(29,78,216,.7); }
+.hx .phone { position: relative; width: 262px; border-radius: 38px; padding: 9px; background: #0B1220;
+  box-shadow: 0 0 0 1.5px #334155 inset, 0 50px 90px -35px rgba(15,23,42,.65); }
+.hx .phone video { border-radius: 30px; }
+.hx-notch { position: absolute; z-index: 2; top: 16px; left: 50%; width: 74px; height: 20px; margin-left: -37px; border-radius: 12px; background: #0B1220; }
+.hx-card { position: absolute; z-index: 3; background: rgba(255,255,255,.96); border: 1px solid #E2E8F0; border-radius: 16px;
+  box-shadow: 0 24px 48px -22px rgba(15,23,42,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  animation: hxFloat 5s ease-in-out infinite; }
+.hx-card b { display: block; font-size: .84rem; color: #0F172A; } .hx-card small { font-size: .72rem; color: #64748B; font-weight: 600; }
+.hx-c1 { top: 70px; left: -6px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.hx-av svg { width: 18px; height: 18px; }
+.hx-av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #1D4ED8; color: #fff; font-weight: 800; font-size: .85rem; }
+.hx-ok { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #DCFCE7; color: #16A34A; }
+.hx-ok svg { width: 14px; height: 14px; }
+.hx-c2 { bottom: 64px; right: -4px; width: 222px; padding: 12px 14px; animation-delay: -2.5s; }
+.hx-c2h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.hx-bars { display: flex; align-items: flex-end; gap: 6px; height: 46px; margin: 10px 0 8px; }
+.hx-bars i { flex: 1; height: var(--h); border-radius: 5px 5px 2px 2px; background: linear-gradient(180deg, #3B82F6, #1D4ED8); }
+.hx-bars i:nth-child(4) { background: linear-gradient(180deg, #FDE047, #FACC15); }
+.hx-c2f { display: block; } .hx-c2f b { display: inline; font-size: inherit; }
+.hx-mascot { position: absolute; z-index: 4; left: 24px; bottom: 36px; width: 96px; height: auto; transform: rotate(-8deg); animation: kkBob 3.2s ease-in-out infinite; }
+@keyframes hxFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+/* değer kartları ikonları */
+.val-ic svg { width: 24px; height: 24px; }
+@media (max-width: 980px) {
+  .hx .hero-in { grid-template-columns: 1fr; gap: 28px; }
+  .hx-visual { min-height: 500px; }
+  .hx-c1 { left: calc(50% - 230px); } .hx-c2 { right: calc(50% - 230px); } .hx-mascot { left: calc(50% - 200px); }
+}
+@media (max-width: 520px) {
+  .hx { padding: 40px 0 32px; }
+  .hx-levels { grid-template-columns: 1fr; }
+  .hx-visual { min-height: 460px; }
+  .hx-blob { width: 280px; height: 380px; }
+  .hx .phone { width: 220px; }
+  .hx-card b { font-size: .76rem; } .hx-card small { font-size: .66rem; }
+  .hx-c1 { left: 0; top: 24px; padding: 8px 10px; gap: 8px; } .hx-c2 { right: 0; bottom: 24px; width: 158px; padding: 10px 11px; } .hx-bars { height: 32px; } .hx-mascot { left: 4px; bottom: 10px; width: 72px; }
+}
+@media (prefers-reduced-motion: reduce) { .hx-card, .hx-mascot { animation: none; } }
