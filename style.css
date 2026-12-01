@@ -622,3 +622,30 @@ h1 em { background-repeat: no-repeat; background-size: 100% 100%; animation: kkM
   .ox-tabs { display: grid; grid-template-columns: 1fr 1fr; }
   .ox-tab { padding: .6rem .5rem; font-size: .85rem; }
 }
+
+/* ===== Öğretmen başvurusu ===== */
+.tb { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: 32px; background: #0F172A; border-radius: 26px; padding: 2.2rem; color: #CBD5E1; }
+.tb-sol h2 { color: #fff; margin: .5rem 0 .7rem; } .tb-sol p { margin: 0 0 1rem; line-height: 1.6; } .tb-sol b { color: #FACC15; }
+.tb .kicker { background: rgba(255,255,255,.1); color: #BFDBFE; border-color: transparent; }
+.tb-liste { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .55rem; }
+.tb-liste li { padding-left: 1.6rem; position: relative; } .tb-liste li::before { content: "✓"; position: absolute; left: 0; color: #4ADE80; font-weight: 800; }
+.tb-kucuk { font-size: .82rem; color: #94A3B8; }
+.tb-form { background: #fff; border-radius: 18px; padding: 1.5rem; display: grid; gap: 14px; color: #0F172A; }
+.tb-iki { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.tb-alan { display: grid; gap: 5px; font-size: .85rem; font-weight: 600; color: #334155; }
+.tb-alan input, .tb-alan select, .tb-alan textarea { font: inherit; font-size: 16px; font-weight: 400; color: #0F172A; background: #F8FAFC;
+  border: 1.5px solid #CBD5E1; border-radius: 10px; padding: .6rem .75rem; width: 100%; box-sizing: border-box; }
+.tb-alan input:focus, .tb-alan select:focus, .tb-alan textarea:focus { outline: none; border-color: #1D4ED8; background: #fff; box-shadow: 0 0 0 3px rgba(29,78,216,.15); }
+.tb-grup { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tb-grup legend { font-size: .85rem; font-weight: 600; color: #334155; margin-bottom: 6px; padding: 0; }
+.tb-chk { position: relative; } .tb-chk input { position: absolute; opacity: 0; }
+.tb-chk span { display: inline-block; font-size: .88rem; font-weight: 600; color: #334155; background: #F1F5F9; border: 1.5px solid #E2E8F0; border-radius: 99px; padding: .45rem .9rem; cursor: pointer; }
+.tb-chk input:checked + span { background: #DBEAFE; border-color: #1D4ED8; color: #1E3A8A; }
+.tb-chk input:focus-visible + span { box-shadow: 0 0 0 3px rgba(29,78,216,.3); }
+.tb-onay { display: flex; gap: .6rem; align-items: flex-start; font-size: .84rem; color: #475569; line-height: 1.45; }
+.tb-onay input { margin-top: .2rem; width: 18px; height: 18px; flex: none; }
+.tb-hata { margin: 0; color: #B91C1C; font-weight: 700; font-size: .9rem; }
+.tb-dugmeler { display: flex; flex-wrap: wrap; gap: 10px; }
+.tb-hero-link { margin: 1rem 0 0; font-size: .92rem; color: #64748B; } .tb-hero-link a { font-weight: 700; color: #1D4ED8; }
+@media (max-width: 960px) { .tb { grid-template-columns: 1fr; padding: 1.4rem; } }
+@media (max-width: 560px) { .tb-iki { grid-template-columns: 1fr; } .tb-form { padding: 1.1rem; } .tb-dugmeler .btn { width: 100%; } }

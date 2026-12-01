@@ -24,6 +24,10 @@
 .nf-line { display: block; margin: .4rem auto 0; width: 220px; height: 20px; }
 @media (prefers-reduced-motion: reduce) { .nf-box img.m { animation: none; } }
 </style>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#1D4ED8"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta name="apple-mobile-web-app-title" content="Kurşun Kalem"/>
 </head><body>
 <main class="nf"><div class="nf-box">
   <img class="m" src="/maskot.svg?v=2" alt="" width="140" height="162"/>
@@ -38,4 +42,5 @@
   <p class="nf-more">Ortaokul için <a href="/ortaokul.html">buraya</a>, lise için <a href="/lise.html">buraya</a> bakabilirsiniz.
     Sorunuz varsa <a href="https://wa.me/905065072047" rel="noopener">WhatsApp’tan yazın</a>.</p>
 </div></main>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 </body></html>

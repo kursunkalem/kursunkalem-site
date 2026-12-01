@@ -1,0 +1,25 @@
+{
+  "id": "/uygulama.html",
+  "name": "Kurşun Kalem Dijital Okul",
+  "short_name": "Kurşun Kalem",
+  "description": "Öğretmen onaylı sorular, takılınca gerçek öğretmenden çözüm ve her hafta veliye gelişim raporu. 5–12. sınıf, LGS ve YKS.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "/uygulama.html?baslat=giris&kaynak=uygulama",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1D4ED8",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Giriş Yap", "url": "/uygulama.html?baslat=giris", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Veli Hesabı Aç", "url": "/uygulama.html?baslat=veli", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

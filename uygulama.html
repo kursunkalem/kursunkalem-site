@@ -14,6 +14,10 @@ html,body{margin:0;height:100%;background:#F8FAFC;font-family:Inter,"Segoe UI",A
 #yuk a{display:none;font-size:14px;font-weight:700;color:#1D4ED8;text-decoration:none;border:1.5px solid #BFDBFE;padding:9px 16px;border-radius:12px;background:#fff}
 @keyframes b{50%{transform:translateY(-8px) rotate(4deg)}}
 </style>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#1D4ED8"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta name="apple-mobile-web-app-title" content="Kurşun Kalem"/>
 </head><body>
 <div id="yuk"><img src="/maskot.svg?v=2" alt=""/><b>Uygulama açılıyor…</b>
 <small>İlk açılış birkaç saniye sürebilir.</small><a id="yedek" href="#" target="_blank" rel="noopener">Açılmadı mı? Yeni sekmede açın</a></div>
@@ -31,4 +35,5 @@ html,body{margin:0;height:100%;background:#F8FAFC;font-family:Inter,"Segoe UI",A
   setTimeout(function(){ if (a) a.style.display = "inline-block"; }, 9000);
 })();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 </body></html>
