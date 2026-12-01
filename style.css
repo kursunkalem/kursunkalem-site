@@ -693,3 +693,33 @@ h1 em { background-repeat: no-repeat; background-size: 100% 100%; animation: kkM
 .ox-kod { font-weight: 500; color: #64748B; font-size: .85rem; white-space: nowrap; }
 @media (max-width: 640px) { .ox-baglam { padding: 1rem; } .ox-ara h3 { font-size: 1.3rem; } }
 @media (max-width: 640px) { .ox-baglam .ox-t { font-size: .8rem; } .ox-baglam .ox-t th, .ox-baglam .ox-t td { padding: .4rem .45rem; } .ox-baglam { padding: .9rem .8rem; } }
+
+/* Duyuru şeridi */
+.duyuru { position: relative; z-index: 11; color: #0F172A; background: linear-gradient(90deg, #FACC15, #FDE047 45%, #FACC15); overflow: hidden; border-bottom: 2px solid #0F172A; }
+.duyuru::after { content: ""; position: absolute; top: 0; left: -40%; width: 30%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent); transform: skewX(-20deg); animation: duyuruParla 4.5s ease-in-out infinite; pointer-events: none; }
+@keyframes duyuruParla { 0%, 55% { left: -40%; } 100% { left: 130%; } }
+.duyuru-in { display: flex; align-items: center; justify-content: center; gap: .7rem 1rem; padding: .55rem 2.4rem .55rem 1rem; flex-wrap: wrap; font-size: .95rem; text-align: center; position: relative; }
+.duyuru-rozet { background: #DC2626; color: #fff; font-weight: 800; font-size: .72rem; letter-spacing: .08em; padding: .22rem .55rem; border-radius: 6px; animation: rozetNabiz 1.6s ease-in-out infinite; }
+@keyframes rozetNabiz { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+.duyuru-sayac { margin-left: .35rem; white-space: nowrap; }
+.duyuru-sayac b { background: #0F172A; color: #FACC15; padding: .05rem .45rem; border-radius: 6px; font-variant-numeric: tabular-nums; }
+.duyuru-btn { background: #1D4ED8; color: #fff !important; font-weight: 700; text-decoration: none; padding: .38rem .9rem; border-radius: 999px; font-size: .88rem; white-space: nowrap; border: 2px solid #0F172A; box-shadow: 0 3px 0 #0F172A; transition: transform .15s; }
+.duyuru-btn:hover { transform: translateY(-2px); }
+.duyuru-x { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); background: none; border: 0; font-size: 1.4rem; line-height: 1; cursor: pointer; color: #0F172A; padding: .2rem .4rem; }
+@media (max-width: 640px) { .duyuru-in { font-size: .84rem; gap: .4rem .6rem; } .duyuru-btn { font-size: .8rem; } }
+@media (prefers-reduced-motion: reduce) { .duyuru::after, .duyuru-rozet, .wa-float::before { animation: none; } }
+
+/* Sabit WhatsApp düğmesi */
+.wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 50; display: flex; align-items: center; gap: .5rem; background: #25D366; color: #fff; font-weight: 700; text-decoration: none; padding: .7rem 1.1rem .7rem .8rem; border-radius: 999px; box-shadow: 0 10px 24px -8px rgba(0,0,0,.45); transition: transform .15s; }
+.wa-float:hover { transform: translateY(-3px); }
+.wa-float::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(37,211,102,.6); animation: waNabiz 2.2s infinite; }
+@keyframes waNabiz { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); } 80%, 100% { box-shadow: 0 0 0 16px rgba(37,211,102,0); } }
+@media (max-width: 640px) { .wa-float span { display: none; } .wa-float { padding: .8rem; } }
+.duyuru .kisa { display: none; }
+@media (max-width: 640px) {
+  .duyuru .uz, .duyuru-rozet { display: none; } .duyuru .kisa { display: inline; }
+  .duyuru-in { flex-wrap: nowrap; justify-content: flex-start; padding: .5rem 2rem .5rem .7rem; gap: .5rem; text-align: left; font-size: .8rem; }
+  .duyuru-sayac { margin-left: .15rem; }
+  .duyuru-btn { padding: .3rem .65rem; font-size: .76rem; }
+  .duyuru-btn { font-size: 0; } .duyuru-btn::after { content: "Paketler →"; font-size: .76rem; }
+}
