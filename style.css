@@ -394,6 +394,7 @@ h1 em { background-repeat: no-repeat; background-size: 100% 100%; animation: kkM
 .coach-price b { font-size: 1.9rem; font-weight: 800; color: #0F172A; line-height: 1; letter-spacing: -.02em; }
 .coach-price span { font-size: .85rem; color: #64748B; margin-top: 2px; }
 .coach-price small { font-size: .8rem; color: #1D4ED8; font-weight: 600; margin-top: 4px; }
+.coach-price small.coach-fark { color: #64748B; font-weight: 500; line-height: 1.35; max-width: 30ch; }
 .coach-wa { margin-top: .7rem; }
 .soon-grid.one { grid-template-columns: 1fr; max-width: 560px; }
 
