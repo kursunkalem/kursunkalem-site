@@ -187,24 +187,36 @@ h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.18; font-weight: 80
 @property --w { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
 .intro { display: none; }
 html.intro-on { --d: 2.5s; }
-html.intro-on .intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; background: #fff; cursor: pointer;
+html.intro-on .intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; cursor: pointer;
+  /* Okul defteri: açık mavi satırlar ve kırmızı kenar çizgisi */
+  background-color: #FFFDF7;
+  background-image: linear-gradient(90deg, transparent calc(var(--kenar) - 1px), #F87171 calc(var(--kenar) - 1px), #F87171 calc(var(--kenar) + 1px), transparent calc(var(--kenar) + 1px)),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--satir) - 2px), #BFDBFE calc(var(--satir) - 2px) var(--satir));
+  background-position: 0 0, 0 calc(50% + var(--satir) * .5);
+  --satir: clamp(44px, 9.5vw, 72px); --kenar: clamp(28px, 9vw, 120px);
   animation: kkOut .5s ease 2.4s forwards; }
-.intro-in { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 40px; }
+.intro-in { position: relative; display: flex; flex-direction: column; align-items: center; transform: rotate(-4deg); }
 /* El yazısı: harfler soldan sağa açılır, maskotun ucu açılan kenarda ilerler */
 .intro-yaz { position: relative; display: block; font-family: "Dancing Script", "Segoe Script", cursive; font-weight: 700;
   font-size: clamp(46px, 10.5vw, 80px); line-height: 1.12; letter-spacing: .01em; padding: 0 .12em; }
 .intro-y1 { color: #0F172A; }
-.intro-y2 { color: #1D4ED8; margin-top: .05em; }
-.intro-ink { display: block; clip-path: inset(-25% 100% -25% -10%); }
+.intro-y2 { color: #1D4ED8; margin-top: .02em; }
+.intro-ink { position: relative; display: block; clip-path: inset(-25% 100% -25% -10%); }
 .intro-y1 .intro-ink { animation: kkWrite .85s cubic-bezier(.45,.05,.55,.95) .2s forwards; }
 .intro-y2 .intro-ink { animation: kkWrite .8s cubic-bezier(.45,.05,.55,.95) 1.15s forwards; }
-.intro-pen { position: absolute; bottom: .32em; left: 0; width: 56px; height: auto; margin-left: -22px; opacity: 0;
+/* Sarı fosforlu kalem, ikinci satırın arkasına çekilir */
+.intro-fos { position: absolute; left: .05em; right: .05em; top: 52%; height: .42em; background: #FDE047; border-radius: .2em;
+  transform: skewX(-12deg) scaleX(0); transform-origin: left center; opacity: .9; animation: kkFos .4s ease-out 1.95s forwards; }
+.intro-pen { position: absolute; bottom: .32em; left: 0; width: 68px; height: auto; margin-left: -27px; opacity: 0; z-index: 2;
   transform-origin: 40% 100%; }
 .intro-y1 .intro-pen { animation: kkPenGo .85s cubic-bezier(.45,.05,.55,.95) .2s both, kkPenOff .2s ease 1.05s forwards; }
 .intro-y2 .intro-pen { animation: kkPenGo .8s cubic-bezier(.45,.05,.55,.95) 1.15s forwards, kkPenOff .3s ease 1.95s forwards; }
-.intro-line { display: block; width: min(320px, 70vw); height: 34px; margin-top: .2rem; overflow: visible; }
-.intro-line path { fill: none; stroke: #1D4ED8; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 400; stroke-dashoffset: 400;
-  animation: kkDraw .45s ease-out 1.95s forwards; }
+/* Bitişte beliren karalama yıldızlar */
+.intro-star { position: absolute; width: clamp(22px, 4.5vw, 34px); height: auto; fill: none; stroke-width: 2.4; stroke-linecap: round;
+  stroke-linejoin: round; opacity: 0; transform: scale(.2) rotate(-30deg); }
+.intro-s1 { top: -14%; right: -6%; stroke: #F59E0B; animation: kkStar .35s cubic-bezier(.3,1.6,.5,1) 2.05s forwards; }
+.intro-s2 { top: 34%; left: -8%; stroke: #1D4ED8; animation: kkStar .35s cubic-bezier(.3,1.6,.5,1) 2.15s forwards; }
+.intro-s3 { bottom: -10%; right: 4%; stroke: #F87171; animation: kkStar .35s cubic-bezier(.3,1.6,.5,1) 2.22s forwards; }
 
 .hero-in > div:first-child > * { animation: kkUp .6s ease both; }
 .hero-in > div:first-child > :nth-child(1) { animation-delay: calc(var(--d, 0s) + .05s); }
@@ -221,6 +233,8 @@ h1 em { background-repeat: no-repeat; background-size: 100% 100%; animation: kkM
 .bars div:nth-child(4) i { animation-delay: calc(var(--d, 0s) + 1.25s); }
 
 @keyframes kkDraw { to { stroke-dashoffset: 0; } }
+@keyframes kkFos { to { transform: skewX(-12deg) scaleX(1); } }
+@keyframes kkStar { to { opacity: 1; transform: none; } }
 @keyframes kkWrite { to { clip-path: inset(-25% -12% -25% -10%); } }
 @keyframes kkPenGo { 0% { left: 0; opacity: 1; transform: rotate(-8deg) translateY(0); }
   25% { transform: rotate(4deg) translateY(-6px); } 50% { transform: rotate(-6deg) translateY(2px); }
