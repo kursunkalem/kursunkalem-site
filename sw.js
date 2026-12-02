@@ -1,6 +1,6 @@
 /* Kurşun Kalem Dijital Okul · service worker
    Sayfalar ağdan gelir (her zaman güncel); bağlantı yoksa çevrimdışı sayfası gösterilir. */
-const CACHE = "kk-v1";
+const CACHE = "kk-v2";
 const SHELL = ["/cevrimdisi.html", "/style.css", "/maskot.svg", "/logo.svg", "/icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
