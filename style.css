@@ -785,3 +785,10 @@ h1 em { background-repeat: no-repeat; background-size: 100% 100%; animation: kkM
 .blog-cta div { display: flex; flex-direction: column; gap: .2rem; } .blog-cta b { color: #0F172A; } .blog-cta span { color: #475569; font-size: .92rem; }
 .diger ul { padding-left: 1.1rem; } .diger a { color: #1D4ED8; }
 @media (max-width: 900px) { .bk-grid { grid-template-columns: 1fr; } .blog-cta { flex-direction: column; align-items: flex-start; } .post h1 { font-size: 1.6rem; } }
+
+/* Blog: kurucu imza kartı */
+.blog-yazar { display: inline-flex; align-items: center; gap: 12px; margin-top: 1.1rem; padding: 7px 20px 7px 7px; background: #fff;
+  border: 1px solid #E2E8F0; border-radius: 999px; text-align: left; }
+.blog-yazar img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; }
+.blog-yazar b { display: block; font-size: .95rem; color: #0F172A; line-height: 1.3; }
+.blog-yazar small { display: block; font-size: .8rem; color: #64748B; }
