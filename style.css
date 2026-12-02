@@ -191,17 +191,17 @@ html.intro-on .intro { display: grid; place-items: center; position: fixed; inse
   animation: kkOut .5s ease 2.4s forwards; }
 .intro-in { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 40px; }
 /* El yazısı: harfler soldan sağa açılır, maskotun ucu açılan kenarda ilerler */
-.intro-yaz { position: relative; display: block; font-family: "Caveat", "Comic Sans MS", cursive; font-weight: 700;
-  font-size: clamp(48px, 11vw, 84px); line-height: 1; letter-spacing: .01em; padding: 0 .08em; }
+.intro-yaz { position: relative; display: block; font-family: "Dancing Script", "Segoe Script", cursive; font-weight: 700;
+  font-size: clamp(46px, 10.5vw, 80px); line-height: 1.12; letter-spacing: .01em; padding: 0 .12em; }
 .intro-y1 { color: #0F172A; }
 .intro-y2 { color: #1D4ED8; margin-top: .05em; }
-.intro-ink { display: block; clip-path: inset(-20% 100% -20% 0); }
+.intro-ink { display: block; clip-path: inset(-25% 100% -25% -10%); }
 .intro-y1 .intro-ink { animation: kkWrite .85s cubic-bezier(.45,.05,.55,.95) .2s forwards; }
 .intro-y2 .intro-ink { animation: kkWrite .8s cubic-bezier(.45,.05,.55,.95) 1.15s forwards; }
 .intro-pen { position: absolute; bottom: .32em; left: 0; width: 56px; height: auto; margin-left: -22px; opacity: 0;
   transform-origin: 40% 100%; }
 .intro-y1 .intro-pen { animation: kkPenGo .85s cubic-bezier(.45,.05,.55,.95) .2s both, kkPenOff .2s ease 1.05s forwards; }
-.intro-y2 .intro-pen { animation: kkPenGo .8s cubic-bezier(.45,.05,.55,.95) 1.15s forwards, kkPenOff .25s ease 2.15s forwards; }
+.intro-y2 .intro-pen { animation: kkPenGo .8s cubic-bezier(.45,.05,.55,.95) 1.15s forwards, kkPenOff .3s ease 1.95s forwards; }
 .intro-line { display: block; width: min(320px, 70vw); height: 34px; margin-top: .2rem; overflow: visible; }
 .intro-line path { fill: none; stroke: #1D4ED8; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 400; stroke-dashoffset: 400;
   animation: kkDraw .45s ease-out 1.95s forwards; }
@@ -221,11 +221,11 @@ h1 em { background-repeat: no-repeat; background-size: 100% 100%; animation: kkM
 .bars div:nth-child(4) i { animation-delay: calc(var(--d, 0s) + 1.25s); }
 
 @keyframes kkDraw { to { stroke-dashoffset: 0; } }
-@keyframes kkWrite { to { clip-path: inset(-20% 0 -20% 0); } }
+@keyframes kkWrite { to { clip-path: inset(-25% -12% -25% -10%); } }
 @keyframes kkPenGo { 0% { left: 0; opacity: 1; transform: rotate(-8deg) translateY(0); }
   25% { transform: rotate(4deg) translateY(-6px); } 50% { transform: rotate(-6deg) translateY(2px); }
-  75% { transform: rotate(5deg) translateY(-5px); } 100% { left: 100%; opacity: 1; transform: rotate(-4deg) translateY(0); } }
-@keyframes kkPenOff { to { opacity: 0; transform: translateY(-14px) rotate(8deg); } }
+  75% { transform: rotate(5deg) translateY(-5px); } 100% { left: calc(100% + 30px); opacity: 1; transform: rotate(-4deg) translateY(0); } }
+@keyframes kkPenOff { to { left: calc(100% + 56px); opacity: 0; transform: translateY(-18px) rotate(12deg); } }
 @keyframes kkUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes kkOut { to { opacity: 0; visibility: hidden; } }
 @keyframes kkMark { from { background-size: 0% 100%; } }
