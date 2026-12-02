@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Güvenli Ödeme · Kurşun Kalem Dijital Okul</title>
+<meta name="robots" content="noindex"/>
+<link rel="icon" href="/logo.svg" type="image/svg+xml"/>
+<meta name="theme-color" content="#1D4ED8"/>
+<style>
+html,body{margin:0;background:#F8FAFC;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#0F172A}
+.ust{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto;padding:18px 16px 8px}
+.ust img{width:34px;height:34px}
+.ust b{font-size:16px}
+.ust a{margin-left:auto;font-size:14px;font-weight:600;color:#1D4ED8;text-decoration:none}
+.kutu{max-width:760px;margin:0 auto;padding:0 16px 32px}
+.bilgi{display:flex;align-items:center;gap:8px;font-size:14px;color:#475569;margin:6px 0 14px}
+.bilgi svg{flex-shrink:0}
+.cerceve{background:#fff;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden}
+#paytriframe{width:100%;min-height:600px;border:0;display:block}
+.hata{display:none;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:12px;padding:16px;font-size:15px;line-height:1.5}
+.hata a{color:#1D4ED8;font-weight:700}
+.alt{font-size:13px;color:#64748B;text-align:center;margin-top:14px;line-height:1.5}
+</style>
+</head><body>
+<header class="ust">
+  <img src="/logo.svg" alt=""/>
+  <b>Kurşun Kalem Dijital Okul</b>
+  <a href="/uygulama.html">Uygulamaya dön</a>
+</header>
+<main class="kutu">
+  <p class="bilgi">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    Ödeme PayTR güvencesiyle, 3D Secure ile alınır. Kart bilgileriniz bizim sitemize ulaşmaz.
+  </p>
+  <div class="hata" id="hata">
+    Ödeme bağlantısı geçersiz ya da süresi dolmuş. Lütfen <a href="/uygulama.html">uygulamaya dönüp</a> ödemeyi yeniden başlatın.
+  </div>
+  <div class="cerceve" id="cerceve">
+    <iframe id="paytriframe" title="PayTR güvenli ödeme formu" scrolling="no"></iframe>
+  </div>
+  <p class="alt">Ödeme tamamlanınca otomatik olarak uygulamaya dönersiniz ve paketiniz açılır.<br/>
+  Sorun yaşarsanız WhatsApp: <a href="https://wa.me/905339269617">0533 926 96 17</a></p>
+</main>
+<script src="https://www.paytr.com/js/iframeResizer.min.js"></script>
+<script>
+(function(){
+  var t = new URLSearchParams(location.search).get("t") || "";
+  var f = document.getElementById("paytriframe");
+  if (!/^[A-Za-z0-9]{10,200}$/.test(t)) {
+    document.getElementById("cerceve").style.display = "none";
+    document.getElementById("hata").style.display = "block";
+    return;
+  }
+  f.src = "https://www.paytr.com/odeme/guvenli/" + t;
+  if (window.iFrameResize) { iFrameResize({}, "#paytriframe"); }
+})();
+</script>
+</body></html>
