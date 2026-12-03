@@ -1142,3 +1142,55 @@ button.mk-gorsel:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px
 .fy-sec #ortaokul-paketleri, .fy-sec #yks-paketleri, .fy-sec #ogretmenim-bilir, .fy-sec #ogretmen-veli-kurum { scroll-margin-top: 150px; }
 .fy-okv .prices { margin-top: 1.6rem; }
 @media (max-width: 640px) { .fy-atla { border-radius: 18px; top: 64px; } .fy-atla a { padding: 0 .8rem; font-size: .85rem; } }
+
+/* ---------- Ne Farklı ---------- */
+.fark-sec { background: linear-gradient(180deg, #F8FAFC, #fff); }
+.fark-in { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
+.fark-sol h2 { margin: .6rem 0 .8rem; }
+.fark-uc { position: relative; width: 100%; max-width: 380px; aspect-ratio: 300 / 260; margin: 2rem auto 0; }
+.fark-cizgi { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fu { position: absolute; display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -50%); text-align: center; }
+.fu svg { width: 58px; height: 58px; padding: 15px; border-radius: 50%; background: #fff; box-shadow: 0 12px 26px -14px rgba(15,23,42,.45); box-sizing: border-box; }
+.fu em { font-style: normal; font-weight: 800; font-size: .95rem; color: #0F172A; margin-top: 8px; }
+.fu small { font-size: .74rem; font-weight: 600; color: #64748B; white-space: nowrap; }
+.fu-ogt { left: 50%; top: 15%; } .fu-ogt svg { color: #DB2777; border: 2px solid #FBCFE8; }
+.fu-ogr { left: 16.6%; top: 80.7%; } .fu-ogr svg { color: #1D4ED8; border: 2px solid #BFDBFE; }
+.fu-veli { left: 83.4%; top: 80.7%; } .fu-veli svg { color: #16A34A; border: 2px solid #BBF7D0; }
+.fark-maskot { position: absolute; left: 50%; top: 60%; width: 64px; height: auto; transform: translate(-50%, -50%) rotate(-6deg); animation: kkBob 3.2s ease-in-out infinite; }
+.fark-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.fark-liste li { display: flex; gap: 16px; align-items: flex-start; background: #fff; border: 1px solid #E2E8F0; border-radius: 18px; padding: 16px 18px; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.fark-liste li:hover { border-color: #BFDBFE; box-shadow: 0 14px 30px -22px rgba(29,78,216,.55); transform: translateX(4px); }
+.fark-liste li > b { flex-shrink: 0; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #0F172A; color: #FACC15; font-weight: 800; }
+.fark-liste h3 { margin: 2px 0 4px; font-size: 1.02rem; color: #0F172A; }
+.fark-liste p { margin: 0; font-size: .92rem; line-height: 1.55; color: #475569; }
+@media (max-width: 900px) { .fark-in { grid-template-columns: 1fr; gap: 28px; } .fark-uc { max-width: 320px; } }
+@media (prefers-reduced-motion: reduce) { .fark-maskot { animation: none; } }
+
+/* ---------- Yanlışından öğrenir, emeğiyle kazanır ---------- */
+.kz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 2rem; }
+.kz-kart { background: #fff; border: 1px solid #E2E8F0; border-radius: 24px; padding: 1.5rem 1.6rem 1.6rem; box-shadow: 0 24px 50px -40px rgba(15,23,42,.45); display: flex; flex-direction: column; }
+.kz-etiket { align-self: flex-start; font-size: .75rem; font-weight: 800; border-radius: 999px; padding: .3rem .75rem; }
+.kz-mavi { background: #DBEAFE; color: #1E3A8A; } .kz-sari { background: #FEF3C7; color: #92400E; }
+.kz-kart h3 { margin: .8rem 0 .4rem; font-size: 1.25rem; color: #0F172A; }
+.kz-kart > p { margin: 0; color: #475569; line-height: 1.6; font-size: .95rem; }
+.kz-akis { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; position: relative; }
+.kz-akis::before { content: ""; position: absolute; top: 21px; left: 12%; right: 12%; border-top: 2px dashed #CBD5E1; }
+.kz-akis li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: .78rem; font-weight: 700; color: #334155; }
+.kz-akis i { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 2px solid #E2E8F0; font-style: normal; font-weight: 800; font-size: 1rem; color: #1D4ED8; box-shadow: 0 0 0 5px #fff; }
+.kz-akis i.kz-x { color: #DC2626; border-color: #FECACA; } .kz-akis i.kz-ok { color: #16A34A; border-color: #BBF7D0; background: #F0FDF4; }
+.kz-defter { margin-top: auto; padding-top: 1.3rem; }
+.kz-defter { display: grid; gap: 6px; }
+.kz-defter > span { font-size: .72rem; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: .06em; }
+.kz-defter b { color: #0F172A; }
+.kz-bar { height: 10px; border-radius: 999px; background: #E2E8F0; overflow: hidden; } .kz-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #22C55E, #16A34A); }
+.kz-defter small { font-size: .8rem; color: #475569; font-weight: 600; }
+.kz-merdiven { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; align-items: end; }
+.kz-merdiven li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 10px 4px; border-radius: 14px; background: #F8FAFC; min-height: calc(118px + var(--n) * 14px); justify-content: flex-end; }
+.kz-merdiven li:nth-child(n+4) { background: #FFFBEB; } .kz-merdiven li:last-child { background: linear-gradient(180deg, #FEF08A, #FDE68A); }
+.kz-kalem svg { width: 18px; height: 54px; display: block; margin-bottom: 6px; }
+.kz-merdiven b { font-size: .72rem; line-height: 1.15; color: #0F172A; }
+.kz-merdiven small { font-size: .66rem; color: #64748B; font-weight: 600; }
+.kz-merdiven em { font-style: normal; font-size: .64rem; font-weight: 700; color: #92400E; line-height: 1.2; margin-top: 2px; }
+.kz-link { margin-top: 1.1rem; font-weight: 700; font-size: .92rem; color: #1D4ED8; text-decoration: none; } .kz-link:hover { text-decoration: underline; }
+@media (max-width: 900px) { .kz-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .kz-merdiven { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kz-merdiven li { min-height: 0; } .kz-akis span { font-size: .72rem; } }
