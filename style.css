@@ -1194,3 +1194,57 @@ button.mk-gorsel:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px
 .kz-link { margin-top: 1.1rem; font-weight: 700; font-size: .92rem; color: #1D4ED8; text-decoration: none; } .kz-link:hover { text-decoration: underline; }
 @media (max-width: 900px) { .kz-grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .kz-merdiven { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kz-merdiven li { min-height: 0; } .kz-akis span { font-size: .72rem; } }
+
+/* ---------- Ücretsiz deneyin sayfası ---------- */
+.dn-hero { background: radial-gradient(700px 400px at 90% 10%, #DBEAFE, transparent 70%), #fff; }
+.dn-hero-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: center; }
+.dn-hero h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.08; letter-spacing: -.02em; margin: .7rem 0 1rem; color: #0F172A; }
+.dn-hero h1 em { font-style: normal; color: #1D4ED8; }
+.dn-hero .lead { font-size: 1.08rem; line-height: 1.65; color: #475569; margin: 0 0 1.4rem; }
+.dn-tik { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0; margin: 1.1rem 0 0; font-size: .88rem; font-weight: 600; color: #475569; }
+.dn-tik li { display: flex; align-items: center; gap: 6px; } .dn-tik svg { width: 16px; height: 16px; color: #16A34A; }
+.dn-sonuc { background: #fff; border: 1px solid #E2E8F0; border-radius: 24px; padding: 1.3rem; box-shadow: 0 30px 60px -36px rgba(15,23,42,.45); display: grid; gap: 12px; }
+.dn-sonuc-ust { display: flex; align-items: center; gap: 10px; } .dn-sonuc-ust b { display: block; color: #0F172A; } .dn-sonuc-ust small { color: #64748B; font-size: .78rem; font-weight: 600; }
+.dn-konu { display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; align-items: center; background: #F8FAFC; border-radius: 14px; padding: 12px 14px; }
+.dn-konu b { display: block; font-size: .95rem; color: #0F172A; } .dn-konu span { font-size: .78rem; color: #64748B; font-weight: 600; }
+.dn-svy { font-style: normal; font-size: .75rem; font-weight: 800; border-radius: 999px; padding: .28rem .7rem; }
+.dn-temel { background: #FEF3C7; color: #92400E; } .dn-orta { background: #DBEAFE; color: #1E3A8A; } .dn-ileri { background: #DCFCE7; color: #166534; }
+.dn-bar { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: #E2E8F0; overflow: hidden; } .dn-bar s { display: block; height: 100%; background: #1D4ED8; border-radius: 999px; }
+.dn-konu:nth-of-type(2) .dn-bar s { background: #F59E0B; } .dn-konu:nth-of-type(4) .dn-bar s { background: #16A34A; }
+.dn-not { margin: 2px 0 0; font-size: .82rem; color: #475569; line-height: 1.5; }
+.dn-dip { margin-top: 1.4rem; }
+.dn-rapor-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.dn-rapor-in h2 { margin: .6rem 0 .8rem; } .dn-rapor-in .checks { margin: 1.2rem 0 1.5rem; }
+.dn-mail { background: #fff; border: 1px solid #E2E8F0; border-radius: 22px; padding: 1.3rem 1.4rem; box-shadow: 0 30px 60px -38px rgba(15,23,42,.5); font-size: .93rem; color: #334155; }
+.dn-mail-ust { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding-bottom: .9rem; margin-bottom: .6rem; border-bottom: 1px solid #EEF2F7; }
+.dn-mail-ust b { color: #0F172A; font-size: .95rem; } .dn-mail-ust small { color: #64748B; font-size: .78rem; }
+.dn-ornek { font-size: .66rem; font-weight: 800; letter-spacing: .08em; color: #92400E; background: #FEF3C7; border-radius: 6px; padding: .2rem .45rem; }
+.dn-mail p { margin: .4rem 0; }
+.dn-kutu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: .8rem 0; }
+.dn-kutu div { background: #F8FAFC; border-radius: 12px; padding: 10px; text-align: center; } .dn-kutu small { display: block; font-size: .7rem; color: #64748B; font-weight: 600; } .dn-kutu b { font-size: 1.15rem; color: #0F172A; }
+.dn-satir { list-style: none; margin: 0; padding: 0; } .dn-satir li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px dashed #E2E8F0; } .dn-satir b { color: #0F172A; text-align: right; }
+.dn-oneri { margin: .9rem 0 .6rem; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px; padding: 10px 12px; }
+.dn-imza { color: #64748B; font-size: .85rem; }
+.dn-soru { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center; background: linear-gradient(135deg, #0F172A, #1E293B); border-radius: 28px; padding: 2.4rem; color: #fff; }
+.dn-soru h2 { color: #fff; margin: .6rem 0 .8rem; } .dn-soru .sub { color: #CBD5E1; } .dn-soru .sub b { color: #FACC15; }
+.dn-soru .kicker { background: rgba(250,204,21,.15); color: #FACC15; border-color: transparent; }
+.dn-soru .btn.ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.4); }
+.dn-sohbet { display: grid; gap: 10px; }
+.dn-b { max-width: 88%; border-radius: 18px; padding: 10px 14px; font-size: .9rem; line-height: 1.45; }
+.dn-b span { display: block; font-size: .75rem; opacity: .8; margin-bottom: 3px; } .dn-b b { display: block; font-size: .75rem; color: #1D4ED8; margin-bottom: 2px; }
+.dn-ben { justify-self: end; background: #1D4ED8; color: #fff; border-bottom-right-radius: 6px; }
+.dn-ogt { justify-self: start; background: #fff; color: #0F172A; border-bottom-left-radius: 6px; }
+/* ana sayfa davet bandı */
+.dn-davet { padding: 0 0 8px; }
+.dn-davet-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.dn-d { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #E2E8F0; border-radius: 18px; padding: 14px 16px; text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.dn-d:hover { border-color: #93C5FD; transform: translateY(-2px); box-shadow: 0 14px 28px -20px rgba(29,78,216,.6); }
+.dn-d i { font-style: normal; font-size: 1.4rem; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: #F1F5F9; flex-shrink: 0; }
+.dn-d span { flex: 1; min-width: 0; } .dn-d b { display: block; color: #0F172A; font-size: .95rem; } .dn-d small { display: block; color: #64748B; font-size: .8rem; line-height: 1.4; }
+.dn-d em { font-style: normal; color: #1D4ED8; font-weight: 800; }
+@media (max-width: 900px) {
+  .dn-hero-in, .dn-rapor-in, .dn-soru { grid-template-columns: 1fr; gap: 28px; }
+  .dn-davet-in { grid-template-columns: 1fr; }
+  .dn-soru { padding: 1.6rem; }
+  .dn-kutu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
