@@ -1131,3 +1131,14 @@ button.mk-gorsel:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px
   .nb-adim h4 { margin-top: .2rem; }
   .nb-sekme button { padding: .6rem .9rem; font-size: .9rem; }
 }
+
+/* ---------- Fiyatlar sayfası ---------- */
+.fy-h1 { font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.08; letter-spacing: -.02em; margin: .6rem 0 .8rem; color: #0F172A; }
+.fy-atla { position: sticky; top: 76px; z-index: 20; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: max-content; max-width: 100%;
+  margin: 1.4rem auto 0; padding: 6px; background: rgba(241,245,249,.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-radius: 999px; box-shadow: 0 8px 20px -14px rgba(15,23,42,.4); }
+.fy-atla a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; font-weight: 700; font-size: .92rem; color: #334155; text-decoration: none; }
+.fy-atla a:hover { background: #fff; color: #0F172A; }
+.fy-atla a.on { background: #fff; color: #0F172A; box-shadow: 0 4px 12px -6px rgba(15,23,42,.35); }
+.fy-sec #ortaokul-paketleri, .fy-sec #yks-paketleri, .fy-sec #ogretmenim-bilir, .fy-sec #ogretmen-veli-kurum { scroll-margin-top: 150px; }
+.fy-okv .prices { margin-top: 1.6rem; }
+@media (max-width: 640px) { .fy-atla { border-radius: 18px; top: 64px; } .fy-atla a { padding: 0 .8rem; font-size: .85rem; } }
