@@ -994,3 +994,22 @@ h1 em { background-repeat: no-repeat; background-size: 100% 100%; animation: kkM
 .mk-not { text-align: center; margin: 1rem 0 0; font-size: .86rem; color: #64748B; }
 @media (max-width: 900px) { .mk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mk-adim { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .mk-hero-in { grid-template-columns: 1fr; } .mk-hero-maskot { order: -1; } .mk-hero-maskot img { width: 140px; } .mk-grid { gap: 12px; } }
+button.mk-gorsel { display: block; width: 100%; border: 0; font: inherit; cursor: zoom-in; position: relative; }
+button.mk-gorsel:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px; }
+.mk-buyut { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #0F172A; box-shadow: 0 4px 12px rgba(15,23,42,.15); opacity: 0; transform: scale(.85); transition: opacity .2s, transform .2s; }
+.mk-kart:hover .mk-buyut, button.mk-gorsel:focus-visible .mk-buyut { opacity: 1; transform: none; }
+@media (hover: none) { .mk-buyut { opacity: 1; transform: none; } }
+.mk-dialog { width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 24px); border: 0; border-radius: 24px; padding: 0; overflow: auto; background: #fff; box-shadow: 0 30px 80px rgba(15,23,42,.35); }
+.mk-dialog::backdrop { background: rgba(15,23,42,.6); backdrop-filter: blur(3px); }
+.mk-dialog[open] { animation: mkAc .22s ease-out; }
+@keyframes mkAc { from { opacity: 0; transform: scale(.96); } }
+.mk-dialog-gorsel { background: radial-gradient(circle at 50% 38%, #FFFFFF 0%, #F3F5F8 60%, #E4E9EF 100%); padding: 1.5rem; }
+.mk-dialog-gorsel svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.mk-dialog-alt { display: flex; align-items: center; gap: 12px; padding: 1rem 1.2rem 1.3rem; }
+.mk-dialog-metin { flex: 1; min-width: 0; text-align: center; }
+.mk-dialog-metin h3 { margin: .5rem 0 .3rem; font-size: 1.3rem; color: #0F172A; }
+.mk-dialog-metin p { margin: 0; color: #475569; line-height: 1.5; }
+.mk-dialog-metin small { display: block; margin-top: .5rem; color: #64748B; font-size: .8rem; }
+.mk-kapat { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #0F172A; font-size: 1.6rem; line-height: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,.15); z-index: 1; }
+.mk-ok { flex-shrink: 0; width: 44px; height: 44px; border: 1px solid #E2E8F0; border-radius: 50%; background: #fff; color: #0F172A; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.mk-ok:hover, .mk-kapat:hover { background: #F1F5F9; }
