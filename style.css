@@ -926,3 +926,71 @@ h1 em { background-repeat: no-repeat; background-size: 100% 100%; animation: kkM
   .alan-grid, .rz-grid, .dongu { grid-template-columns: 1fr; }
   .dongu li::after { display: none; }
 }
+/* ---- Kalem seviyeleri merdiveni ---- */
+.km-sec { background: linear-gradient(180deg, #fff 0%, #F8FAFC 100%); }
+.km-merdiven { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px; align-items: end; }
+.km-b { position: relative; background: #fff; border: 1px solid #E2E8F0; border-radius: 20px; padding: 1rem .8rem 1rem;
+  display: flex; flex-direction: column; align-items: center; text-align: center; }
+.km-1 { min-height: 300px; } .km-2 { min-height: 324px; } .km-3 { min-height: 348px; }
+.km-4 { min-height: 372px; } .km-5 { min-height: 396px; } .km-6 { min-height: 420px; }
+.km-5 { border-color: #0F172A; } .km-6 { border: 2px solid #EAB308; background: linear-gradient(180deg, #FFFBEB, #fff);
+  box-shadow: 0 18px 36px -20px rgba(161, 98, 7, .5); }
+.km-kalem { height: 104px; display: flex; align-items: flex-end; margin-bottom: .5rem; }
+.km-sira { position: absolute; top: 10px; left: 10px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%;
+  background: #EFF6FF; color: #1D4ED8; font-size: .75rem; font-weight: 800; }
+.km-6 .km-sira { background: #FACC15; color: #0F172A; }
+.km-b b { font-size: .98rem; color: #0F172A; line-height: 1.25; }
+.km-puan { margin-top: .25rem; font-size: .78rem; font-weight: 800; color: #1D4ED8; }
+.km-b p { margin: .5rem 0 .7rem; font-size: .82rem; line-height: 1.45; color: #475569; }
+.km-odul { margin-top: auto; font-size: .74rem; font-weight: 700; color: #92400E; background: #FEF3C7; border-radius: 10px; padding: .3rem .5rem; }
+.km-kural { margin: 1.6rem auto 0; max-width: 980px; background: #fff; border: 1px solid #E2E8F0; border-radius: 20px; padding: 1.1rem 1.3rem; }
+.km-kural-baslik { margin: 0 0 .7rem; font-weight: 800; color: #0F172A; }
+.km-kural ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; }
+.km-kural li { display: flex; gap: 10px; align-items: center; font-size: .9rem; color: #334155; }
+.km-kural li b { flex-shrink: 0; min-width: 44px; text-align: center; background: #1D4ED8; color: #fff; border-radius: 10px; padding: .2rem .4rem; font-size: .85rem; }
+.km-not { margin: .9rem 0 0; font-size: .86rem; color: #64748B; }
+@media (max-width: 1000px) {
+  .km-merdiven { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  .km-b { min-height: 0 !important; }
+  .km-kural ul { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .km-merdiven { grid-template-columns: 1fr 1fr; }
+  .km-kural ul { grid-template-columns: 1fr; }
+}
+
+/* ---------- Kurşun Kalem Market ---------- */
+.mk-hero { background: #0F172A; color: #fff; }
+.mk-hero-in { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.mk-hero .kicker { color: #FACC15; }
+.mk-hero h1 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; margin: .4rem 0 1rem; }
+.mk-hero .sub { color: #CBD5E1; text-align: left; margin: 0; max-width: 34rem; }
+.mk-hero .sub b { color: #FACC15; }
+.mk-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.6rem; }
+.mk-hero .btn.ghost { color: #fff; background: transparent; border: 1.5px solid rgba(255,255,255,.5); }
+.mk-hero .btn.ghost:hover { background: rgba(255,255,255,.1); }
+.mk-hero-maskot { position: relative; justify-self: center; }
+.mk-hero-maskot img { width: 200px; height: auto; transform: rotate(8deg); animation: mkSalla 3.2s ease-in-out infinite; }
+.mk-rozet { position: absolute; top: 6px; right: -26px; background: #FACC15; color: #0F172A; font-weight: 800; font-size: .8rem; letter-spacing: .08em; padding: .35rem .7rem; border-radius: 999px; transform: rotate(12deg); }
+@keyframes mkSalla { 0%,100% { transform: rotate(8deg); } 50% { transform: rotate(-2deg) translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .mk-hero-maskot img { animation: none; } }
+.mk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 2rem; }
+.mk-kart { background: #fff; border: 1px solid #E2E8F0; border-radius: 20px; padding: 1rem 1rem 1.2rem; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+.mk-kart:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15,23,42,.08); }
+.mk-gorsel { background: #F8FAFC; border-radius: 14px; padding: .8rem; margin-bottom: .9rem; }
+.mk-gorsel svg { display: block; width: 100%; height: auto; }
+.mk-etiket { align-self: flex-start; font-size: .74rem; font-weight: 700; color: #92400E; background: #FEF3C7; border-radius: 999px; padding: .25rem .6rem; }
+.mk-kart h3 { margin: .6rem 0 .3rem; font-size: 1.08rem; color: #0F172A; }
+.mk-kart p { margin: 0; font-size: .9rem; line-height: 1.5; color: #475569; }
+.mk-odul { background: #F8FAFC; }
+.mk-adim { list-style: none; margin: 2rem auto 0; padding: 0; max-width: 900px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.mk-adim li { display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid #E2E8F0; border-radius: 18px; padding: 1rem; }
+.mk-adim li > b { flex-shrink: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #1D4ED8; color: #fff; }
+.mk-adim strong { display: block; color: #0F172A; }
+.mk-adim span { font-size: .9rem; color: #475569; }
+.mk-adim .mk-altin { border: 2px solid #EAB308; background: #FFFBEB; }
+.mk-adim .mk-altin > b { background: #FACC15; color: #0F172A; }
+.mk-not { text-align: center; margin: 1rem 0 0; font-size: .86rem; color: #64748B; }
+@media (max-width: 900px) { .mk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mk-adim { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .mk-hero-in { grid-template-columns: 1fr; } .mk-hero-maskot { order: -1; } .mk-hero-maskot img { width: 140px; } .mk-grid { gap: 12px; } }
