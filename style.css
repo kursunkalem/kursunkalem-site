@@ -1349,3 +1349,16 @@ button.mk-gorsel:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px
 @media (max-width: 1000px) { .cs-akis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cs-hafta { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cs-serit-in { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .cs-kademe, .cs-guven { grid-template-columns: 1fr; } .cs-yol { grid-template-columns: 1fr !important; } }
 @media (max-width: 560px) { .cs-akis { grid-template-columns: 1fr; } .cs-hafta { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cs-hafta li { min-height: 0; } .cs-serit-in { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Canlı Sınıf: ekran başındaki maskot */
+.cs-ekran-k { position: relative; margin-left: 96px; }
+.cs-maskot { position: absolute; left: -128px; bottom: -46px; width: 150px; height: auto; z-index: 2; filter: drop-shadow(0 14px 18px rgba(15,23,42,.22)); animation: csBob 3.4s ease-in-out infinite; }
+.cs-el { transform-box: fill-box; transform-origin: 0% 100%; animation: csEl 2.6s ease-in-out infinite; }
+.cs-pirilti { transform-box: fill-box; transform-origin: center; animation: csPir 2.2s ease-in-out infinite; }
+.cs-pirilti.p2 { animation-delay: .7s; } .cs-pirilti.p3 { animation-delay: 1.3s; }
+@keyframes csBob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(1deg); } }
+@keyframes csEl { 0%, 60%, 100% { transform: rotate(0deg); } 70% { transform: rotate(-10deg); } 80% { transform: rotate(6deg); } 90% { transform: rotate(-4deg); } }
+@keyframes csPir { 0%, 100% { transform: scale(.4); opacity: .3; } 50% { transform: scale(1.15); opacity: 1; } }
+.cs-hero-in > * { min-width: 0; }
+@media (max-width: 900px) { .cs-ekran-k { margin: 76px 0 0; } .cs-maskot { left: auto; right: 8px; bottom: auto; top: -104px; width: 92px; } }
+@media (prefers-reduced-motion: reduce) { .cs-maskot, .cs-el, .cs-pirilti { animation: none; } }
