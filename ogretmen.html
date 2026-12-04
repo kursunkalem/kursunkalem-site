@@ -21,7 +21,7 @@
 </head><body>
 <div class="duyuru" id="duyuru" role="region" aria-label="Duyuru"><div class="wrap duyuru-in">
   <span class="duyuru-rozet">YENİ</span>
-  <span class="duyuru-txt"><b class="uz">2027 LGS ve YKS paketlerinde kayıtlar başladı.</b><b class="kisa">2027 kayıtları başladı ·</b> <span class="duyuru-sayac">LGS’ye <b id="lgsGun">194</b> gün kaldı</span></span>
+  <span class="duyuru-txt"><b class="uz">2027 LGS ve YKS paketlerinde kayıtlar başladı.</b><b class="kisa">2027 kayıtları başladı ·</b> <span class="duyuru-sayac">LGS’ye <b id="lgsGun">191</b> · YKS’ye <b id="yksGun">197</b> gün</span></span>
   <a class="duyuru-btn" href="/fiyatlar.html#ortaokul-paketleri">Paketleri inceleyin →</a>
   <button type="button" class="duyuru-x" aria-label="Duyuruyu kapat">×</button>
 </div></div>
@@ -211,7 +211,8 @@
 <script>
 (function(){
   var g=document.getElementById('lgsGun');
-  if(g){var d=Math.ceil((new Date(2027,5,13)-new Date())/864e5); if(d>0) g.textContent=d; else {var s=g.closest('.duyuru-sayac'); if(s) s.hidden=true;}}
+  var y=document.getElementById('yksGun');
+  if(g){var d=Math.ceil((new Date(2027,5,13)-new Date())/864e5); var dy=Math.ceil((new Date(2027,5,19)-new Date())/864e5); if(d>0){g.textContent=d; if(y) y.textContent=dy;} else {var s=g.closest('.duyuru-sayac'); if(s) s.hidden=true;}}
   var b=document.getElementById('duyuru'); if(!b) return;
   try{ if(sessionStorage.getItem('duyuruKapali')==='1') b.hidden=true; }catch(e){}
   var x=b.querySelector('.duyuru-x'); if(x) x.addEventListener('click',function(){b.hidden=true; try{sessionStorage.setItem('duyuruKapali','1');}catch(e){}});

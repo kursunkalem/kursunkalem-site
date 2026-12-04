@@ -748,7 +748,7 @@ h1 em { background-repeat: no-repeat; background-size: 100% 100%; animation: kkM
   .duyuru-in { flex-wrap: nowrap; justify-content: flex-start; padding: .5rem 2rem .5rem .7rem; gap: .5rem; text-align: left; font-size: .8rem; }
   .duyuru-sayac { margin-left: .15rem; }
   .duyuru-btn { padding: .3rem .65rem; font-size: .76rem; }
-  .duyuru-btn { font-size: 0; } .duyuru-btn::after { content: "Paketler →"; font-size: .76rem; }
+  .duyuru-btn { font-size: 0; } .duyuru-btn::after { content: "Kayıt →"; font-size: .76rem; }
 }
 
 /* Güven şeridi */
