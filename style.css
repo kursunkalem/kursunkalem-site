@@ -1441,3 +1441,23 @@ button.mk-gorsel:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px
 .iy-dahil i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #EFF6FF; color: #1D4ED8; } .iy-dahil i svg { width: 16px; height: 16px; }
 @media (max-width: 860px) { .iy-grid { grid-template-columns: 1fr; } .iy-kart { padding: 1.5rem; } }
 .iy-canli h3 { color: #fff; } .iy-koc h3 { color: #0F172A; }
+
+/* Canlı Sınıf ekranı animasyonu */
+.cs-ekran { position: relative; overflow: hidden; }
+.cs-yaz { display: inline-block; animation: csYaz 1.3s steps(14, end) both; }
+@keyframes csYaz { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.cs-not { animation: csNotGel .5s 1.2s ease-out both; }
+@keyframes csNotGel { from { opacity: 0; transform: translateY(6px); } }
+.cs-kisiler span { position: relative; transition: transform .25s, box-shadow .25s; }
+.cs-kisiler span.cs-konus { box-shadow: 0 0 0 3px #22C55E, 0 0 16px rgba(34,197,94,.7); transform: translateY(-3px); }
+.cs-kisiler span.cs-el-kalk { animation: csZipla .5s ease-in-out 3; box-shadow: 0 0 0 3px #FACC15; }
+.cs-kisiler span.cs-el-kalk::after { content: "✋"; position: absolute; top: -26px; left: 50%; transform: translateX(-50%); font-size: 20px; animation: csEl2 .6s ease-in-out infinite alternate; }
+@keyframes csZipla { 50% { transform: translateY(-7px); } }
+@keyframes csEl2 { to { transform: translateX(-50%) rotate(14deg); } }
+.cs-balon { position: absolute; z-index: 3; background: #fff; color: #0F172A; font-size: .78rem; font-weight: 700; padding: .4rem .7rem; border-radius: 12px 12px 12px 3px; white-space: nowrap; box-shadow: 0 8px 18px -8px rgba(0,0,0,.6); opacity: 0; pointer-events: none; }
+.cs-balon.cs-acik { animation: csBalon 2.9s ease-out both; }
+@keyframes csBalon { 0% { opacity: 0; transform: translateY(8px) scale(.85); } 10%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+.cs-tepki { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.cs-tepki span { position: absolute; bottom: 44px; font-size: 22px; animation: csUc 2.5s ease-out forwards; }
+@keyframes csUc { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 15% { opacity: 1; transform: translate(calc(var(--x) * .3), -30px) scale(1.1); } 100% { opacity: 0; transform: translate(var(--x), -190px) scale(.9); } }
+@media (prefers-reduced-motion: reduce) { .cs-yaz, .cs-not, .cs-balon, .cs-tepki span { animation: none; opacity: 1; } }

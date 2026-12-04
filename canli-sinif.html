@@ -36,10 +36,11 @@
     <ul class="dn-tik"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ön kayıt ücretsiz</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bağlayıcı değil</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Telefon, tablet ya da bilgisayar</li></ul>
   </div>
   <div class="cs-ekran-k"><div class="cs-ekran" aria-label="Canlı sınıf ekranı örneği">
-    <div class="cs-ekran-ust"><span class="cs-canli"><i></i>CANLI</span><b>8. Sınıf · Matematik</b><small>Örnek</small></div>
-    <div class="cs-tahta"><span>Üslü İfadeler</span><b>2<sup>3</sup> · 2<sup>4</sup> = 2<sup>7</sup></b><small>Tabanlar aynıysa üsler toplanır.</small></div>
-    <div class="cs-kisiler"><span>E</span><span>A</span><span>Z</span><span>M</span><span>K</span><span class="cs-arti">+12</span></div>
-    <div class="cs-alt"><span>Yoklama: 17 / 17</span><span>Ders notu ve kayıt dersten sonra</span></div>
+    <div class="cs-ekran-ust"><span class="cs-canli"><i></i>CANLI</span><b id="csDers">8. Sınıf · Matematik</b><small>Örnek</small></div>
+    <div class="cs-tahta"><span id="csKonu">Üslü İfadeler</span><b id="csFormul" class="cs-yaz">2<sup>3</sup> · 2<sup>4</sup> = 2<sup>7</sup></b><small id="csNot" class="cs-not">Tabanlar aynıysa üsler toplanır.</small></div>
+    <div class="cs-kisiler" id="csKisiler"><span>E</span><span>A</span><span>Z</span><span>M</span><span>K</span><span class="cs-arti">+12</span></div>
+    <div class="cs-tepki" id="csTepki" aria-hidden="true"></div><div class="cs-balon" id="csBalon" aria-hidden="true"></div>
+    <div class="cs-alt"><span>Yoklama: <b id="csYok">17</b> / 17</span><span>Ders notu ve kayıt dersten sonra</span></div>
   </div><svg class="cs-maskot" viewBox="-8 -16 86 94" role="img" aria-label="Gözlüklü, sırt çantalı Kurşun Kalem maskotu çalışma masasında canlı derste parmak kaldırıyor">
 <ellipse cx="31" cy="76" rx="36" ry="2.6" fill="#0F172A" opacity=".16"/>
 <path d="M27 13.5q5-6 10 0" fill="none" stroke="#0F172A" stroke-width="3.6"/><path d="M27 13.5q5-6 10 0" fill="none" stroke="#1D4ED8" stroke-width="1.8"/>
@@ -248,4 +249,54 @@
 })();
 </script>
 
+<script>
+(function(){
+  var ekran=document.querySelector('.cs-ekran'); if(!ekran) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var D=[
+    {d:'8. Sınıf · Matematik',k:'Üslü İfadeler',f:'2<sup>3</sup> · 2<sup>4</sup> = 2<sup>7</sup>',n:'Tabanlar aynıysa üsler toplanır.'},
+    {d:'8. Sınıf · Fen Bilimleri',k:'Katı Basıncı',f:'P = F ÷ S',n:'Yüzey küçülürse basınç artar.'},
+    {d:'8. Sınıf · Türkçe',k:'Paragraf',f:'Önce soru kökü!',n:'“Söylenemez” mi, “söylenebilir” mi?'},
+    {d:'8. Sınıf · Matematik',k:'Kareköklü İfadeler',f:'√16 + √9 = 7',n:'Önce kökleri bul, sonra topla.'}
+  ];
+  var B=['Anladım! 💡','Öğretmenim, bir soru ✋','Çok kolaymış 😄','Bir daha anlatır mısınız?','Tamamdır ✔'];
+  var E=['👏','💡','❤️','🎉','⭐','👍'];
+  var $=function(i){return document.getElementById(i)};
+  var kis=[].slice.call(document.querySelectorAll('#csKisiler span:not(.cs-arti)'));
+  // yoklama sayacı
+  var y=$('csYok'), n=11; if(y){y.textContent=n; var ti=setInterval(function(){n++; y.textContent=n; if(n>=17) clearInterval(ti);},180);}
+  // tahta döngüsü
+  var i=1;
+  function yaz(){
+    var o=D[i%D.length], f=$('csFormul'), no=$('csNot');
+    $('csDers').textContent=o.d; $('csKonu').textContent=o.k;
+    f.innerHTML=o.f; no.textContent=o.n;
+    f.classList.remove('cs-yaz'); no.classList.remove('cs-not'); void f.offsetWidth; f.classList.add('cs-yaz'); no.classList.add('cs-not');
+    i++;
+  }
+  setInterval(yaz,5200);
+  // konuşan öğrenci + balon
+  var b=$('csBalon'), bi=0;
+  function konus(){
+    kis.forEach(function(k){k.classList.remove('cs-konus','cs-el-kalk');});
+    var k=kis[Math.floor(Math.random()*kis.length)];
+    var metin=B[bi++%B.length];
+    k.classList.add(metin.indexOf('✋')>-1?'cs-el-kalk':'cs-konus');
+    b.textContent=k.textContent+': '+metin;
+    var r=ekran.getBoundingClientRect(), kr=k.getBoundingClientRect();
+    b.style.left=Math.max(8,Math.min(kr.left-r.left-10, r.width-230))+'px';
+    b.style.top=(kr.top-r.top-46)+'px';
+    b.classList.remove('cs-acik'); void b.offsetWidth; b.classList.add('cs-acik');
+  }
+  setTimeout(konus,1400); setInterval(konus,3300);
+  // uçan tepkiler
+  var t=$('csTepki');
+  function tepki(){
+    var s=document.createElement('span'); s.textContent=E[Math.floor(Math.random()*E.length)];
+    s.style.left=(62+Math.random()*24)+'%'; s.style.setProperty('--x',(Math.random()*40-20)+'px');
+    t.appendChild(s); setTimeout(function(){s.remove();},2600);
+  }
+  setInterval(tepki,900);
+})();
+</script>
 </body></html>
