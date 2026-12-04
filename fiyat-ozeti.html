@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ne ücretsiz, ne ücretli?</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+  /* ===== Bölüm: Fiyat özeti ===== */
+  .po {
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --green: #16a34a; --green-bg: #f0fdf4; --green-soft: #dcfce7; --green-ink: #166534;
+    --blue: #2563eb;  --blue-bg: #eff6ff;  --blue-soft: #dbeafe;  --blue-ink: #1e40af;
+    --amber: #d97706; --amber-bg: #fffbeb; --amber-soft: #fef3c7; --amber-ink: #92400e;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    padding: 72px 20px 80px;
+    background: #fff;
+  }
+  .po * { box-sizing: border-box; }
+  .po__wrap { max-width: 1080px; margin: 0 auto; }
+
+  .po__head { text-align: center; max-width: 640px; margin: 0 auto 44px; }
+  .po__eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .04em;
+    color: var(--blue); background: var(--blue-bg); padding: 6px 12px; border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .po__title {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif; font-weight: 800;
+    font-size: clamp(26px, 3.4vw, 36px); line-height: 1.2; letter-spacing: -.02em; margin: 0 0 12px;
+  }
+  .po__lead { font-size: 17px; line-height: 1.6; color: var(--muted); margin: 0; }
+
+  /* Adım çizgisi: 1 → 2 → 3 */
+  .po__steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    margin-bottom: 26px; position: relative;
+  }
+  .po__steps::before {
+    content: ""; position: absolute; top: 15px; left: 16.66%; right: 16.66%;
+    border-top: 2px dashed var(--line); z-index: 0;
+  }
+  .po__step {
+    position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600; color: var(--muted);
+  }
+  .po__num {
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 14px; color: #fff;
+    box-shadow: 0 0 0 6px #fff;
+  }
+  .po__step--g .po__num { background: var(--green); }
+  .po__step--b .po__num { background: var(--blue); }
+  .po__step--a .po__num { background: var(--amber); }
+
+  /* Kartlar */
+  .po__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  .po__card {
+    position: relative; display: flex; flex-direction: column;
+    border: 1px solid var(--line); border-radius: 20px; padding: 28px 26px 26px;
+    background: #fff; transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .po__card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px -14px rgba(15,23,42,.18); }
+  .po__card--g { border-top: 4px solid var(--green); background: linear-gradient(180deg, var(--green-bg), #fff 45%); }
+  .po__card--a { border-top: 4px solid var(--amber); background: linear-gradient(180deg, var(--amber-bg), #fff 45%); }
+  .po__card--b {
+    border: 2px solid var(--blue);
+    background: linear-gradient(180deg, var(--blue-bg), #fff 45%);
+    box-shadow: 0 18px 44px -18px rgba(37,99,235,.35);
+  }
+  .po__ribbon {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--blue); color: #fff; font-size: 12px; font-weight: 600;
+    padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+  }
+
+  .po__badge {
+    align-self: flex-start; font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .po__card--g .po__badge { background: var(--green-soft); color: var(--green-ink); }
+  .po__card--b .po__badge { background: var(--blue-soft); color: var(--blue-ink); }
+  .po__card--a .po__badge { background: var(--amber-soft); color: var(--amber-ink); }
+
+  .po__name {
+    font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 22px;
+    letter-spacing: -.01em; margin: 0 0 6px;
+  }
+  .po__desc { font-size: 14.5px; line-height: 1.55; color: var(--muted); margin: 0 0 20px; min-height: 45px; }
+
+  .po__list { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 12px; flex: 1; }
+  .po__list li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 15px; line-height: 1.5; }
+  .po__list svg { width: 20px; height: 20px; margin-top: 1px; }
+  .po__card--g .po__list svg { color: var(--green); }
+  .po__card--b .po__list svg { color: var(--blue); }
+  .po__card--a .po__list svg { color: var(--amber); }
+  .po__list strong { font-weight: 600; }
+
+  .po__btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 0 18px; border-radius: 12px; text-decoration: none;
+    font-weight: 600; font-size: 15px; transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .po__btn span { transition: transform .15s ease; }
+  .po__btn:hover span { transform: translateX(3px); }
+  .po__btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+  .po__card--g .po__btn { background: #fff; color: var(--green-ink); border: 1.5px solid #86efac; }
+  .po__card--g .po__btn:hover { background: var(--green-soft); }
+  .po__card--b .po__btn { background: var(--blue); color: #fff; border: 1.5px solid var(--blue); }
+  .po__card--b .po__btn:hover { background: #1d4ed8; }
+  .po__card--a .po__btn { background: #fff; color: var(--amber-ink); border: 1.5px solid #fcd34d; }
+  .po__card--a .po__btn:hover { background: var(--amber-soft); }
+
+  .po__note { text-align: center; margin: 32px 0 0; font-size: 14.5px; color: var(--muted); }
+  .po__note a { color: var(--blue); font-weight: 600; text-decoration: none; }
+  .po__note a:hover { text-decoration: underline; }
+
+  /* Mobil */
+  @media (max-width: 860px) {
+    .po { padding: 56px 16px 64px; }
+    .po__steps { display: none; }
+    .po__grid { grid-template-columns: 1fr; gap: 28px; max-width: 460px; margin: 0 auto; }
+    .po__desc { min-height: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .po__card, .po__btn span { transition: none; }
+    .po__card:hover { transform: none; }
+  }
+</style>
+</head>
+<body style="margin:0">
+
+<section class="po" aria-labelledby="po-title">
+  <div class="po__wrap">
+
+    <header class="po__head">
+      <span class="po__eyebrow">Fiyatlandırma</span>
+      <h2 class="po__title" id="po-title">Ne ücretsiz, ne ücretli? Tek bakışta.</h2>
+      <p class="po__lead">Ücretsiz başlayın, çocuğunuza uygun ders paketini seçin. Ek soru hakkını yalnızca ihtiyaç olursa alın.</p>
+    </header>
+
+    <div class="po__steps" aria-hidden="true">
+      <div class="po__step po__step--g"><span class="po__num">1</span>Başla</div>
+      <div class="po__step po__step--b"><span class="po__num">2</span>Düzenli çalış</div>
+      <div class="po__step po__step--a"><span class="po__num">3</span>Gerekirse ek al</div>
+    </div>
+
+    <div class="po__grid">
+
+      <!-- 1. Ücretsiz -->
+      <article class="po__card po__card--g">
+        <span class="po__badge">Ücretsiz</span>
+        <h3 class="po__name">Başlamak için</h3>
+        <p class="po__desc">Platformu tanıyın, çocuğunuzun gelişimini hemen takip etmeye başlayın.</p>
+        <ul class="po__list">
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Veli hesabı ve <strong>haftalık gelişim raporu</strong></span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>İlk <strong>2 soru</strong> öğretmenden ücretsiz çözüm</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Öğretmen hesabı <span style="color:var(--muted)">(pilot dönem)</span></span></li>
+        </ul>
+        <a class="po__btn" href="#kayit">Ücretsiz hesap aç <span>→</span></a>
+      </article>
+
+      <!-- 2. Ders Paketi (önerilen) -->
+      <article class="po__card po__card--b">
+        <span class="po__ribbon">En çok tercih edilen</span>
+        <span class="po__badge">Ders Paketi</span>
+        <h3 class="po__name">Asıl çalışma için</h3>
+        <p class="po__desc">Düzenli ders, deneme ve öğretmen desteğinin hepsi tek pakette.</p>
+        <ul class="po__list">
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span><strong>Video dersler</strong>, öğretmen onaylı sorular, denemeler ve hata defteri</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Pakete göre <strong>15–60 soru</strong> öğretmenden çözüm</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Koçluklu paketlerde <strong>haftalık koç görüşmesi</strong></span></li>
+        </ul>
+        <a class="po__btn" href="#paketler">Paketleri görün <span>→</span></a>
+      </article>
+
+      <!-- 3. Ek Soru Hakkı -->
+      <article class="po__card po__card--a">
+        <span class="po__badge">Ek Soru Hakkı</span>
+        <h3 class="po__name">İhtiyaç olursa</h3>
+        <p class="po__desc">Paketteki soru hakkı bittiğinde, yalnızca ihtiyacınız kadar ekleyin.</p>
+        <ul class="po__list">
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Çocuğunuzun takıldığı soruyu <strong>gerçek öğretmen</strong> çözer</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span><strong>5, 15, 30 veya 100</strong> soruluk ek paketler</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Kullanılmayan haklar <strong>14 gün içinde iade</strong></span></li>
+        </ul>
+        <a class="po__btn" href="#soru-paketleri">Soru paketlerini görün <span>→</span></a>
+      </article>
+
+    </div>
+
+    <p class="po__note">Hangi paketin size uygun olduğundan emin değil misiniz? <a href="#iletisim">Bize sorun →</a></p>
+
+  </div>
+</section>
+
+</body>
+</html>
