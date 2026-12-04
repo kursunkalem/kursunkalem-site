@@ -1411,3 +1411,33 @@ button.mk-gorsel:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px
 .cs-o { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #F1F5F9; color: #64748B; font-weight: 800; font-size: .85rem; vertical-align: middle; }
 .cs-dip { margin-top: .9rem; font-size: .8rem; color: #94A3B8; } .cs-dip .cs-e, .cs-dip .cs-h, .cs-dip .cs-o { width: 18px; height: 18px; font-size: .75rem; }
 @media (max-width: 760px) { .cs-video { grid-template-columns: auto minmax(0, 1fr); } .cs-video ul { grid-column: 1 / -1; flex-wrap: wrap; } }
+
+/* Sadeleşen menü + İki Yol */
+.links a[aria-current="page"] { color: #1D4ED8; font-weight: 700; }
+.links a[href="dene.html"] { color: #15803D; font-weight: 700; }
+.foot-kesfet { font-size: .88rem; color: #64748B; margin: 1rem 0 .4rem; } .foot-kesfet a { color: #334155; } .foot-kesfet b { color: #0F172A; }
+.iy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 2.2rem; }
+.iy-kart { position: relative; overflow: hidden; border-radius: 28px; padding: 2rem; display: flex; flex-direction: column; }
+.iy-canli { background: radial-gradient(420px 260px at 100% 0%, rgba(250,204,21,.22), transparent 70%), linear-gradient(150deg, #0F172A, #1E3A8A); color: #fff; box-shadow: 0 40px 70px -40px rgba(15,23,42,.8); }
+.iy-koc { background: radial-gradient(420px 260px at 100% 0%, #FEF3C7, transparent 70%), #fff; border: 1px solid #E2E8F0; box-shadow: 0 40px 70px -46px rgba(15,23,42,.45); }
+.iy-ust { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.iy-rozet { font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: .35rem .75rem; border-radius: 999px; }
+.iy-canli .iy-rozet { background: #FACC15; color: #0F172A; } .iy-koc .iy-rozet { background: #DCFCE7; color: #15803D; }
+.iy-kim { font-size: .85rem; font-weight: 600; opacity: .75; }
+.iy-kart h3 { font-size: clamp(1.8rem, 3vw, 2.3rem); letter-spacing: -.02em; margin: 1.1rem 0 .2rem; }
+.iy-alt { margin: 0; font-weight: 700; font-size: .95rem; } .iy-canli .iy-alt { color: #93C5FD; } .iy-koc .iy-alt { color: #1D4ED8; }
+.iy-txt { margin: .9rem 0 1rem; line-height: 1.6; } .iy-canli .iy-txt { color: #CBD5E1; } .iy-koc .iy-txt { color: #475569; }
+.iy-kart ul { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: 10px; }
+.iy-kart li { display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: .96rem; }
+.iy-kart li svg { flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 50%; }
+.iy-canli li svg { background: rgba(250,204,21,.18); color: #FACC15; } .iy-koc li svg { background: #DCFCE7; color: #15803D; } .iy-koc li { color: #0F172A; }
+.iy-cta { margin-top: auto; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.iy-link { display: inline-flex; align-items: center; gap: 6px; color: #FDE68A; font-weight: 700; text-decoration: none; } .iy-link svg { width: 16px; height: 16px; }
+.iy-fiyat { color: #475569; } .iy-fiyat b { font-size: 1.3rem; color: #0F172A; }
+.iy-dahil { margin-top: 18px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; padding: 1rem 1.2rem; border-radius: 20px; background: #F8FAFC; border: 1px solid #E2E8F0; }
+.iy-dahil > b { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: #64748B; }
+.iy-dahil ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.iy-dahil li { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #E2E8F0; border-radius: 999px; padding: .4rem .85rem .4rem .45rem; font-weight: 600; font-size: .88rem; color: #0F172A; }
+.iy-dahil i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #EFF6FF; color: #1D4ED8; } .iy-dahil i svg { width: 16px; height: 16px; }
+@media (max-width: 860px) { .iy-grid { grid-template-columns: 1fr; } .iy-kart { padding: 1.5rem; } }
+.iy-canli h3 { color: #fff; } .iy-koc h3 { color: #0F172A; }
