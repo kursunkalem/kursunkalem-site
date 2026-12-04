@@ -1393,3 +1393,21 @@ button.mk-gorsel:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px
 @media (max-width: 1000px) { .cs-olcme, .cs-ogrt, .cs-teknik { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .cs-plan-in { grid-template-columns: 1fr; gap: 28px; } }
 @media (max-width: 560px) { .cs-olcme, .cs-ogrt, .cs-teknik { grid-template-columns: 1fr; } .cs-plan dl { grid-template-columns: 1fr; } .cs-plan dt { padding-bottom: 0; border-bottom: 0; } }
+
+/* Karşılaştırma: video vurgusu */
+.cs-video { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px; align-items: center; margin: 2rem auto 0; padding: 1.2rem 1.4rem; border-radius: 22px; background: linear-gradient(120deg, #0F172A, #1E3A8A); color: #fff; box-shadow: 0 30px 50px -34px rgba(15,23,42,.7); }
+.cs-video-ik { width: 58px; height: 58px; border-radius: 16px; background: #FACC15; color: #0F172A; display: grid; place-items: center; } .cs-video-ik svg { width: 30px; height: 30px; }
+.cs-video b { display: block; font-size: 1.12rem; } .cs-video span { display: block; margin-top: 4px; font-size: .93rem; line-height: 1.55; color: #CBD5E1; }
+.cs-video ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+.cs-video li { white-space: nowrap; font-size: .8rem; font-weight: 700; padding: .4rem .75rem; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); }
+.cs-video + .cs-tablo-k { margin-top: 1rem; }
+.cs-tablo .cs-tac { display: block; width: fit-content; margin-bottom: 6px; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; background: #FACC15; color: #0F172A; padding: .15rem .55rem; border-radius: 999px; }
+.cs-tablo thead .cs-biz { line-height: 1.3; }
+.cs-tablo .cs-grp th { background: #F8FAFC; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #64748B; padding: 9px 16px; }
+.cs-tablo .cs-grp th { border-bottom: 1px solid #EEF2F7; }
+.cs-tablo tr.cs-vid th, .cs-tablo tr.cs-vid td:not(.cs-biz) { background: #FFFBEB; }
+.cs-tablo tr.cs-vid .cs-biz { background: #FEF3C7; }
+.cs-tablo td { white-space: normal; } .cs-tablo td > .cs-e, .cs-tablo td > .cs-h, .cs-tablo td > .cs-o { margin-right: 6px; }
+.cs-o { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #F1F5F9; color: #64748B; font-weight: 800; font-size: .85rem; vertical-align: middle; }
+.cs-dip { margin-top: .9rem; font-size: .8rem; color: #94A3B8; } .cs-dip .cs-e, .cs-dip .cs-h, .cs-dip .cs-o { width: 18px; height: 18px; font-size: .75rem; }
+@media (max-width: 760px) { .cs-video { grid-template-columns: auto minmax(0, 1fr); } .cs-video ul { grid-column: 1 / -1; flex-wrap: wrap; } }
