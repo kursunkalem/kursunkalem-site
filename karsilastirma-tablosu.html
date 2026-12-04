@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karşılaştırma</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+  .kt {
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --head:#f8fafc;
+    --blue:#1d4ed8; --blue-bg:#eff6ff; --blue-line:#bfdbfe;
+    --ok:#16a34a; --ok-bg:#dcfce7;
+    --no:#dc2626; --no-bg:#fee2e2;
+    --mid:#b45309; --mid-bg:#fef3c7;
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink); padding:64px 20px 72px; background:#fff;
+  }
+  .kt *{box-sizing:border-box}
+  .kt__wrap{max-width:1040px;margin:0 auto}
+
+  .kt__head{text-align:center;max-width:620px;margin:0 auto 36px}
+  .kt__title{font-family:"Plus Jakarta Sans","Inter",sans-serif;font-weight:800;
+    font-size:clamp(24px,3.2vw,34px);letter-spacing:-.02em;line-height:1.2;margin:0 0 10px}
+  .kt__lead{font-size:16.5px;line-height:1.6;color:var(--muted);margin:0}
+
+  /* Masaüstü tablo */
+  .kt__table{width:100%;border-collapse:separate;border-spacing:0;
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:15px}
+  .kt__table th,.kt__table td{padding:16px 20px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+  .kt__table tbody tr:last-child th,.kt__table tbody tr:last-child td{border-bottom:0}
+  .kt__table thead th{background:var(--head);font-size:14px;font-weight:600;color:var(--ink)}
+  .kt__table tbody th{font-weight:600;width:28%}
+  .kt__table tbody tr:hover th,.kt__table tbody tr:hover td:not(.is-us){background:#fafbfc}
+
+  .kt__table .is-us{background:var(--blue-bg);font-weight:600;
+    border-left:2px solid var(--blue);border-right:2px solid var(--blue)}
+  .kt__table thead .is-us{background:var(--blue);color:#fff;border-top:2px solid var(--blue)}
+  .kt__table tbody tr:last-child .is-us{border-bottom:2px solid var(--blue)}
+  .kt__brand{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:15.5px;line-height:1.25}
+  .kt__sub{display:block;font-size:12.5px;font-weight:600;opacity:.85;margin-top:2px}
+
+  /* Hücre içerikleri: ikon + metin */
+  .c{display:inline-flex;align-items:center;gap:9px;line-height:1.4}
+  .c i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+  .c i svg{width:13px;height:13px}
+  .c--ok i{background:var(--ok-bg);color:var(--ok)}
+  .c--no i{background:var(--no-bg);color:var(--no)}
+  .c--mid i{background:var(--mid-bg);color:var(--mid)}
+  .c--no,.c--mid{color:#475569;font-weight:400}
+
+  .kt__legend{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:18px 0 0;font-size:13px;color:var(--muted)}
+  .kt__foot{text-align:center;font-size:13px;color:#94a3b8;margin:10px 0 0}
+
+  /* Mobil: her satır bir kart */
+  @media (max-width:760px){
+    .kt{padding:48px 14px 56px}
+    .kt__table,.kt__table tbody,.kt__table tr,.kt__table th,.kt__table td{display:block;width:100%}
+    .kt__table{border:0;border-radius:0;overflow:visible}
+    .kt__table thead{display:none}
+    .kt__table tbody tr{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+    .kt__table tbody th{background:var(--head);width:100%;padding:12px 16px;font-size:15px}
+    .kt__table td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+    .kt__table tbody tr td:last-child{border-bottom:0}
+    .kt__table td::before{content:attr(data-label);font-size:13px;color:var(--muted);font-weight:600;flex:none;max-width:45%}
+    .kt__table .is-us,.kt__table tbody tr:last-child .is-us{border:0;border-left:3px solid var(--blue);border-bottom:1px solid var(--line)}
+    .kt__table .is-us::before{color:var(--blue)}
+    .c{justify-content:flex-end;text-align:right}
+  }
+</style>
+</head>
+<body style="margin:0">
+
+<!-- ikon şablonları -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ok" viewBox="0 0 14 14"><path d="M3 7.5l2.5 2.5L11 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-no" viewBox="0 0 14 14"><path d="M4 4l6 6M10 4l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mid" viewBox="0 0 14 14"><path d="M3.5 7h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<section class="kt" aria-labelledby="kt-title">
+  <div class="kt__wrap">
+    <header class="kt__head">
+      <h2 class="kt__title" id="kt-title">Diğer seçeneklerden farkımız</h2>
+      <p class="kt__lead">Kurs ve özel dersin güçlü yanlarını evden, takip edilebilir şekilde bir araya getiriyoruz.</p>
+    </header>
+
+    <table class="kt__table">
+      <thead>
+        <tr>
+          <th scope="col"><span class="sr" style="position:absolute;left:-9999px">Özellik</span></th>
+          <th scope="col" class="is-us"><span class="kt__brand">Kurşun Kalem</span><span class="kt__sub">Canlı Sınıf</span></th>
+          <th scope="col">Yüz yüze kurs</th>
+          <th scope="col">Birebir özel ders</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Sınıf mevcudu</th>
+          <td class="is-us" data-label="Kurşun Kalem"><span class="c c--ok"><i><svg><use href="#i-ok"/></svg></i>En fazla 20</span></td>
+          <td data-label="Yüz yüze kurs"><span class="c c--mid"><i><svg><use href="#i-mid"/></svg></i>Genelde daha kalabalık</span></td>
+          <td data-label="Özel ders"><span class="c c--ok"><i><svg><use href="#i-ok"/></svg></i>1 kişi</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Yol ve servis</th>
+          <td class="is-us" data-label="Kurşun Kalem"><span class="c c--ok"><i><svg><use href="#i-ok"/></svg></i>Yok, evden</span></td>
+          <td data-label="Yüz yüze kurs"><span class="c c--no"><i><svg><use href="#i-no"/></svg></i>Gerekir</span></td>
+          <td data-label="Özel ders"><span class="c c--mid"><i><svg><use href="#i-mid"/></svg></i>Değişir</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Sabit haftalık program</th>
+          <td class="is-us" data-label="Kurşun Kalem"><span class="c c--ok"><i><svg><use href="#i-ok"/></svg></i>Var</span></td>
+          <td data-label="Yüz yüze kurs"><span class="c c--ok"><i><svg><use href="#i-ok"/></svg></i>Var</span></td>
+          <td data-label="Özel ders"><span class="c c--mid"><i><svg><use href="#i-mid"/></svg></i>Öğretmene bağlı</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Her dersten sonra yazılı not</th>
+          <td class="is-us" data-label="Kurşun Kalem"><span class="c c--ok"><i><svg><use href="#i-ok"/></svg></i>Var</span></td>
+          <td data-label="Yüz yüze kurs"><span class="c c--mid"><i><svg><use href="#i-mid"/></svg></i>Kuruma bağlı</span></td>
+          <td data-label="Özel ders"><span class="c c--mid"><i><svg><use href="#i-mid"/></svg></i>Öğretmene bağlı</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Kaçırılan dersin kaydı</th>
+          <td class="is-us" data-label="Kurşun Kalem"><span class="c c--ok"><i><svg><use href="#i-ok"/></svg></i>Her ders kaydedilir</span></td>
+          <td data-label="Yüz yüze kurs"><span class="c c--no"><i><svg><use href="#i-no"/></svg></i>Yok</span></td>
+          <td data-label="Özel ders"><span class="c c--no"><i><svg><use href="#i-no"/></svg></i>Yok</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Veliye otomatik katılım raporu</th>
+          <td class="is-us" data-label="Kurşun Kalem"><span class="c c--ok"><i><svg><use href="#i-ok"/></svg></i>Var</span></td>
+          <td data-label="Yüz yüze kurs"><span class="c c--mid"><i><svg><use href="#i-mid"/></svg></i>Kuruma bağlı</span></td>
+          <td data-label="Özel ders"><span class="c c--no"><i><svg><use href="#i-no"/></svg></i>Yok</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Ders dışı soru desteği</th>
+          <td class="is-us" data-label="Kurşun Kalem"><span class="c c--ok"><i><svg><use href="#i-ok"/></svg></i>Platformda</span></td>
+          <td data-label="Yüz yüze kurs"><span class="c c--mid"><i><svg><use href="#i-mid"/></svg></i>Kuruma bağlı</span></td>
+          <td data-label="Özel ders"><span class="c c--mid"><i><svg><use href="#i-mid"/></svg></i>Ek ücretle</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="kt__legend" aria-hidden="true">
+      <span class="c c--ok"><i><svg><use href="#i-ok"/></svg></i>Var</span>
+      <span class="c c--mid"><i><svg><use href="#i-mid"/></svg></i>Duruma bağlı</span>
+      <span class="c c--no"><i><svg><use href="#i-no"/></svg></i>Yok / gerekir</span>
+    </div>
+    <p class="kt__foot">Genel bir karşılaştırmadır; kurumdan kuruma ve öğretmenden öğretmene farklılık gösterebilir.</p>
+  </div>
+</section>
+</body>
+</html>
