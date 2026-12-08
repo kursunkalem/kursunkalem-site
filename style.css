@@ -1541,3 +1541,6 @@ button.mk-gorsel:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px
 .ekip-soz .by { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
 .ekip-soz .by b { display: block; color: #0F172A; } .ekip-soz .by small { color: #64748B; }
 .ekip-soz .yr-av { flex: 0 0 40px; height: 40px; font-size: 1rem; }
+#kurucu .founder-wrap { align-items: start; }
+#kurucu .founder-photo { margin-top: 3.2rem; }
+@media (max-width: 860px) { #kurucu .founder-photo { margin-top: 0; } }
