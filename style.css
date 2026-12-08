@@ -1544,3 +1544,4 @@ button.mk-gorsel:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px
 #kurucu .founder-wrap { align-items: start; }
 #kurucu .founder-photo { margin-top: 3.2rem; }
 @media (max-width: 860px) { #kurucu .founder-photo { margin-top: 0; } }
+.ekip-soz .ekip-maskot { flex: 0 0 52px; width: 52px; height: 60px; }
