@@ -1603,3 +1603,5 @@ html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 99999
 html.intro-on:not(.intro-oldu) body { overflow: hidden; }
 .hk-baslik { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.12; margin: .5rem 0 .8rem; }
 .hk-baslik em { font-style: normal; color: #1D4ED8; background: linear-gradient(transparent 62%, #FDE68A 62%); }
+@media (max-width: 1120px) and (min-width: 961px) { .links { gap: .75rem; font-size: .82rem; } .brand span { font-size: .92rem; } .nav-in .btn { padding-left: 1rem; padding-right: 1rem; } }
+@media (max-width: 1040px) and (min-width: 961px) { .brand span { display: none; } }
