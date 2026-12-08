@@ -1601,3 +1601,5 @@ html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 99999
 .intro-gec:hover { opacity: 1; }
 .intro.intro-bitti { opacity: 0; transition: opacity .35s ease; pointer-events: none; }
 html.intro-on:not(.intro-oldu) body { overflow: hidden; }
+.hk-baslik { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.12; margin: .5rem 0 .8rem; }
+.hk-baslik em { font-style: normal; color: #1D4ED8; background: linear-gradient(transparent 62%, #FDE68A 62%); }
