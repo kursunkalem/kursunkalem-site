@@ -593,14 +593,6 @@ html[data-theme=dark] .km-gun b{color:#F1F5F9}
 html[data-theme=dark] .km-gun span{color:#A8B4C7}
 html[data-theme=dark] .km-gun li.serbest{background:#0F2A1A}
 html[data-theme=dark] .km-gun li.serbest time{color:#4ADE80}
-html[data-theme=dark] .km-hafta h3{color:#F1F5F9}
-html[data-theme=dark] .km-hafta span{color:#93C5FD}
-html[data-theme=dark] .km-takvim li{background:#131D33;border:1px solid #26324D}
-html[data-theme=dark] .km-takvim small{color:#94A3B8}
-html[data-theme=dark] .km-takvim b{color:#F1F5F9}
-html[data-theme=dark] .km-takvim span{color:#94A3B8}
-html[data-theme=dark] .km-takvim li.km-den{background:#332D10}
-html[data-theme=dark] .km-takvim li.km-den small{color:#FBBF24}
 html[data-theme=dark] .km-rapor{background:#131D33;border:1px solid #26324D}
 html[data-theme=dark] .km-rapor header{border-bottom:1px solid #1E2A44}
 html[data-theme=dark] .km-rapor header b{color:#F1F5F9}
@@ -623,6 +615,16 @@ html[data-theme=dark] .km-dahil b{color:#F1F5F9}
 html[data-theme=dark] .km-dahil span{color:#94A3B8}
 html[data-theme=dark] .kmp a.kmp-k{background:linear-gradient(135deg, #2A2612, #3A2E0E)}
 html[data-theme=dark] .kmp a.kmp-k .ok{color:#FBBF24}
+html[data-theme=dark] .km-hafta2 h3{color:#F1F5F9}
+html[data-theme=dark] .km-hafta2 h3 span{color:#93C5FD}
+html[data-theme=dark] .km-takvim li{background:#131D33;border:1px solid #26324D}
+html[data-theme=dark] .km-takvim small{color:#94A3B8}
+html[data-theme=dark] .km-takvim li > div{color:#F1F5F9}
+html[data-theme=dark] .k-mat{background:#1A2F5E;color:#93C5FD}
+html[data-theme=dark] .k-fen{background:#12351F;color:#4ADE80}
+html[data-theme=dark] .k-tr{background:#3A1530}
+html[data-theme=dark] .km-takvim li.km-den{background:#332D10}
+html[data-theme=dark] .km-takvim li.km-den small{color:#FBBF24}
 
 /* Elle eklenenler */
 html[data-theme=dark] body { background: #0B1222; }
@@ -655,3 +657,6 @@ html[data-theme=dark] .stickers span, html[data-theme=dark] [style*="background:
 html[data-theme=dark] .km-kart { background: #131D33; border: 1px solid #26324D; }
 html[data-theme=dark] .km-sayac div { background: #0B1222; }
 html[data-theme=dark] .km-rozet { background: #FACC15; color: #0F172A; } html[data-theme=dark] .km-rozet i { background: #0F172A; }
+html[data-theme=dark] .wa-float, html[data-theme=dark] .wa-float * { color: #fff; }
+html[data-theme=dark] .k-mat { background: #1E3A8A; color: #BFDBFE; } html[data-theme=dark] .k-fen { background: #14532D; color: #BBF7D0; }
+html[data-theme=dark] .k-tr { background: #831843; color: #FBCFE8; } html[data-theme=dark] .k-den { background: #FACC15; color: #0F172A; }
