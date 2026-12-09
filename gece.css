@@ -579,6 +579,50 @@ html[data-theme=dark] .kmp a.kmp-m{background:linear-gradient(135deg, #13234A, #
 html[data-theme=dark] .val-fiyat{color:#FBBF24}
 html[data-theme=dark] .val-fiyat b{color:#FCD34D}
 html[data-theme=dark] .val-fiyat:hover{color:#FCD34D}
+html[data-theme=dark] .km-hero{background:radial-gradient(700px 420px at 90% 0%, #3A2E0E, transparent 70%), radial-gradient(600px 400px at 0% 100%, #1A2F5E, transparent 70%), #131D33}
+html[data-theme=dark] .km-hero h1{color:#F1F5F9}
+html[data-theme=dark] .km-hero h1 em{color:#93C5FD}
+html[data-theme=dark] .km-hero .lead{color:#A8B4C7}
+html[data-theme=dark] .km-mini{color:#CBD5E1}
+html[data-theme=dark] .km-mini svg{color:#4ADE80}
+html[data-theme=dark] .km-kart-alt span{color:#93C5FD}
+html[data-theme=dark] .km-fiyat-mini s{color:#94A3B8}
+html[data-theme=dark] .km-gun li{background:#131D33;border:1px solid #26324D}
+html[data-theme=dark] .km-gun time{color:#93C5FD}
+html[data-theme=dark] .km-gun b{color:#F1F5F9}
+html[data-theme=dark] .km-gun span{color:#A8B4C7}
+html[data-theme=dark] .km-gun li.serbest{background:#0F2A1A}
+html[data-theme=dark] .km-gun li.serbest time{color:#4ADE80}
+html[data-theme=dark] .km-hafta h3{color:#F1F5F9}
+html[data-theme=dark] .km-hafta span{color:#93C5FD}
+html[data-theme=dark] .km-takvim li{background:#131D33;border:1px solid #26324D}
+html[data-theme=dark] .km-takvim small{color:#94A3B8}
+html[data-theme=dark] .km-takvim b{color:#F1F5F9}
+html[data-theme=dark] .km-takvim span{color:#94A3B8}
+html[data-theme=dark] .km-takvim li.km-den{background:#332D10}
+html[data-theme=dark] .km-takvim li.km-den small{color:#FBBF24}
+html[data-theme=dark] .km-rapor{background:#131D33;border:1px solid #26324D}
+html[data-theme=dark] .km-rapor header{border-bottom:1px solid #1E2A44}
+html[data-theme=dark] .km-rapor header b{color:#F1F5F9}
+html[data-theme=dark] .km-rapor header small{color:#94A3B8}
+html[data-theme=dark] .km-sat{color:#CBD5E1}
+html[data-theme=dark] .km-sat em{color:#94A3B8}
+html[data-theme=dark] .km-sat em b{color:#4ADE80}
+html[data-theme=dark] .km-bar{background:#16213A}
+html[data-theme=dark] .km-net{background:#0F1830}
+html[data-theme=dark] .km-net small{color:#94A3B8}
+html[data-theme=dark] .km-net b{color:#F1F5F9}
+html[data-theme=dark] .km-art b{color:#4ADE80}
+html[data-theme=dark] .km-ogrt{background:#2A2410;color:#CBD5E1}
+html[data-theme=dark] .km-fiyat{background:#131D33;border:1px solid #26324D}
+html[data-theme=dark] .km-tutar b{color:#F1F5F9}
+html[data-theme=dark] .km-fiyat-sol > small{color:#94A3B8}
+html[data-theme=dark] .km-dahil li{background:#0F1830}
+html[data-theme=dark] .km-dahil svg{background:#12351F;color:#4ADE80}
+html[data-theme=dark] .km-dahil b{color:#F1F5F9}
+html[data-theme=dark] .km-dahil span{color:#94A3B8}
+html[data-theme=dark] .kmp a.kmp-k{background:linear-gradient(135deg, #2A2612, #3A2E0E)}
+html[data-theme=dark] .kmp a.kmp-k .ok{color:#FBBF24}
 
 /* Elle eklenenler */
 html[data-theme=dark] body { background: #0B1222; }
@@ -608,3 +652,6 @@ html[data-theme=dark] .stickers span, html[data-theme=dark] [style*="background:
   .nav-cta .btn.primary { padding-left: .7rem; padding-right: .7rem; font-size: .78rem; }
   .nav-in .brand { gap: .45rem; } .nav-in .brand span { font-size: .82rem; }
 }
+html[data-theme=dark] .km-kart { background: #131D33; border: 1px solid #26324D; }
+html[data-theme=dark] .km-sayac div { background: #0B1222; }
+html[data-theme=dark] .km-rozet { background: #FACC15; color: #0F172A; } html[data-theme=dark] .km-rozet i { background: #0F172A; }
