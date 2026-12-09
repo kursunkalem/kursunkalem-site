@@ -1677,3 +1677,55 @@ html.intro-on:not(.intro-oldu) body { overflow: hidden; }
 .km-takvim li.km-den { background: #FEF9C3; border-color: #FDE68A; } .km-takvim li.km-den small { color: #A16207; }
 @media (max-width: 1000px) { .km-takvim { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .km-takvim { grid-template-columns: 1fr 1fr; } .km-hafta2 h3 { flex-direction: column; gap: 2px; } }
+
+/* Hero: dinamik kart (kamp/YKS/...) */
+a.hx-dyn { text-decoration: none; color: inherit; display: block; }
+a.hx-dyn:hover { box-shadow: 0 30px 50px -20px rgba(29,78,216,.45); }
+.hxd-tag { background: #DC2626; color: #fff !important; font-weight: 800 !important; font-size: .6rem !important; letter-spacing: .06em; padding: .15rem .4rem; border-radius: 5px; }
+.hxd-say { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0 8px; }
+.hxd-say div { background: #0F172A; color: #fff; border-radius: 10px; padding: 7px 8px; }
+.hxd-say div:first-child { background: #FACC15; color: #0F172A; }
+.hxd-say b { color: inherit !important; font-size: 1.25rem !important; line-height: 1; font-family: "Plus Jakarta Sans", Inter, sans-serif; }
+.hxd-say small { color: inherit !important; opacity: .8; font-size: .64rem !important; }
+.hx-dyn .hx-c2f { color: #1D4ED8; font-weight: 700; }
+
+/* Maskot rehberi: Kaçıncı sınıftasın? */
+.rh { position: relative; margin-top: 28px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 16px 20px 16px 16px; border-radius: 24px; background: #fff; border: 1px solid #E2E8F0; box-shadow: 0 24px 50px -34px rgba(15,23,42,.5); }
+.rh::before { content: ""; position: absolute; inset: -2px; border-radius: 26px; padding: 2px; background: linear-gradient(90deg, #1D4ED8, #FACC15, #DB2777); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+.rh-maskot { width: 72px; height: auto; transform: rotate(-6deg); animation: kkBob 3.2s ease-in-out infinite; }
+.rh-balon { position: relative; background: #EFF6FF; border-radius: 18px; padding: 12px 16px; }
+.rh-balon::before { content: ""; position: absolute; left: -9px; top: 50%; width: 18px; height: 18px; background: #EFF6FF; transform: translateY(-50%) rotate(45deg); border-radius: 3px; }
+.rh-balon b { position: relative; display: block; font-size: 1.12rem; color: #0F172A; } .rh-balon small { position: relative; display: block; color: #475569; font-size: .88rem; margin-top: 2px; }
+.rh-sinif { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.rh-sinif button { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px; border: 1.5px solid #E2E8F0; background: #fff; cursor: pointer; font: inherit; transition: transform .12s, border-color .12s, background .12s; padding: 0; }
+.rh-sinif button b { font-size: 1.15rem; color: #0F172A; line-height: 1; } .rh-sinif button small { font-size: .6rem; font-weight: 700; color: #64748B; }
+.rh-sinif button:hover { transform: translateY(-2px); border-color: #1D4ED8; background: #EFF6FF; }
+.rh-sinif button[data-s="8"], .rh-sinif button[data-s="12"] { border-color: #FACC15; background: #FEFCE8; }
+.rh-sinif button[data-s="8"] small, .rh-sinif button[data-s="12"] small { color: #B45309; }
+.rh.secili .rh-sinif { display: none; }
+.rh-oneri { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; animation: rhGel .35s ease both; }
+@keyframes rhGel { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rh-oneri a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #F8FAFC; border: 1px solid #E2E8F0; text-decoration: none; color: inherit; transition: transform .12s, border-color .12s; }
+.rh-oneri a:first-child { background: #FEFCE8; border-color: #FDE68A; }
+.rh-oneri a:hover { transform: translateY(-2px); border-color: #1D4ED8; }
+.rh-oneri .i { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; background: #fff; box-shadow: 0 6px 14px -8px rgba(15,23,42,.35); }
+.rh-oneri b { display: block; font-size: .95rem; color: #0F172A; } .rh-oneri small { display: block; font-size: .8rem; color: #64748B; line-height: 1.35; }
+.rh-oneri svg { flex: none; width: 16px; height: 16px; margin-left: auto; color: #1D4ED8; }
+.rh-degis { position: absolute; top: 14px; right: 16px; background: none; border: 0; color: #1D4ED8; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.rh.secili { grid-template-columns: auto minmax(0, 1fr); }
+@media (max-width: 1100px) { .rh { grid-template-columns: auto minmax(0, 1fr); } .rh-sinif { grid-column: 1 / -1; justify-content: flex-start; } }
+@media (max-width: 860px) { .rh-oneri { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .rh { padding: 14px; gap: 12px; } .rh-maskot { width: 54px; } .rh-balon b { font-size: 1rem; } .rh-sinif { display: grid; grid-template-columns: repeat(4, 1fr); } .rh-sinif button { width: 100%; } .rh-degis { position: static; grid-column: 1 / -1; justify-self: start; padding: 0; } }
+@media (prefers-reduced-motion: reduce) { .rh-maskot, .rh-oneri { animation: none; } }
+/* Rehber hero içinde */
+.hx-copy .rh { margin: 22px 0 0; grid-template-columns: auto minmax(0, 1fr); gap: 10px 14px; padding: 14px; }
+.hx-copy .rh-maskot { width: 56px; }
+.hx-copy .rh-balon { padding: 10px 14px; } .hx-copy .rh-balon b { font-size: 1.02rem; } .hx-copy .rh-balon small { font-size: .82rem; }
+.hx-copy .rh-sinif { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.hx-copy .rh-sinif button { width: 100%; height: 52px; }
+.hx-copy .rh-oneri { grid-template-columns: 1fr; gap: 8px; }
+.hx-copy .rh-oneri a { padding: 10px 12px; } .hx-copy .rh-oneri .i { width: 38px; height: 38px; font-size: 1.15rem; }
+.hx-copy .rh-degis { top: 10px; right: 12px; font-size: .76rem; }
+.hx-copy .rh.secili .rh-balon { margin-right: 92px; }
+@media (max-width: 560px) { .hx-copy .rh-sinif { grid-template-columns: repeat(4, minmax(0, 1fr)); } .hx-copy .rh.secili .rh-balon { margin-right: 0; } }
+.hx-visual .hx-mascot { display: none; }

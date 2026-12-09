@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&text=Kur%C5%9FunKalemDijitalOk%20&display=block" rel="stylesheet"/>
-<link rel="stylesheet" href="style.css?v=20261209b"/>
-<link rel="stylesheet" href="gece.css?v=4"/>
+<link rel="stylesheet" href="style.css?v=20261209e"/>
+<link rel="stylesheet" href="gece.css?v=6"/>
 <script>try{var t=localStorage.getItem("kk-tema");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <title>Kurşun Kalem Dijital Okul | LGS ve YKS Hazırlık, Veli Raporu</title>
 <meta name="description" content="Çocuğunuz nerede takılıyor? Öğretmen onaylı sorular, gerçek öğretmenden soru çözümü ve haftalık veli raporu. 5–12. sınıf. Ücretsiz deneyin."/>
@@ -49,10 +49,13 @@
     ve her hafta elinize gelen gelişim raporu. 5. sınıftan YKS'ye kadar.</p>
     <div class="cta-row"><a class="btn primary lg" href="/uygulama.html?baslat=ogretmen">Ücretsiz Deneyin <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="btn ghost lg" href="#iki-yol">Canlı Sınıf mı, Koçluk mu?</a></div>
-    <div class="hx-levels" aria-label="İki yol">
-      <a class="hx-lv hx-li" href="canli-sinif.html"><b>Canlı Sınıf</b><span>8–12. sınıf · ön kayıt açık</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="hx-lv hx-oo" href="#kocluk"><b>Birebir Koçluk</b><span>5–12. sınıf · hemen başlar</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
+    <div class="rh" id="rehber" aria-live="polite">
+  <img class="rh-maskot" src="maskot.svg?v=2" alt="" width="84" height="98"/>
+  <div class="rh-balon"><b id="rhBaslik">Merhaba! Ben Kurşun Kalem. Kaçıncı sınıftasın?</b><small id="rhAlt">Seç, sana uygun olanı hemen göstereyim.</small></div>
+  <div class="rh-sinif" role="group" aria-label="Sınıf seçin"><button type="button" data-s="5"><b>5</b><small>sınıf</small></button><button type="button" data-s="6"><b>6</b><small>sınıf</small></button><button type="button" data-s="7"><b>7</b><small>sınıf</small></button><button type="button" data-s="8"><b>8</b><small>LGS</small></button><button type="button" data-s="9"><b>9</b><small>sınıf</small></button><button type="button" data-s="10"><b>10</b><small>sınıf</small></button><button type="button" data-s="11"><b>11</b><small>sınıf</small></button><button type="button" data-s="12"><b>12</b><small>YKS</small></button></div>
+  <div class="rh-oneri" id="rhOneri" hidden></div>
+  <button type="button" class="rh-degis" id="rhDegis" hidden>Sınıfı değiştir</button>
+</div>
     <ul class="hx-trust"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kart bilgisi gerekmez</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kurulum yok</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>MEB kazanımlarına uygun</li></ul>
     <a class="hx-kanit" href="#yorumlar"><span class="hx-av4"><i style="background:#1D4ED8">A</i><i style="background:#DB2777">E</i><i style="background:#16A34A">G</i><i style="background:#7C3AED">G</i></span><span><b>“LGS artık benden kork!”</b><small>Gülnur K., 8. sınıf · Demo kullanıcılarının yorumlarını okuyun ↓</small></span></a>
   </div>
@@ -60,9 +63,10 @@
     <div class="hx-blob"></div>
     <div class="phone hero-phone"><span class="hx-notch"></span><video src="kursunkalem_tanitim.mp4" autoplay muted loop playsinline preload="auto" aria-label="Kurşun Kalem Dijital Okul 15 saniyelik tanıtım videosu"></video></div>
     <div class="hx-card hx-c1"><span class="hx-av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg></span><div><b>Öğretmen sorunuzu çözdü</b><small>Matematik · adım adım çözüm</small></div><span class="hx-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-    <div class="hx-card hx-c2"><div class="hx-c2h"><b>Haftalık rapor hazır</b><small>Örnek</small></div>
-      <div class="hx-bars"><i style="--h:42%"></i><i style="--h:64%"></i><i style="--h:38%"></i><i style="--h:80%"></i><i style="--h:72%"></i></div>
-      <small class="hx-c2f">Bu hafta <b>4 gün</b> çalıştı</small></div>
+    <a class="hx-card hx-c2 hx-dyn" id="hxKart" href="yariyil-kampi.html">
+      <div class="hx-c2h"><b id="hxkB">Yarıyıl LGS Kampı</b><small class="hxd-tag" id="hxkT">YENİ</small></div>
+      <div class="hxd-say"><div><b id="hxkN1">47</b><small id="hxkL1">gün kaldı</small></div><div><b id="hxkN2">20</b><small id="hxkL2">kişilik grup</small></div></div>
+      <small class="hx-c2f" id="hxkF">25 Ocak – 5 Şubat · Yerini ayırt →</small></a>
     <img class="hx-mascot" src="maskot.svg?v=2" alt="" width="104" height="128"/>
   </div>
 </div></section>
@@ -565,6 +569,44 @@
       if (e.key === 'ArrowLeft') sec(tabs[(i - 1 + tabs.length) % tabs.length], true);
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var gun=function(y,m,d){return Math.max(0,Math.ceil((new Date(y,m,d)-new Date())/864e5));};
+  var lgs=gun(2027,5,13), yks=gun(2027,5,19), kamp=gun(2027,0,25);
+  var A='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var K={
+    kamp:{h:"yariyil-kampi.html",b:"Yarıyıl LGS Kampı",t:"YENİ",n1:kamp,l1:"gün kaldı",n2:20,l2:"kişilik grup",f:"25 Ocak – 5 Şubat · Yerini ayırt →"},
+    yks:{h:"index.html#kocluk",b:"YKS’ye geri sayım",t:"12. SINIF",n1:yks,l1:"gün kaldı",n2:"1:1",l2:"koç öğretmen",f:"Planlı hazırlık · Koçluğu incele →"},
+    lise:{h:"canli-sinif.html",b:"Canlı Sınıf",t:"ÖN KAYIT",n1:20,l1:"kişilik sınıf",n2:"60",l2:"dk canlı ders",f:"9–12. sınıf · Yerini ayırt →"},
+    oo:{h:"dene.html",b:"Ücretsiz seviye testi",t:"ÜCRETSİZ",n1:6,l1:"soru",n2:"3",l2:"seviye: Temel–İleri",f:"Birkaç dakika · Teste başla →"}
+  };
+  function kart(x){var c=K[x];var el=document.getElementById("hxKart");if(!el)return;el.href=c.h;
+    [["hxkB","b"],["hxkT","t"],["hxkN1","n1"],["hxkL1","l1"],["hxkN2","n2"],["hxkL2","l2"],["hxkF","f"]].forEach(function(p){var e=document.getElementById(p[0]);if(e)e.textContent=c[p[1]];});}
+  var O={
+    oo:function(n){return {b:n+". sınıf, harika! Bu yıl temeli sağlam atma yılı.",a:"Çalışmayı alışkanlık yapmak için en iyi zaman. İşte başlamak için üç yol:",
+      c:[["dene.html","🎯","Ücretsiz seviye testi","Hangi konuda nerede olduğunu birkaç dakikada gör"],["ortaokul.html","🎮","Ortaokul: Öğrenmek oyun gibi","Animasyonlu dersler, seriler ve rozetler"],["index.html#kocluk","🧭","Birebir Koçluk","Haftanı planlayan bir koç öğretmen"]],k:"oo"};},
+    8:function(){return {b:"LGS yılı! Sınava "+lgs+" gün var.",a:"Şimdi en çok işine yarayacak üç şey:",
+      c:[["yariyil-kampi.html","⛺","Yarıyıl LGS Kampı","25 Ocak – 5 Şubat · 20 canlı ders, 2 deneme"],["canli-sinif.html","🎥","Canlı Sınıf","Haftada 3 canlı ders, en fazla 20 kişi"],["lgs-puan-hesaplama.html","🧮","LGS Puan Hesaplama","Netini gir, tahmini puanını gör"]],k:"kamp"};},
+    lise:function(n){return {b:n+". sınıf! "+(n==11?"YKS’ye bir yıl kala tempo şimdi kurulur.":"Lise temeli şimdi atılır."),a:"Sana uygun üç yol:",
+      c:[["canli-sinif.html","🎥","Canlı Sınıf","Okulla aynı hafta, aynı konu; en fazla 20 kişi"],["index.html#kocluk","🧭","Birebir Koçluk","Haftalık plan, koç notu, birebir etüt"],["lise.html","📈","Lise: Hedef net, plan net","Dijimentor, hata defteri, süreli denemeler"]],k:"lise"};},
+    12:function(){return {b:"YKS yılı! Sınava "+yks+" gün var.",a:"Son düzlükte en çok işine yarayacak üç şey:",
+      c:[["index.html#kocluk","🧭","Birebir Koçluk","Sınava kadar hafta hafta plan ve takip"],["canli-sinif.html","🎥","Canlı Sınıf · 12. sınıf","TYT–AYT canlı dersler, deneme analizi"],["fiyatlar.html#yks-paketleri","📦","YKS paketleri","Soru bankası, denemeler, hata defteri"]],k:"yks"};}
+  };
+  var r=document.getElementById("rehber"); if(!r) return;
+  var bas=document.getElementById("rhBaslik"),alt=document.getElementById("rhAlt"),on=document.getElementById("rhOneri"),dg=document.getElementById("rhDegis");
+  var B0=bas.textContent,A0=alt.textContent;
+  function sec(n,kaydet){n=+n;var o=n<=7?O.oo(n):(n==8?O[8]():(n==12?O[12]():O.lise(n)));
+    bas.textContent=o.b;alt.textContent=o.a;
+    on.innerHTML=o.c.map(function(c){return '<a href="'+c[0]+'"><span class="i">'+c[1]+'</span><span><b>'+c[2]+'</b><small>'+c[3]+'</small></span>'+A+'</a>';}).join("");
+    on.hidden=false;dg.hidden=false;r.classList.add("secili");kart(o.k);
+    r.querySelectorAll(".rh-sinif button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.s==n);});
+    if(kaydet){try{localStorage.setItem("kk-sinif",n)}catch(e){}}}
+  r.querySelectorAll(".rh-sinif button").forEach(function(b){b.addEventListener("click",function(){sec(b.dataset.s,true);});});
+  dg.addEventListener("click",function(){r.classList.remove("secili");on.hidden=true;dg.hidden=true;bas.textContent=B0;alt.textContent=A0;kart("kamp");try{localStorage.removeItem("kk-sinif")}catch(e){}});
+  kart("kamp");
+  try{var k=localStorage.getItem("kk-sinif");if(k)sec(k,false);}catch(e){}
 })();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>

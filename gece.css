@@ -625,6 +625,25 @@ html[data-theme=dark] .k-fen{background:#12351F;color:#4ADE80}
 html[data-theme=dark] .k-tr{background:#3A1530}
 html[data-theme=dark] .km-takvim li.km-den{background:#332D10}
 html[data-theme=dark] .km-takvim li.km-den small{color:#FBBF24}
+html[data-theme=dark] .hx-dyn .hx-c2f{color:#93C5FD}
+html[data-theme=dark] .rh{background:#131D33;border:1px solid #26324D}
+html[data-theme=dark] .rh-balon{background:#13234A}
+html[data-theme=dark] .rh-balon::before{background:#13234A}
+html[data-theme=dark] .rh-balon b{color:#F1F5F9}
+html[data-theme=dark] .rh-balon small{color:#A8B4C7}
+html[data-theme=dark] .rh-sinif button{border:1.5px solid #26324D;background:#131D33}
+html[data-theme=dark] .rh-sinif button b{color:#F1F5F9}
+html[data-theme=dark] .rh-sinif button small{color:#94A3B8}
+html[data-theme=dark] .rh-sinif button:hover{background:#13234A}
+html[data-theme=dark] .rh-sinif button[data-s="8"], html[data-theme=dark] .rh-sinif button[data-s="12"]{background:#2A2612}
+html[data-theme=dark] .rh-sinif button[data-s="8"] small, html[data-theme=dark] .rh-sinif button[data-s="12"] small{color:#FBBF24}
+html[data-theme=dark] .rh-oneri a{background:#0F1830;border:1px solid #26324D}
+html[data-theme=dark] .rh-oneri a:first-child{background:#2A2612}
+html[data-theme=dark] .rh-oneri .i{background:#131D33}
+html[data-theme=dark] .rh-oneri b{color:#F1F5F9}
+html[data-theme=dark] .rh-oneri small{color:#94A3B8}
+html[data-theme=dark] .rh-oneri svg{color:#93C5FD}
+html[data-theme=dark] .rh-degis{color:#93C5FD}
 
 /* Elle eklenenler */
 html[data-theme=dark] body { background: #0B1222; }
@@ -660,3 +679,5 @@ html[data-theme=dark] .km-rozet { background: #FACC15; color: #0F172A; } html[da
 html[data-theme=dark] .wa-float, html[data-theme=dark] .wa-float * { color: #fff; }
 html[data-theme=dark] .k-mat { background: #1E3A8A; color: #BFDBFE; } html[data-theme=dark] .k-fen { background: #14532D; color: #BBF7D0; }
 html[data-theme=dark] .k-tr { background: #831843; color: #FBCFE8; } html[data-theme=dark] .k-den { background: #FACC15; color: #0F172A; }
+html[data-theme=dark] .hxd-say div { background: #0B1222; } html[data-theme=dark] .hxd-say div:first-child { background: #FACC15; color: #0F172A; }
+html[data-theme=dark] .rh-oneri .i { background: #1A2540; }
