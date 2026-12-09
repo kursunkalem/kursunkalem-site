@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="style.css?v=20261208g"/>
+<link rel="stylesheet" href="gece.css?v=1"/>
+<script>try{var t=localStorage.getItem("kk-tema");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <title>Ön Bilgilendirme Formu | Kurşun Kalem Dijital Okul</title>
 <meta name="description" content="Kurşun Kalem Dijital Okul Ön Bilgilendirme Formu."/>
 <link rel="canonical" href="https://kursunkalemdijitalokul.com.tr/on-bilgilendirme.html"/>
@@ -20,7 +22,7 @@
   <nav class="links" aria-label="Ana menü">
     <a href="canli-sinif.html">Canlı Sınıf</a><a href="index.html#kocluk">Koçluk</a><a href="fiyatlar.html">Fiyatlar</a><a href="market.html">Market</a><a href="hakkimizda.html">Hakkımızda</a><a href="dene.html">Ücretsiz Seviye Testi</a>
   </nav>
-  <div class="nav-cta"><a class="btn ghost" href="/uygulama.html?baslat=giris">Giriş Yap</a><a class="btn primary" href="/uygulama.html?baslat=ogretmen">Ücretsiz Deneyin</a></div>
+  <div class="nav-cta"><button type="button" class="tema-btn" aria-label="Gece modunu aç/kapat" title="Gece modu"><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="btn ghost" href="/uygulama.html?baslat=giris">Giriş Yap</a><a class="btn primary" href="/uygulama.html?baslat=ogretmen">Ücretsiz Deneyin</a></div>
 </div></header>
 <main class="sec"><div class="wrap narrow doc">
 <p><a href="index.html">← Ana sayfa</a></p>
@@ -145,4 +147,5 @@ Koçlu Takip paketinde koç ataması ödemeden sonra en geç 3 iş günü içind
   var x=b.querySelector('.duyuru-x'); if(x) x.addEventListener('click',function(){b.hidden=true; try{sessionStorage.setItem('duyuruKapali','1');}catch(e){}});
 })();
 </script>
+<script>(function(){var b=document.querySelector(".tema-btn"),r=document.documentElement,m=document.querySelector('meta[name="theme-color"]');function s(){var d=r.getAttribute("data-theme")==="dark";b&&b.setAttribute("aria-pressed",d);if(m)m.setAttribute("content",d?"#0B1222":"#1D4ED8")}s();b&&b.addEventListener("click",function(){var d=r.getAttribute("data-theme")!=="dark";d?r.setAttribute("data-theme","dark"):r.removeAttribute("data-theme");try{localStorage.setItem("kk-tema",d?"dark":"light")}catch(e){}s()})})();</script>
 </body></html>
