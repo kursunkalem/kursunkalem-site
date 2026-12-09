@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&text=Kur%C5%9FunKalemDijitalOk%20&display=block" rel="stylesheet"/>
-<link rel="stylesheet" href="style.css?v=20261209g"/>
-<link rel="stylesheet" href="gece.css?v=8"/>
+<link rel="stylesheet" href="style.css?v=20261209h"/>
+<link rel="stylesheet" href="gece.css?v=9"/>
 <script>try{var t=localStorage.getItem("kk-tema");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <title>Kurşun Kalem Dijital Okul | LGS ve YKS Hazırlık, Veli Raporu</title>
 <meta name="description" content="Çocuğunuz nerede takılıyor? Öğretmen onaylı sorular, gerçek öğretmenden soru çözümü ve haftalık veli raporu. 5–12. sınıf. Ücretsiz deneyin."/>
@@ -49,19 +49,11 @@
     ve her hafta elinize gelen gelişim raporu. 5. sınıftan YKS'ye kadar.</p>
     <div class="cta-row"><a class="btn primary lg" href="/uygulama.html?baslat=ogretmen">Ücretsiz Deneyin <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="btn ghost lg" href="#iki-yol">Canlı Sınıf mı, Koçluk mu?</a></div>
-    <div id="rhYer"><div class="rh" id="rehber" aria-live="polite">
+    <div class="rh" id="rehber">
   <img class="rh-maskot" src="maskot.svg?v=2" alt="" width="84" height="98"/>
-  <div class="rh-balon"><b id="rhBaslik">Merhaba! Ben Kurşun Kalem. Kaçıncı sınıftasın?</b><small id="rhAlt">Seç, sana uygun olanı hemen göstereyim.</small><div class="rh-chips" id="rhChips"></div></div>
+  <div class="rh-balon"><b id="rhBaslik">Merhaba! Ben Kurşun Kalem. Kaçıncı sınıftasın?</b><small id="rhAlt">Seç, sana uygun olanı hemen göstereyim.</small></div>
   <div class="rh-sinif" role="group" aria-label="Sınıf seçin"><button type="button" data-s="5"><b>5</b><small>sınıf</small></button><button type="button" data-s="6"><b>6</b><small>sınıf</small></button><button type="button" data-s="7"><b>7</b><small>sınıf</small></button><button type="button" data-s="8"><b>8</b><small>LGS</small></button><button type="button" data-s="9"><b>9</b><small>sınıf</small></button><button type="button" data-s="10"><b>10</b><small>sınıf</small></button><button type="button" data-s="11"><b>11</b><small>sınıf</small></button><button type="button" data-s="12"><b>12</b><small>YKS</small></button></div>
-  <div class="rh-genis" id="rhGenis" hidden>
-    <div class="rh-govde">
-      <div class="rh-odak"><h3>Bu yıl odak</h3><ul id="rhOdak"></ul></div>
-      <div><h3>Sana önerdiklerimiz</h3><div class="rh-oneri" id="rhOneri"></div></div>
-    </div>
-    <div class="rh-alt"><a class="btn primary lg" id="rhCta" href="#">Başla</a><button type="button" class="rh-degis" id="rhDegis">Sınıfı değiştir</button></div>
-  </div>
 </div>
-<a class="rh-pill" id="rhPill" href="#rehber" hidden><img src="maskot.svg?v=2" alt="" width="34" height="40"/><span id="rhPillT">Önerilerin hazır</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     <ul class="hx-trust"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kart bilgisi gerekmez</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kurulum yok</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>MEB kazanımlarına uygun</li></ul>
   </div>
   <div class="hx-visual" aria-hidden="false">
@@ -74,7 +66,17 @@
       <small class="hx-c2f" id="hxkF">25 Ocak – 5 Şubat · Yerini ayırt →</small></a>
     <img class="hx-mascot" src="maskot.svg?v=2" alt="" width="104" height="128"/>
   </div>
-</div><div class="wrap" id="rhGenisYer"></div>
+</div><div class="wrap" id="rhGenisYer"><div class="rh rh-panel secili" id="rhPanel" hidden aria-live="polite">
+  <img class="rh-maskot" src="maskot.svg?v=2" alt="" width="84" height="98"/>
+  <div class="rh-balon"><b id="rhPB"></b><small id="rhPA"></small><div class="rh-chips" id="rhChips"></div></div>
+  <div class="rh-genis" id="rhGenis">
+    <div class="rh-govde">
+      <div class="rh-odak"><h3>Bu yıl odak</h3><ul id="rhOdak"></ul></div>
+      <div><h3>Sana önerdiklerimiz</h3><div class="rh-oneri" id="rhOneri"></div></div>
+    </div>
+    <div class="rh-alt"><a class="btn primary lg" id="rhCta" href="#">Başla</a><button type="button" class="rh-degis" id="rhDegis">Sınıfı değiştir</button></div>
+  </div>
+</div></div>
 </section>
 
 <section class="values" aria-label="Neden Kurşun Kalem"><div class="wrap"><div class="values-in deg-panel">
@@ -603,28 +605,28 @@
     12:{b:"YKS yılı! Sınava "+yks+" gün var.",a:"Son düzlük. Plan, deneme ve takip: üçü birden olmalı.",ch:["YKS: 19–20 Haziran 2027","Başvuru: 4 Şubat – 2 Mart"],
        o:["Hafta hafta sınav planı","Her hafta deneme ve yanlış analizi","Hata defteriyle eksik kapatma","Motivasyon ve düzen: yalnız değilsin"],c:["koc","canli","yks"],cta:["index.html#kocluk","Koçluk için bilgi al"],k:"yks"}
   };
-  var r=document.getElementById("rehber"); if(!r) return;
-  var yer=document.getElementById("rhYer"),genisYer=document.getElementById("rhGenisYer"),pill=document.getElementById("rhPill");
-  var bas=document.getElementById("rhBaslik"),alt=document.getElementById("rhAlt"),ch=document.getElementById("rhChips"),gn=document.getElementById("rhGenis"),
+  var r=document.getElementById("rehber"),pn=document.getElementById("rhPanel"); if(!r||!pn) return;
+  var bas=document.getElementById("rhBaslik"),alt=document.getElementById("rhAlt"),pb=document.getElementById("rhPB"),pa=document.getElementById("rhPA"),ch=document.getElementById("rhChips"),
       od=document.getElementById("rhOdak"),on=document.getElementById("rhOneri"),cta=document.getElementById("rhCta"),dg=document.getElementById("rhDegis");
-  var B0=bas.textContent,A0=alt.textContent;
+  var A0=alt.innerHTML;
   var OK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function git(el,ust){var y=el.getBoundingClientRect().top+scrollY-ust;scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
   function sec(n,kaydir){var d=D[+n];if(!d)return;
-    bas.textContent=d.b;alt.textContent=d.a;
+    pb.textContent=d.b;pa.textContent=d.a;
     ch.innerHTML=d.ch.map(function(x){return "<span>"+x+"</span>";}).join("");
     od.innerHTML=d.o.map(function(x){return "<li>"+OK+x+"</li>";}).join("");
     on.innerHTML=d.c.map(function(k){var c=C[k];return '<a href="'+c[0]+'"><span class="i">'+c[1]+'</span><span><b>'+c[2]+'</b><small>'+c[3]+'</small></span>'+A+'</a>';}).join("");
     cta.href=d.cta[0];cta.innerHTML=d.cta[1]+" "+A;
-    gn.hidden=false;r.classList.add("secili");kart(d.k);
-    genisYer.appendChild(r);pill.hidden=false;document.getElementById("rhPillT").textContent=n+". sınıf için önerilerin hazır";
-    r.querySelectorAll(".rh-sinif button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.s==n);});
+    pn.hidden=false;kart(d.k);
+    alt.innerHTML='<a href="#rhPanel" class="rh-asagi">'+n+'. sınıf seçildi · önerilerin hemen aşağıda ↓</a>';
+    r.querySelectorAll(".rh-sinif button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.s==n?"true":"false");});
     try{localStorage.setItem("kk-sinif",n)}catch(e){}
-    if(kaydir){var y=r.getBoundingClientRect().top+scrollY-90;scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}}
+    if(kaydir)git(pn,90);}
   r.querySelectorAll(".rh-sinif button").forEach(function(b){b.addEventListener("click",function(){sec(b.dataset.s,true);});});
-  pill.addEventListener("click",function(ev){ev.preventDefault();var y=r.getBoundingClientRect().top+scrollY-90;scrollTo({top:y,behavior:"smooth"});});
-  dg.addEventListener("click",function(){r.classList.remove("secili");gn.hidden=true;ch.innerHTML="";bas.textContent=B0;alt.textContent=A0;kart("kamp");
-    yer.insertBefore(r,pill);pill.hidden=true;try{localStorage.removeItem("kk-sinif")}catch(e){}
-    var y=yer.getBoundingClientRect().top+scrollY-120;scrollTo({top:y,behavior:"smooth"});});
+  r.addEventListener("click",function(ev){var a=ev.target.closest(".rh-asagi");if(a){ev.preventDefault();git(pn,90);}});
+  dg.addEventListener("click",function(){pn.hidden=true;alt.innerHTML=A0;kart("kamp");
+    r.querySelectorAll(".rh-sinif button").forEach(function(b){b.setAttribute("aria-pressed","false");});
+    try{localStorage.removeItem("kk-sinif")}catch(e){}git(r,140);});
   kart("kamp");
   try{var k=localStorage.getItem("kk-sinif");if(k)sec(k,false);}catch(e){}
 })();

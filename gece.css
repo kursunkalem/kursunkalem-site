@@ -649,6 +649,7 @@ html[data-theme=dark] .rh-govde h3{color:#94A3B8}
 html[data-theme=dark] .rh-odak{background:#0F1830;border:1px solid #26324D}
 html[data-theme=dark] .rh-odak li{color:#F1F5F9}
 html[data-theme=dark] .rh-odak li svg{background:#12351F;color:#4ADE80}
+html[data-theme=dark] .rh-asagi{color:#93C5FD}
 
 /* Elle eklenenler */
 html[data-theme=dark] body { background: #0B1222; }
@@ -688,3 +689,4 @@ html[data-theme=dark] .hxd-say div { background: #0B1222; } html[data-theme=dark
 html[data-theme=dark] .rh-oneri .i { background: #1A2540; }
 html[data-theme=dark] .rh-pill { background: #FACC15; color: #0F172A; } html[data-theme=dark] .rh-pill svg { color: #0F172A; }
 html[data-theme=dark] .rh-chips span:first-child { background: #0B1222; }
+html[data-theme=dark] .rh-asagi { color: #93C5FD; }

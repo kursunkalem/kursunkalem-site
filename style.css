@@ -1756,3 +1756,8 @@ a.hx-dyn:hover { box-shadow: 0 30px 50px -20px rgba(29,78,216,.45); }
 @keyframes rhAsagi { 50% { transform: translateY(3px); } }
 @media (max-width: 860px) { .rh-govde { grid-template-columns: 1fr; } #rhGenisYer .rh-maskot { width: 56px; } #rhGenisYer .rh-balon b { font-size: 1.1rem; } }
 @media (max-width: 560px) { #rhGenisYer .rh { padding: 14px; } .rh-alt .btn { width: 100%; justify-content: center; } }
+/* Rehber: seçici hep görünür, panel ayrı */
+.rh-sinif button[aria-pressed="true"] { background: #1D4ED8; border-color: #1D4ED8; transform: translateY(-2px); box-shadow: 0 10px 18px -10px rgba(29,78,216,.8); }
+.rh-sinif button[aria-pressed="true"] b, .rh-sinif button[aria-pressed="true"] small { color: #fff; }
+.rh-asagi { color: #1D4ED8; font-weight: 700; text-decoration: none; } .rh-asagi:hover { text-decoration: underline; }
+.rh-panel[hidden] { display: none; }
