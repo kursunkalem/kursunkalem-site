@@ -25,6 +25,8 @@
 <meta name="theme-color" content="#1D4ED8"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta name="apple-mobile-web-app-title" content="Kurşun Kalem"/>
+<style>/* sade ilk ekran: kart sınıf seçilince çıkar, WhatsApp küçük durur */
+body:not(:has(#rhPanel:not([hidden]))) #hxKart{display:none}.wa-float{padding:.8rem}.wa-float span{display:none}</style>
 </head><body>
 <div class="intro" id="intro"><canvas class="intro-c" id="introC" aria-hidden="true"></canvas><canvas class="intro-c" id="introK" aria-hidden="true"></canvas><img class="intro-m" id="introM" src="maskot.svg?v=2" alt="" width="62" height="72"/><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
 <div class="duyuru" id="duyuru" role="region" aria-label="Duyuru"><div class="wrap duyuru-in">
@@ -39,7 +41,7 @@
   <nav class="links" aria-label="Ana menü">
     <a href="canli-sinif.html">Canlı Sınıf</a><a href="kocluk.html">Koçluk</a><a href="fiyatlar.html">Fiyatlar</a><a href="market.html">Market</a><a href="hakkimizda.html">Hakkımızda</a><a href="dene.html">Ücretsiz Seviye Testi</a>
   </nav>
-  <div class="nav-cta"><button type="button" class="tema-btn" aria-label="Gece modunu aç/kapat" title="Gece modu"><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="btn ghost" href="/uygulama.html?baslat=giris">Giriş Yap</a><a class="btn primary" href="/uygulama.html?baslat=ogretmen">Ücretsiz Deneyin</a></div>
+  <div class="nav-cta"><button type="button" class="tema-btn" aria-label="Gece modunu aç/kapat" title="Gece modu"><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="btn ghost" href="/uygulama.html?baslat=giris">Giriş Yap</a><a class="btn primary" href="dene.html">Ücretsiz Deneyin</a></div>
 </div></header>
 <main>
 <section class="hero hx"><div class="wrap hero-in">
@@ -48,8 +50,7 @@
     <h1>Çocuğunuz Nerede Takılıyor? <em>Artık Tahmin Etmeyin.</em></h1>
     <p class="lead"><b>Öğrenci çalışır, öğretmen yönlendirir, veli görür.</b> Konu konu seviye, takıldığı soruyu çözen gerçek öğretmenler
     ve her hafta elinize gelen gelişim raporu. 5. sınıftan YKS'ye kadar.</p>
-    <div class="cta-row"><a class="btn primary lg" href="/uygulama.html?baslat=ogretmen">Ücretsiz Deneyin <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="btn ghost lg" href="#iki-yol">Canlı Sınıf mı, Koçluk mu?</a></div>
+    <div class="cta-row"><a class="btn primary lg" href="dene.html">Ücretsiz Deneyin <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     <a class="hx-fiyat" href="fiyatlar.html"><span>Paketler ayda <b>356 ₺</b>’den</span><i aria-hidden="true">·</i><span>Veli hesabı <b>ücretsiz</b></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="rh" id="rehber">
   <img class="rh-maskot" src="maskot.svg?v=2" alt="" width="84" height="98"/>
@@ -79,23 +80,6 @@
 </div></div>
 </section>
 
-<!-- Tombul kalemtıraş: başlangıç -->
-<style>
-#tombul{scroll-margin-top:72px;background:#1d4ed8}
-#tombul iframe{display:block;width:100%;height:620px;border:0}
-.tombul-kose{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:.6rem;padding:.45rem 1.1rem .45rem .6rem;border-radius:999px;background:#FACC15;color:#0F172A;font-weight:800;text-decoration:none;box-shadow:0 10px 28px rgba(15,23,42,.28);transition:opacity .2s,visibility .2s}
-.tombul-kose img{width:58px;height:47px;transform-origin:50% 100%;animation:tombulHop 2.6s ease-in-out infinite}
-@media(min-width:641px){.tombul-kose{flex-direction:column;gap:.2rem;width:132px;padding:.7rem .6rem .7rem;border-radius:22px;text-align:center;line-height:1.2}.tombul-kose img{width:92px;height:75px}}
-.tombul-kose.gizli{opacity:0;visibility:hidden}
-@keyframes tombulHop{0%,70%,100%{transform:none}78%{transform:scale(1.08,.88)}86%{transform:translateY(-9px) scale(.96,1.06)}94%{transform:scale(1.05,.93)}}
-@media(max-width:640px){.tombul-kose{left:12px;bottom:14px;font-size:.95rem}.tombul-kose img{width:46px;height:37px}#tombul iframe{height:700px}}
-@media(prefers-reduced-motion:reduce){.tombul-kose img{animation:none}}
-</style>
-<section id="tombul" aria-label="Kalemi aç, indirimi kazan"><iframe src="/tombul.html" title="Tombul kalemtıraş oyunu: kalemi aç, indirim kodunu kazan"></iframe></section>
-<a class="tombul-kose" href="#tombul"><img src="/tombul.svg" alt="" width="58" height="47"/><span>Kalemi aç, %20 kazan</span></a>
-<script>(function(){var s=document.getElementById("tombul"),k=document.querySelector(".tombul-kose");if("IntersectionObserver" in window)new IntersectionObserver(function(e){k.classList.toggle("gizli",e[0].isIntersecting)},{threshold:.15}).observe(s);k.addEventListener("click",function(e){e.preventDefault();s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})})();</script>
-<!-- Tombul kalemtıraş: bitiş -->
-<section style="background:#FACC15;color:#0F172A;padding:1.5rem 0"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between"><b style="font-size:1.25rem;line-height:1.3">İçeride neler var? İki etkileşimli deneyle hemen keşfedin.</b><a class="btn lg" style="background:#0F172A;color:#fff" href="kesfet.html">Keşfet</a></div></section>
 <section class="values" aria-label="Neden Kurşun Kalem"><div class="wrap"><div class="values-in deg-panel">
   <article class="val deg">
     <div class="dv dv-mavi" aria-hidden="true">
@@ -129,6 +113,7 @@
     <a class="val-fiyat" href="fiyatlar.html">Paketler ayda yaklaşık <b>356 ₺</b>’den başlar · Fiyatları gör →</a>
   </article>
 </div></div></section>
+<div class="wrap" style="text-align:center;padding-bottom:3rem"><a class="btn ghost lg" href="kesfet.html">17 özelliğin hepsini keşfedin</a></div>
 <section class="sec iy-sec" id="iki-yol" aria-labelledby="iyBaslik"><div class="wrap">
   <div class="center"><span class="kicker">İki Yol, Tek Platform</span><h2 id="iyBaslik">Çocuğunuza Hangisi Uygun?</h2>
   <p class="sub">Konuyu anlatacak bir öğretmen mi lazım, yoksa çalışıyor ama yön gösterecek biri mi? İkisinin de cevabı burada.</p></div>
@@ -346,6 +331,14 @@
 
 
 
+<!-- Tombul kalemtıraş: başlangıç -->
+<style>
+#tombul{scroll-margin-top:72px;background:#1d4ed8}
+#tombul iframe{display:block;width:100%;height:620px;border:0}
+@media(max-width:640px){#tombul iframe{height:700px}}
+</style>
+<section id="tombul" aria-label="Kalemi aç, indirimi kazan"><iframe loading="lazy" src="/tombul.html" title="Tombul kalemtıraş oyunu: kalemi aç, indirim kodunu kazan"></iframe></section>
+<!-- Tombul kalemtıraş: bitiş -->
 <section class="sec" id="sss"><div class="wrap faq-wrap-outer">
   <div class="center"><span class="kicker">Sık Sorulanlar</span><h2>Aklınıza Takılanlar</h2></div>
   <div class="faq-wrap">
@@ -358,7 +351,7 @@
 
 <section class="sec"><div class="wrap"><div class="band">
   <div><h2>“İyi” Cevabının Arkasını Bu Hafta Görün.</h2><p>Kayıt bir dakika sürer. Kart bilgisi gerekmez, istediğiniz zaman bırakabilirsiniz.</p></div>
-  <div class="band-cta"><a class="btn white lg" href="/uygulama.html?baslat=ogretmen">Ücretsiz Deneyin</a>
+  <div class="band-cta"><a class="btn white lg" href="dene.html">Ücretsiz Deneyin</a>
   <a class="btn outline lg" href="https://wa.me/905339269617" rel="noopener">WhatsApp’tan Yazın</a></div>
 </div></div></section>
 </main>
@@ -578,4 +571,5 @@
 })();
 </script>
 <script>(function(){var b=document.querySelector(".tema-btn"),r=document.documentElement,m=document.querySelector('meta[name="theme-color"]');function s(){var d=r.getAttribute("data-theme")==="dark";b&&b.setAttribute("aria-pressed",d);if(m)m.setAttribute("content",d?"#0B1222":"#1D4ED8")}s();b&&b.addEventListener("click",function(){var d=r.getAttribute("data-theme")!=="dark";d?r.setAttribute("data-theme","dark"):r.removeAttribute("data-theme");try{localStorage.setItem("kk-tema",d?"dark":"light")}catch(e){}s()})})();</script>
+<script src="/menu.js" defer></script>
 </body></html>
