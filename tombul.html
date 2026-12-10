@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tombul kalemtıraş</title>
+<meta name="robots" content="noindex">
 <meta name="claude:search" content="Oynanabilir bir web sitesi tanıtım bileşeni. Ziyaretçi düğmeye basılı tutar, tombul kırmızı bir kalemtıraş sarı kalemi açar, göbeği büyür ve sonunda indirim kuponu çıkar. Mavi zeminli, çizgi film tarzında. Kalem açma oyunu, kupon oyunu, pencil sharpener promo widget.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
@@ -69,26 +70,28 @@ html.gomulu,html.gomulu body{height:auto}
 @keyframes cik{from{transform:translate(-40%,30%) rotate(-14deg) scale(.2)}}
 .kupon h2{font-weight:800;font-size:32px;line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
 .kod{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;padding:16px 0;border-block:3px dashed #c5d3f5}
-.kod b{flex:1 1 150px;background:var(--sun);border-radius:12px;padding:12px 16px;font-size:24px;font-weight:800;text-align:center}
-.kod button{min-height:48px;padding:10px 18px;background:#e4ebff;color:var(--deep);font-size:16px}
+.kod b{flex:1 1 220px;background:var(--sun);border-radius:12px;padding:10px 12px;font-size:21px;line-height:1.7;font-weight:800;text-align:center}
+.kod button{flex:1 0 130px;min-height:48px;padding:10px 18px;background:#e4ebff;color:var(--deep);font-size:16px}
 a.cta{display:flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:800}a.cta:hover{background:var(--deep)}
 .kupon :focus-visible{outline-color:var(--navy)}
+.kupon .iki{display:block;text-align:center;margin-top:8px;padding:10px;color:var(--deep);font-weight:700;font-size:16px}
 .kupon small{display:block;margin-top:12px;font-size:14px;color:#475475}
 #tekrar{background:none;color:#fff;text-decoration:underline;text-underline-offset:4px;font-size:16px;padding:12px 4px;min-height:44px;margin-top:8px}
 </style>
 <div class="c">
 <div id="oyun"><button id="bas" type="button">Basılı tut, kalemi aç</button><div class="cetvel" role="progressbar" aria-label="Kalemin açılması" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cetvel"><i id="dolu"></i></div></div>
 <div id="son" hidden>
-<div class="kupon"><h2 id="teklif"></h2><p>Kodu velinle paylaş, kayıt olurken girsin.</p>
+<div class="kupon"><h2 id="teklif"></h2><p>Velin kodu WhatsApp’tan bize göndersin, indirimi tanımlayalım.</p>
 <div class="kod"><b id="kod"></b><button id="kopya" type="button">Kodu kopyala</button></div>
-<a class="cta" id="cta" href="#" target="_top">Ücretsiz Deneyin</a><small id="not">Örnek teklif. İndirim, kod ve bağlantı siteye eklerken değiştirilir.</small></div>
+<a class="cta" id="cta" href="#" target="_blank" rel="noopener">Kodu WhatsApp’tan gönder</a><a class="iki" href="/uygulama.html?baslat=ogrenci" target="_top">Önce ücretsiz deneyin</a><small id="not">Örnek teklif. İndirim, kod ve bağlantı siteye eklerken değiştirilir.</small></div>
 <button id="tekrar" type="button">Kalemi yeniden aç</button></div>
 </div>
 </main>
 <script>
 {
 // Siteye eklerken yalnızca burayı değiştirin
-const AYAR={teklif:'İlk ay %20 indirim',kod:'KALEM20',link:'',sure:4.2} // link: kayıt sayfanızın adresi, örn. 'https://siteniz.com/kayit';
+// teklif: kupon başlığı, kod: indirim kodu, link: düğmenin açtığı adres, sure: kalemin açılma süresi (saniye)
+const AYAR={teklif:'İlk ay %20 indirim',kod:'KURŞUNKALEM20',link:'https://wa.me/905339269617?text=Merhaba%2C%20Tombul%27dan%20KUR%C5%9EUNKALEM20%20kodunu%20kazand%C4%B1m.%20%2520%20indirimimi%20kullanmak%20istiyorum.',sure:4.2};
 
 // Siteye gömülüyken yüksekliği kendisi ayarlar
 if(self!==top){const boy=new ResizeObserver(()=>{try{frameElement.style.height=document.querySelector('main').offsetHeight+'px'}catch{}});boy.observe(document.querySelector('main'))}
