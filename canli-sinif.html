@@ -20,6 +20,112 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta name="apple-mobile-web-app-title" content="Kurşun Kalem"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ne zaman başlıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Her sınıf düzeyi için yeterli ön kayıt toplandığında. Ön kayıt bırakanlara açılış tarihini ilk biz bildiririz."}}, {"@type": "Question", "name": "Ücreti ne kadar?", "acceptedAnswer": {"@type": "Answer", "text": "Fiyat açılıştan önce belli olacak ve ön kayıt bırakanlara ilk onu duyuracağız. Ön kayıt ücretsizdir, sizi hiçbir şeye bağlamaz."}}, {"@type": "Question", "name": "Gruplar nasıl oluşuyor?", "acceptedAnswer": {"@type": "Answer", "text": "Sınıf düzeyine, seviye testine ve seçtiğiniz ders saatine göre. Amacımız aynı tempoda ilerleyen çocukları bir araya getirmek."}}, {"@type": "Question", "name": "Dersi kaçırırsa ne olur?", "acceptedAnswer": {"@type": "Answer", "text": "Dersin videosu aynı gün platforma eklenir, ders notuyla birlikte orada kalır; takıldığı yeri öğretmene soru olarak gönderebilir. Kaçırılan ders veli panelinde de görünür."}}, {"@type": "Question", "name": "Hangi cihazla katılınır?", "acceptedAnswer": {"@type": "Answer", "text": "Telefon, tablet ya da bilgisayarla. Kurşun Kalem uygulamasındaki “Derse katıl” düğmesi ders odasını açar; ayrıca bir hesap açmak gerekmez."}}, {"@type": "Question", "name": "Okuldaki derslerle çakışır mı?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Dersler okul saatleri dışında, hafta içi akşam ya da hafta sonu yapılır. Ön kayıtta size uygun zamanı soruyoruz."}}, {"@type": "Question", "name": "Mevcut paketlerle farkı ne?", "acceptedAnswer": {"@type": "Answer", "text": "Paketlerde çocuk kendi temposunda çalışır; Canlı Sınıf’ta buna sabit saatli canlı dersler, küçük bir sınıf ve düzenli takip eklenir."}}]}</script>
+<style>
+:root{--cx-y:#fff;--cx-c:#E2E8F0;--cx-b:#0F172A;--cx-m:#475569;--cx-s:#64748B;--cx-mavi:#1D4ED8;--cx-am:#EFF6FF}
+html[data-theme=dark]{--cx-y:#131D33;--cx-c:#26324D;--cx-b:#F1F5F9;--cx-m:#A8B4C7;--cx-s:#94A3B8;--cx-mavi:#93C5FD;--cx-am:#13234A}
+.sec[id]{scroll-margin-top:84px}
+/* ders sahnesi */
+.cx-sahne{margin:2rem 0 1.2rem;border-radius:26px;background:#0B1226;border:1px solid rgba(255,255,255,.14);overflow:hidden}
+.cx-ust{display:flex;align-items:center;gap:12px;padding:12px 16px;color:#CBD5E1;font-size:.9rem;font-weight:600}
+.cx-ust b{color:#FACC15;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.cx-ust button{margin-left:auto;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:none;color:#fff;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.cx-ust button:hover{background:rgba(255,255,255,.1)}
+.cx-tahta{position:relative;height:340px;background:#14532D;border:10px solid #78350F;border-width:10px 0;color:#F8FAFC;overflow:hidden}
+.cx-hoca{position:absolute;left:3%;bottom:-6px;width:104px;height:auto;z-index:3;transform-origin:50% 100%}
+.cx-oyna .cx-hoca{animation:cxHoca 2.4s ease-in-out infinite}
+@keyframes cxHoca{50%{transform:rotate(4deg) translateY(-4px)}}
+.cx-s{position:absolute;inset:0 4% 0 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;visibility:hidden}
+.cx-s.on{visibility:visible}
+.cx-s h3{margin:0;font-size:1.25rem;color:#FEF08A;font-weight:700}
+.cx-yok{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;max-width:520px}
+.cx-yok span{position:relative;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#166534;border:2px solid #BBF7D0;font-weight:800}
+.cx-yok span::after{content:"✓";position:absolute;right:-6px;top:-7px;width:19px;height:19px;border-radius:50%;background:#22C55E;color:#052E16;font-size:.75rem;line-height:19px}
+.cx-tas{display:flex;align-items:center;justify-content:center}
+.cx-g{display:flex;gap:6px}.cx-g i{font-style:normal;width:46px;height:56px;border-radius:12px;display:grid;place-items:center;font-size:1.6rem;font-weight:800;background:#3B82F6;color:#fff}
+.cx-g.sar i{background:#FACC15;color:#0F172A}.cx-g+.cx-g{margin-left:6px}
+.cx-f{font-size:2rem;font-weight:800;margin:0}
+.cx-oy{display:grid;gap:9px;width:min(100%,460px)}
+.cx-oy div{position:relative;display:flex;justify-content:space-between;align-items:center;padding:0 14px;height:42px;border-radius:12px;background:rgba(0,0,0,.28);font-weight:700;overflow:hidden}
+.cx-oy div::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--o);background:#3B82F6;opacity:.75}
+.cx-oy .dogru::before{background:#22C55E}.cx-oy span{position:relative}
+.cx-kart{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.cx-kart div{width:150px;padding:18px 10px;border-radius:16px;background:#F8FAFC;color:#0F172A;font-weight:800;font-size:1.25rem}
+.cx-kart small{display:block;margin-top:8px;color:#15803D;font-size:1rem;font-weight:800}
+.cx-odev{display:flex;align-items:center;justify-content:center;gap:34px}
+.cx-kagit{width:130px;padding:16px 14px;background:#FEFCE8;color:#0F172A;border-radius:6px;font-weight:800;text-align:left;font-size:.95rem}.cx-kagit::after{content:"";display:block;height:52px;margin-top:8px;background:repeating-linear-gradient(#93C5FD 0 2px,transparent 2px 13px)}
+.cx-tel{width:230px;background:#0F172A;border:4px solid #334155;border-radius:24px;padding:16px 12px;display:grid;gap:8px;text-align:left}
+.cx-tel span{background:#fff;color:#0F172A;border-radius:11px;padding:8px 11px;font-size:.85rem;font-weight:600;line-height:1.35}.cx-tel b{display:block;color:#1D4ED8;font-size:.76rem}
+.cx-oyna .on .cx-yok span{animation:cxPop .4s cubic-bezier(.3,1.7,.5,1) calc(var(--i)*.13s) backwards}
+.cx-oyna .on .cx-g:first-child{animation:cxSol 1.1s cubic-bezier(.6,0,.2,1) 1s backwards}.cx-oyna .on .cx-g+.cx-g{animation:cxSag 1.1s cubic-bezier(.6,0,.2,1) 1s backwards}
+.cx-oyna .on .cx-f{animation:cxYaz .9s ease-out 2.3s backwards}
+.cx-oyna .on .cx-oy div::before{animation:cxBar 1.6s ease-out .4s backwards}.cx-oyna .on .cx-oy .dogru::before{animation:cxBar 1.6s ease-out .4s backwards,cxRenk .3s 2.6s backwards}
+.cx-oyna .on .cx-kart div{animation:cxCevir .6s ease-out calc(var(--i)*.9s) backwards}.cx-oyna .on .cx-kart small{animation:cxPop .35s cubic-bezier(.3,1.7,.5,1) calc(var(--i)*.9s + .65s) backwards}
+.cx-oyna .on .cx-kagit{animation:cxUc 1.2s ease-in-out backwards}.cx-oyna .on .cx-tel span{animation:cxPop .4s cubic-bezier(.3,1.7,.5,1) calc(1.2s + var(--i)*.7s) backwards}
+@keyframes cxPop{from{opacity:0;transform:scale(.3)}}@keyframes cxSol{from{transform:translateX(-46px)}}@keyframes cxSag{from{transform:translateX(46px)}}
+@keyframes cxYaz{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}}@keyframes cxBar{from{width:0}}@keyframes cxRenk{from{background:#3B82F6}}
+@keyframes cxCevir{from{opacity:0;transform:rotateX(90deg)}}@keyframes cxUc{from{transform:translate(-120px,-70px) rotate(-18deg) scale(1.5);opacity:0}}
+.cx-zmn{display:flex;gap:4px;padding:12px 14px 14px}
+.cx-zmn button{flex:var(--g) 1 0;min-width:0;min-height:44px;padding:0;border:0;background:none;cursor:pointer}
+.cx-zmn i{display:block;height:14px;border-radius:7px;background:rgba(255,255,255,.14);overflow:hidden}.cx-zmn i::before{content:"";display:block;height:100%;width:var(--d,0%);background:var(--c)}
+.cx-ust button:focus-visible,.cx-zmn button:focus-visible{outline:3px solid #FACC15;outline-offset:2px}
+.cs-akis li{transition:background .3s,transform .3s}.cs-akis li.cx-on{background:rgba(255,255,255,.14);transform:translateY(-6px)}
+/* çıkış sorusu */
+.cx-dene{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;margin-top:2rem}
+.cx-soru,.cx-ekr{position:relative;border-radius:26px;padding:1.7rem;border:1px solid var(--cx-c);background:var(--cx-y)}
+.cx-soru>small{color:var(--cx-s);font-weight:700;font-size:.9rem}.cx-soru h3{margin:.5rem 0 1.3rem;font-size:clamp(1.5rem,4vw,2.1rem);color:var(--cx-b)}
+.cx-sik{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cx-sik button{min-height:64px;border-radius:16px;border:2px solid var(--cx-c);background:var(--cx-y);color:var(--cx-b);font-family:inherit;font-weight:800;font-size:1.25rem;cursor:pointer;transition:transform .15s,border-color .15s}
+.cx-sik button:not(:disabled):hover{border-color:var(--cx-mavi);transform:translateY(-2px)}.cx-sik button:focus-visible{outline:3px solid #FACC15;outline-offset:2px}
+.cx-sik button.ok{background:#15803D;border-color:#15803D;color:#fff;animation:cxZip .45s}.cx-sik button.yok{background:#BE123C;border-color:#BE123C;color:#fff;animation:cxSal .4s}
+@keyframes cxZip{40%{transform:scale(1.07)}}@keyframes cxSal{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.cx-ack{min-height:3.2em;margin:1rem 0 .6rem;color:var(--cx-m);line-height:1.6}
+.cx-ekr{background:#0F172A;border-color:#0F172A;color:#E2E8F0;display:flex;flex-direction:column}html[data-theme=dark] .cx-ekr{border-color:#26324D}
+.cx-ekr h3{margin:0 0 1rem;color:#fff;font-size:1.1rem}.cx-ekr ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cx-ekr li{display:flex;justify-content:space-between;gap:10px;padding:.8rem 1rem;border-radius:14px;background:rgba(255,255,255,.07)}.cx-ekr li b{color:#94A3B8;white-space:nowrap}
+.cx-ekr li.ok b{color:#4ADE80}.cx-ekr li.yok b{color:#FDA4AF}.cx-ekr li.ok,.cx-ekr li.yok{animation:cxPop .4s cubic-bezier(.3,1.5,.5,1)}
+.cx-ekr p{margin:1.1rem 0 0;line-height:1.6;color:#CBD5E1}.cx-ekr p b{color:#FACC15}
+.cx-tz{position:absolute;left:50%;top:40%;width:22px;height:12px;border:5px solid #FACC15;border-bottom-color:transparent;border-radius:50% 50% 0 0;pointer-events:none;animation:cxTz 1.1s ease-out forwards}
+@keyframes cxTz{to{transform:translate(var(--x),var(--yy)) rotate(var(--r));opacity:0}}
+/* hafta: yürüyen kalem */
+.cs-hafta{position:relative}.cs-hafta li{transition:transform .4s,box-shadow .4s}.cs-hafta li.cx-on{transform:translateY(-6px);box-shadow:0 0 0 2px #1D4ED8,0 18px 30px -20px rgba(29,78,216,.8)}
+.cs-hafta .cx-yuru{position:absolute;z-index:2;display:block;width:46px;padding:0;min-height:0;border:0!important;background:none!important;box-shadow:none;transition:left .7s cubic-bezier(.5,0,.3,1),top .7s cubic-bezier(.5,0,.3,1);pointer-events:none}
+.cx-yuru img{display:block;width:46px;height:auto;animation:cxZipla .7s ease-in-out infinite alternate}@keyframes cxZipla{to{transform:translateY(-5px) rotate(6deg)}}
+/* gelişim çizgisi */
+.cx-graf{margin-top:18px;padding:1.5rem;border:1px solid var(--cx-c);border-radius:24px;background:var(--cx-y)}
+.cx-graf h3{margin:0;color:var(--cx-b);font-size:1.1rem}.cx-graf>p{margin:.2rem 0 1.2rem;color:var(--cx-s);font-size:.9rem}
+.cx-alan{display:grid;grid-template-columns:3.6rem minmax(0,1fr)}
+.cx-sev{display:flex;flex-direction:column;justify-content:space-around;font-size:.85rem;font-weight:700;color:var(--cx-s);height:210px}
+.cx-ciz{position:relative;height:210px;background:linear-gradient(#DCFCE7 0 33.3%,#DBEAFE 33.3% 66.6%,#FEF3C7 66.6%);border-radius:14px}
+html[data-theme=dark] .cx-ciz{background:linear-gradient(#12351F 0 33.3%,#13234A 33.3% 66.6%,#3A2E0E 66.6%)}
+.cx-ciz svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.cx-ciz path{fill:none;stroke:var(--cx-mavi);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.cx-ciz u{position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;border:4px solid #1D4ED8;left:var(--x);top:var(--y)}
+.cx-ciz img{position:absolute;left:80%;top:1%;width:42px;height:auto;margin-left:-24px}
+.cx-hf{grid-column:2;display:flex;justify-content:space-between;padding:.5rem 0 0;font-size:.82rem;color:var(--cx-s)}
+.cx-graf.cx-gir .cx-ciz svg{animation:cxAc 2.4s ease-in-out backwards}.cx-graf.cx-gir u{animation:cxPop .4s cubic-bezier(.3,1.7,.5,1) calc(var(--i)*.4s) backwards}.cx-graf.cx-gir img{animation:cxPop .5s cubic-bezier(.3,1.7,.5,1) 2.4s backwards}
+@keyframes cxAc{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}}
+/* kart girişleri, veli bildirimi, video çubuğu */
+.cx-gir>.cx-k{animation:cxKalk .6s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.09s) backwards}@keyframes cxKalk{from{opacity:0;transform:translateY(34px)}}
+.dn-mail{position:relative}.cx-bil{position:absolute;right:-10px;top:-26px;background:#15803D;color:#fff;font-weight:700;font-size:.88rem;border-radius:14px 14px 4px 14px;padding:.6rem .95rem;box-shadow:0 14px 26px -14px rgba(15,23,42,.6)}
+.cx-gir .cx-bil{animation:cxBil .7s cubic-bezier(.3,1.5,.5,1) 1.2s backwards}@keyframes cxBil{from{opacity:0;transform:translateX(60px)}}
+.dn-mail.cx-gir .dn-satir li,.dn-mail.cx-gir .dn-oneri{animation:cxKalk .5s ease-out calc(.3s + var(--i)*.25s) backwards}
+.cs-video{position:relative;overflow:hidden}.cs-video::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:#FACC15;transform-origin:0 50%;animation:cxVid 9s linear infinite}@keyframes cxVid{from{transform:scaleX(0)}}
+/* kamp */
+.cx-kamp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;background:#FACC15;color:#0F172A;border-radius:28px;padding:2.2rem;margin-top:2rem}
+.cx-kamp[hidden]{display:none}.cx-kamp h3{margin:0 0 .6rem;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.12;color:#0F172A!important}.cx-kamp p{margin:0 0 1.1rem;line-height:1.6;color:#1E293B}.cx-kamp p b{font-size:1.5rem}
+.cx-gun{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.cx-gun span{display:grid;place-items:center;aspect-ratio:1.15;border-radius:14px;background:#1D4ED8;color:#fff;font-weight:800;font-size:1.15rem}.cx-gun .dnm{background:#0F172A;color:#FACC15}
+.cx-gun small{grid-column:1/-1;font-weight:600;color:#1E293B}
+.cx-gir .cx-gun span{animation:cxPop .4s cubic-bezier(.3,1.7,.5,1) calc(var(--i)*.12s) backwards}
+/* ön kayıt */
+.cx-zaman{border:0;margin:1.4rem auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.cx-zaman legend{width:100%;text-align:center;font-weight:700;color:var(--cx-b);margin-bottom:.7rem;padding:0}
+.cx-zaman label{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 1.1rem;border-radius:999px;background:var(--cx-y);border:2px solid var(--cx-c);color:var(--cx-b);font-weight:600;cursor:pointer}.cx-zaman label:has(:checked){border-color:var(--cx-mavi);background:var(--cx-am)}.cx-zaman input{accent-color:#1D4ED8;width:18px;height:18px}
+.cx-alt{display:none}
+@media(prefers-reduced-motion:reduce){.cs-video::after,.cx-yuru img,.cx-gir>*,.cx-gir *{animation:none!important}.cx-sahne *{animation:none!important}}
+@media(min-width:901px){.cx-tahta{height:400px}.cx-hoca{width:150px}.cx-s{left:210px;gap:26px}.cx-s h3{font-size:1.7rem}.cx-yok{max-width:640px;gap:12px}.cx-yok span{width:58px;height:58px;font-size:1.2rem}.cx-g i{width:66px;height:80px;font-size:2.3rem}.cx-f{font-size:2.8rem}.cx-oy{width:560px}.cx-oy div{height:50px;font-size:1.1rem}.cx-kart div{width:190px;padding:28px 12px;font-size:1.7rem}.cx-kart small{font-size:1.3rem}.cx-kagit{width:170px;font-size:1.15rem}.cx-kagit::after{height:92px}.cx-tel{width:290px;padding:22px 16px}.cx-tel span{font-size:1rem}}
+@media(max-width:900px){.cx-dene,.cx-kamp{grid-template-columns:minmax(0,1fr)}.cx-bil{right:8px}}
+@media(max-width:640px){.cx-tahta{height:360px}.cx-hoca{width:62px;left:8px}.cx-s{inset:0 12px 62px;gap:14px}.cx-s h3{font-size:1.05rem}.cx-yok span{width:36px;height:36px;border-radius:11px;font-size:.9rem}.cx-g{gap:3px}.cx-g i{width:33px;height:44px;font-size:1.2rem;border-radius:9px}.cx-g+.cx-g{margin-left:3px}.cx-f{font-size:1.5rem}.cx-kart{gap:8px;width:100%;flex-wrap:nowrap}.cx-kart div{flex:1 1 0;width:auto;padding:14px 4px;font-size:1rem;white-space:nowrap}.cx-odev{gap:12px}.cx-kagit{width:92px;padding:12px 9px;font-size:.8rem}.cx-tel{width:196px}@keyframes cxSol{from{transform:translateX(-20px)}}@keyframes cxSag{from{transform:translateX(20px)}}
+.cx-soru,.cx-ekr,.cx-kamp,.cx-graf{padding:1.2rem}
+.cx-alt{display:flex;align-items:center;justify-content:center;position:fixed;left:12px;right:84px;bottom:14px;z-index:49;min-height:54px;border-radius:16px;background:#1D4ED8;color:#fff!important;font-weight:800;text-decoration:none;box-shadow:0 14px 28px -10px rgba(15,23,42,.6);transition:transform .3s,visibility .3s}.cx-alt.sakla{transform:translateY(90px);visibility:hidden}}
+</style>
 </head><body>
 <header class="nav"><div class="wrap nav-in">
   <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"/><span>Kurşun Kalem Dijital Okul</span></a>
@@ -112,7 +218,17 @@
 <section class="sec cs-akis-sec"><div class="wrap">
   <div class="center"><span class="kicker cs-kicker-acik">Bir Ders Nasıl İşler?</span><h2>60 Dakika, Beş Bölüm, Tek Amaç</h2>
   <p class="sub">Her canlı ders aynı iskeleti izler. Çocuk neyin geleceğini bilir, öğretmen dersin sonunda konunun oturduğunu görür.</p></div>
-  <div class="cs-zaman" aria-hidden="true"><span class="a1" style="flex:5"></span><span class="a2" style="flex:20"></span><span class="a3" style="flex:20"></span><span class="a4" style="flex:10"></span><span class="a5" style="flex:5"></span></div>
+  <div class="cx-sahne" id="cxSahne" role="group" aria-label="Örnek bir dersin canlandırması">
+    <div class="cx-ust"><span><b id="cxDk">0</b>. dakika · <span id="cxAd">Açılış</span></span><button type="button" id="cxDur">Oynat</button></div>
+    <div class="cx-tahta"><img class="cx-hoca" src="maskot.svg?v=2" alt="" width="104" height="121"/>
+      <div class="cx-s on"><h3>Yoklama: herkes burada!</h3><div class="cx-yok"><span style="--i:0">E</span><span style="--i:1">A</span><span style="--i:2">Z</span><span style="--i:3">M</span><span style="--i:4">K</span><span style="--i:5">D</span><span style="--i:6">B</span><span style="--i:7">C</span><span style="--i:8">S</span><span style="--i:9">Y</span><span style="--i:10">H</span><span style="--i:11">N</span><span style="--i:12">T</span><span style="--i:13">F</span><span style="--i:14">O</span><span style="--i:15">G</span><span style="--i:16">R</span></div></div>
+      <div class="cx-s"><h3>2³ ile 2⁴ çarpılınca ne olur?</h3><div class="cx-tas"><div class="cx-g"><i>2</i><i>2</i><i>2</i></div><div class="cx-g sar"><i>2</i><i>2</i><i>2</i><i>2</i></div></div><p class="cx-f">7 tane 2 = 2⁷</p></div>
+      <div class="cx-s"><h3>8 · 2⁵ kaçtır? Sınıf cevaplıyor</h3><div class="cx-oy"><div style="--o:12%"><span>2⁶</span><span>2 kişi</span></div><div class="dogru" style="--o:65%"><span>2⁸</span><span>11 kişi</span></div><div style="--o:18%"><span>2¹⁵</span><span>3 kişi</span></div><div style="--o:6%"><span>16⁵</span><span>1 kişi</span></div></div></div>
+      <div class="cx-s"><h3>Üç çıkış sorusu</h3><div class="cx-kart"><div style="--i:0">(−2)³<small>−8 ✓</small></div><div style="--i:1">2⁵ · 2³<small>2⁸ ✓</small></div><div style="--i:2">10⁻²<small>0,01 ✓</small></div></div></div>
+      <div class="cx-s"><h3>Ders bitti, notu cepte</h3><div class="cx-odev"><div class="cx-kagit">Ders notu</div><div class="cx-tel"><span style="--i:0"><b>Öğrenci</b>Ödev: 10 soruluk test</span><span style="--i:1"><b>Veli</b>Elif derse katıldı</span></div></div></div>
+    </div>
+    <div class="cx-zmn"><button type="button" class="a1" style="--g:5" aria-label="Açılış bölümünü göster"><i></i></button><button type="button" class="a2" style="--g:20" aria-label="Konu anlatımı bölümünü göster"><i></i></button><button type="button" class="a3" style="--g:20" aria-label="Birlikte soru bölümünü göster"><i></i></button><button type="button" class="a4" style="--g:10" aria-label="Çıkış soruları bölümünü göster"><i></i></button><button type="button" class="a5" style="--g:5" aria-label="Ödev ve özet bölümünü göster"><i></i></button></div>
+  </div>
   <ol class="cs-akis"><li class="a1"><small>0–5. dakika</small><b>Açılış</b><p>Yoklama, kısa tekrar ve günün hedefi tahtaya yazılır.</p></li><li class="a2"><small>5–25. dakika</small><b>Konu anlatımı</b><p>Kavram örnekle kurulur; öğrenciler sohbetten soru sorar.</p></li><li class="a3"><small>25–45. dakika</small><b>Birlikte soru</b><p>Yeni nesil sorular adım adım, öğrenciler sırayla çözer.</p></li><li class="a4"><small>45–55. dakika</small><b>Çıkış soruları</b><p>3 kısa soru: konu anlaşıldı mı, ders içinde ölçülür.</p></li><li class="a5"><small>55–60. dakika</small><b>Ödev ve özet</b><p>Ödev verilir, ders notu platforma ve veli paneline düşer.</p></li></ol>
 </div></section>
 <section class="sec"><div class="wrap cs-plan-in">
@@ -133,6 +249,12 @@
     </dl>
   </article>
 </div></section>
+<section class="sec alt" id="dene"><div class="wrap">
+  <div class="center"><span class="kicker">Siz de Deneyin</span><h2>Dersin Çıkış Sorularını Çözün</h2>
+  <p class="sub">Canlı derste son on dakika böyle geçer: üç kısa soru, sonuç anında öğretmenin ekranında. 8. sınıf, Üslü İfadeler.</p></div>
+  <div class="cx-dene"><div class="cx-soru" id="cxQ"><small id="cxQn">Soru 1 / 3</small><h3 id="cxQs">3² · 3⁴ işleminin sonucu hangisidir?</h3><div class="cx-sik" id="cxQk"></div><p class="cx-ack" id="cxQa" aria-live="polite">Bir şık seçin.</p><button type="button" class="btn primary" id="cxQi" hidden>Sonraki soru</button></div>
+  <div class="cx-ekr"><h3>Öğretmenin ekranı</h3><ol id="cxQl"><li><span>Üsleri toplama</span><b>Bekliyor</b></li><li><span>Üsleri çıkarma</span><b>Bekliyor</b></li><li><span>Negatif taban</span><b>Bekliyor</b></li></ol><p id="cxQr">Yanlış yapılan konu sonraki dersin başında yeniden ele alınır.</p></div></div>
+</div></section>
 <section class="sec"><div class="wrap">
   <div class="center"><span class="kicker">Haftalık Döngü</span><h2>Ders Bitince Çalışma Bitmiyor</h2>
   <p class="sub">Canlı ders haftanın omurgası; arası ödev, soru ve denemeyle dolar. Gün ve saatler sınıfa göre değişir, döngü aynı kalır.</p></div>
@@ -152,11 +274,17 @@
       <ul class="checks"><li>TYT Matematik ve Türkçe canlı dersleri</li><li>Puan türüne göre AYT alan dersleri</li><li>Her hafta TYT formatında deneme</li><li>Deneme sonrası öğretmenle hata analizi</li></ul>
       <div class="cs-k-alt"><span>Planlanan</span><b>Haftada 3 canlı ders</b></div></article>
   </div>
+
+  <div class="cx-kamp" id="cxKamp"><div><h3>8. sınıf beklemesin: Yarıyıl LGS Kampı</h3><p>Canlı Sınıf grupları açılmadan önce, 25 Ocak – 5 Şubat arasında 10 gün evden canlı ders. Kampa katılanlar Şubat’ta açılacak gruplarda öncelikli yer alır.</p><p><b id="cxKf">2.490 ₺</b> <span id="cxKn">erken kayıt, 31 Aralık’a kadar · sonrasında 2.990 ₺ · KDV dahil</span></p><a class="btn primary" style="background:#0F172A;border-color:#0F172A;color:#fff" href="yariyil-kampi.html">Kampı İnceleyin</a></div>
+  <div class="cx-gun" aria-label="Kamp takvimi"><span style="--i:0">25</span><span style="--i:1">26</span><span style="--i:2">27</span><span style="--i:3">28</span><span class=dnm style="--i:4">29</span><span style="--i:5">1</span><span style="--i:6">2</span><span style="--i:7">3</span><span style="--i:8">4</span><span class=dnm style="--i:9">5</span><small>20 canlı ders · 29 Ocak ve 5 Şubat LGS denemesi</small></div></div>
 </div></section>
 <section class="sec"><div class="wrap">
   <div class="center"><span class="kicker">Ölçme ve Takip</span><h2>İlerleme Hissedilmez, Ölçülür</h2>
   <p class="sub">“Ders iyi geçti” demek yetmez. Her ders, her hafta ve her ay çocuğunuzun nerede olduğu sayıyla görünür.</p></div>
   <ol class="cs-olcme"><li><small>Her ders</small><b>Çıkış soruları</b><p>3 kısa soru; konunun o derste oturup oturmadığı anında görülür.</p></li><li><small>Her hafta</small><b>Mini deneme</b><p>Sınav formatında deneme; sonuç ve yanlışlar hata defterine işlenir.</p></li><li><small>Her hafta</small><b>Veli raporu</b><p>Katılım, çözülen soru, doğruluk ve öğretmen notu velinin elinde.</p></li><li><small>Her ay</small><b>Gelişim raporu</b><p>Konu konu seviye: Temel, Orta, İleri. Hangi konunun güçlendiği net görülür.</p></li></ol>
+  <div class="cx-graf"><h3>Örnek gelişim: Üslü İfadeler</h3><p>Bir öğrencinin altı haftalık seviye değişimi nasıl görünür? Veriler örnektir.</p>
+    <div class="cx-alan"><div class="cx-sev"><span>İleri</span><span>Orta</span><span>Temel</span></div><div class="cx-ciz"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 84 L20 70 L40 52 L60 46 L80 30 L98 14"/></svg><u style="--x:2%;--y:84%;--i:0"></u><u style="--x:20%;--y:70%;--i:1"></u><u style="--x:40%;--y:52%;--i:2"></u><u style="--x:60%;--y:46%;--i:3"></u><u style="--x:80%;--y:30%;--i:4"></u><u style="--x:98%;--y:14%;--i:5"></u><img src="maskot.svg?v=2" alt="" width="44" height="51"/></div>
+    <div class="cx-hf"><span>1. hafta</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6. hafta</span></div></div></div>
 </div></section>
 <section class="sec"><div class="wrap dn-rapor-in">
   <div>
@@ -165,7 +293,7 @@
     <p class="sub left">Canlı Sınıf’taki her şey veli panelinize düşer. Çocuğunuza sormanıza gerek kalmaz.</p>
     <ul class="checks"><li>Derse katılım: geldi, geç geldi, gelmedi</li><li>Her dersin konusu ve öğretmen notu</li><li>Her dersin videosu, tek tıkla</li><li>Haftalık raporda canlı ders satırı</li></ul>
   </div>
-  <article class="dn-mail" aria-label="Örnek veli paneli görünümü">
+  <article class="dn-mail" aria-label="Örnek veli paneli görünümü"><span class="cx-bil">Elif derse katıldı · 19.00</span>
     <div class="dn-mail-ust"><span class="dn-ornek">ÖRNEK</span><b>Veli paneli · Canlı sınıf</b><small>Elif · 8. Sınıf</small></div>
     <div class="dn-kutu" style="grid-template-columns:repeat(2,minmax(0,1fr))">
       <div><small>Son 4 haftada katıldığı</small><b>11 / 12</b></div><div><small>Katılım oranı</small><b>%92</b></div>
@@ -179,7 +307,7 @@
 </div></section>
 <section class="sec alt"><div class="wrap">
   <div class="center"><span class="kicker">Güven ve Güvenlik</span><h2>Çocuğunuz Güvenli Bir Sınıfta</h2></div>
-  <div class="cs-guven"><article><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><h3>Ders bağlantısı uygulamada</h3><p>Ders odasının bağlantısı yalnızca sınıfa kayıtlı öğrencinin uygulamasında görünür; herkese açık bir yerde paylaşılmaz.</p></div></article><article><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 10l5-3v10l-5-3M3 7h12v10H3zM3 3l18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><h3>Kamera zorunlu değil</h3><p>Öğrenci kamerasını açmadan da katılabilir; söz almak için sohbet ve mikrofon yeterli.</p></div></article><article><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM8 10h8M8 14h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><h3>Videolar sınıfa özel</h3><p>Ders videoları yalnızca o sınıfın öğrencileri ve velileri tarafından izlenir; dışarıya açık bir yerde paylaşılmaz. Kamerası kapalı öğrenci videoda görünmez.</p></div></article><article><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.8-3.6 3.8-6 7.5-6s6.7 2.4 7.5 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><h3>Her sınıfın sorumlu öğretmeni</h3><p>Sınıfın bir öğretmeni olur; yoklamayı o alır, notu o yazar, veliyle iletişimde o muhataptır.</p></div></article><article><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l3 3v13H6zM9 11h6M9 15h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><h3>KVKK’ya uygun</h3><p>Kişisel veriler KVKK Aydınlatma Metni’ne göre işlenir; ön kayıtta açık onay alınır.</p></div></article></div>
+  <div class="cs-guven"><article><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><h3>Ders bağlantısı uygulamada</h3><p>Ders odasının bağlantısı yalnızca sınıfa kayıtlı öğrencinin uygulamasında görünür; herkese açık bir yerde paylaşılmaz.</p></div></article><article><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 10l5-3v10l-5-3M3 7h12v10H3zM3 3l18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><h3>Kamera zorunlu değil</h3><p>Öğrenci kamerasını açmadan da katılabilir; söz almak için sohbet ve mikrofon yeterli.</p></div></article><article><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM8 10h8M8 14h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><h3>Videolar sınıfa özel</h3><p>Ders videoları yalnızca o sınıfın öğrencileri ve velileri tarafından izlenir; dışarıya açık bir yerde paylaşılmaz. Kamerası kapalı öğrenci videoda görünmez.</p></div></article><article><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.8-3.6 3.8-6 7.5-6s6.7 2.4 7.5 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><h3>Her sınıfın sorumlu öğretmeni</h3><p>Sınıfın bir öğretmeni olur; yoklamayı o alır, notu o yazar, veliyle iletişimde o muhataptır.</p></div></article><article><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l3 3v13H6zM9 11h6M9 15h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><h3>KVKK’ya uygun</h3><p>Kişisel veriler KVKK Aydınlatma Metni’ne göre işlenir.</p></div></article></div>
 </div></section>
 <section class="sec"><div class="wrap">
   <div class="center"><span class="kicker">Öğretmenler</span><h2>Öğretmen Seçerken Baktıklarımız</h2>
@@ -210,8 +338,9 @@
   <div class="cs-onkayit" style="margin-top:2.4rem">
     <div class="center"><h2 style="margin-top:0">Sınıfınızı Seçin, Yerinizi Ayırtın</h2>
     <p class="sub">Kontenjanlar sınıf başına 20 kişiyle sınırlı. Gruplar açıldığında ilk ön kayıt bırakanları arıyoruz.</p></div>
-    <div class="cs-siniflar"><a class="cs-sinif" href="/uygulama.html?onkayit=canli&amp;sinif=8"><b>8. Sınıf</b><small>LGS</small></a><a class="cs-sinif" href="/uygulama.html?onkayit=canli&amp;sinif=9"><b>9. Sınıf</b><small>Lise</small></a><a class="cs-sinif" href="/uygulama.html?onkayit=canli&amp;sinif=10"><b>10. Sınıf</b><small>Lise</small></a><a class="cs-sinif" href="/uygulama.html?onkayit=canli&amp;sinif=11"><b>11. Sınıf</b><small>YKS</small></a><a class="cs-sinif" href="/uygulama.html?onkayit=canli&amp;sinif=12"><b>12. Sınıf</b><small>YKS</small></a></div>
-    <p class="center cs-wa">Form doldurmak istemezseniz <a href="https://wa.me/905339269617?text=Merhaba%2C%20Canl%C4%B1%20S%C4%B1n%C4%B1f%20%C3%B6n%20kayd%C4%B1%20i%C3%A7in%20yaz%C4%B1yorum.%20S%C4%B1n%C4%B1f%3A%20" target="_blank" rel="noopener">WhatsApp’tan yazın</a>.</p>
+    <fieldset class="cx-zaman"><legend>Size uygun ders zamanı</legend><label><input type="radio" name="cxz" value="hafta içi akşam" checked/>Hafta içi akşam</label><label><input type="radio" name="cxz" value="hafta sonu"/>Hafta sonu</label><label><input type="radio" name="cxz" value="fark etmez"/>Fark etmez</label></fieldset>
+    <div class="cs-siniflar"><a class="cs-sinif" data-s="8. sınıf (LGS)" target="_blank" rel="noopener" href="https://wa.me/905339269617?text=Merhaba%2C%20Canl%C4%B1%20S%C4%B1n%C4%B1f%20i%C3%A7in%20%C3%B6n%20kay%C4%B1t%20b%C4%B1rakmak%20istiyorum.%20S%C4%B1n%C4%B1f%3A%208.%20s%C4%B1n%C4%B1f%20%28LGS%29."><b>8. Sınıf</b><small>LGS</small></a><a class="cs-sinif" data-s="9. sınıf (Lise)" target="_blank" rel="noopener" href="https://wa.me/905339269617?text=Merhaba%2C%20Canl%C4%B1%20S%C4%B1n%C4%B1f%20i%C3%A7in%20%C3%B6n%20kay%C4%B1t%20b%C4%B1rakmak%20istiyorum.%20S%C4%B1n%C4%B1f%3A%209.%20s%C4%B1n%C4%B1f%20%28Lise%29."><b>9. Sınıf</b><small>Lise</small></a><a class="cs-sinif" data-s="10. sınıf (Lise)" target="_blank" rel="noopener" href="https://wa.me/905339269617?text=Merhaba%2C%20Canl%C4%B1%20S%C4%B1n%C4%B1f%20i%C3%A7in%20%C3%B6n%20kay%C4%B1t%20b%C4%B1rakmak%20istiyorum.%20S%C4%B1n%C4%B1f%3A%2010.%20s%C4%B1n%C4%B1f%20%28Lise%29."><b>10. Sınıf</b><small>Lise</small></a><a class="cs-sinif" data-s="11. sınıf (YKS)" target="_blank" rel="noopener" href="https://wa.me/905339269617?text=Merhaba%2C%20Canl%C4%B1%20S%C4%B1n%C4%B1f%20i%C3%A7in%20%C3%B6n%20kay%C4%B1t%20b%C4%B1rakmak%20istiyorum.%20S%C4%B1n%C4%B1f%3A%2011.%20s%C4%B1n%C4%B1f%20%28YKS%29."><b>11. Sınıf</b><small>YKS</small></a><a class="cs-sinif" data-s="12. sınıf (YKS)" target="_blank" rel="noopener" href="https://wa.me/905339269617?text=Merhaba%2C%20Canl%C4%B1%20S%C4%B1n%C4%B1f%20i%C3%A7in%20%C3%B6n%20kay%C4%B1t%20b%C4%B1rakmak%20istiyorum.%20S%C4%B1n%C4%B1f%3A%2012.%20s%C4%B1n%C4%B1f%20%28YKS%29."><b>12. Sınıf</b><small>YKS</small></a></div>
+    <p class="center cs-wa">Sınıfa dokununca WhatsApp’ta hazır mesaj açılır; göndermeniz yeterli. Bilgileriniz <a href="kvkk.html">KVKK Aydınlatma Metni</a>’ne göre işlenir.</p>
   </div>
 </div></section>
 <section class="sec alt"><div class="wrap">
@@ -228,6 +357,7 @@
   <details><summary>Ne zaman başlıyor?</summary><p>Her sınıf düzeyi için yeterli ön kayıt toplandığında. Ön kayıt bırakanlara açılış tarihini ilk biz bildiririz.</p></details><details><summary>Ücreti ne kadar?</summary><p>Fiyat açılıştan önce belli olacak ve ön kayıt bırakanlara ilk onu duyuracağız. Ön kayıt ücretsizdir, sizi hiçbir şeye bağlamaz.</p></details><details><summary>Gruplar nasıl oluşuyor?</summary><p>Sınıf düzeyine, seviye testine ve seçtiğiniz ders saatine göre. Amacımız aynı tempoda ilerleyen çocukları bir araya getirmek.</p></details><details><summary>Dersi kaçırırsa ne olur?</summary><p>Dersin videosu aynı gün platforma eklenir, ders notuyla birlikte orada kalır; takıldığı yeri öğretmene soru olarak gönderebilir. Kaçırılan ders veli panelinde de görünür.</p></details><details><summary>Hangi cihazla katılınır?</summary><p>Telefon, tablet ya da bilgisayarla. Kurşun Kalem uygulamasındaki “Derse katıl” düğmesi ders odasını açar; ayrıca bir hesap açmak gerekmez.</p></details><details><summary>Okuldaki derslerle çakışır mı?</summary><p>Hayır. Dersler okul saatleri dışında, hafta içi akşam ya da hafta sonu yapılır. Ön kayıtta size uygun zamanı soruyoruz.</p></details><details><summary>Mevcut paketlerle farkı ne?</summary><p>Paketlerde çocuk kendi temposunda çalışır; Canlı Sınıf’ta buna sabit saatli canlı dersler, küçük bir sınıf ve düzenli takip eklenir.</p></details>
 </div></section>
 </main>
+<a class="cx-alt sakla" id="cxAlt" href="#on-kayit">Ücretsiz Ön Kayıt Bırak</a>
 <footer class="foot"><div class="wrap">
   <div class="foot-top">
     <div><a class="brand" href="index.html"><img src="logo.svg" alt="" width="30" height="30"/><span>Kurşun Kalem Dijital Okul</span></a>
@@ -301,4 +431,47 @@
 })();
 </script>
 <script>(function(){var b=document.querySelector(".tema-btn"),r=document.documentElement,m=document.querySelector('meta[name="theme-color"]');function s(){var d=r.getAttribute("data-theme")==="dark";b&&b.setAttribute("aria-pressed",d);if(m)m.setAttribute("content",d?"#0B1222":"#1D4ED8")}s();b&&b.addEventListener("click",function(){var d=r.getAttribute("data-theme")!=="dark";d?r.setAttribute("data-theme","dark"):r.removeAttribute("data-theme");try{localStorage.setItem("kk-tema",d?"dark":"light")}catch(e){}s()})})();</script>
+<script>
+(function(){
+  var az=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, $=function(i){return document.getElementById(i)}, A=function(q){return [].slice.call(document.querySelectorAll(q))};
+  function gor(el,f,e){if(!el)return;if(!('IntersectionObserver' in window)){f(true);return}new IntersectionObserver(function(x){f(x[x.length-1].isIntersecting)},{threshold:e||0}).observe(el)}
+  // 1) Ders sahnesi
+  var S=$('cxSahne'),sc=A('.cx-s'),zb=A('.cx-zmn button'),kart=A('.cs-akis li'),AD=['Açılış','Konu anlatımı','Birlikte soru','Çıkış soruları','Ödev ve özet'],BAS=[0,5,25,45,55,60],SURE=[4.6,5.2,5.2,5,5],f=0,g=0,oyna=false,gorunur=false,son=0;
+  function ciz(){zb.forEach(function(b,i){b.style.setProperty('--d',(i<f?100:i>f?0:g/SURE[f]*100)+'%')});$('cxDk').textContent=Math.round(BAS[f]+(BAS[f+1]-BAS[f])*g/SURE[f])}
+  function git(i){f=i;g=0;sc.forEach(function(x,j){x.classList.toggle('on',j===i)});kart.forEach(function(x,j){x.classList.toggle('cx-on',j===i)});zb.forEach(function(b,j){if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});$('cxAd').textContent=AD[i];ciz()}
+  function dur(v){oyna=v;$('cxDur').textContent=v?'Durdur':'Oynat'}
+  function kare(t){var d=Math.min(.1,(t-son)/1000);son=t;if(!oyna||!gorunur){calisir=false;return}g+=d;if(g>=SURE[f])git((f+1)%5);else ciz();requestAnimationFrame(kare)}
+  var calisir=false;function basla(){if(oyna&&gorunur&&!calisir){calisir=true;son=performance.now();requestAnimationFrame(kare)}}
+  git(0);if(!az)S.classList.add('cx-oyna');dur(!az);
+  $('cxDur').addEventListener('click',function(){dur(!oyna);basla()});
+  zb.forEach(function(b,i){b.addEventListener('click',function(){git(i);basla()})});
+  var ilk=true;gor(S,function(v){gorunur=v;if(v&&ilk&&!az){ilk=false;S.classList.remove('cx-oyna');void S.offsetWidth;S.classList.add('cx-oyna');git(0)}basla()},.3);
+  // 2) Çıkış soruları
+  var Q=[{s:'3² · 3⁴ işleminin sonucu hangisidir?',k:['3⁸','3⁶','9⁶','6⁶'],d:1,a:'Tabanlar aynı, üsler toplanır: 2 + 4 = 6.'},{s:'5⁷ ÷ 5⁵ işleminin sonucu kaçtır?',k:['5¹²','10','25','5'],d:2,a:'Bölmede üsler çıkarılır: 7 − 5 = 2. Yani 5² = 25.'},{s:'(−3)² kaçtır?',k:['−9','−6','6','9'],d:3,a:'Parantezli negatif tabanın çift kuvveti pozitiftir: (−3) · (−3) = 9.'}],q=0,dg=0,li=A('#cxQl li');
+  function soru(){var o=Q[q],k=$('cxQk');$('cxQn').textContent='Soru '+(q+1)+' / 3';$('cxQs').textContent=o.s;$('cxQa').textContent='Bir şık seçin.';$('cxQi').hidden=true;k.innerHTML='';
+    o.k.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.textContent=m;b.addEventListener('click',function(){cevap(i)});k.appendChild(b)})}
+  function cevap(i){var o=Q[q],b=[].slice.call($('cxQk').children),ok=i===o.d;b.forEach(function(x){x.disabled=true});b[o.d].classList.add('ok');if(!ok)b[i].classList.add('yok');else{dg++;talas()}
+    $('cxQa').textContent=(ok?'Doğru! ':'Olmadı. ')+o.a;li[q].className=ok?'ok':'yok';li[q].lastChild.textContent=ok?'Anladı':'Tekrar edilecek';
+    var n=$('cxQi');n.hidden=false;n.textContent=q<2?'Sonraki soru':'Baştan çöz';n.focus({preventScroll:true});
+    if(q===2){var r=$('cxQr');r.textContent='';var c=document.createElement('b');c.textContent='3 sorudan '+dg+' doğru. ';r.appendChild(c);r.appendChild(document.createTextNode(dg===3?'Konu oturmuş, sınıf yeni konuya geçebilir. Sonuçlar haftalık veli raporuna yansır.':'Canlı derste öğretmen eksik kalan yere döner; sonuçlar haftalık veli raporuna yansır.'))}}
+  function talas(){if(az)return;for(var i=0;i<14;i++){var e=document.createElement('span');e.className='cx-tz';e.style.setProperty('--x',(Math.random()*360-180)+'px');e.style.setProperty('--yy',(Math.random()*240-170)+'px');e.style.setProperty('--r',(Math.random()*700-350)+'deg');$('cxQ').appendChild(e);setTimeout(function(x){x.remove()},1150,e)}}
+  $('cxQi').addEventListener('click',function(){if(q<2)q++;else{q=0;dg=0;li.forEach(function(x){x.className='';x.lastChild.textContent='Bekliyor'});$('cxQr').textContent='Yanlış yapılan konu sonraki dersin başında yeniden ele alınır.'}soru();$('cxQk').firstChild.focus({preventScroll:true})});soru();
+  // 3) Haftada yürüyen kalem
+  var H=document.querySelector('.cs-hafta'),gun=A('.cs-hafta li');
+  if(H&&!az){var y=document.createElement('li');y.className='cx-yuru';y.setAttribute('aria-hidden','true');y.innerHTML='<img src="maskot.svg?v=2" alt="" width="46" height="54"/>';H.appendChild(y);var gi=0,hg=false;
+    var yer=function(){var e=gun[gi];gun.forEach(function(x,j){x.classList.toggle('cx-on',j===gi)});y.style.left=(e.offsetLeft+e.offsetWidth-44)+'px';y.style.top=(e.offsetTop-26)+'px'};yer();addEventListener('resize',yer);
+    gor(H,function(v){hg=v});setInterval(function(){if(hg&&!document.hidden){gi=(gi+1)%7;yer()}},1700)}
+  // 4) Görününce bir kez giren bölümler
+  if(!az){A('.cs-oz-grid,.cs-kademe,.cs-olcme,.cs-guven,.cs-ogrt,.cs-teknik').forEach(function(k){[].forEach.call(k.children,function(c,i){c.classList.add('cx-k');c.style.setProperty('--i',i)})});
+    A('.dn-mail .dn-satir li,.dn-mail .dn-oneri').forEach(function(c,i){c.style.setProperty('--i',i)});
+    A('.cs-oz-grid,.cs-kademe,.cs-olcme,.cs-guven,.cs-ogrt,.cs-teknik,.cx-graf,.dn-mail,.cx-kamp').forEach(function(k){if('IntersectionObserver' in window){var o=new IntersectionObserver(function(x){if(x[0].isIntersecting){k.classList.add('cx-gir');o.disconnect()}});o.observe(k)}})}
+  // 5) Kamp: tarihe göre fiyat, kamp başlayınca gizlen
+  var simdi=new Date();if(simdi>=new Date(2027,0,25))$('cxKamp').hidden=true;else if(simdi>=new Date(2027,0,1)){$('cxKf').textContent='2.990 ₺';$('cxKn').textContent='tüm kamp · KDV dahil'}
+  // 6) Ön kayıt mesajı
+  function mesaj(){var z=document.querySelector('[name=cxz]:checked').value;A('.cs-sinif').forEach(function(a){a.href='https://wa.me/905339269617?text='+encodeURIComponent('Merhaba, Canlı Sınıf için ön kayıt bırakmak istiyorum. Sınıf: '+a.getAttribute('data-s')+'. Uygun zaman: '+z+'.')})}
+  A('[name=cxz]').forEach(function(r){r.addEventListener('change',mesaj)});mesaj();
+  // 7) Telefonda alttaki ön kayıt düğmesi
+  var ust=true,kay=false,al=function(){$('cxAlt').classList.toggle('sakla',ust||kay)};gor(document.querySelector('.cs-hero'),function(v){ust=v;al()});gor($('on-kayit'),function(v){kay=v;al()});
+})();
+</script>
 </body></html>
