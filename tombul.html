@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Tombul kalemtıraş</title>
+<meta name="claude:search" content="Oynanabilir bir web sitesi tanıtım bileşeni. Ziyaretçi düğmeye basılı tutar, tombul kırmızı bir kalemtıraş sarı kalemi açar, göbeği büyür ve sonunda indirim kuponu çıkar. Mavi zeminli, çizgi film tarzında. Kalem açma oyunu, kupon oyunu, pencil sharpener promo widget.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE oyunlu, çocuk ve veliye
+   IDEA kalemi yiyen aç bir kalemtıraş; göbeği ilerleme çubuğu
+   PICTURE kalem + tombul kalemtıraş, canlı
+   COLOUR okulun mavisi zemin, sarı kalem, kırmızı kalemtıraş
+   TYPE Plus Jakarta Sans  LAYOUT geniş: sahne solda; telefon: başlık, sahne, düğme */
+:root{color-scheme:light;--blue:#1d4ed8;--deep:#1638a0;--navy:#0b1633;--sun:#facc15;--red:#e5322d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--blue);color:#fff;font:500 17px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.06;letter-spacing:-.025em;margin:0;text-wrap:balance}
+p{margin:0}
+button,a.cta{font-family:inherit;font-weight:800;font-size:18px;line-height:1.2;min-height:56px;border:0;border-radius:16px;padding:16px 26px;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{min-height:100%;max-width:1160px;margin:auto;padding:24px max(4vw,16px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"s t" "s c";grid-template-rows:auto auto;align-content:center;column-gap:clamp(16px,4vw,56px);row-gap:24px}
+.t{grid-area:t;align-self:end}.t p{margin-top:14px;max-width:34em;color:#e3ebff}
+.s{grid-area:s;position:relative;align-self:center;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
+.s svg{display:block;width:100%;max-height:88vh}
+.say{position:absolute;left:63%;top:30%;background:#fff;color:var(--navy);font-weight:700;font-size:clamp(14px,1.8vw,18px);line-height:1.25;padding:10px 14px;border-radius:16px 16px 16px 3px;max-width:36%}
+.c{grid-area:c}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "s" "c";grid-template-rows:auto;row-gap:12px;padding-top:20px;align-content:start}.s svg{height:min(50vh,440px)}.t p{margin-top:8px;font-size:16px}}
+html.gomulu,html.gomulu body{height:auto}
+.gomulu body{overflow:hidden}
+.gomulu main{min-height:0}
+.gomulu .s svg{max-height:560px}
+@media(max-width:640px){.gomulu .s svg{height:380px}}
+</style>
+<script>if(self!==top)document.documentElement.classList.add('gomulu')</script>
+<main>
+<div class="t"><h1 id="baslik">Kalemin körelmiş. Tombul açsın!</h1><p id="alt">Düğmeye basılı tut. Tombul kalemi yesin, karnı doyunca sana bir hediye çıkarsın.</p></div>
+<div class="s" id="sahne">
+<svg viewBox="0 0 560 640" role="img" aria-label="Tombul kırmızı bir kalemtıraş ve ucu körelmiş sarı bir kalem">
+<defs>
+<clipPath id="agiz"><rect x="0" y="-60" width="560" height="422"/><ellipse cx="280" cy="362" rx="60" ry="15"/></clipPath>
+<linearGradient id="kir" x1="0" x2="1"><stop offset="0" stop-color="#ff6a5c"/><stop offset=".55" stop-color="#e5322d"/><stop offset="1" stop-color="#b91c1c"/></linearGradient>
+<linearGradient id="cel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c9d3e2"/><stop offset="1" stop-color="#8e9cb3"/></linearGradient>
+<g id="talas"><path d="M-20 8A21 21 0 0 1 20 8L9 10A10 10 0 0 0-9 10Z" fill="#f6cf94"/><path d="M-20 8A21 21 0 0 1 20 8" fill="none" stroke="#facc15" stroke-width="5" stroke-dasharray="7 2"/><path d="M-9 10A10 10 0 0 1 9 10" fill="none" stroke="#c98f4b" stroke-width="2"/></g>
+</defs>
+<circle cx="280" cy="330" r="268" fill="#2a60ee"/>
+<ellipse cx="280" cy="604" rx="262" ry="28" fill="#1638a0"/>
+<g id="govde"></g>
+<g clip-path="url(#agiz)"><g id="kalem"></g></g>
+<g id="pariltı"></g>
+<g id="parca"></g>
+</svg>
+<div class="say" id="soz" aria-live="polite">Çok açım!</div>
+</div>
+<style>
+#bas{width:100%;max-width:420px;background:var(--sun);color:var(--navy);box-shadow:0 7px 0 #b88a00;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:20px}
+#bas:hover{background:#ffd93b}#bas.on{transform:translateY(5px);box-shadow:0 2px 0 #b88a00}
+.cetvel{margin-top:24px;max-width:420px;height:34px;border-radius:8px;background:#fff;position:relative;overflow:hidden}
+.cetvel i{position:absolute;inset:0 auto 0 0;width:0;background:var(--sun)}
+.cetvel::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0b1633 0 2px,transparent 2px 10%) 0 0/100% 18px no-repeat,repeating-linear-gradient(90deg,#0b163399 0 1px,transparent 1px 2%) 0 0/100% 9px no-repeat}
+.kupon{max-width:460px;background:#fff;color:var(--navy);border-radius:20px;padding:22px;animation:cik .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes cik{from{transform:translate(-40%,30%) rotate(-14deg) scale(.2)}}
+.kupon h2{font-weight:800;font-size:32px;line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+.kod{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;padding:16px 0;border-block:3px dashed #c5d3f5}
+.kod b{flex:1 1 150px;background:var(--sun);border-radius:12px;padding:12px 16px;font-size:24px;font-weight:800;text-align:center}
+.kod button{min-height:48px;padding:10px 18px;background:#e4ebff;color:var(--deep);font-size:16px}
+a.cta{display:flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:800}a.cta:hover{background:var(--deep)}
+.kupon :focus-visible{outline-color:var(--navy)}
+.kupon small{display:block;margin-top:12px;font-size:14px;color:#475475}
+#tekrar{background:none;color:#fff;text-decoration:underline;text-underline-offset:4px;font-size:16px;padding:12px 4px;min-height:44px;margin-top:8px}
+</style>
+<div class="c">
+<div id="oyun"><button id="bas" type="button">Basılı tut, kalemi aç</button><div class="cetvel" role="progressbar" aria-label="Kalemin açılması" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cetvel"><i id="dolu"></i></div></div>
+<div id="son" hidden>
+<div class="kupon"><h2 id="teklif"></h2><p>Kodu velinle paylaş, kayıt olurken girsin.</p>
+<div class="kod"><b id="kod"></b><button id="kopya" type="button">Kodu kopyala</button></div>
+<a class="cta" id="cta" href="#" target="_top">Ücretsiz Deneyin</a><small id="not">Örnek teklif. İndirim, kod ve bağlantı siteye eklerken değiştirilir.</small></div>
+<button id="tekrar" type="button">Kalemi yeniden aç</button></div>
+</div>
+</main>
+<script>
+{
+// Siteye eklerken yalnızca burayı değiştirin
+const AYAR={teklif:'İlk ay %20 indirim',kod:'KALEM20',link:'',sure:4.2} // link: kayıt sayfanızın adresi, örn. 'https://siteniz.com/kayit';
+
+// Siteye gömülüyken yüksekliği kendisi ayarlar
+if(self!==top){const boy=new ResizeObserver(()=>{try{frameElement.style.height=document.querySelector('main').offsetHeight+'px'}catch{}});boy.observe(document.querySelector('main'))}
+const $=i=>document.getElementById(i),CX=280,HY=362,R=44;
+const az=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let p=0,a=0,y=322,basili=false,oto=false,kadar=0,bitti=false,bt=0,son=0,sayac=0,sozSon='';
+const par=[];let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+$('teklif').textContent=AYAR.teklif;$('kod').textContent=AYAR.kod;
+if(AYAR.link){$('cta').href=AYAR.link;$('not').hidden=true}
+
+const yerde=()=>({x:CX+(rnd()<.5?-1:1)*(120+rnd()*130),y:590+rnd()*22,r:rnd()*360,s:.8+rnd()*.5,yer:true});
+const basla=()=>{par.length=0;for(let i=0;i<5;i++)par.push(yerde())};
+basla();
+
+function govde(t){
+  const b=p,W=150+80*b,calis=aktif(),e=Math.max(W*.72+42,130);
+  const hik=bitti&&bt<.9?Math.sin(bt*14)*Math.exp(-bt*4)*.1:0;
+  const tit=calis&&!az?Math.sin(t*38)*1.6:0,nef=az?0:Math.sin(t*2.2)*.008;
+  const sy=1+hik+nef,sx=1-hik*.7-nef;
+  const yol=`M${CX-98} 362C${CX-W-20} 420 ${CX-W-30} 592 ${CX-80} 596L${CX+80} 596C${CX+W+30} 592 ${CX+W+20} 420 ${CX+98} 362Z`;
+  const kirp=!calis&&!bitti&&(t%3.4)<.13;
+  const kol=bitti?-74:(calis?18:34);
+  const kolu=k=>`<path d="M${CX+k*(e-34)} 490Q${CX+k*(e+8)} ${490+kol*.3} ${CX+k*(e+20)} ${490+kol}" fill="none" stroke="#b91c1c" stroke-width="30" stroke-linecap="round"/>`;
+  const goz=k=>{const x=CX+k*50;
+    if(bitti||kirp)return `<path d="M${x-17} 468q17 ${kirp?8:-20} 34 0" fill="none" stroke="#0b1633" stroke-width="7" stroke-linecap="round"/>`;
+    return `<ellipse cx="${x}" cy="462" rx="21" ry="24" fill="#fff"/><circle cx="${x-k*4}" cy="${calis?454:450}" r="12" fill="#0b1633"/><circle cx="${x-k*4+4}" cy="${calis?449:445}" r="4" fill="#fff"/>`};
+  const ag=bitti?`<path d="M254 506q26 34 52 0Z" fill="#5f0d12" stroke="#5f0d12" stroke-width="6" stroke-linejoin="round"/><path d="M267 518q13 8 26 0" stroke="#ff9c9c" stroke-width="7" stroke-linecap="round" fill="none"/>`
+    :calis?`<ellipse cx="280" cy="512" rx="${20+6*Math.sin(t*20)}" ry="${12-6*Math.sin(t*20)}" fill="#5f0d12"/>`
+    :`<path d="M258 506q22 20 44 0" fill="none" stroke="#5f0d12" stroke-width="7" stroke-linecap="round"/><path d="M290 513q2 17 10 15q7-3 1-19" fill="#ff9c9c"/>`;
+  $('govde').innerHTML=`<g transform="translate(${CX+tit} 600) scale(${sx} ${sy}) translate(${-CX} -600)">
+  ${kolu(-1)}${kolu(1)}
+  <ellipse cx="222" cy="598" rx="44" ry="17" fill="#8f1216"/><ellipse cx="338" cy="598" rx="44" ry="17" fill="#8f1216"/>
+  <path d="${yol}" fill="url(#kir)"/>
+  <path d="M${CX-e+30} 470Q${CX-e+14} 525 ${CX-e+46} 560" fill="none" stroke="#ffb0a6" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+  <ellipse cx="280" cy="362" rx="98" ry="25" fill="#ff8375"/><ellipse cx="280" cy="362" rx="60" ry="15" fill="#4a0a0e"/>
+  <g transform="rotate(-5 280 412)"><rect x="205" y="396" width="150" height="34" rx="6" fill="#8f1216"/><rect x="209" y="393" width="142" height="30" rx="5" fill="url(#cel)"/><path d="M209 417h142" stroke="#fff" stroke-width="3"/><circle cx="280" cy="407" r="10" fill="#7a879d"/><path d="M274 411l12-8" stroke="#eef2f8" stroke-width="3.5"/></g>
+  ${goz(-1)}${goz(1)}
+  <ellipse cx="${CX-92-10*b}" cy="504" rx="20" ry="13" fill="#ff9c8f"/><ellipse cx="${CX+92+10*b}" cy="504" rx="20" ry="13" fill="#ff9c8f"/>
+  ${ag}</g>`;
+}
+function kalem(t){
+  const L=34+50*p,r=27-25*p,ust=-(225-22*p),calis=aktif();
+  const bob=!bitti&&!calis&&p===0&&!az?Math.sin(t*3)*7:0,eg=bitti&&!az?Math.sin(bt*5)*5*Math.exp(-bt*.6):0;
+  let yuz='';
+  for(let k=0;k<6;k++){let u=a+(k-.5)*Math.PI/3,o=((u+Math.PI/6+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+    const u1=Math.max(o-Math.PI/6,-Math.PI/2),u2=Math.min(o+Math.PI/6,Math.PI/2);if(u2<=u1)continue;
+    const x1=R*Math.sin(u1),x2=R*Math.sin(u2),c=o<-.5?'#ffe15a':o<.5?'#facc15':'#e0a800';
+    yuz+=`<path d="M${x1} ${ust}H${x2+.4}V${-L}Q${(x1+x2)/2} ${-L+13} ${x1} ${-L}Z" fill="${c}"/>`}
+  const c=Math.cos(a),fx=R*Math.sin(a)*.8,fy=ust+72;let surat='';
+  if(c>.12){const g=k=>bitti?`<path d="M${k*17-8} 2q8-12 16 0" fill="none" stroke="#0b1633" stroke-width="5" stroke-linecap="round"/>`
+      :calis?`<path d="M${k*17-6*k} -6l${12*k} 6l${-12*k} 6" transform="scale(-1 1) translate(${-2*k*17} 0)" fill="none" stroke="#0b1633" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`
+      :`<circle cx="${k*17}" r="7.5" fill="#0b1633"/><circle cx="${k*17+2.5}" cy="-3" r="2.5" fill="#fff"/><path d="M${k*9} -16L${k*25} -12" stroke="#0b1633" stroke-width="4" stroke-linecap="round"/>`;
+    const m=bitti||calis?'<path d="M-11 15q11 19 22 0Z" fill="#7a1216"/>':'<path d="M-9 24q9-10 18 0" fill="none" stroke="#0b1633" stroke-width="4.5" stroke-linecap="round"/>';
+    surat=`<g transform="translate(${fx} ${fy}) scale(${c} 1)">${g(-1)}${g(1)}${m}</g>`}
+  const lo=.34,lr=r+(R-r)*lo;
+  $('kalem').innerHTML=`<g transform="translate(${CX} ${y+bob}) rotate(${eg} 0 -120)">
+  <path d="M${-R} ${-L}L${-r} -2Q0 ${4-2*p} ${r} -2L${R} ${-L}Z" fill="#f6cf94"/><path d="M${R*.35} ${-L}L${r*.35} 0L${r} -2L${R} ${-L}Z" fill="#dda765"/>
+  <path d="M${-lr} ${-L*lo}Q0 ${-L*lo+7} ${lr} ${-L*lo}L${r} -2Q0 ${4-2*p} ${-r} -2Z" fill="#1c2438"/>
+  ${yuz}<rect x="${-R-1}" y="${ust-26}" width="${2*R+2}" height="28" rx="3" fill="url(#cel)"/><path d="M${-R} ${ust-17}h${2*R}M${-R} ${ust-8}h${2*R}" stroke="#7a879d" stroke-width="3"/>
+  <path d="M${-R+2} ${ust-26}v-18q0-18 20-18h${2*R-44}q20 0 20 18v18Z" fill="#ff8fa8"/><path d="M${R-18} ${ust-26}v-32q16 2 16 14v18Z" fill="#e8688a"/>${surat}</g>`;
+  const yl=(x,yy,s)=>`<path transform="translate(${x} ${yy}) scale(${s})" d="M0-16Q2-2 16 0Q2 2 0 16Q-2 2-16 0Q-2-2 0-16Z" fill="#fff"/>`;
+  const s=az?1:1+.25*Math.sin(t*6);
+  $('pariltı').innerHTML=bitti&&bt>.5?yl(222,312,s)+yl(338,290,1.5-s*.5)+yl(204,262,.6*s):'';
+}
+const aktif=()=>!bitti&&(basili||oto||performance.now()<kadar);
+const ciz=()=>{$('parca').innerHTML=par.map(q=>`<use href="#talas" transform="translate(${q.x} ${q.y}) rotate(${q.r}) scale(${q.s})"/>`).join('')};
+function at(n=1){for(let i=0;i<n;i++){const k=rnd()<.5?-1:1;par.push({x:CX+k*70,y:402,vx:k*(90+rnd()*190),vy:-170-rnd()*190,vr:(rnd()-.5)*700,r:rnd()*360,s:.8+rnd()*.6,f:588+rnd()*26})}
+  while(par.length>46)par.splice(par.findIndex(q=>q.yer),1)}
+function soyle(){const s=bitti?'Hık! Bu senin.':p===0?'Çok açım!':p<.35?'Nam nam…':p<.7?'Oh, çok lezzetli!':'Göbeğim şişti!';if(s!==sozSon)$('soz').textContent=sozSon=s}
+function bitir(){bitti=true;basili=oto=false;kadar=0;bt=0;$('bas').classList.remove('on');if(!az)at(8);
+  setTimeout(()=>{if(!bitti)return;$('baslik').textContent='Sipsivri oldu!';$('alt').textContent='Tombul doydu, kalem hazır. Sıra derste.';$('oyun').hidden=true;$('son').hidden=false;$('son').scrollIntoView({block:'nearest',behavior:az?'auto':'smooth'})},650)}
+function kare(ms){
+  const t=ms/1000,dt=Math.min(.05,t-son);son=t;
+  if(aktif()){const h=HY+90;y+=(h-y)*Math.min(1,dt*14);
+    if(h-y<12){p=Math.min(1,p+dt/AYAR.sure);if(!az){a+=dt*9;sayac+=dt;if(sayac>.13){sayac=0;at()}}if(p>=1)bitir()}
+  }else if(bitti){bt+=dt;y+=(318-y)*Math.min(1,dt*7);a+=(Math.round(a/(2*Math.PI))*2*Math.PI-a)*Math.min(1,dt*9)}
+  for(const q of par)if(!q.yer){q.vy+=900*dt;q.x=Math.max(22,Math.min(538,q.x+q.vx*dt));q.y+=q.vy*dt;q.r+=q.vr*dt;if(q.y>=q.f&&q.vy>0){q.y=q.f;q.yer=true}}
+  govde(t);kalem(t);ciz();soyle();
+  const y100=Math.round(p*100);$('dolu').style.width=y100+'%';$('cetvel').setAttribute('aria-valuenow',y100);
+  requestAnimationFrame(kare);
+}
+const bas=()=>{if(bitti)return;basili=true;kadar=performance.now()+450;$('bas').classList.add('on')};
+const birak=()=>{basili=false;$('bas').classList.remove('on')};
+$('bas').addEventListener('pointerdown',e=>{if(e.button===0)bas()});
+$('sahne').addEventListener('pointerdown',e=>{if(e.button===0)bas()});
+for(const n of ['pointerup','pointercancel','blur'])addEventListener(n,birak);
+for(const i of ['bas','sahne'])$(i).addEventListener('contextmenu',e=>e.preventDefault());
+$('bas').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)bas()}});
+$('bas').addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();birak()}});
+$('bas').addEventListener('click',e=>{if(e.detail===0)oto=true}); // ekran okuyucu: tek dokunuş yeter
+$('kopya').addEventListener('click',async()=>{let m='Kopyalandı';try{await navigator.clipboard.writeText(AYAR.kod)}catch{m='Kodu elle seç'}$('kopya').textContent=m;setTimeout(()=>$('kopya').textContent='Kodu kopyala',1800)});
+$('cta').addEventListener('click',e=>{if(!AYAR.link){e.preventDefault();$('not').textContent='Bu bir ön izleme. Düğme, siteye eklenince kayıt sayfanı açar.'}});
+$('tekrar').addEventListener('click',()=>{bitti=false;p=0;a=0;y=322;basla();$('baslik').textContent='Kalemin körelmiş. Tombul açsın!';$('alt').textContent='Düğmeye basılı tut. Tombul kalemi yesin, karnı doyunca sana bir hediye çıkarsın.';$('son').hidden=true;$('oyun').hidden=false;$('bas').focus({preventScroll:true});scrollTo(0,0)});
+requestAnimationFrame(ms=>{son=ms/1000;kare(ms)});
+}
+</script>
+</body>
+</html>
