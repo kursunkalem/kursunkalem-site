@@ -187,6 +187,9 @@
 })();
 </script>
 <script>(function(){var b=document.querySelector(".tema-btn"),r=document.documentElement,m=document.querySelector('meta[name="theme-color"]');function s(){var d=r.getAttribute("data-theme")==="dark";b&&b.setAttribute("aria-pressed",d);if(m)m.setAttribute("content",d?"#0B1222":"#1D4ED8")}s();b&&b.addEventListener("click",function(){var d=r.getAttribute("data-theme")!=="dark";d?r.setAttribute("data-theme","dark"):r.removeAttribute("data-theme");try{localStorage.setItem("kk-tema",d?"dark":"light")}catch(e){}s()})})();</script>
-<script>(function(){function g(d){return Math.max(0,Math.ceil((new Date(d)-new Date())/864e5))}var a=document.getElementById("kmGun"),b=document.getElementById("kmErken");if(a)a.textContent=g("2027-01-25T10:00:00+03:00");if(b){var e=g("2026-12-31T23:59:00+03:00");b.textContent=e;if(!e)b.parentNode.parentNode.style.display="none"}})();</script>
+<script>(function(){function g(d){return Math.max(0,Math.ceil((new Date(d)-new Date())/864e5))}var a=document.getElementById("kmGun"),b=document.getElementById("kmErken");if(a)a.textContent=g("2027-01-25T10:00:00+03:00");if(b){var e=g("2026-12-31T23:59:00+03:00");b.textContent=e;if(!e)b.parentNode.parentNode.style.display="none"}
+/* 1 Ocak'tan sonra erken kayıt fiyatı kalkar */
+if(new Date()>=new Date("2027-01-01T00:00:00+03:00")){[].forEach.call(document.querySelectorAll(".km-fiyat-mini s,.km-tutar s,.km-erken"),function(x){x.remove()});[].forEach.call(document.querySelectorAll(".km-fiyat-mini b,.km-tutar b"),function(x){x.textContent="2.990 ₺"});var m=document.querySelector(".km-fiyat-mini small");if(m)m.textContent="tüm kamp · KDV dahil";[].forEach.call(document.querySelectorAll(".km-mini li"),function(x){if(/Erken kayıt/.test(x.textContent))x.remove()});var bp=document.querySelector(".band p");if(bp)bp.textContent=bp.textContent.replace("; erken kayıt fiyatı 31 Aralık’a kadar.",".");var k=document.querySelector(".km-tutar+small");if(k)k.textContent="Tüm kamp · KDV dahil · ders başına yaklaşık 150 ₺"}
+})();</script>
 <script src="/menu.js" defer></script>
 </body></html>

@@ -50,3 +50,74 @@
   document.addEventListener("click", function (e) { if (!nav.contains(e.target)) ac(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && p.classList.contains("acik")) { ac(false); b.focus(); } });
 })();
+
+/* Kurşun Kalem · tarihe göre değişen duyuru bandı. Bütün sayfalarda en üstte görünür; tarihler Türkiye saatiyle.
+   Metni değiştirmek için DONEM listesini düzenleyin. Bir dönemin "atla" listesindeki sayfalarda bant gösterilmez. */
+(function () {
+  var T = function (s) { return new Date(s + "T00:00:00+03:00"); };
+  var simdi = new Date(), burasi = location.pathname.split("/").pop() || "index.html";
+  function gun(h) { return Math.ceil((T(h) - simdi) / 864e5); }
+  var DONEM = [
+    { id: "bulusma", bitis: "2026-12-27", rozet: "ÜCRETSİZ", link: "/lgs-yol-haritasi.html", dugme: "Yerini ayır →",
+      atla: ["lgs-yol-haritasi.html", "deneme-dersi.html"],
+      uz: "26 Aralık Cumartesi 20.00 · Kürşat Kurşun’la “LGS’de nasıl bir yol izlemeliyiz?” buluşması",
+      kisa: "26 Aralık 20.00 · Ücretsiz LGS buluşması ·",
+      sayac: function () { var g = gun("2026-12-26"); return g <= 0 ? "<b>bu akşam</b>" : g === 1 ? "<b>yarın akşam</b>" : "<b>" + g + "</b> gün kaldı"; } },
+    { id: "erken", bitis: "2027-01-01", rozet: "SON GÜNLER", link: "/yariyil-kampi.html", dugme: "Yerini ayırt →",
+      atla: ["yariyil-kampi.html"],
+      uz: "Yarıyıl LGS Kampı · 2.490 ₺ erken kayıt fiyatı 31 Aralık’ta bitiyor",
+      kisa: "Kamp erken kayıt ·",
+      sayac: function () { var g = gun("2027-01-01"); return g <= 1 ? "<b>bu gece</b> bitiyor" : "son <b>" + g + "</b> gün"; } },
+    { id: "kamp", bitis: "2027-01-25", rozet: "KAMP", link: "/yariyil-kampi.html", dugme: "Yerini ayırt →",
+      atla: ["yariyil-kampi.html"],
+      uz: "Yarıyıl LGS Kampı 25 Ocak’ta başlıyor · 20 kişilik kontenjan",
+      kisa: "Yarıyıl LGS Kampı ·",
+      sayac: function () { var g = gun("2027-01-25"); return g <= 1 ? "<b>yarın</b> başlıyor" : "<b>" + g + "</b> gün kaldı"; } }
+  ];
+  var d = null;
+  for (var i = 0; i < DONEM.length; i++) if (simdi < T(DONEM[i].bitis)) { d = DONEM[i]; break; }
+
+  var eski = document.getElementById("duyuru");
+  if (!d) { // Kamp başladıysa sayfalardaki eski kamp duyurusu kaldırılır
+    var ba = eski && eski.querySelector('a[href*="yariyil-kampi"]');
+    if (ba) eski.hidden = true;
+    return;
+  }
+  if (d.atla.indexOf(burasi) > -1) { if (eski) eski.hidden = true; return; }
+
+  var b = eski;
+  if (!b) {
+    var nav = document.querySelector("header.nav");
+    if (!nav || nav.parentNode !== document.body) return;
+    b = document.createElement("div"); b.className = "duyuru"; b.id = "duyuru";
+    b.setAttribute("role", "region"); b.setAttribute("aria-label", "Duyuru");
+    document.body.insertBefore(b, nav);
+  }
+  b.innerHTML = '<div class="wrap duyuru-in"><span class="duyuru-rozet"></span><span class="duyuru-txt"><b class="uz"></b><b class="kisa"></b> <span class="duyuru-sayac"></span></span><a class="duyuru-btn"></a><button type="button" class="duyuru-x" aria-label="Duyuruyu kapat">×</button></div>';
+  b.querySelector(".duyuru-rozet").textContent = d.rozet;
+  b.querySelector(".uz").textContent = d.uz;
+  b.querySelector(".kisa").textContent = d.kisa;
+  b.querySelector(".duyuru-sayac").innerHTML = d.sayac();
+  var a = b.querySelector(".duyuru-btn"); a.href = d.link; a.textContent = d.dugme;
+  var anahtar = "duyuru-" + d.id;
+  b.hidden = false;
+  try { if (sessionStorage.getItem(anahtar) === "1") b.hidden = true; } catch (e) {}
+  b.querySelector(".duyuru-x").addEventListener("click", function () { b.hidden = true; try { sessionStorage.setItem(anahtar, "1"); } catch (e) {} });
+})();
+
+/* Ziyaretçi sayacı (GoatCounter, çerezsiz). Kapalı: açmak için SAYAC'a goatcounter.com'da aldığınız adı yazın, ör. "kursunkalem".
+   Açılınca sayfa görüntülemeleri ve WhatsApp düğmesi tıklamaları sayılır. Açmadan önce çerez politikasındaki cümleyi güncelleyin. */
+(function () {
+  var SAYAC = "";
+  if (!SAYAC) return;
+  var s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + SAYAC + ".goatcounter.com/count");
+  document.head.appendChild(s);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    var sayfa = location.pathname.split("/").pop() || "index.html";
+    window.goatcounter.count({ path: "whatsapp/" + sayfa.replace(".html", ""), title: "WhatsApp tıklaması", event: true });
+  });
+})();
