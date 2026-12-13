@@ -1,0 +1,39 @@
+# Kurşun Kalem uygulamasını uyanık tutar.
+# Streamlit'in ücretsiz sunucusu 12 saat ziyaret gelmezse uygulamayı uyutur.
+# Bu görev 4 saatte bir uygulamayı ziyaret eder; uyuyorsa uyandırma düğmesine basar.
+name: Uygulamayı uyanık tut
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"   # 4 saatte bir (UTC)
+  workflow_dispatch:          # Actions sekmesinden elle de çalıştırılabilir
+
+jobs:
+  uyandir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Tarayıcıyı kur
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Uygulamayı ziyaret et, uyuyorsa uyandır
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          URL = "https://kursunkalemdijitalegitim-xvbbdzhujuvczy7ux9afh2.streamlit.app/"
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              g = b.new_page()
+              g.goto(URL, timeout=120000)
+              g.wait_for_timeout(10000)
+              dugme = g.get_by_role("button", name="Yes, get this app back up!")
+              if dugme.count():
+                  print("Uygulama uyuyordu, uyandırılıyor...")
+                  dugme.click()
+                  g.wait_for_timeout(90000)
+                  print("Uyandırma isteği gönderildi.")
+              else:
+                  print("Uygulama zaten uyanık.")
+              b.close()
+          PY
