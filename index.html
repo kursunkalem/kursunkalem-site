@@ -61,7 +61,15 @@ body:not(:has(#rhPanel:not([hidden]))) #hxKart{display:none}.wa-float{padding:.8
   </div>
   <div class="hx-visual" aria-hidden="false">
     <div class="hx-blob"></div>
-    <div class="phone hero-phone"><span class="hx-notch"></span><video src="kamp_tanitim.mp4" poster="kamp_tanitim.jpg" autoplay muted loop playsinline preload="auto" aria-label="Yarıyıl LGS Kampı tanıtım videosu"></video><a class="hx-video-link" href="yariyil-kampi.html" aria-label="Yarıyıl LGS Kampı sayfasına git"></a></div>
+    <div class="phone hero-phone"><span class="hx-notch"></span><div class="pq" id="pq" role="group" aria-labelledby="pqS">
+<small class="pq-et" id="pqE">8. sınıf · LGS</small>
+<b class="pq-ba">Çocuğunuz bunu çözebilir mi?</b>
+<p class="pq-s" id="pqS"></p>
+<div class="pq-k" id="pqK"></div>
+<p class="pq-g" id="pqG" aria-live="polite">Bir şıkka dokunun.</p>
+<a class="pq-cta" id="pqC" href="dene.html" hidden><span class="pq-uz">Hangi konuda takıldığını görmek için </span>6 soruluk seviye testine geç →</a>
+<img class="pq-m" id="pqM" src="maskot.svg?v=2" alt="" width="64" height="76"/>
+</div></div>
     <a class="hx-card hx-c2 hx-dyn" id="hxKart" href="yariyil-kampi.html">
       <div class="hx-c2h"><b id="hxkB">Yarıyıl LGS Kampı</b><small class="hxd-tag" id="hxkT">YENİ</small></div>
       <div class="hxd-say"><div><b id="hxkN1">47</b><small id="hxkL1">gün kaldı</small></div><div><b id="hxkN2">20</b><small id="hxkL2">kişilik grup</small></div></div>
@@ -571,5 +579,49 @@ body:not(:has(#rhPanel:not([hidden]))) #hxKart{display:none}.wa-float{padding:.8
 })();
 </script>
 <script>(function(){var b=document.querySelector(".tema-btn"),r=document.documentElement,m=document.querySelector('meta[name="theme-color"]');function s(){var d=r.getAttribute("data-theme")==="dark";b&&b.setAttribute("aria-pressed",d);if(m)m.setAttribute("content",d?"#0B1222":"#1D4ED8")}s();b&&b.addEventListener("click",function(){var d=r.getAttribute("data-theme")!=="dark";d?r.setAttribute("data-theme","dark"):r.removeAttribute("data-theme");try{localStorage.setItem("kk-tema",d?"dark":"light")}catch(e){}s()})})();</script>
+<style>
+/* telefondaki 30 saniyelik soru */
+.hero-phone .pq{position:relative;height:100%;border-radius:30px;background:#fff;color:#0F172A;padding:44px 16px 14px;display:flex;flex-direction:column;gap:9px;overflow:hidden;font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.pq-et{align-self:flex-start;font-size:11px;font-weight:800;color:#1D4ED8;background:#EFF6FF;border-radius:8px;padding:4px 8px}
+.pq-ba{font-size:17px;line-height:1.15;letter-spacing:-.01em}
+.pq-s{margin:0;font-size:15px;line-height:1.35;font-weight:600;padding:10px 11px;border-radius:12px;background:#FEF9C3}
+.pq-k{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pq-k button{min-height:44px;border-radius:12px;border:2px solid #E2E8F0;background:#fff;color:#0F172A;font-family:inherit;font-weight:800;font-size:17px;line-height:1.1;cursor:pointer;transition:transform .15s,border-color .15s}
+.pq-k button:not(:disabled):hover{border-color:#1D4ED8;transform:translateY(-2px)}
+.pq-k button:focus-visible,.pq-cta:focus-visible{outline:3px solid #FACC15;outline-offset:2px}
+.pq-k button:disabled{cursor:default;opacity:.55}.pq-k .ok{background:#15803D;border-color:#15803D;color:#fff;opacity:1!important;animation:pqZip .45s}.pq-k .yok{background:#BE123C;border-color:#BE123C;color:#fff;opacity:1!important;animation:pqSal .4s}
+.pq-g{margin:0;font-size:12.5px;line-height:1.4;color:#475569;min-height:3.5em}.pq-g b{color:#0F172A}
+.pq-cta{display:block;margin-top:auto;margin-right:58px;padding:9px 10px;border-radius:12px;background:#1D4ED8;color:#fff!important;font-size:12px;line-height:1.3;font-weight:800;text-decoration:none;animation:pqGel .4s ease-out}
+.pq-cta[hidden]{display:none}.pq-m{position:absolute;right:10px;bottom:8px;width:52px;height:auto;transform-origin:50% 100%}
+.pq-m.zipla{animation:pqZipla .9s cubic-bezier(.3,1.6,.5,1) 2}.pq-m.uzgun{animation:pqUz .6s}
+.pq-tz{position:absolute;right:30px;bottom:60px;width:9px;height:9px;border-radius:2px;pointer-events:none;animation:pqTz 1.1s ease-out forwards}
+@keyframes pqZip{40%{transform:scale(1.08)}}@keyframes pqSal{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@keyframes pqGel{from{opacity:0;transform:translateY(10px)}}
+@keyframes pqZipla{0%,100%{transform:none}30%{transform:scale(1.1,.85)}55%{transform:translateY(-34px) rotate(-12deg)}80%{transform:scale(1.05,.92)}}@keyframes pqUz{30%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}}
+@keyframes pqTz{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media (min-width:1200px){.pq-ba{font-size:19px}.pq-s{font-size:16px}.pq-g{font-size:13px}}
+@media (max-width:640px){.hero-phone .pq{padding:38px 12px 10px;gap:7px}.pq-ba{font-size:15px}.pq-s{font-size:13.5px;padding:8px 9px}.pq-k button{font-size:15px;min-height:44px}.pq-uz{display:none}.pq-k{gap:6px}.pq-g{font-size:11.5px}.pq-cta{font-size:11px;margin-right:46px}.pq-m{width:42px}}
+@media (prefers-reduced-motion:reduce){.pq-m,.pq-k button,.pq-cta{animation:none!important}}
+</style>
+<script>(function(){
+  var $=function(i){return document.getElementById(i)},az=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var S={
+    o:{e:'ortaokul · matematik',s:'24 kişilik bir sınıfın 3/8’i gözlüklü. Kaç öğrenci gözlüklü değil?',k:['9','12','15','18'],d:2,i:'Önce gözlüklüleri bul: 24’ün 3/8’i kaç eder? Sonra 24’ten çıkar.',a:'24 ÷ 8 × 3 = 9 gözlüklü; 24 − 9 = 15 öğrenci gözlüklü değil.'},
+    l:{e:'8. sınıf · LGS',s:'3⁴ · 3² ÷ 3³ işleminin sonucu kaçtır?',k:['3','9','27','81'],d:2,i:'Aynı tabanda çarparken üsler toplanır, bölerken çıkarılır.',a:'4 + 2 − 3 = 3, yani 3³ = 27.'},
+    t:{e:'lise · matematik',s:'|x − 3| = 5 eşitliğini sağlayan x değerlerinin toplamı kaçtır?',k:['2','6','8','10'],d:1,i:'Mutlak değerin içi 5 de olabilir, −5 de.',a:'x − 3 = 5 ise x = 8; x − 3 = −5 ise x = −2. Toplam 6.'},
+    y:{e:'12. sınıf · YKS',s:'log₂ 8 + log₃ 9 kaçtır?',k:['4','5','6','17'],d:1,i:'2’nin kaçıncı kuvveti 8, 3’ün kaçıncı kuvveti 9 eder?',a:'2³ = 8 ve 3² = 9; 3 + 2 = 5.'}
+  },q,yanlis;
+  function grup(n){n=+n;return n>=5&&n<=7?'o':n===8?'l':n>=9&&n<=11?'t':n===12?'y':'l'}
+  function kur(g){q=S[g];yanlis=0;$('pqE').textContent=q.e;$('pqS').textContent=q.s;$('pqG').textContent='Bir şıkka dokunun.';$('pqC').hidden=true;$('pqM').className='pq-m';
+    var k=$('pqK');k.innerHTML='';q.k.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.textContent=m;b.addEventListener('click',function(){cevap(i,b)});k.appendChild(b)})}
+  function bitir(){[].forEach.call($('pqK').children,function(b){b.disabled=true});$('pqK').children[q.d].classList.add('ok');$('pqC').hidden=false}
+  function cevap(i,b){var m=$('pqM'),g=$('pqG');m.className='pq-m';void m.offsetWidth;
+    if(i===q.d){g.innerHTML='';var x=document.createElement('b');x.textContent='Doğru! ';g.appendChild(x);g.appendChild(document.createTextNode(q.a));bitir();if(!az){m.className='pq-m zipla';talas()}return}
+    b.classList.add('yok');b.disabled=true;yanlis++;if(!az)m.className='pq-m uzgun';
+    if(yanlis===1){g.innerHTML='';var y=document.createElement('b');y.textContent='İpucu: ';g.appendChild(y);g.appendChild(document.createTextNode(q.i+' Bir daha deneyin.'))}
+    else{g.innerHTML='';var z=document.createElement('b');z.textContent='Cevap: ';g.appendChild(z);g.appendChild(document.createTextNode(q.a));bitir()}}
+  function talas(){var c=['#FACC15','#1D4ED8','#15803D','#BE185D'];for(var i=0;i<16;i++){var e=document.createElement('span');e.className='pq-tz';e.style.background=c[i%4];e.style.setProperty('--x',(Math.random()*-190+20)+'px');e.style.setProperty('--y',(Math.random()*-230-30)+'px');e.style.setProperty('--r',(Math.random()*720-360)+'deg');$('pq').appendChild(e);setTimeout(function(x){x.remove()},1150,e)}}
+  var bas='l';try{var s=localStorage.getItem('kk-sinif');if(s)bas=grup(s)}catch(e){}kur(bas);
+  [].forEach.call(document.querySelectorAll('.rh-sinif [data-s]'),function(b){b.addEventListener('click',function(){var g=grup(b.getAttribute('data-s'));if(S[g]!==q)kur(g)})});
+})();</script>
 <script src="/menu.js" defer></script>
 </body></html>
