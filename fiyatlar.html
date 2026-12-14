@@ -19,6 +19,34 @@
 <meta name="theme-color" content="#1D4ED8"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta name="apple-mobile-web-app-title" content="Kurşun Kalem"/>
+<style>.al{margin:1.6rem auto 1.4rem;max-width:1080px;background:var(--al-y,#fff);border:1px solid var(--al-c,#E2E8F0);border-radius:24px;padding:1.2rem 1.3rem 1.4rem;color:var(--al-b,#0F172A)}
+html[data-theme=dark] .al{--al-y:#131D33;--al-c:#26324D;--al-b:#F1F5F9;--al-m:#A8B4C7;--al-am:#13234A;--al-mavi:#93C5FD}
+.al-sek{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.al-sek button{font:inherit;font-weight:800;font-size:.98rem;border:2px solid var(--al-c,#E2E8F0);background:transparent;color:inherit;border-radius:14px;padding:.6rem 1.1rem;cursor:pointer;display:flex;gap:.5rem;align-items:center;transition:.2s}
+.al-sek button small{font-weight:700;font-size:.72rem;padding:.1rem .45rem;border-radius:6px;background:var(--al-am,#EFF6FF);color:var(--al-mavi,#1D4ED8)}
+.al-sek button[aria-selected=true]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.al-sek button[aria-selected=true] small{background:#FACC15;color:#0F172A}
+.al-gov{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;margin-top:1.3rem;align-items:start}
+.al-gov h4{margin:0 0 .3rem;font-size:1.05rem}
+.al-gov .al-not{margin:0 0 .9rem;color:var(--al-m,#475569);font-size:.92rem;line-height:1.55}
+.al-test{display:grid;gap:8px}
+.al-sat{display:grid;grid-template-columns:150px minmax(0,1fr) 42px;gap:10px;align-items:center;font-size:.9rem;font-weight:600}
+.al-sat em{font-style:normal}
+.al-sat span{height:14px;border-radius:7px;background:var(--al-am,#EFF6FF);overflow:hidden}
+.al-sat span i{display:block;height:100%;width:0;border-radius:7px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.al-sat b{text-align:right}
+.al-top{margin-top:.8rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.al-top em{font-style:normal;font-weight:800;font-size:.85rem;padding:.35rem .7rem;border-radius:999px;background:var(--al-am,#EFF6FF);color:var(--al-mavi,#1D4ED8)}
+.al-bol{display:flex;flex-wrap:wrap;gap:6px;margin:.2rem 0 .9rem}
+.al-bol span{font-size:.86rem;font-weight:700;border:1px solid var(--al-c,#E2E8F0);border-radius:999px;padding:.3rem .7rem;animation:alPop .35s ease both}
+@keyframes alPop{from{opacity:0;transform:translateY(6px)}}
+.al-ozel{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.al-ozel li{position:relative;padding-left:1.5rem;font-size:.92rem;line-height:1.5;color:var(--al-m,#475569)}
+.al-ozel li::before{content:"✓";position:absolute;left:0;color:#16A34A;font-weight:800}
+.al-dip{margin:.9rem 0 0;font-size:.8rem;color:var(--al-m,#64748B)}
+.yk.al-deg{animation:alPop .4s ease}
+@media(max-width:820px){.al-gov{grid-template-columns:1fr}.al-sat{grid-template-columns:118px minmax(0,1fr) 36px}}
+</style>
 </head><body>
 <header class="nav"><div class="wrap nav-in">
   <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"/><span>Kurşun Kalem Dijital Okul</span></a>
@@ -55,7 +83,21 @@
 </div>
 <div class="yks" id="yks-paketleri">
   <div class="center"><span class="kicker">YKS 2027 Paketleri</span><h3 class="ob-title">Şimdi Başlayın, Haziran’a Kadar Yanınızdayız</h3>
-  <p class="sub">Aralık 2026’dan YKS’ye (19–20 Haziran 2027) kadar geçerlidir. Bütün paketlerde öğrenci platformun tüm araçlarını kullanır; paketler soru çözümü ve koçlukla ayrılır.</p></div>
+  <p class="sub">Aralık 2026’dan YKS’ye (19–20 Haziran 2027) kadar geçerlidir. Bütün paketlerde öğrenci platformun tüm araçlarını kullanır; paketler soru çözümü ve koçlukla ayrılır. Önce alanınızı seçin; paketler alanınıza göre değişir.</p></div>
+  <div class="al" id="alan" aria-label="AYT alan seçimi">
+    <div class="al-sek" role="tablist">
+      <button type="button" role="tab" data-a="say" aria-selected="true">Sayısal <small>SAY</small></button>
+      <button type="button" role="tab" data-a="ea" aria-selected="false">Eşit Ağırlık <small>EA</small></button>
+      <button type="button" role="tab" data-a="soz" aria-selected="false">Sözel <small>SÖZ</small></button>
+      <button type="button" role="tab" data-a="dil" aria-selected="false">Dil <small>YDT</small></button>
+    </div>
+    <div class="al-gov" role="tabpanel">
+      <div><h4 id="alBas"></h4><p class="al-not" id="alNot"></p><div class="al-test" id="alTest"></div><div class="al-top" id="alTop"></div></div>
+      <div><h4>Bu puan türüyle girilen bazı bölümler</h4><div class="al-bol" id="alBol"></div><h4>Pakette bu alana özel</h4><ul class="al-ozel" id="alOzel"></ul></div>
+    </div>
+    <p class="al-dip"></p>
+  </div>
+
   <div class="yk-grid"><div class="yk">
       <h3>TYT Tüm Dersler</h3><p class="yk-alt">TYT’nin tüm dersleri</p>
       <div class="yk-fiyat">4.490 ₺</div><p class="yk-ay">YKS’ye kadar · ayda yaklaşık 641 ₺</p>
@@ -184,6 +226,53 @@
       if (e.key === 'ArrowLeft') sec(tabs[(i - 1 + tabs.length) % tabs.length], true);
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var al=document.getElementById('alan');if(!al)return;
+  var R={mat:'#1D4ED8',fiz:'#0EA5E9',kim:'#14B8A6',bio:'#22C55E',ede:'#F59E0B',tar:'#F97316',cog:'#A855F7',fel:'#EC4899',din:'#64748B',ydt:'#6366F1'};
+  var A={
+    say:{ad:'Sayısal',bas:'AYT’de çözeceğin testler: Matematik + Fen Bilimleri',not:'TYT’nin 120 sorusuna ek olarak AYT’de 80 soru: Matematik ve Fen Bilimleri testleri.',
+      t:[['Matematik',40,'mat'],['Fizik',14,'fiz'],['Kimya',13,'kim'],['Biyoloji',13,'bio']],top:['TYT 120 soru','AYT 80 soru','Puan türü: SAY'],
+      bol:['Tıp','Diş Hekimliği','Eczacılık','Mühendislik','Bilgisayar Mühendisliği','Mimarlık'],
+      oz:['AYT Matematik, Fizik, Kimya ve Biyoloji video dersleri','Sayısal formatında AYT denemeleri ve konu testleri','Öğretmen çözümünde fen ve matematik sorularına öncelik']},
+    ea:{ad:'Eşit Ağırlık',bas:'AYT’de çözeceğin testler: Matematik + Edebiyat-Sosyal Bilimler-1',not:'TYT’nin 120 sorusuna ek olarak AYT’de 80 soru: Matematik ile Türk Dili ve Edebiyatı-Sosyal Bilimler-1 testleri.',
+      t:[['Matematik',40,'mat'],['Türk Dili ve Edebiyatı',24,'ede'],['Tarih-1',10,'tar'],['Coğrafya-1',6,'cog']],top:['TYT 120 soru','AYT 80 soru','Puan türü: EA'],
+      bol:['Hukuk','Psikoloji','İşletme','İktisat','Uluslararası İlişkiler','Sınıf Öğretmenliği'],
+      oz:['AYT Matematik, Edebiyat, Tarih-1 ve Coğrafya-1 video dersleri','Eşit ağırlık formatında AYT denemeleri ve konu testleri','Matematikle sözel dersleri dengeleyen haftalık plan']},
+    soz:{ad:'Sözel',bas:'AYT’de çözeceğin testler: Edebiyat-Sosyal Bilimler-1 + Sosyal Bilimler-2',not:'TYT’nin 120 sorusuna ek olarak AYT’de 80 soru: Türk Dili ve Edebiyatı-Sosyal Bilimler-1 ile Sosyal Bilimler-2 testleri.',
+      t:[['Türk Dili ve Edebiyatı',24,'ede'],['Tarih-1',10,'tar'],['Coğrafya-1',6,'cog'],['Tarih-2',11,'tar'],['Coğrafya-2',11,'cog'],['Felsefe Grubu',12,'fel'],['Din Kültürü*',6,'din']],top:['TYT 120 soru','AYT 80 soru','Puan türü: SÖZ'],
+      bol:['Tarih','Türk Dili ve Edebiyatı','Coğrafya','Arkeoloji','Sanat Tarihi','Tarih Öğretmenliği'],
+      oz:['AYT Edebiyat, Tarih, Coğrafya ve Felsefe Grubu video dersleri','Sözel formatında AYT denemeleri ve konu testleri','Ezber yükünü haftalara bölen tekrar planı'],
+      dip:'* Din Kültürü yerine ek Felsefe Grubu soruları da seçilebilir.'},
+    dil:{ad:'Dil',bas:'AYT yerine çözeceğin test: Yabancı Dil Testi (YDT)',not:'TYT’nin 120 sorusuna ek olarak YDT: 80 soru, 120 dakika. İngilizce, Almanca, Arapça, Fransızca ve Rusça’dan biri seçilir.',
+      t:[['Yabancı Dil Testi',80,'ydt']],top:['TYT 120 soru','YDT 80 soru','Puan türü: DİL'],
+      bol:['İngilizce Öğretmenliği','Mütercim-Tercümanlık','İngiliz Dili ve Edebiyatı','Amerikan Kültürü ve Edebiyatı'],
+      oz:['Kelime, dil bilgisi, okuma ve çeviri çalışmaları','YDT formatında denemeler','Hangi dilde çalışacağınızı kayıtta birlikte netleştiriyoruz']}
+  };
+  var kart={};[].forEach.call(document.querySelectorAll('#yks-paketleri .yk'),function(k){var h=k.querySelector('h3').textContent.trim();
+    if(h==='TYT + AYT')kart.ta=k;else if(h==='TYT + AYT + Koçluk')kart.tk=k;else if(h==='AYT Tek Alan')kart.tek=k});
+  function wa(m){return 'https://wa.me/905339269617?text='+encodeURIComponent('Merhaba, YKS 2027 '+m+' paketi hakkında bilgi almak ve kayıt olmak istiyorum.')}
+  function kartYaz(k,bas,alt,msg,anim){if(!k)return;k.querySelector('h3').textContent=bas;k.querySelector('.yk-alt').textContent=alt;k.querySelector('a.btn').href=wa(msg);if(anim){k.classList.remove('al-deg');void k.offsetWidth;k.classList.add('al-deg')}}
+  var DIP='Soru sayıları ÖSYM’nin son YKS kılavuzundaki dağılıma göredir. Her programın puan türü tercih kılavuzunda yazar; tercih döneminde mutlaka kontrol edin.';
+  function sec(a,anim){
+    var d=A[a];[].forEach.call(al.querySelectorAll('.al-sek button'),function(b){b.setAttribute('aria-selected',b.getAttribute('data-a')===a?'true':'false')});
+    document.getElementById('alBas').textContent=d.bas;document.getElementById('alNot').textContent=d.not;
+    var t=document.getElementById('alTest');t.innerHTML='';var mx=a==='dil'?80:40;
+    d.t.forEach(function(x){var r=document.createElement('div');r.className='al-sat';r.innerHTML='<em></em><span><i></i></span><b></b>';r.firstChild.textContent=x[0];r.lastChild.textContent=x[1];var i=r.querySelector('i');i.style.background=R[x[2]];t.appendChild(r);requestAnimationFrame(function(){requestAnimationFrame(function(){i.style.width=(100*x[1]/mx)+'%'})})});
+    var tp=document.getElementById('alTop');tp.innerHTML='';d.top.forEach(function(x){var e=document.createElement('em');e.textContent=x;tp.appendChild(e)});
+    var bo=document.getElementById('alBol');bo.innerHTML='';d.bol.forEach(function(x,i){var e=document.createElement('span');e.textContent=x;e.style.animationDelay=(i*50)+'ms';bo.appendChild(e)});
+    var oz=document.getElementById('alOzel');oz.innerHTML='';d.oz.forEach(function(x){var l=document.createElement('li');l.textContent=x;oz.appendChild(l)});
+    al.querySelector('.al-dip').textContent=(d.dip?d.dip+' ':'')+DIP;
+    if(a==='dil'){kartYaz(kart.ta,'TYT + YDT','TYT ve Yabancı Dil Testi','TYT + YDT (Dil)',anim);kartYaz(kart.tk,'TYT + YDT + Koçluk','Koç öğretmenle YKS’ye kadar','TYT + YDT + Koçluk',anim);kartYaz(kart.tek,'YDT Tek Alan','Yalnızca Yabancı Dil Testi','YDT Tek Alan',anim)}
+    else{kartYaz(kart.ta,'TYT + AYT '+d.ad,'TYT ve AYT '+d.ad+' testleri','TYT + AYT '+d.ad,anim);kartYaz(kart.tk,'TYT + AYT '+d.ad+' + Koçluk','Koç öğretmenle YKS’ye kadar','TYT + AYT '+d.ad+' + Koçluk',anim);kartYaz(kart.tek,'AYT '+d.ad,'Yalnızca AYT '+d.ad+' testleri','AYT '+d.ad+' Tek Alan',anim)}
+  }
+  var HS={say:'sayisal',ea:'esit-agirlik',soz:'sozel',dil:'dil'};
+  [].forEach.call(al.querySelectorAll('.al-sek button'),function(b){b.addEventListener('click',function(){var a=b.getAttribute('data-a');sec(a,true);try{history.replaceState(null,'','#'+HS[a])}catch(e){}})});
+  var H={'#sayisal':'say','#esit-agirlik':'ea','#sozel':'soz','#dil':'dil'}[location.hash];
+  sec(H||'say',false);
+  if(H)setTimeout(function(){al.scrollIntoView({block:'start'})},300);
 })();
 </script>
 <script src="/menu.js" defer></script>
