@@ -125,6 +125,80 @@ html[data-theme=dark] .cx-ciz{background:linear-gradient(#12351F 0 33.3%,#13234A
 @media(max-width:640px){.cx-tahta{height:360px}.cx-hoca{width:62px;left:8px}.cx-s{inset:0 12px 62px;gap:14px}.cx-s h3{font-size:1.05rem}.cx-yok span{width:36px;height:36px;border-radius:11px;font-size:.9rem}.cx-g{gap:3px}.cx-g i{width:33px;height:44px;font-size:1.2rem;border-radius:9px}.cx-g+.cx-g{margin-left:3px}.cx-f{font-size:1.5rem}.cx-kart{gap:8px;width:100%;flex-wrap:nowrap}.cx-kart div{flex:1 1 0;width:auto;padding:14px 4px;font-size:1rem;white-space:nowrap}.cx-odev{gap:12px}.cx-kagit{width:92px;padding:12px 9px;font-size:.8rem}.cx-tel{width:196px}@keyframes cxSol{from{transform:translateX(-20px)}}@keyframes cxSag{from{transform:translateX(20px)}}
 .cx-soru,.cx-ekr,.cx-kamp,.cx-graf{padding:1.2rem}
 .cx-alt{display:flex;align-items:center;justify-content:center;position:fixed;left:12px;right:84px;bottom:14px;z-index:49;min-height:54px;border-radius:16px;background:#1D4ED8;color:#fff!important;font-weight:800;text-decoration:none;box-shadow:0 14px 28px -10px rgba(15,23,42,.6);transition:transform .3s,visibility .3s}.cx-alt.sakla{transform:translateY(90px);visibility:hidden}}
+
+/* ders odası turu */
+.do-in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:2rem}
+.do-ekran{position:relative;background:#0F172A;border-radius:22px;padding:12px;box-shadow:0 30px 60px -30px rgba(15,23,42,.6)}
+.do-ust{display:flex;justify-content:space-between;align-items:center;color:#CBD5E1;font-size:.78rem;font-weight:700;padding:2px 6px 10px}
+.do-rec{display:inline-flex;align-items:center;gap:6px;color:#FCA5A5}.do-rec i{width:9px;height:9px;border-radius:50%;background:#EF4444;animation:doBlink 1.2s infinite}
+@keyframes doBlink{50%{opacity:.25}}
+.do-gov{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px}
+.do-tahta{position:relative;background:#fff;border-radius:14px;aspect-ratio:16/10;overflow:hidden;color:#0F172A}
+.do-tahta svg{position:absolute;inset:0;width:100%;height:100%}
+.do-tahta .ciz{stroke-dasharray:600;stroke-dashoffset:600}
+.do-tahta.yaz .ciz{animation:doCiz 2.2s ease forwards}
+.do-tahta.yaz .ciz2{animation-delay:.6s}.do-tahta.yaz .ciz3{animation-delay:1.2s}
+@keyframes doCiz{to{stroke-dashoffset:0}}
+.do-anket{position:absolute;left:8%;right:8%;bottom:8%;background:#0F172A;color:#fff;border-radius:12px;padding:10px 12px;font-size:.72rem;opacity:0;transform:translateY(12px);transition:.35s}
+.do-anket.acik{opacity:1;transform:none}
+.do-anket b{display:block;margin-bottom:6px;font-size:.78rem}
+.do-bar{display:grid;grid-template-columns:46px 1fr 34px;gap:6px;align-items:center;margin-top:4px}
+.do-bar em{font-style:normal;font-weight:700}.do-bar span{height:8px;border-radius:4px;background:#334155;overflow:hidden}.do-bar span i{display:block;height:100%;width:0;background:#FACC15;transition:width 1.2s ease}
+.do-bar.ok span i{background:#22C55E}
+.do-yan{display:flex;flex-direction:column;gap:8px;min-width:0}
+.do-kutu{background:#1E293B;border-radius:12px;padding:8px;color:#E2E8F0;font-size:.7rem}
+.do-kutu h4{margin:0 0 6px;font-size:.68rem;color:#94A3B8;text-transform:uppercase;letter-spacing:.06em}
+.do-kis{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.do-kis span{position:relative;aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:.72rem;background:#334155;color:#fff;transition:.3s}
+.do-kis span.kam{background:linear-gradient(135deg,#60A5FA,#1D4ED8)}
+.do-kis span.el::after{content:"✋";position:absolute;top:-9px;right:-7px;font-size:.85rem;animation:doEl .6s ease}
+@keyframes doEl{from{transform:translateY(8px) scale(.4);opacity:0}}
+.do-sohbet{display:flex;flex-direction:column;gap:5px;height:118px;overflow:hidden;justify-content:flex-end}
+.do-sohbet p{margin:0;background:#334155;border-radius:8px;padding:5px 7px;line-height:1.35;animation:doMsg .35s ease}
+.do-sohbet p b{color:#FACC15}
+@keyframes doMsg{from{opacity:0;transform:translateY(8px)}}
+.do-arac{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.do-arac span{display:inline-flex;align-items:center;gap:5px;background:#1E293B;color:#E2E8F0;border-radius:999px;padding:6px 11px;font-size:.72rem;font-weight:700;transition:.3s}
+.do-ekran [data-b]{transition:box-shadow .3s,outline-color .3s;outline:3px solid transparent;outline-offset:3px}
+.do-ekran [data-b].vurgu{outline-color:#FACC15;box-shadow:0 0 0 8px rgba(250,204,21,.18)}
+.do-nok{position:absolute;width:26px;height:26px;border-radius:50%;background:#FACC15;color:#0F172A;font-weight:800;font-size:.8rem;display:grid;place-items:center;border:0;cursor:pointer;z-index:3;box-shadow:0 0 0 0 rgba(250,204,21,.7);animation:doNab 2s infinite}
+@keyframes doNab{70%{box-shadow:0 0 0 12px rgba(250,204,21,0)}100%{box-shadow:0 0 0 0 rgba(250,204,21,0)}}
+.do-liste{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:do}
+.do-liste li{counter-increment:do}
+.do-liste button{width:100%;text-align:left;font:inherit;background:var(--cx-y);border:2px solid var(--cx-c);border-radius:16px;padding:.75rem .9rem;cursor:pointer;color:var(--cx-b);display:grid;grid-template-columns:30px 1fr;gap:.1rem .7rem;transition:border-color .2s,background .2s}
+.do-liste button::before{content:counter(do);grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--cx-am);color:var(--cx-mavi);font-weight:800;display:grid;place-items:center;font-size:.85rem}
+.do-liste b{font-size:1rem}.do-liste small{display:none;color:var(--cx-m);font-size:.9rem;line-height:1.55;grid-column:2}
+.do-liste button[aria-pressed=true]{border-color:#1D4ED8;background:var(--cx-am)}
+.do-liste button[aria-pressed=true]::before{background:#1D4ED8;color:#fff}
+.do-liste button[aria-pressed=true] small{display:block}
+/* küçük grup hesaplayıcı */
+.kg-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:2rem}
+.kg-sinif{background:var(--cx-y);border:1px solid var(--cx-c);border-radius:22px;padding:1.2rem}
+.kg-ogr{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;color:var(--cx-m);font-size:.85rem;font-weight:700}
+.kg-ogr i{width:78px;height:30px;border-radius:8px 8px 3px 3px;background:#0F172A;display:grid;place-items:center;color:#FACC15;font-style:normal;font-size:.7rem}
+.kg-sira{display:grid;gap:9px;min-height:200px;align-content:center;justify-content:center}
+.kg-sira span{aspect-ratio:1;border-radius:50%;background:#CBD5E1;transition:background .25s,transform .25s}
+html[data-theme=dark] .kg-sira span{background:#334155}
+.kg-sira span.sira{background:#FACC15;transform:scale(1.25);box-shadow:0 0 0 5px rgba(250,204,21,.25)}
+.kg-sira span.oldu{background:#93C5FD}
+html[data-theme=dark] .kg-sira span.oldu{background:#1E40AF}
+.kg-sayac{margin-top:12px;display:flex;justify-content:space-between;color:var(--cx-m);font-size:.85rem;font-weight:700}
+.kg-sayac b{color:var(--cx-b)}
+.kg-on{display:flex;gap:8px;flex-wrap:wrap;margin:1rem 0}
+.kg-on button{font:inherit;font-weight:700;font-size:.9rem;border:2px solid var(--cx-c);background:var(--cx-y);color:var(--cx-b);border-radius:999px;padding:.45rem .95rem;cursor:pointer}
+.kg-on button[aria-pressed=true]{border-color:#1D4ED8;background:#1D4ED8;color:#fff}
+.kg-kay label{display:flex;justify-content:space-between;font-weight:700;color:var(--cx-b)}
+.kg-kay input{width:100%;accent-color:#1D4ED8;margin-top:.5rem}
+.kg-sonuc{margin-top:1.2rem;background:var(--cx-am);border-radius:18px;padding:1.1rem 1.2rem}
+.kg-sonuc .buyuk{font:800 2.6rem/1 'Plus Jakarta Sans',sans-serif;color:var(--cx-mavi)}
+.kg-sonuc p{margin:.4rem 0 0;color:var(--cx-m);line-height:1.6}
+.kg-cubuk{display:grid;gap:6px;margin-top:1rem}
+.kg-cubuk em{font-style:normal}.kg-cubuk div{display:grid;grid-template-columns:118px 1fr 52px;gap:8px;align-items:center;font-size:.85rem;color:var(--cx-m);font-weight:600}
+.kg-cubuk span{height:10px;border-radius:5px;background:var(--cx-c);overflow:hidden}.kg-cubuk span i{display:block;height:100%;background:#1D4ED8;transition:width .5s}
+.kg-cubuk div.biz span i{background:#FACC15}
+.kg-not{font-size:.82rem;color:var(--cx-s);margin-top:.8rem}
+@media(max-width:900px){.do-in,.kg-in{grid-template-columns:1fr}.do-gov{grid-template-columns:1fr}.do-yan{display:grid;grid-template-columns:1fr 1fr}.do-sohbet{height:92px}}
+@media(prefers-reduced-motion:reduce){.do-tahta .ciz{stroke-dashoffset:0;animation:none!important}.do-nok{animation:none}}
 </style>
 </head><body>
 <header class="nav"><div class="wrap nav-in">
@@ -215,6 +289,24 @@ html[data-theme=dark] .cx-ciz{background:linear-gradient(#12351F 0 33.3%,#13234A
   <div class="center"><span class="kicker">Neler Var?</span><h2>Okul Kadar Düzenli, Ev Kadar Rahat</h2></div>
   <div class="cs-oz-grid"><article class="cs-oz"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 9h16M9 3v4M15 3v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Sabit haftalık program</h3><p>Her hafta aynı gün, aynı saat. Çocuğun ritmi oturur, siz de planınızı yaparsınız.</p></article><article class="cs-oz"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19c0-2.2-1.8-4-4-4s-4 1.8-4 4M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 19c0-1.7-1-3-2.5-3.6M17 6.5a3 3 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>En fazla 20 kişi</h3><p>Kalabalıkta kaybolmaz; öğretmen her öğrenciyi adıyla tanır, soru sorma şansı olur.</p></article><article class="cs-oz"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 10l5-3v10l-5-3M3 7h12v10H3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Tek tıkla derse katılım</h3><p>Dersten 15 dakika önce “Derse katıl” düğmesi açılır; yoklama kendiliğinden alınır.</p></article><article class="cs-oz"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l3 3v13H6zM9 11h6M9 15h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Her dersten sonra not</h3><p>İşlenen konu, ödev ve bir sonraki derse hazırlık; dersin videosu da aynı yerde.</p></article><article class="cs-oz"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Veliye katılım raporu</h3><p>Veli panelinde ve haftalık raporda: kaç derse katıldı, son derste ne işlendi.</p></article><article class="cs-oz"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 9a3 3 0 1 1 4.2 2.7c-.9.4-1.4 1.1-1.4 2v.3M12 17.5v.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Ders dışında da yanında</h3><p>Takıldığı soruyu öğretmene gönderir, denemeler ve hata defteri platformda devam eder.</p></article></div>
 </div></section>
+<section class="sec" id="kucuk-grup"><div class="wrap">
+  <div class="center"><span class="kicker">Neden En Fazla 20 Kişi?</span><h2>Sınıf Büyüdükçe Söz Sırası Seyrekleşir</h2>
+  <p class="sub">60 dakikalık bir derste öğretmenin her öğrenciye ayırabileceği süre, sınıf mevcuduna bölünür. Kaydırın, farkı görün.</p></div>
+  <div class="kg-in">
+    <div class="kg-sinif" aria-hidden="true">
+      <div class="kg-ogr"><i>Öğretmen</i>Söz sırası dönüyor</div>
+      <div class="kg-sira" id="kgSira"></div>
+      <div class="kg-sayac"><span>Ders: <b id="kgDk">0</b>. dakika</span><span>Söz sırası gelen: <b id="kgGelen">0</b></span></div>
+    </div>
+    <div>
+      <div class="kg-on" role="group" aria-label="Hazır seçenekler"><button type="button" data-n="1">Birebir ders</button><button type="button" data-n="20" aria-pressed="true">Canlı Sınıf · 20</button><button type="button" data-n="35">Kalabalık sınıf · 35</button></div>
+      <div class="kg-kay"><label for="kgN">Sınıf mevcudu <output id="kgNo">20</output></label><input type="range" id="kgN" min="1" max="40" value="20"/></div>
+      <div class="kg-sonuc"><span class="buyuk" id="kgSure">3 dakika</span><p id="kgAcik">20 kişilik sınıfta öğretmenin her öğrenciye ayırabileceği ortalama süre.</p></div>
+      <div class="kg-cubuk" id="kgCubuk"><div><em>Birebir</em><span><i style="width:100%"></i></span><b>60 dk</b></div><div class="biz"><em>Seçtiğiniz</em><span><i id="kgBar" style="width:5%"></i></span><b id="kgBarT">3 dk</b></div><div><em>35 kişilik sınıf</em><span><i style="width:2.86%"></i></span><b>1,7 dk</b></div></div>
+      <p class="kg-not">Basit bir ortalama: derste anlatım ve soru çözümü hep birlikte yapılır. Ama mevcut büyüdükçe her çocuğun sorusuna, cevabına ve hatasına ayrılan zaman azalır. Canlı Sınıf bu yüzden 20 kişiyle sınırlı; birebir koçluk ise <a href="kocluk.html">Koçluk</a> sayfasında.</p>
+    </div>
+  </div>
+</div></section>
 <section class="sec cs-akis-sec"><div class="wrap">
   <div class="center"><span class="kicker cs-kicker-acik">Bir Ders Nasıl İşler?</span><h2>60 Dakika, Beş Bölüm, Tek Amaç</h2>
   <p class="sub">Her canlı ders aynı iskeleti izler. Çocuk neyin geleceğini bilir, öğretmen dersin sonunda konunun oturduğunu görür.</p></div>
@@ -230,6 +322,50 @@ html[data-theme=dark] .cx-ciz{background:linear-gradient(#12351F 0 33.3%,#13234A
     <div class="cx-zmn"><button type="button" class="a1" style="--g:5" aria-label="Açılış bölümünü göster"><i></i></button><button type="button" class="a2" style="--g:20" aria-label="Konu anlatımı bölümünü göster"><i></i></button><button type="button" class="a3" style="--g:20" aria-label="Birlikte soru bölümünü göster"><i></i></button><button type="button" class="a4" style="--g:10" aria-label="Çıkış soruları bölümünü göster"><i></i></button><button type="button" class="a5" style="--g:5" aria-label="Ödev ve özet bölümünü göster"><i></i></button></div>
   </div>
   <ol class="cs-akis"><li class="a1"><small>0–5. dakika</small><b>Açılış</b><p>Yoklama, kısa tekrar ve günün hedefi tahtaya yazılır.</p></li><li class="a2"><small>5–25. dakika</small><b>Konu anlatımı</b><p>Kavram örnekle kurulur; öğrenciler sohbetten soru sorar.</p></li><li class="a3"><small>25–45. dakika</small><b>Birlikte soru</b><p>Yeni nesil sorular adım adım, öğrenciler sırayla çözer.</p></li><li class="a4"><small>45–55. dakika</small><b>Çıkış soruları</b><p>3 kısa soru: konu anlaşıldı mı, ders içinde ölçülür.</p></li><li class="a5"><small>55–60. dakika</small><b>Ödev ve özet</b><p>Ödev verilir, ders notu platforma ve veli paneline düşer.</p></li></ol>
+</div></section>
+<section class="sec alt" id="ders-odasi"><div class="wrap">
+  <div class="center"><span class="kicker">Ders Odasını Gezin</span><h2>Ekranın Arkasında Neler Oluyor?</h2>
+  <p class="sub">Canlı ders bir video izlemek değil. Çocuk sorar, cevaplar, söz alır; öğretmen kimin anladığını ders bitmeden görür. Başlıklara dokunup ders odasını tanıyın.</p></div>
+  <div class="do-in">
+    <div class="do-ekran" id="doEkran" role="img" aria-label="Canlı ders odasının örnek ekranı">
+      <div class="do-ust"><span>8. Sınıf · Matematik · Üçgenler</span><span class="do-rec" data-b="kayit"><i></i>Kaydediliyor</span></div>
+      <div class="do-gov">
+        <div class="do-tahta yaz" id="doTahta" data-b="tahta">
+          <svg viewBox="0 0 320 200" aria-hidden="true">
+            <text x="16" y="26" font-size="13" font-weight="700" fill="#1D4ED8" font-family="Plus Jakarta Sans,sans-serif">Pisagor Bağıntısı</text>
+            <path class="ciz" d="M60 160 L60 60 L190 160 Z" fill="none" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+            <path class="ciz ciz2" d="M60 146 H74 V160" fill="none" stroke="#DC2626" stroke-width="2"/>
+            <text x="40" y="114" font-size="14" font-weight="700" fill="#0F172A" font-family="Inter,sans-serif">6</text>
+            <text x="118" y="178" font-size="14" font-weight="700" fill="#0F172A" font-family="Inter,sans-serif">8</text>
+            <text x="132" y="104" font-size="14" font-weight="700" fill="#DC2626" font-family="Inter,sans-serif">x</text>
+            <path class="ciz ciz3" d="M214 70 h86 M214 100 h86 M214 130 h70" stroke="#E2E8F0" stroke-width="16" stroke-linecap="round"/>
+            <text x="214" y="75" font-size="13" font-weight="700" fill="#0F172A" font-family="Inter,sans-serif">6² + 8² = x²</text>
+            <text x="214" y="105" font-size="13" font-weight="700" fill="#0F172A" font-family="Inter,sans-serif">36 + 64 = 100</text>
+            <text x="214" y="135" font-size="13" font-weight="800" fill="#16A34A" font-family="Inter,sans-serif">x = 10</text>
+          </svg>
+          <div class="do-anket" id="doAnket" data-b="anket"><b>Anlık soru: 5, 12, x dik üçgeninde x kaçtır?</b>
+            <div class="do-bar"><em>A) 11</em><span><i data-w="8"></i></span><small>%8</small></div>
+            <div class="do-bar ok"><em>B) 13</em><span><i data-w="76"></i></span><small>%76</small></div>
+            <div class="do-bar"><em>C) 15</em><span><i data-w="12"></i></span><small>%12</small></div>
+            <div class="do-bar"><em>D) 17</em><span><i data-w="4"></i></span><small>%4</small></div>
+          </div>
+        </div>
+        <div class="do-yan">
+          <div class="do-kutu" data-b="kisiler"><h4>Sınıf · 17 / 17</h4><div class="do-kis" id="doKis"><span>E</span><span class="kam">A</span><span>Z</span><span>M</span><span>K</span><span class="kam">D</span><span>B</span><span>+10</span></div></div>
+          <div class="do-kutu" data-b="sohbet"><h4>Sohbet</h4><div class="do-sohbet" id="doSohbet"><p><b>Zeynep:</b> 6 ile 8 dik kenar mı?</p></div></div>
+        </div>
+      </div>
+      <div class="do-arac"><span data-b="el">✋ El kaldır</span><span data-b="mik">🎤 Mikrofon</span><span data-b="kamera">📷 Kamera kapalı</span><span data-b="anket2">📊 Anlık soru</span></div>
+    </div>
+    <ol class="do-liste" id="doListe">
+      <li><button type="button" data-h="tahta" aria-pressed="true"><b>Dijital tahta</b><small>Öğretmen konuyu tahtada adım adım kurar, çocuk aynısını defterine geçirir. Tahta, dersten sonra ders notuyla birlikte platforma eklenir; evde yeniden bakılabilir.</small></button></li>
+      <li><button type="button" data-h="sohbet" aria-pressed="false"><b>Sohbet</b><small>Mikrofonu açmaya çekinen öğrenci sorusunu yazar. Öğretmen soruları sırayla okur ve tahtada cevaplar; utangaç çocuk da sesini duyurur.</small></button></li>
+      <li><button type="button" data-h="el" aria-pressed="false"><b>El kaldırma</b><small>Söz almak isteyen el kaldırır, öğretmen sırayla söz verir. Sınıf en fazla 20 kişi olduğu için söz sırası gerçekten gelir.</small></button></li>
+      <li><button type="button" data-h="anket" aria-pressed="false"><b>Anlık soru</b><small>Öğretmen bir soru açar, herkes şıkkını seçer. Sonuç anında öğretmenin ekranında: sınıfın yüzde kaçının anladığı ders bitmeden görülür, gerekirse konu yeniden anlatılır.</small></button></li>
+      <li><button type="button" data-h="kamera" aria-pressed="false"><b>Kamera isteğe bağlı</b><small>Kamera açmak zorunlu değil. Çocuk mikrofon ve sohbetle derse rahatça katılır; kamerası kapalı öğrenci ders kaydında görünmez.</small></button></li>
+      <li><button type="button" data-h="kayit" aria-pressed="false"><b>Ders kaydı</b><small>Her ders kaydedilir ve aynı gün platforma eklenir. Kaçıran izler, anlamayan tekrar izler; videolar yalnızca o sınıfın öğrencilerine ve velilerine açıktır.</small></button></li>
+    </ol>
+  </div>
 </div></section>
 <section class="sec"><div class="wrap cs-plan-in">
   <div>
@@ -472,6 +608,58 @@ html[data-theme=dark] .cx-ciz{background:linear-gradient(#12351F 0 33.3%,#13234A
   A('[name=cxz]').forEach(function(r){r.addEventListener('change',mesaj)});mesaj();
   // 7) Telefonda alttaki ön kayıt düğmesi
   var ust=true,kay=false,al=function(){$('cxAlt').classList.toggle('sakla',ust||kay)};gor(document.querySelector('.cs-hero'),function(v){ust=v;al()});gor($('on-kayit'),function(v){kay=v;al()});
+})();
+</script>
+<script>
+(function(){
+  /* Ders odası turu */
+  var ek=document.getElementById('doEkran');if(!ek)return;
+  var az=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var btn=[].slice.call(document.querySelectorAll('#doListe button')),sira=0,oto=true,zam;
+  var MSJ=[['Ali','Hipotenüs hangisiydi?'],['Defne','x = 10 buldum ✔'],['Mert','Bir örnek daha olur mu öğretmenim?'],['Zeynep','Anladım 💡']],mi=0;
+  function vurgu(h){[].forEach.call(ek.querySelectorAll('[data-b]'),function(e){var b=e.getAttribute('data-b');e.classList.toggle('vurgu',b===h||(h==='anket'&&b==='anket2'))})}
+  function anket(ac){var a=document.getElementById('doAnket');a.classList.toggle('acik',ac);[].forEach.call(a.querySelectorAll('i'),function(i){i.style.width=ac?i.getAttribute('data-w')+'%':'0'})}
+  function goster(h){
+    btn.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-h')===h?'true':'false')});vurgu(h);
+    anket(h==='anket');
+    var t=document.getElementById('doTahta');
+    if(h==='tahta'){t.classList.remove('yaz');void t.offsetWidth;t.classList.add('yaz')}
+    if(h==='sohbet'){var m=MSJ[mi++%MSJ.length],p=document.createElement('p'),bb=document.createElement('b');bb.textContent=m[0]+': ';p.appendChild(bb);p.appendChild(document.createTextNode(m[1]));var so=document.getElementById('doSohbet');so.appendChild(p);while(so.children.length>4)so.removeChild(so.firstChild)}
+    var k=document.querySelectorAll('#doKis span');
+    if(h==='el'){[].forEach.call(k,function(x){x.classList.remove('el')});[2,4,6].forEach(function(i,j){setTimeout(function(){k[i].classList.add('el')},j*350)})}
+    else [].forEach.call(k,function(x){x.classList.remove('el')});
+    if(h==='kamera'){k[1].classList.remove('kam');setTimeout(function(){k[1].classList.add('kam')},1200)}
+  }
+  btn.forEach(function(b,i){b.addEventListener('click',function(){oto=false;clearInterval(zam);sira=i;goster(b.getAttribute('data-h'))})});
+  function dongu(){if(!oto)return;sira=(sira+1)%btn.length;goster(btn[sira].getAttribute('data-h'))}
+  var basladi=false;
+  function basla(){if(basladi)return;basladi=true;goster('tahta');if(!az)zam=setInterval(dongu,4800)}
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(e[0].isIntersecting)basla()},{threshold:.35}).observe(ek);else basla();
+
+  /* Küçük grup hesaplayıcı */
+  var N=20,sir=document.getElementById('kgSira'),adim=0,t0=0;
+  function fmt(x){return x>=10?Math.round(x)+'':(Math.round(x*10)/10).toString().replace('.',',')}
+  function kur(n){
+    N=n;sir.innerHTML='';for(var i=0;i<n;i++)sir.appendChild(document.createElement('span'));
+    sir.style.gridTemplateColumns='repeat('+Math.min(n,10)+',minmax(0,'+(n===1?'64px':'34px')+'))';
+    var d=60/n;document.getElementById('kgNo').textContent=n;
+    document.getElementById('kgSure').textContent=fmt(d)+' dakika';
+    document.getElementById('kgAcik').textContent=n===1?'Birebir derste dakikaların hepsi tek öğrencinin.':n+' kişilik sınıfta öğretmenin her öğrenciye ayırabileceği ortalama süre.';
+    document.getElementById('kgBar').style.width=(100/n)+'%';document.getElementById('kgBarT').textContent=fmt(d)+' dk';
+    [].forEach.call(document.querySelectorAll('.kg-on button'),function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-n')===n?'true':'false')});
+    document.getElementById('kgN').value=n;adim=0;t0=performance.now();
+  }
+  document.getElementById('kgN').addEventListener('input',function(){kur(+this.value)});
+  [].forEach.call(document.querySelectorAll('.kg-on button'),function(b){b.addEventListener('click',function(){kur(+b.getAttribute('data-n'))})});
+  kur(20);
+  var gor=false;if('IntersectionObserver' in window)new IntersectionObserver(function(e){gor=e[0].isIntersecting;if(gor)t0=performance.now()-adim*0}).observe(sir);else gor=true;
+  var SURE=9000; // 60 dakika = 9 saniye
+  function tik(t){requestAnimationFrame(tik);if(!gor||az)return;
+    var g=(t-t0)%SURE/SURE,dk=Math.floor(g*60),aktif=Math.min(N-1,Math.floor(g*N));
+    document.getElementById('kgDk').textContent=dk;document.getElementById('kgGelen').textContent=(aktif+1)+' / '+N;
+    var k=sir.children;for(var i=0;i<k.length;i++){k[i].className=i===aktif?'sira':(i<aktif?'oldu':'')}
+  }
+  requestAnimationFrame(tik);
 })();
 </script>
 <script src="/menu.js" defer></script>
