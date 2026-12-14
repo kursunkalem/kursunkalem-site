@@ -41,7 +41,52 @@ html.intro-on .intro-m{opacity:0}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta name="apple-mobile-web-app-title" content="Kurşun Kalem"/>
 <style>/* sade ilk ekran: kart sınıf seçilince çıkar, WhatsApp küçük durur */
-body:not(:has(#rhPanel:not([hidden]))) #hxKart{display:none}.wa-float{padding:.8rem}.wa-float span{display:none}</style>
+body:not(:has(#rhPanel:not([hidden]))) #hxKart{display:none}.wa-float{padding:.8rem}.wa-float span{display:none}
+/* Yarıyıl kampları */
+.yk2{position:relative;overflow:hidden;background:linear-gradient(160deg,#0B1B4D 0%,#1D4ED8 70%,#2563EB 100%);color:#fff;padding:4.2rem 0 4.4rem}
+.yk2-yildiz{position:absolute;inset:0;pointer-events:none}
+.yk2-yildiz i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.6;animation:ykPar 3s ease-in-out infinite}
+@keyframes ykPar{50%{opacity:.1}}
+.yk2 .wrap{position:relative}
+.yk2-ust{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center}
+.yk2-rozet{display:inline-block;background:#FACC15;color:#0F172A;font-weight:800;font-size:.85rem;padding:.4rem .9rem;border-radius:999px;letter-spacing:.02em}
+.yk2 h2{color:#fff;font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.08;margin:.8rem 0 .7rem;letter-spacing:-.02em}
+.yk2 h2 em{font-style:normal;color:#FACC15}
+.yk2-alt{color:#DCE6FF;font-size:1.08rem;line-height:1.65;margin:0;max-width:36rem}
+.yk2-sayac{background:rgba(15,23,42,.45);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:1.1rem 1.2rem;text-align:center;backdrop-filter:blur(4px)}
+.yk2-sayac small{display:block;color:#FDE68A;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.yk2-kutular{display:flex;justify-content:center;gap:10px;margin:.7rem 0 .4rem}
+.yk2-kutular div{min-width:64px;background:#fff;color:#0F172A;border-radius:14px;padding:.55rem .3rem}
+.yk2-kutular b{display:block;font:800 1.9rem/1 'Plus Jakarta Sans',sans-serif;font-variant-numeric:tabular-nums}
+.yk2-kutular span{font-size:.72rem;font-weight:700;color:#475569}
+.yk2-sayac p{margin:.3rem 0 0;color:#CBD5E1;font-size:.88rem}
+.yk2-kamp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:2.2rem}
+.yk2-k{position:relative;background:#fff;color:#0F172A;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(2,8,40,.75);display:flex;flex-direction:column;transition:transform .25s}
+.yk2-k:hover{transform:translateY(-4px)}
+.yk2-sahne{position:relative;height:150px;background:linear-gradient(180deg,#0F172A,#1E293B);overflow:hidden}
+.yk2-k.tyt .yk2-sahne{background:linear-gradient(180deg,#1E1B4B,#312E81)}
+.yk2-sahne svg{position:absolute;inset:0;width:100%;height:100%}
+.yk2-alev{transform-origin:50% 100%;animation:ykAlev .9s ease-in-out infinite alternate}
+.yk2-alev2{transform-origin:50% 100%;animation:ykAlev 1.2s ease-in-out infinite alternate-reverse}
+@keyframes ykAlev{from{transform:scaleY(.86) skewX(-3deg)}to{transform:scaleY(1.08) skewX(3deg)}}
+.yk2-kivilcim{animation:ykKiv 2.4s linear infinite}
+@keyframes ykKiv{from{transform:translateY(0);opacity:1}to{transform:translateY(-60px);opacity:0}}
+.yk2-etiket{position:absolute;left:18px;top:16px;background:#FACC15;color:#0F172A;font-weight:800;font-size:.78rem;padding:.3rem .7rem;border-radius:999px}
+.yk2-g{padding:1.3rem 1.4rem 1.4rem;display:flex;flex-direction:column;flex:1}
+.yk2-g h3{margin:0;font-size:1.5rem}
+.yk2-g .kim{margin:.2rem 0 .9rem;color:#475569;font-weight:600}
+.yk2-ozel{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:7px}
+.yk2-ozel li{position:relative;padding-left:1.6rem;line-height:1.45;color:#334155}
+.yk2-ozel li::before{content:"";position:absolute;left:0;top:.2rem;width:1.05rem;height:1.05rem;border-radius:50%;background:#DCFCE7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5' fill='none' stroke='%2316A34A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat}
+.yk2-fiyat{margin-top:auto;display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.yk2-fiyat s{color:#94A3B8;font-weight:700}.yk2-fiyat b{font:800 2.1rem/1 'Plus Jakarta Sans',sans-serif;color:#1D4ED8}.yk2-fiyat small{color:#64748B;font-weight:600;width:100%}
+.yk2-btn{display:flex;gap:10px;margin-top:1rem;flex-wrap:wrap}.yk2-btn .btn{flex:1;justify-content:center;min-width:140px}
+.yk2-alt2{display:flex;justify-content:center;gap:10px 26px;flex-wrap:wrap;margin:2rem 0 0;padding:0;list-style:none;color:#DCE6FF;font-weight:700}
+.yk2-alt2 b{color:#FACC15;font-size:1.15rem;margin-right:.3rem}
+html[data-theme=dark] .yk2-k{background:#131D33;color:#F1F5F9}html[data-theme=dark] .yk2-g .kim,html[data-theme=dark] .yk2-ozel li{color:#CBD5E1}html[data-theme=dark] .yk2-fiyat b{color:#93C5FD}html[data-theme=dark] .yk2-ozel li::before{background-color:#14361F}
+@media(max-width:900px){.yk2-ust,.yk2-kamp{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.yk2 *{animation:none!important}}
+</style>
 </head><body>
 <div class="intro" id="intro" aria-hidden="true"><div class="kk-sahne" id="kkSahne"><div class="kk-ayak" id="kkAyak"></div><div class="kk-kagit" id="kkKagit"></div><div class="kk-ekran" id="kkEkran"></div><div class="kk-cerceve" id="kkCerceve"></div><div class="kk-yazi" id="kkYazi">Kurşun Kalem</div><div class="kk-alt" id="kkAlt"></div><div class="kk-isik" id="kkIsik"></div></div><img class="intro-m" id="introM" src="maskot.svg?v=2" alt="" width="62" height="72"/><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
 <div class="duyuru" id="duyuru" role="region" aria-label="Duyuru"><div class="wrap duyuru-in">
@@ -104,6 +149,43 @@ body:not(:has(#rhPanel:not([hidden]))) #hxKart{display:none}.wa-float{padding:.8
 </div></div>
 </section>
 
+<section class="yk2" id="kamplar" aria-label="Yarıyıl kampları" hidden><div class="yk2-yildiz" aria-hidden="true"></div><div class="wrap">
+  <div class="yk2-ust">
+    <div><span class="yk2-rozet">⛺ Karneyi Al, Kampa Gel</span>
+      <h2>Yarıyıl Kampları: <em>İki haftada</em> 1. dönemi toparla.</h2>
+      <p class="yk2-alt">25 Ocak – 5 Şubat 2027 · Evden, canlı ve en fazla 20 kişilik gruplarla. Sabah gerçek öğretmenle iki ders, öğleden sonra kısa bir test, gerisi tatil.</p></div>
+    <div class="yk2-sayac" aria-live="polite"><small id="ykSB">Erken kayıt fiyatının bitmesine</small>
+      <div class="yk2-kutular"><div><b id="ykG">00</b><span>gün</span></div><div><b id="ykS">00</b><span>saat</span></div><div><b id="ykD">00</b><span>dakika</span></div></div>
+      <p id="ykSA">31 Aralık’tan sonra fiyat 2.990 ₺ oluyor.</p></div>
+  </div>
+  <div class="yk2-kamp">
+    <article class="yk2-k lgs"><div class="yk2-sahne"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 150 L0 118 Q100 98 200 112 T400 108 L400 150Z" fill="#0B1222" opacity=".85"/>
+<circle cx="340" cy="42" r="16" fill="#FDE68A" opacity=".9"/><circle cx="347" cy="37" r="14" fill="#0F172A"/>
+<path d="M60 132 L118 52 L176 132Z" fill="#FACC15"/><path d="M118 52 L118 132 L100 132Z" fill="#0F172A" opacity=".25"/><path d="M106 132 L118 98 L130 132Z" fill="#0F172A" opacity=".55"/>
+<g transform="translate(250 132)"><rect x="-26" y="-4" width="52" height="7" rx="3" fill="#78350F" transform="rotate(-12)"/><rect x="-26" y="-4" width="52" height="7" rx="3" fill="#92400E" transform="rotate(12)"/>
+<path class="yk2-alev" d="M0 -6 C-16 -18 -10 -36 0 -50 C10 -36 16 -18 0 -6Z" fill="#F97316"/><path class="yk2-alev2" d="M0 -6 C-9 -14 -6 -26 0 -34 C6 -26 9 -14 0 -6Z" fill="#FACC15"/>
+<circle class="yk2-kivilcim" cx="-6" cy="-44" r="1.8" fill="#FDE68A"/><circle class="yk2-kivilcim" cx="7" cy="-40" r="1.4" fill="#FDE68A" style="animation-delay:.9s"/><circle class="yk2-kivilcim" cx="1" cy="-48" r="1.2" fill="#FDE68A" style="animation-delay:1.6s"/></g>
+<image href="maskot.svg?v=2" x="282" y="64" width="54" height="66"/></svg><span class="yk2-etiket">8. sınıf · LGS 2027</span></div>
+      <div class="yk2-g"><h3>Yarıyıl LGS Kampı</h3><p class="kim">LGS’ye 4,5 ay kala 1. dönemin bütün konuları</p>
+        <ul class="yk2-ozel"><li>Matematik, Fen ve Türkçe’den <b>20 canlı ders</b></li><li>İki tam <b>LGS denemesi</b> ve analiz</li><li>Kampın başında ve sonunda seviye testi, <b>veli raporu</b></li></ul>
+        <div class="yk2-fiyat"><s class="ykEski">2.990 ₺</s><b class="ykF">2.490 ₺</b><small class="ykN">erken kayıt · 31 Aralık’a kadar · KDV dahil</small></div>
+        <div class="yk2-btn"><a class="btn ghost" href="yariyil-kampi.html">Programı Gör</a><a class="btn primary" href="https://wa.me/905339269617?text=Merhaba%2C%20Yar%C4%B1y%C4%B1l%20LGS%20Kamp%C4%B1%20i%C3%A7in%20yer%20ay%C4%B1rtmak%20istiyorum." rel="noopener" target="_blank">Yerini Ayırt</a></div></div></article>
+    <article class="yk2-k tyt"><div class="yk2-sahne"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 150 L0 118 Q100 98 200 112 T400 108 L400 150Z" fill="#0B1222" opacity=".85"/>
+<circle cx="340" cy="42" r="16" fill="#FDE68A" opacity=".9"/><circle cx="347" cy="37" r="14" fill="#1E1B4B"/>
+<path d="M60 132 L118 52 L176 132Z" fill="#60A5FA"/><path d="M118 52 L118 132 L100 132Z" fill="#0F172A" opacity=".25"/><path d="M106 132 L118 98 L130 132Z" fill="#0F172A" opacity=".55"/>
+<g transform="translate(250 132)"><rect x="-26" y="-4" width="52" height="7" rx="3" fill="#78350F" transform="rotate(-12)"/><rect x="-26" y="-4" width="52" height="7" rx="3" fill="#92400E" transform="rotate(12)"/>
+<path class="yk2-alev" d="M0 -6 C-16 -18 -10 -36 0 -50 C10 -36 16 -18 0 -6Z" fill="#F97316"/><path class="yk2-alev2" d="M0 -6 C-9 -14 -6 -26 0 -34 C6 -26 9 -14 0 -6Z" fill="#FACC15"/>
+<circle class="yk2-kivilcim" cx="-6" cy="-44" r="1.8" fill="#FDE68A"/><circle class="yk2-kivilcim" cx="7" cy="-40" r="1.4" fill="#FDE68A" style="animation-delay:.9s"/><circle class="yk2-kivilcim" cx="1" cy="-48" r="1.2" fill="#FDE68A" style="animation-delay:1.6s"/></g>
+<image href="maskot.svg?v=2" x="282" y="64" width="54" height="66"/></svg><span class="yk2-etiket">12. sınıf ve mezun · YKS 2027</span></div>
+      <div class="yk2-g"><h3>Yarıyıl TYT Kampı</h3><p class="kim">YKS’nin ilk oturumuna sağlam temel</p>
+        <ul class="yk2-ozel"><li>Tüm TYT derslerinden <b>20 canlı ders</b></li><li>İki tam <b>TYT denemesi</b> ve analiz</li><li>Problemler, paragraf ve hata defteri günleri</li></ul>
+        <div class="yk2-fiyat"><s class="ykEski">2.990 ₺</s><b class="ykF">2.490 ₺</b><small class="ykN">erken kayıt · 31 Aralık’a kadar · KDV dahil</small></div>
+        <div class="yk2-btn"><a class="btn ghost" href="yariyil-tyt-kampi.html">Programı Gör</a><a class="btn primary" href="https://wa.me/905339269617?text=Merhaba%2C%20Yar%C4%B1y%C4%B1l%20TYT%20Kamp%C4%B1%20i%C3%A7in%20yer%20ay%C4%B1rtmak%20istiyorum." rel="noopener" target="_blank">Yerini Ayırt</a></div></div></article>
+  </div>
+  <ul class="yk2-alt2"><li><b>10</b>gün</li><li><b>20</b>canlı ders</li><li><b>2</b>deneme</li><li><b>20</b>kişilik grup</li><li><b>1</b>kamp sonu raporu</li></ul>
+</div></section>
 <section class="values" aria-label="Neden Kurşun Kalem"><div class="wrap"><div class="values-in deg-panel">
   <article class="val deg">
     <div class="dv dv-mavi" aria-hidden="true">
@@ -664,6 +746,24 @@ body:not(:has(#rhPanel:not([hidden]))) #hxKart{display:none}.wa-float{padding:.8
   var bas='l';try{var s=localStorage.getItem('kk-sinif');if(s)bas=grup(s)}catch(e){}kur(bas);
   [].forEach.call(document.querySelectorAll('.rh-sinif [data-s]'),function(b){b.addEventListener('click',function(){var g=grup(b.getAttribute('data-s'));if(S[g]!==q)kur(g)})});
 })();</script>
+<script>
+(function(){
+  var k=document.getElementById('kamplar');if(!k)return;
+  var ERKEN=Date.parse('2027-01-01T00:00:00+03:00'),BAS=Date.parse('2027-01-25T00:00:00+03:00'),SON=Date.parse('2027-02-06T00:00:00+03:00');
+  if(Date.now()>=SON)return; k.hidden=false;
+  var y=k.querySelector('.yk2-yildiz');for(var i=0;i<38;i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.top=Math.random()*60+'%';e.style.animationDelay=(Math.random()*3)+'s';y.appendChild(e)}
+  function p(n){return (n<10?'0':'')+n}
+  function g(){var n=Date.now(),h,ust,alt;
+    if(n<ERKEN){h=ERKEN;ust='Erken kayıt fiyatının bitmesine';alt='31 Aralık’tan sonra fiyat 2.990 ₺ oluyor.'}
+    else if(n<BAS){h=BAS;ust='Kampların başlamasına';alt='Kontenjan her grupta 20 kişiyle sınırlı.';
+      [].forEach.call(k.querySelectorAll('.ykEski'),function(x){x.remove()});[].forEach.call(k.querySelectorAll('.ykF'),function(x){x.textContent='2.990 ₺'});[].forEach.call(k.querySelectorAll('.ykN'),function(x){x.textContent='tüm kamp · KDV dahil'})}
+    else{h=SON;ust='Kamplar devam ediyor';alt='Kaçırdığın günlerin videoları platformda.'}
+    var d=Math.max(0,Math.floor((h-n)/6e4));
+    document.getElementById('ykG').textContent=p(Math.floor(d/1440));document.getElementById('ykS').textContent=p(Math.floor(d%1440/60));document.getElementById('ykD').textContent=p(d%60);
+    document.getElementById('ykSB').textContent=ust;document.getElementById('ykSA').textContent=alt}
+  g();setInterval(g,30000);
+})();
+</script>
 <script src="/menu.js" defer></script>
 <dialog class="kk-film" id="kkFilm" aria-label="Kurşun Kalem Dijital Okul'un hikâyesi">
   <button type="button" class="kk-film-kapat" aria-label="Kapat">&times;</button>

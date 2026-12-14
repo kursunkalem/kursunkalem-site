@@ -77,9 +77,9 @@
       uz: "26 Aralık Cumartesi 20.00 · Kürşat Kurşun’la “LGS’de nasıl bir yol izlemeliyiz?” buluşması",
       kisa: "26 Aralık 20.00 · Ücretsiz LGS buluşması ·",
       sayac: function () { var g = gun("2026-12-26"); return g <= 0 ? "<b>bu akşam</b>" : g === 1 ? "<b>yarın akşam</b>" : "<b>" + g + "</b> gün kaldı"; } },
-    { id: "erken", bitis: "2027-01-01", rozet: "SON GÜNLER", link: "/yariyil-kampi.html", dugme: "Yerini ayırt →",
-      atla: ["yariyil-kampi.html"],
-      uz: "Yarıyıl LGS Kampı · 2.490 ₺ erken kayıt fiyatı 31 Aralık’ta bitiyor",
+    { id: "erken", bitis: "2027-01-01", rozet: "SON GÜNLER", link: "/index.html#kamplar", dugme: "Yerini ayırt →",
+      atla: ["yariyil-kampi.html", "yariyil-tyt-kampi.html"],
+      uz: "Yarıyıl LGS ve TYT Kampları · 2.490 ₺ erken kayıt fiyatı 31 Aralık’ta bitiyor",
       kisa: "Kamp erken kayıt ·",
       sayac: function () { var g = gun("2027-01-01"); return g <= 1 ? "<b>son gün!</b>" : "son <b>" + g + "</b> gün"; } },
     { id: "acilis", bitis: "2027-01-08", rozet: "AÇILDIK", link: "/fiyatlar.html", dugme: "Fırsatı gör →",
@@ -87,10 +87,10 @@
       uz: "Kurşun Kalem Dijital Okul açıldı · Yıllık Paket açılışa özel 3.200 ₺ yerine 1.996 ₺",
       kisa: "Açıldık! Yıllık Paket 1.996 ₺ ·",
       sayac: function () { return "28 Şubat’a kadar"; } },
-    { id: "kamp", bitis: "2027-01-25", rozet: "KAMP", link: "/yariyil-kampi.html", dugme: "Yerini ayırt →",
-      atla: ["yariyil-kampi.html"],
-      uz: "Yarıyıl LGS Kampı 25 Ocak’ta başlıyor · 20 kişilik kontenjan",
-      kisa: "Yarıyıl LGS Kampı ·",
+    { id: "kamp", bitis: "2027-01-25", rozet: "KAMP", link: "/index.html#kamplar", dugme: "Yerini ayırt →",
+      atla: ["yariyil-kampi.html", "yariyil-tyt-kampi.html"],
+      uz: "Yarıyıl LGS ve TYT Kampları 25 Ocak’ta başlıyor · 20 kişilik kontenjan",
+      kisa: "Yarıyıl kampları ·",
       sayac: function () { var g = gun("2027-01-25"); return g <= 1 ? "<b>yarın</b> başlıyor" : "<b>" + g + "</b> gün kaldı"; } }
   ];
   var d = null;
@@ -148,4 +148,13 @@
   var a = document.createElement("a"); a.href = "gunun-sorusu.html"; a.textContent = "Günün LGS Sorusu";
   var ilk = k.querySelector("a");
   if (ilk) { k.insertBefore(a, ilk); k.insertBefore(document.createTextNode(" · "), ilk); } else k.appendChild(a);
+})();
+
+/* Alt bilgide "Yarıyıl LGS Kampı"nın yanına TYT kampı bağlantısı */
+(function () {
+  var k = document.querySelector(".foot-kesfet");
+  if (!k || k.querySelector('a[href*="yariyil-tyt-kampi"]')) return;
+  var l = k.querySelector('a[href*="yariyil-kampi"]');
+  var a = document.createElement("a"); a.href = "yariyil-tyt-kampi.html"; a.textContent = "Yarıyıl TYT Kampı";
+  if (l) { l.parentNode.insertBefore(a, l.nextSibling); l.parentNode.insertBefore(document.createTextNode(" · "), a); } else k.appendChild(a);
 })();
