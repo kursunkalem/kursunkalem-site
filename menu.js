@@ -121,3 +121,12 @@
     window.goatcounter.count({ path: "whatsapp/" + sayfa.replace(".html", ""), title: "WhatsApp tıklaması", event: true });
   });
 })();
+
+/* Alt bilgideki "Keşfedin" listesine Günün LGS Sorusu bağlantısı (bütün sayfalar) */
+(function () {
+  var k = document.querySelector(".foot-kesfet");
+  if (!k || k.querySelector('a[href*="gunun-sorusu"]')) return;
+  var a = document.createElement("a"); a.href = "gunun-sorusu.html"; a.textContent = "Günün LGS Sorusu";
+  var ilk = k.querySelector("a");
+  if (ilk) { k.insertBefore(a, ilk); k.insertBefore(document.createTextNode(" · "), ilk); } else k.appendChild(a);
+})();

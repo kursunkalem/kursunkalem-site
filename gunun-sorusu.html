@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css?v=20261209l"/>
+<link rel="stylesheet" href="gece.css?v=12"/>
+<script>try{var t=localStorage.getItem("kk-tema");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<title>Günün LGS Sorusu · Her Gün 1 Soru | Kurşun Kalem Dijital Okul</title>
+<meta name="description" content="Her gün yeni bir LGS sorusu: iki hak, ipucu ve çözüm. Serini büyüt, sonucunu arkadaşlarınla paylaş. Ücretsiz, üyelik gerekmez."/>
+<link rel="canonical" href="https://kursunkalemdijitalokul.com.tr/gunun-sorusu.html"/>
+<meta property="og:title" content="Günün LGS Sorusu · Bugünkü soruyu çözebilir misin?"/>
+<meta property="og:description" content="Her gün yeni bir LGS sorusu, iki hak. Serini büyüt, sonucunu paylaş."/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="https://kursunkalemdijitalokul.com.tr/gunun-sorusu-paylas.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#1D4ED8"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta name="apple-mobile-web-app-title" content="Kurşun Kalem"/>
+<style>
+:root{--gs-y:#fff;--gs-c:#E2E8F0;--gs-b:#0F172A;--gs-m:#475569;--gs-s:#64748B;--gs-z:#F8FAFC;--gs-ok:#16A34A;--gs-okz:#DCFCE7;--gs-no:#DC2626;--gs-noz:#FEE2E2}
+html[data-theme=dark]{--gs-y:#131D33;--gs-c:#26324D;--gs-b:#F1F5F9;--gs-m:#A8B4C7;--gs-s:#94A3B8;--gs-z:#0F1830;--gs-okz:#12341F;--gs-noz:#3B1518}
+.gs-ust{background:#1D4ED8;color:#fff;padding:2.2rem 0 5.2rem;text-align:center;position:relative;overflow:hidden}
+.gs-ust::after{content:"";position:absolute;inset:auto -10% -60px;height:120px;background:var(--gs-z);border-radius:50% 50% 0 0}
+.gs-ust h1{margin:.4rem 0 .3rem;color:#fff;font-size:clamp(1.9rem,4.5vw,2.8rem);letter-spacing:-.02em}
+.gs-ust p{margin:0;color:#DCE6FF}
+.gs-rozet{display:inline-flex;gap:.5rem;align-items:center;background:#FACC15;color:#0F172A;font-weight:800;border-radius:999px;padding:.35rem .9rem;font-size:.9rem}
+.gs-govde{background:var(--gs-z);padding:0 0 3.5rem}
+.gs-kutu{position:relative;z-index:2;max-width:720px;margin:-4.4rem auto 0;background:var(--gs-y);border:1px solid var(--gs-c);border-radius:24px;padding:1.4rem 1.5rem 1.6rem;box-shadow:0 30px 60px -34px rgba(15,23,42,.45);color:var(--gs-b)}
+.gs-bas{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.gs-ders{font-weight:800;font-size:.85rem;padding:.3rem .75rem;border-radius:999px;background:#DBEAFE;color:#1D4ED8}
+html[data-theme=dark] .gs-ders{background:#1E3A8A;color:#DBEAFE}
+.gs-ders small{font-weight:600;opacity:.8}
+.gs-seri{display:flex;gap:.4rem;align-items:center;font-weight:800;color:var(--gs-m);font-size:.9rem}
+.gs-seri b{color:#EA580C;font-size:1.05rem}
+.gs-hak{display:flex;gap:5px}.gs-hak i{width:12px;height:12px;border-radius:50%;background:#CBD5E1}.gs-hak i.dolu{background:#1D4ED8}.gs-hak i.gitti{background:var(--gs-no)}
+.gs-soru{font-size:1.18rem;line-height:1.6;font-weight:600;white-space:pre-line;margin:.2rem 0 1.2rem}
+.gs-sec{display:grid;gap:10px;list-style:none;padding:0;margin:0}
+.gs-sec button{width:100%;display:flex;gap:.8rem;align-items:center;text-align:left;font:inherit;font-size:1.02rem;font-weight:600;color:var(--gs-b);background:var(--gs-y);border:2px solid var(--gs-c);border-radius:14px;padding:.8rem .95rem;cursor:pointer;transition:border-color .15s,transform .1s,background .15s}
+.gs-sec button:hover:not(:disabled){border-color:#1D4ED8;transform:translateY(-1px)}
+.gs-sec button:disabled{cursor:default}
+.gs-sec .harf{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--gs-z);border:1px solid var(--gs-c)}
+.gs-sec button.yanlis{border-color:var(--gs-no);background:var(--gs-noz);animation:gsSalla .4s}
+.gs-sec button.yanlis .harf{background:var(--gs-no);color:#fff;border-color:var(--gs-no)}
+.gs-sec button.dogru{border-color:var(--gs-ok);background:var(--gs-okz)}
+.gs-sec button.dogru .harf{background:var(--gs-ok);color:#fff;border-color:var(--gs-ok)}
+.gs-sec button.soluk{opacity:.55}
+@keyframes gsSalla{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.gs-ipucu,.gs-cozum{margin-top:1rem;border-radius:14px;padding:.9rem 1rem;line-height:1.6}
+.gs-ipucu{background:#FEF9C3;color:#713F12;border:1px solid #FDE047}
+html[data-theme=dark] .gs-ipucu{background:#3A2F07;color:#FDE68A;border-color:#A16207}
+.gs-cozum{background:var(--gs-z);border:1px solid var(--gs-c)}
+.gs-cozum b,.gs-ipucu b{display:block;margin-bottom:.2rem}
+.gs-sonuc{margin-top:1.2rem;text-align:center;border-top:1px dashed var(--gs-c);padding-top:1.2rem}
+.gs-sonuc h2{margin:.3rem 0;font-size:1.5rem;color:var(--gs-b)}
+.gs-kareler{font-size:2rem;letter-spacing:.2rem}
+.gs-pay{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:1rem 0}
+.gs-pay .btn{gap:.5rem}
+.gs-wa{background:#16A34A!important;border-color:#16A34A!important;color:#fff!important}
+.gs-ist{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:1.2rem 0 .4rem}
+.gs-ist div{background:var(--gs-z);border:1px solid var(--gs-c);border-radius:12px;padding:.6rem .3rem}
+.gs-ist b{display:block;font-size:1.5rem;color:var(--gs-b)}.gs-ist span{font-size:.78rem;color:var(--gs-s);font-weight:600}
+.gs-sayac{color:var(--gs-m);margin:.6rem 0 0}.gs-sayac b{font-variant-numeric:tabular-nums;color:var(--gs-b)}
+.gs-cta{max-width:720px;margin:1.4rem auto 0;display:flex;gap:1rem;align-items:center;background:#0F172A;color:#fff;border-radius:20px;padding:1.1rem 1.3rem;flex-wrap:wrap}
+.gs-cta img{flex:0 0 auto}.gs-cta div{flex:1;min-width:220px}.gs-cta b{display:block;font-size:1.1rem;color:#FACC15}.gs-cta p{margin:.2rem 0 0;color:#CBD5E1}
+.gs-cta .btn{background:#FACC15;border-color:#FACC15;color:#0F172A}
+.gs-nasil{max-width:720px;margin:1.6rem auto 0;color:var(--gs-m);font-size:.95rem}
+.gs-nasil h2{font-size:1.15rem;color:var(--gs-b)}.gs-nasil ul{padding-left:1.1rem;line-height:1.75}
+.gs-kon{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.gs-kon i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:gsDus linear forwards}
+@keyframes gsDus{to{transform:translateY(105vh) rotate(720deg)}}
+.gs-kopya{font-size:.85rem;color:var(--gs-ok);font-weight:700;min-height:1.2em}
+@media(max-width:560px){.gs-kutu{padding:1.1rem 1rem 1.3rem;margin-top:-4.6rem;border-radius:20px}.gs-soru{font-size:1.08rem}.gs-ist b{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){.gs-sec button.yanlis{animation:none}.gs-kon{display:none}}
+</style>
+</head><body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"/><span>Kurşun Kalem Dijital Okul</span></a>
+  <nav class="links" aria-label="Ana menü">
+    <a href="canli-sinif.html">Canlı Sınıf</a><a href="kocluk.html">Koçluk</a><a href="fiyatlar.html">Fiyatlar</a><a href="market.html">Market</a><a href="hakkimizda.html">Hakkımızda</a><a href="dene.html">Ücretsiz Seviye Testi</a>
+  </nav>
+  <div class="nav-cta"><button type="button" class="tema-btn" aria-label="Gece modunu aç/kapat" title="Gece modu"><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="btn ghost" href="/uygulama.html?baslat=giris">Giriş Yap</a><a class="btn primary" href="dene.html">Ücretsiz Deneyin</a></div>
+</div></header>
+<main>
+<section class="gs-ust"><div class="wrap">
+  <span class="gs-rozet">🔥 Her gün yeni soru</span>
+  <h1>Günün LGS Sorusu <span id="gsNo"></span></h1>
+  <p id="gsTarih">Herkese aynı soru, iki hak. Bakalım bugün kaçıncı denemede bulacaksın?</p>
+</div></section>
+<section class="gs-govde"><div class="wrap">
+  <div class="gs-kutu" id="gsKutu">
+    <div class="gs-bas"><span class="gs-ders" id="gsDers"></span><span class="gs-seri" title="Üst üste doğru çözülen gün">🔥 <b id="gsSeri">0</b> gün seri</span><span class="gs-hak" aria-label="Kalan hak"><i class="dolu"></i><i class="dolu"></i></span></div>
+    <p class="gs-soru" id="gsSoru">Soru yükleniyor…</p>
+    <ul class="gs-sec" id="gsSec"></ul>
+    <div class="gs-ipucu" id="gsIpucu" hidden><b>İpucu · 1 hakkın kaldı</b><span></span></div>
+    <div class="gs-cozum" id="gsCozum" hidden><b>Çözüm</b><span></span></div>
+    <div class="gs-sonuc" id="gsSonuc" hidden>
+      <div class="gs-kareler" id="gsKare"></div>
+      <h2 id="gsBaslik"></h2>
+      <div class="gs-pay"><a class="btn primary gs-wa" id="gsWa" href="#" target="_blank" rel="noopener">WhatsApp’ta Paylaş</a><button type="button" class="btn ghost" id="gsKopyala">Sonucu Kopyala</button></div>
+      <div class="gs-kopya" id="gsKopyaNot" aria-live="polite"></div>
+      <div class="gs-ist"><div><b id="iOyn">0</b><span>Oynanan</span></div><div><b id="iYuz">0</b><span>Doğru %</span></div><div><b id="iSeri">0</b><span>Seri</span></div><div><b id="iEn">0</b><span>En uzun seri</span></div></div>
+      <p class="gs-sayac">Yarınki soru <b id="gsSayac">--:--:--</b> sonra.</p>
+    </div>
+    <noscript><p>Oyunu oynamak için tarayıcınızda JavaScript açık olmalı.</p></noscript>
+  </div>
+  <div class="gs-cta"><img src="maskot.svg?v=2" alt="" width="54" height="66"/><div><b>Bir soru yetmedi mi?</b><p>Uygulamada her konudan LGS tarzı binlerce soru, anında çözüm ve hata defteri var. 6 soruluk seviye testiyle ücretsiz başla.</p></div><a class="btn" href="dene.html">Ücretsiz Dene</a></div>
+  <div class="gs-nasil"><h2>Nasıl oynanır?</h2><ul>
+    <li>Her gün gece 00.00’da yeni bir LGS sorusu gelir. Türkiye’deki herkes aynı soruyu çözer.</li>
+    <li>İki hakkın var. İlk denemede yanılırsan bir ipucu açılır.</li>
+    <li>Her gün doğru çözersen serin büyür. Bir gün kaçırırsan ya da bilemezsen seri sıfırlanır.</li>
+    <li>Sonucunu cevabı ele vermeden arkadaşlarınla paylaş: 🟩 ilk denemede, 🟥🟩 ikinci denemede.</li>
+  </ul></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-top">
+    <div><a class="brand" href="index.html"><img src="logo.svg" alt="" width="30" height="30"/><span>Kurşun Kalem Dijital Okul</span></a>
+      <p class="muted">Canlı Sınıf ve birebir koçluk; soru bankası, denemeler ve veli raporuyla. 5–12. sınıf, LGS ve YKS.</p></div>
+    <div><b>İletişim</b><p><a href="mailto:destek@kursunkalemdijitalokul.com.tr">destek@kursunkalemdijitalokul.com.tr</a> · <a href="tel:+905339269617">0533 926 96 17</a> · <a href="https://wa.me/905339269617" rel="noopener">WhatsApp</a> · <a class="ig-link" href="https://www.instagram.com/kursunkalemdijitalokul/" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a> · <a href="ogretmen.html#basvuru">Öğretmen Başvurusu</a></p></div>
+  </div>
+  <p class="foot-kesfet"><b>Keşfedin:</b> <a href="yariyil-kampi.html">Yarıyıl LGS Kampı</a> · <a href="hakkimizda.html">Hakkımızda</a> · <a href="ortaokul.html">Ortaokul</a> · <a href="lise.html">Lise</a> · <a href="ogretmen.html">Öğretmenler</a> · <a href="fiyatlar.html">Paketler</a> · <a href="dene.html">Seviye Testi</a> · <a href="lgs-puan-hesaplama.html">LGS Puan Hesaplama</a> · <a href="hediye.html">Hediye Kartı</a> · <a href="blog.html">Blog</a> · <a href="index.html#sss">Sık Sorulanlar</a></p>
+  <p class="legal-links"><a href="kvkk.html">KVKK Aydınlatma Metni</a> · <a href="kullanim-sartlari.html">Kullanım Şartları</a> · <a href="on-bilgilendirme.html">Ön Bilgilendirme Formu</a> · <a href="mesafeli-sozlesme.html">Mesafeli Hizmet Sözleşmesi</a> · <a href="iptal-iade.html">İptal ve İade Koşulları</a> · <a href="cerez-politikasi.html">Çerez Politikası</a> · <a href="hesap-silme.html">Hesap Silme</a></p>
+  <p class="muted small">© 2026 Kurşun Kalem Dijital Okul. Bu site reklam veya takip çerezi kullanmaz.</p>
+</div></footer>
+<script>
+(function(){
+  var Q=[["Matematik","Çarpanlar ve Katlar","Bir manav 84 elma ve 60 armudu kasalara yerleştirecek. Her kasada yalnızca bir tür meyve ve her kasada eşit sayıda meyve olacak. Buna göre en az kaç kasa gerekir?",["10","12","14","24"],1,"Her kasadaki meyve sayısı hem 84’ü hem 60’ı bölmeli ve olabildiğince büyük olmalı. EBOB’u bul.","EBOB(84, 60) = 12. Her kasaya 12 meyve konur: 84 ÷ 12 = 7 kasa elma, 60 ÷ 12 = 5 kasa armut. Toplam 7 + 5 = 12 kasa."],["Fen Bilimleri","Mevsimler ve İklim","21 Haziran tarihi için aşağıdakilerden hangisi doğrudur?",["Güney Yarım Küre’de en uzun gündüz yaşanır.","Güneş ışınları Oğlak Dönencesi’ne dik gelir.","Her iki yarım kürede gece ve gündüz eşittir.","Kuzey Yarım Küre’de en uzun gündüz yaşanır."],3,"21 Haziran’da Güneş ışınları Yengeç Dönencesi’ne dik gelir. Yengeç Dönencesi hangi yarım kürede?","21 Haziran’da ışınlar Yengeç Dönencesi’ne (Kuzey Yarım Küre) dik gelir. Kuzey Yarım Küre’de en uzun gündüz, Güney Yarım Küre’de en uzun gece yaşanır. Gece-gündüz eşitliği 21 Mart ve 23 Eylül’dedir."],["Türkçe","Fiilimsiler","“Koşarak gelen çocuk, kapıyı kapatmayı unuttu.” cümlesinde kaç fiilimsi vardır?",["1","2","3","4"],2,"-arak, -en ve -mayı eklerine bak. Her biri farklı türden bir fiilimsi.","koşarak (zarf-fiil), gelen (sıfat-fiil), kapatmayı (isim-fiil). Toplam 3 fiilimsi. “unuttu” çekimli fiildir, fiilimsi değildir."],["T.C. İnkılap Tarihi","Milli Mücadele’nin Hazırlık Dönemi","“Milletin istiklalini yine milletin azim ve kararı kurtaracaktır.” ifadesi hangi belgede yer alır?",["Misak-ı Milli","Havza Genelgesi","Erzurum Kongresi kararları","Amasya Genelgesi"],3,"Bu belge Milli Mücadele’nin gerekçesini, amacını ve yöntemini ilk kez birlikte açıklar. 22 Haziran 1919.","Amasya Genelgesi (22 Haziran 1919) Milli Mücadele’nin gerekçesini, amacını ve yöntemini belirleyen ilk belgedir. Bu cümle, millet egemenliğine dayalı yeni bir devletin ilk işareti sayılır."],["İngilizce","On the Phone","— Could I speak to Mr. Yılmaz, please?\n— I’m afraid he is out at the moment. ______",["Speaking.","See you at the party.","Can I take a message?","You have a nice voice."],2,"Aranan kişi şu an yok. Telefonu açan kişi ne teklif eder?","Aranan kişi yoksa telefonu açan kişi not almayı teklif eder: “Can I take a message?” (Mesaj bırakmak ister misiniz?). “Speaking.” ise aranan kişi telefonu kendisi açtığında söylenir."],["Matematik","Üslü İfadeler","(−2)³ + 2³ + (−2)² işleminin sonucu kaçtır?",["−4","0","4","12"],2,"Negatif sayının tek kuvveti negatif, çift kuvveti pozitiftir.","(−2)³ = −8, 2³ = 8, (−2)² = 4. Toplam: −8 + 8 + 4 = 4."],["Fen Bilimleri","Basınç","Aynı tuğla yere farklı yüzeyleri üzerine konuluyor. Buna göre aşağıdakilerden hangisi doğrudur?",["Basınç, yüzey alanından bağımsızdır.","En küçük yüzeyi üzerindeyken basınç en büyüktür.","En büyük yüzeyi üzerindeyken basınç en büyüktür.","Tuğlanın yere uyguladığı kuvvet yüzeye göre değişir."],1,"Basınç = Kuvvet ÷ Yüzey alanı. Tuğlanın ağırlığı değişmez.","Tuğlanın ağırlığı (yere uyguladığı kuvvet) her durumda aynıdır. Basınç = Kuvvet ÷ Alan olduğu için yüzey alanı küçüldükçe basınç büyür. En küçük yüzey üzerinde basınç en büyüktür."],["Türkçe","Deyimler","“Sınav sonucunu öğrenince ağzı kulaklarına vardı.” cümlesindeki deyimin anlamı nedir?",["Çok sevinmek","Sır tutamamak","Çok şaşırmak","Çok konuşmak"],0,"Ağız kulaklara kadar uzanırsa yüzde nasıl bir ifade olur?","“Ağzı kulaklarına varmak” çok sevinmek, sevinçten gülümsemesi yüzüne yayılmak anlamına gelir."],["Matematik","Kareköklü İfadeler","√48 + √27 işleminin sonucu kaçtır?",["5√3","7√3","√75","12√3"],1,"Her iki sayıyı da “tam kare × 3” biçiminde yaz: 48 = 16 × 3, 27 = 9 × 3.","√48 = 4√3 ve √27 = 3√3. Toplam 4√3 + 3√3 = 7√3. Dikkat: √48 + √27, √75’e eşit değildir; kökler bu şekilde toplanmaz."],["Fen Bilimleri","DNA ve Genetik Kod","DNA’nın yapısında Adenin (A) bazı hangi bazla eşleşir?",["Timin","Urasil","Guanin","Sitozin"],0,"DNA’da iki eşleşme vardır; biri A ile, diğeri G ile başlar.","DNA’da Adenin her zaman Timin ile (A–T), Guanin her zaman Sitozin ile (G–C) eşleşir. Urasil DNA’da bulunmaz."],["T.C. İnkılap Tarihi","Milli Mücadele","Türkiye Büyük Millet Meclisi hangi tarihte açılmıştır?",["19 Mayıs 1919","23 Nisan 1920","30 Ağustos 1922","29 Ekim 1923"],1,"Bu tarih bugün Ulusal Egemenlik ve Çocuk Bayramı olarak kutlanıyor.","TBMM 23 Nisan 1920’de Ankara’da açıldı. 19 Mayıs 1919 Mustafa Kemal’in Samsun’a çıkışı, 30 Ağustos 1922 Başkomutanlık Meydan Muharebesi, 29 Ekim 1923 Cumhuriyet’in ilanıdır."],["Türkçe","Yazım ve Noktalama","Aşağıdaki cümlelerin hangisinde kesme işareti yanlış kullanılmıştır?",["Türkçe’nin güzelliğini anlattı.","Ankara’ya yarın gidiyoruz.","1920’de Meclis açıldı.","Atatürk’ün sözlerini okuduk."],0,"Dil adlarına gelen ekler kesme işaretiyle ayrılır mı?","Dil adlarına gelen ekler kesme işaretiyle ayrılmaz: doğrusu “Türkçenin”. Şehir adları (Ankara’ya), kişi adları (Atatürk’ün) ve rakamla yazılan sayılar (1920’de) kesmeyle ayrılır."],["İngilizce","Friendship","My best friend is very ______. She always tells the truth.",["rude","honest","selfish","jealous"],1,"Her zaman doğruyu söyleyen birine ne denir?","“Honest” dürüst demektir. Her zaman doğruyu söyleyen arkadaş dürüsttür. Selfish: bencil, jealous: kıskanç, rude: kaba."],["Matematik","Olasılık","Bir torbada 3 kırmızı, 5 mavi ve 2 yeşil top vardır. Torbadan rastgele çekilen bir topun mavi olma olasılığı kaçtır?",["1/5","1/3","1/2","5/8"],2,"Olasılık = İstenen durum sayısı ÷ Tüm durumların sayısı. Torbada toplam kaç top var?","Toplam 3 + 5 + 2 = 10 top var, 5’i mavi. Olasılık 5/10 = 1/2."],["Fen Bilimleri","Asitler ve Bazlar","Aşağıdakilerden hangisi bazların ortak özelliklerinden biridir?",["Mavi turnusol kâğıdını kırmızıya çevirir.","pH değerleri 7’den küçüktür.","Ele kayganlık hissi verir.","Tatları ekşidir."],2,"Sabun bir bazdır. Sabunlu eli düşün.","Bazlar ele kayganlık hissi verir, tatları acıdır, kırmızı turnusolu maviye çevirir ve pH değerleri 7’den büyüktür. Diğer üç seçenek asitlerin özelliğidir."],["Türkçe","Cümlenin Ögeleri","“Dün akşam annem bize kek yaptı.” cümlesinin öznesi hangisidir?",["Dün akşam","bize","kek","annem"],3,"Yüklemi bul ve “Kim yaptı?” diye sor.","Yüklem “yaptı”. “Kim yaptı?” sorusunun cevabı “annem”, yani özne. “Dün akşam” zarf tümleci, “bize” dolaylı tümleç, “kek” nesnedir."],["Matematik","Doğrusal Denklemler","3x − 7 = 2x + 5 denklemini sağlayan x değeri kaçtır?",["−2","2","8","12"],3,"x’li terimleri bir tarafa, sayıları diğer tarafa topla.","3x − 2x = 5 + 7, buradan x = 12. Kontrol: 3·12 − 7 = 29 ve 2·12 + 5 = 29."],["T.C. İnkılap Tarihi","Milli Mücadele","Sakarya Meydan Muharebesi’nin kazanılmasından sonra TBMM, Mustafa Kemal’e hangi rütbe ve unvanı vermiştir?",["Paşa unvanı","Başkomutanlık","Cumhurbaşkanlığı","Mareşal rütbesi ve Gazi unvanı"],3,"Başkomutanlık bu savaştan önce verilmişti.","Sakarya zaferinden sonra (19 Eylül 1921) TBMM, Mustafa Kemal’e Mareşal rütbesi ve Gazi unvanını verdi. Başkomutanlık yetkisi savaştan önce, 5 Ağustos 1921’de verilmişti."],["Fen Bilimleri","Basit Makineler","Basit makineler için aşağıdakilerden hangisi YANLIŞTIR?",["İşten kazanç sağlar.","Kuvvetin yönünü değiştirebilir.","Kuvvetten kazanç sağlayabilir.","İş yapmayı kolaylaştırır."],0,"Kuvvetten kazanç varsa yoldan ne olur?","Basit makineler kuvvetten ya da yoldan kazanç sağlayabilir ama işten kazanç sağlamaz. Kuvvetten kazanılan şey yoldan kaybedilir; yapılan iş değişmez."],["İngilizce","The Internet","Before you open a file from the Internet, you should ______ it for viruses.",["delete","print","scan","share"],2,"Antivirüs programı dosyayı ne yapar?","“Scan” taramak demektir. İnternetten gelen bir dosyayı açmadan önce virüslere karşı taramak gerekir. Delete: silmek, share: paylaşmak, print: yazdırmak."],["Matematik","Üçgenler","Bir üçgenin iki kenar uzunluğu 5 cm ve 9 cm’dir. Üçüncü kenarın uzunluğu bir tam sayı olduğuna göre en çok kaç cm olabilir?",["12","13","14","15"],1,"Üçgen eşitsizliği: Bir kenar, diğer iki kenarın farkından büyük, toplamından küçük olmalı.","9 − 5 < x < 9 + 5, yani 4 < x < 14. x tam sayı olduğundan en çok 13 cm olabilir. 14 olamaz, çünkü kenar toplamdan kesinlikle küçük olmalı."],["Fen Bilimleri","Enerji Dönüşümleri","“Çimen → Çekirge → Kurbağa → Yılan” besin zincirinde en fazla enerji hangi canlının bulunduğu basamaktadır?",["Çimen","Yılan","Çekirge","Kurbağa"],0,"Enerji her basamakta azalır. Zincir nereden başlıyor?","Besin zincirinde enerji üreticiden tüketiciye doğru her basamakta azalır. En fazla enerji üretici olan çimenin bulunduğu ilk basamaktadır."],["Türkçe","Yazım Kuralları","Aşağıdaki sözcüklerden hangisinin yazımı doğrudur?",["herkez","orjinal","birkaç","yanlız"],2,"Bunlardan yalnızca biri sözlükteki gibi yazılmış. “Bir” ile başlayan birleşik sözcüğe bak.","Doğru yazımlar: herkes, yalnız, birkaç, orijinal. “Birkaç” bitişik yazılır."],["Matematik","Cebirsel İfadeler ve Özdeşlikler","(x + 3)² ifadesinin açılımı aşağıdakilerden hangisidir?",["x² + 9","x² + 3x + 9","x² + 6x + 9","x² + 6x + 6"],2,"(a + b)² = a² + 2ab + b²","(x + 3)² = x² + 2·x·3 + 3² = x² + 6x + 9. Sık yapılan hata: ortadaki 2ab terimini unutup x² + 9 yazmak."],["T.C. İnkılap Tarihi","Milli Mücadele’nin Hazırlık Dönemi","Toplanış bakımından bölgesel, aldığı kararlar bakımından ulusal nitelikte olan kongre hangisidir?",["Erzurum Kongresi","Alaşehir Kongresi","Sivas Kongresi","Balıkesir Kongresi"],0,"Doğu illerinin temsilcileri toplandı, ama “vatan bir bütündür” kararı alındı.","Erzurum Kongresi’ne (23 Temmuz 1919) yalnızca doğu illerinden delegeler katıldı, bu yüzden toplanış bakımından bölgeseldir. Ancak “Vatan bir bütündür, parçalanamaz” gibi kararları tüm ülkeyi kapsadığı için kararları bakımından ulusaldır."],["İngilizce","In the Kitchen","First, ______ two eggs into a bowl. Then, mix them with milk.",["crack","boil","slice","bake"],0,"Yumurtayı kaseye koymak için önce ne yaparsın?","“Crack” kırmak demektir: yumurtaları kaseye kırarız. Bake: fırında pişirmek, slice: dilimlemek, boil: haşlamak."],["Fen Bilimleri","Elektrik Yükleri","Saça sürtülen plastik bir tarak, küçük kâğıt parçalarını kendine çekiyor. Bunun nedeni nedir?",["Kâğıtların ıslak olması","Tarağın mıknatıslanması","Tarağın ısınması","Tarağın elektrik yükü kazanması"],3,"Sürtünme ile hangi tanecikler bir cisimden diğerine geçer?","Sürtünme sırasında saç ile tarak arasında elektron alışverişi olur ve tarak elektrikle yüklenir. Yüklü cisimler nötr cisimleri (kâğıt parçaları) kendine çeker."],["Matematik","Veri Analizi","Bir öğrencinin 4 denemedeki netleri 62, 70, 74 ve 82’dir. Bu öğrencinin net ortalaması kaçtır?",["70","72","74","76"],1,"Aritmetik ortalama = Toplam ÷ Veri sayısı","62 + 70 + 74 + 82 = 288. 288 ÷ 4 = 72."],["Türkçe","Öznel ve Nesnel Yargı","Aşağıdaki cümlelerin hangisinde öznel bir yargı vardır?",["Kitabın sonu çok etkileyiciydi.","Kitap 2019 yılında basıldı.","Kitabın kapağı mavi renkte.","Kitap 240 sayfadan oluşuyor."],0,"Hangi cümle kişiden kişiye değişebilir, kanıtlanamaz?","“Çok etkileyiciydi” kişisel bir görüştür; başka bir okur aynı fikirde olmayabilir. Bu yüzden öznel yargıdır. Diğerleri sayılarla ya da gözlemle doğrulanabilen nesnel yargılardır."],["Matematik","Kareköklü İfadeler","√50 sayısı hangi iki ardışık tam sayı arasındadır?",["6 ile 7","7 ile 8","8 ile 9","24 ile 25"],1,"50’ye en yakın tam kareleri bul: 49 ve 64.","49 < 50 < 64 olduğundan √49 < √50 < √64, yani 7 < √50 < 8."]];
+  var BASLANGIC='2026-12-14', SITE='kursunkalemdijitalokul.com.tr/gunun-sorusu.html', ANAHTAR='kk-gunun-sorusu';
+  var $=function(i){return document.getElementById(i)};
+  function bugun(d){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(d||new Date())}
+  function gunFarki(a,b){return Math.round((Date.parse(b+'T12:00:00Z')-Date.parse(a+'T12:00:00Z'))/864e5)}
+  function ekle(g,n){var d=new Date(Date.parse(g+'T12:00:00Z')+n*864e5);return d.toISOString().slice(0,10)}
+  var gun=bugun(), no=Math.max(1,gunFarki(BASLANGIC,gun)+1), q=Q[(no-1)%Q.length];
+  var veri={gunler:{},seri:0,enSeri:0,sonDogru:null};
+  try{var v=JSON.parse(localStorage.getItem(ANAHTAR)||'null');if(v&&v.gunler)veri=v}catch(e){}
+  function kaydet(){try{localStorage.setItem(ANAHTAR,JSON.stringify(veri))}catch(e){}}
+  // seri, kaçırılan günlerde sıfırlanır
+  if(veri.sonDogru&&gunFarki(veri.sonDogru,gun)>1)veri.seri=0;
+  var kayit=veri.gunler[gun]||{s:[],bitti:false};
+  if(kayit.no&&kayit.no!==no)kayit={s:[],bitti:false};
+  kayit.no=no;
+  var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  var p=gun.split('-');
+  $('gsNo').textContent='#'+no;
+  $('gsTarih').textContent=(+p[2])+' '+AY[+p[1]-1]+' '+p[0]+' · Herkese aynı soru, iki hak.';
+  document.title='Günün LGS Sorusu #'+no+' · '+q[0]+' | Kurşun Kalem';
+  $('gsDers').innerHTML='';var dd=document.createElement('span');dd.textContent=q[0]+' ';var kk=document.createElement('small');kk.textContent='· '+q[1];$('gsDers').appendChild(dd);$('gsDers').appendChild(kk);
+  $('gsSoru').textContent=q[2];
+  $('gsSeri').textContent=veri.seri;
+  var ul=$('gsSec'),btn=[];
+  q[3].forEach(function(t,i){
+    var li=document.createElement('li'),b=document.createElement('button');b.type='button';
+    b.innerHTML='<span class="harf">'+'ABCD'[i]+'</span><span></span>';b.lastChild.textContent=t;
+    b.addEventListener('click',function(){sec(i)});li.appendChild(b);ul.appendChild(li);btn.push(b);
+  });
+  function haklar(){var h=document.querySelectorAll('.gs-hak i');var yanlis=kayit.s.filter(function(x){return x!==q[4]}).length;
+    h.forEach(function(e,i){e.className=i<yanlis?'gitti':'dolu'})}
+  function goster(anim){
+    haklar();
+    kayit.s.forEach(function(i){btn[i].classList.add(i===q[4]?'dogru':'yanlis');if(!anim)btn[i].style.animation='none'});
+    if(kayit.s.length===1&&!kayit.bitti){var ip=$('gsIpucu');ip.hidden=false;ip.lastChild.textContent=q[5];btn[kayit.s[0]].disabled=true}
+    if(kayit.bitti){
+      btn.forEach(function(b,i){b.disabled=true;if(i===q[4])b.classList.add('dogru');else if(kayit.s.indexOf(i)<0)b.classList.add('soluk')});
+      $('gsIpucu').hidden=true;
+      var c=$('gsCozum');c.hidden=false;c.lastChild.textContent=q[6];
+      sonuc();
+    }
+  }
+  function sec(i){
+    if(kayit.bitti||kayit.s.indexOf(i)>-1)return;
+    kayit.s.push(i);
+    var dogru=i===q[4];
+    if(dogru||kayit.s.length>=2){
+      kayit.bitti=true;kayit.ok=dogru;
+      if(dogru){veri.seri=(veri.sonDogru&&gunFarki(veri.sonDogru,gun)===1)?veri.seri+1:(veri.sonDogru===gun?veri.seri:1);veri.sonDogru=gun;veri.enSeri=Math.max(veri.enSeri,veri.seri);konfeti()}
+      else{veri.seri=0}
+      $('gsSeri').textContent=veri.seri;
+    }
+    veri.gunler[gun]=kayit;kaydet();goster(true);
+    if(kayit.bitti)setTimeout(function(){$('gsSonuc').scrollIntoView({behavior:'smooth',block:'center'})},350);
+  }
+  function kareler(){return kayit.s.map(function(i){return i===q[4]?'🟩':'🟥'}).join('')}
+  function metin(){
+    var s='Günün LGS Sorusu #'+no+' · '+q[0]+'\n'+kareler()+' ';
+    s+=kayit.ok?(kayit.s.length===1?'ilk denemede!':'2. denemede'):'bugün olmadı';
+    if(veri.seri>1)s+='\n🔥 '+veri.seri+' gün seri';
+    return s+'\nSen de dene: '+SITE;
+  }
+  function sonuc(){
+    $('gsSonuc').hidden=false;$('gsKare').textContent=kareler();
+    $('gsBaslik').textContent=kayit.ok?(kayit.s.length===1?'Harika, ilk denemede!':'Bildin, ikinci denemede!'):'Bugün olmadı, yarın yeni soru var.';
+    $('gsWa').href='https://wa.me/?text='+encodeURIComponent(metin());
+    var gl=Object.keys(veri.gunler).map(function(k){return veri.gunler[k]}).filter(function(x){return x.bitti});
+    var d=gl.filter(function(x){return x.ok}).length;
+    $('iOyn').textContent=gl.length;$('iYuz').textContent=gl.length?Math.round(100*d/gl.length):0;$('iSeri').textContent=veri.seri;$('iEn').textContent=veri.enSeri;
+  }
+  $('gsKopyala').addEventListener('click',function(){
+    var t=metin(),n=$('gsKopyaNot');
+    function ok(){n.textContent='Kopyalandı! İstediğin yere yapıştırabilirsin.'}
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({text:t}).catch(function(){});return}
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){n.textContent=t});else n.textContent=t;
+  });
+  function sayac(){
+    var kalan=Date.parse(ekle(gun,1)+'T00:00:00+03:00')-Date.now();
+    if(kalan<=0){location.reload();return}
+    var s=Math.floor(kalan/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sn=s%60;
+    $('gsSayac').textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(sn<10?'0':'')+sn;
+  }
+  setInterval(sayac,1000);sayac();
+  function konfeti(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var k=document.createElement('div');k.className='gs-kon';var renk=['#FACC15','#1D4ED8','#22C55E','#F472B6','#F97316'];
+    for(var i=0;i<70;i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=renk[i%5];e.style.animationDuration=(1.6+Math.random()*1.6)+'s';e.style.animationDelay=(Math.random()*.4)+'s';e.style.transform='rotate('+Math.random()*360+'deg)';k.appendChild(e)}
+    document.body.appendChild(k);setTimeout(function(){k.remove()},3800);
+  }
+  goster(false);
+})();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
+<a class="wa-float" href="https://wa.me/905339269617?text=Merhaba%2C%20Kur%C5%9Fun%20Kalem%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener" target="_blank" aria-label="WhatsApp’tan yazın"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp’tan yazın</span></a>
+
+<script>(function(){var b=document.querySelector(".tema-btn"),r=document.documentElement,m=document.querySelector('meta[name="theme-color"]');function s(){var d=r.getAttribute("data-theme")==="dark";b&&b.setAttribute("aria-pressed",d);if(m)m.setAttribute("content",d?"#0B1222":"#1D4ED8")}s();b&&b.addEventListener("click",function(){var d=r.getAttribute("data-theme")!=="dark";d?r.setAttribute("data-theme","dark"):r.removeAttribute("data-theme");try{localStorage.setItem("kk-tema",d?"dark":"light")}catch(e){}s()})})();</script>
+<script src="/menu.js" defer></script>
+</body></html>
