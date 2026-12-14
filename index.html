@@ -61,6 +61,7 @@ body:not(:has(#rhPanel:not([hidden]))) #hxKart{display:none}.wa-float{padding:.8
 <main>
 <section class="hero hx"><div class="wrap hero-in">
   <div class="hx-copy">
+    <a class="kk-acilis" id="kkAcilis" href="fiyatlar.html" hidden><span class="kk-acilis-rozet" id="kkAcRozet">1 OCAK 2027</span><span class="kk-acilis-y" id="kkAcYazi"><b>Resmî açılışa son</b></span><span class="kk-acilis-s" id="kkAcSayac"><span><i id="kkAcG">00</i><small>gün</small></span><span><i id="kkAcSa">00</i><small>saat</small></span><span><i id="kkAcDk">00</i><small>dk</small></span><span><i id="kkAcSn">00</i><small>sn</small></span></span><span class="kk-acilis-ok" aria-hidden="true">→</span></a>
     <span class="hx-eyebrow"><i></i>Gerçek öğretmenler · Haftalık veli raporu</span>
     <h1>Çocuğunuz Nerede Takılıyor? <em>Artık Tahmin Etmeyin.</em></h1>
     <p class="lead"><b>Öğrenci çalışır, öğretmen yönlendirir, veli görür.</b> Konu konu seviye, takıldığı soruyu çözen gerçek öğretmenler
@@ -693,5 +694,31 @@ document.querySelectorAll('.kk-film-ac').forEach(function(b){b.addEventListener(
 d.querySelector('.kk-film-kapat').addEventListener('click',function(){d.close();});
 d.addEventListener('click',function(e){if(e.target===d)d.close();});
 d.addEventListener('close',function(){v.pause();});})();
+</script>
+<style>
+.kk-acilis{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:8px 14px 8px 8px;border-radius:18px;background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;text-decoration:none;box-shadow:0 14px 30px -14px rgba(15,23,42,.6);max-width:100%;box-sizing:border-box}
+.kk-acilis[hidden]{display:none}
+.kk-acilis:hover{color:#fff;transform:translateY(-1px)}
+.kk-acilis-rozet{background:#FACC15;color:#0F172A;font-weight:800;font-size:12px;letter-spacing:.06em;padding:6px 10px;border-radius:12px;white-space:nowrap}
+.kk-acilis-y{font-size:14px;color:#BFDBFE}.kk-acilis-y b{color:#fff}
+.kk-acilis-s{display:inline-flex;gap:6px}
+.kk-acilis-s>span{display:inline-flex;flex-direction:column;align-items:center;min-width:40px;padding:4px 6px;border-radius:10px;background:rgba(255,255,255,.1)}
+.kk-acilis-s i{font-style:normal;font-weight:800;font-size:18px;line-height:1.1;color:#FACC15;font-variant-numeric:tabular-nums}
+.kk-acilis-s small{font-size:10px;color:#BFDBFE;text-transform:uppercase;letter-spacing:.04em}
+.kk-acilis-ok{font-weight:800;color:#FACC15}
+@media(max-width:600px){.kk-acilis{gap:8px;padding:8px}.kk-acilis-y{flex-basis:100%;order:3;font-size:13px}.kk-acilis-s>span{min-width:36px}.kk-acilis-ok{display:none}}
+</style>
+<script>
+(function(){var a=document.getElementById('kkAcilis');if(!a)return;
+var HEDEF=Date.UTC(2026,11,31,21,0,0),BITIS=HEDEF+7*864e5;
+function p(n){return(n<10?'0':'')+n}
+function g(){var n=Date.now();
+ if(n>=BITIS){a.hidden=true;return false}
+ a.hidden=false;
+ if(n>=HEDEF){document.getElementById('kkAcRozet').textContent='AÇILDIK!';document.getElementById('kkAcYazi').innerHTML='<b>Kurşun Kalem Dijital Okul yayında.</b> Açılışa özel fırsatları görün';document.getElementById('kkAcSayac').style.display='none';return false}
+ var d=Math.floor((HEDEF-n)/1000);
+ document.getElementById('kkAcG').textContent=p(Math.floor(d/86400));document.getElementById('kkAcSa').textContent=p(Math.floor(d%86400/3600));
+ document.getElementById('kkAcDk').textContent=p(Math.floor(d%3600/60));document.getElementById('kkAcSn').textContent=p(d%60);return true}
+if(g()){var iv=setInterval(function(){if(!g())clearInterval(iv)},1000)}})();
 </script>
 </body></html>
