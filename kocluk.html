@@ -64,6 +64,54 @@ html[data-theme=dark] .kd-wa{background:#12351F;color:#E7F8EC}
 @media(max-width:640px){.kd-plan{padding:1.1rem}.kd-yirmi{grid-template-columns:minmax(0,1fr);gap:14px}.kd-yirmi li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 14px}.kd-yirmi li::before{grid-row:span 2;height:auto;min-height:60px;margin:0;padding:0 .6rem;justify-content:center;border-radius:14px!important;font-size:.95rem}
 .kd-kural,.kd-sec2{grid-template-columns:minmax(0,1fr)}.kd-sec2{gap:14px}
 .kd-kars{display:block;border:0;background:none;border-radius:0}.kd-kars thead{display:none}.kd-kars tbody{display:grid;gap:12px}.kd-kars tr{display:block;border:1px solid var(--kd-c);border-radius:16px;overflow:hidden;background:var(--kd-y)}.kd-kars tbody th{display:block;width:auto;border:0}.kd-kars td{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:8px;padding:.6rem 1rem}.kd-kars td::before{content:attr(data-l);font-size:.85rem;font-weight:600;color:var(--kd-s)}.kd-kars .para td{font-size:1.05rem}}
+
+/* bir hatanın yolculuğu */
+.hy{margin-top:2rem;background:var(--kd-y);border:1px solid var(--kd-c);border-radius:24px;padding:1.4rem 1.4rem 1.6rem}
+.hy-ray{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding-top:6px}
+.hy-ray::before{content:"";position:absolute;left:8%;right:8%;top:31px;height:4px;border-radius:2px;background:var(--kd-c)}
+.hy-dol{position:absolute;left:8%;top:31px;height:4px;border-radius:2px;background:#1D4ED8;width:0;transition:width .6s ease}
+.hy-ray button{position:relative;z-index:1;font:inherit;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--kd-m);padding:0}
+.hy-ray button i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:1.35rem;background:var(--kd-y);border:3px solid var(--kd-c);transition:.3s}
+.hy-ray button small{font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--kd-s)}
+.hy-ray button b{font-size:.86rem;text-align:center;line-height:1.25}
+.hy-ray button.gecti i{border-color:#1D4ED8;background:var(--kd-am)}
+.hy-ray button[aria-current=step] i{border-color:#1D4ED8;background:#1D4ED8;transform:scale(1.12);box-shadow:0 0 0 6px rgba(29,78,216,.15)}
+.hy-ray button[aria-current=step] b{color:var(--kd-b)}
+.hy-alt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;margin-top:1.6rem;align-items:center}
+.hy-kart{position:relative;background:#fff;color:#0F172A;border:2px solid #E2E8F0;border-radius:20px;padding:1.1rem 1.2rem;min-height:190px;box-shadow:0 20px 40px -26px rgba(15,23,42,.45)}
+.hy-kart .ust{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;color:#64748B}
+.hy-kart .soru{font:800 1.5rem 'Plus Jakarta Sans',sans-serif;margin:.6rem 0 .3rem}
+.hy-kart .cev{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+.hy-kart .cev span{font-weight:800;border-radius:10px;padding:.35rem .7rem;font-size:.95rem;animation:hyPop .35s ease both}
+.hy-kart .yanlis{background:#FEE2E2;color:#B91C1C}.hy-kart .dogru{background:#DCFCE7;color:#15803D}.hy-kart .etk{background:#FEF9C3;color:#854D0E}.hy-kart .mavi{background:#DBEAFE;color:#1D4ED8}
+.hy-kart .yaz{margin-top:.6rem;font-size:.92rem;color:#334155;line-height:1.55;animation:hyPop .35s ease both}
+@keyframes hyPop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.hy-acik h3{margin:0 0 .4rem;font-size:1.25rem;color:var(--kd-b)}
+.hy-acik p{margin:0;color:var(--kd-m);line-height:1.65}
+.hy-acik .kim{display:inline-block;margin-bottom:.6rem;font-size:.78rem;font-weight:800;padding:.25rem .7rem;border-radius:999px;background:var(--kd-am);color:var(--kd-mavi)}
+.hy-dur{margin-top:1rem;font:inherit;font-weight:700;font-size:.88rem;border:1px solid var(--kd-c);background:var(--kd-y);color:var(--kd-b);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
+/* plan oluşturucu */
+.po{margin-top:2rem;display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.po-ayar{background:var(--kd-y);border:1px solid var(--kd-c);border-radius:20px;padding:1.1rem 1.2rem}
+.po-ayar h4{margin:0 0 .5rem;font-size:.9rem;color:var(--kd-b)}
+.po-ayar h4+div{margin-bottom:1.1rem}
+.po-chip{display:flex;flex-wrap:wrap;gap:6px}
+.po-chip button{font:inherit;font-size:.85rem;font-weight:700;border:2px solid var(--kd-c);background:var(--kd-y);color:var(--kd-m);border-radius:999px;padding:.35rem .75rem;cursor:pointer}
+.po-chip button[aria-pressed=true]{border-color:#1D4ED8;background:#1D4ED8;color:#fff}
+.po-ozet{background:var(--kd-am);border-radius:14px;padding:.8rem .9rem;font-size:.9rem;color:var(--kd-m);line-height:1.55}
+.po-ozet b{color:var(--kd-b)}
+.po-hafta{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.po-gun{background:var(--kd-y);border:1px solid var(--kd-c);border-radius:16px;padding:.55rem .45rem;min-height:250px;display:flex;flex-direction:column;gap:6px}
+.po-gun.bos{opacity:.5;background:repeating-linear-gradient(135deg,transparent 0 8px,var(--kd-y2) 8px 16px)}
+.po-gun h5{margin:0 0 2px;text-align:center;font-size:.8rem;color:var(--kd-b)}
+.po-blok{border-radius:10px;padding:.4rem .45rem;font-size:.74rem;font-weight:700;line-height:1.25;color:#0F172A;animation:poDus .45s cubic-bezier(.2,1.4,.4,1) both}
+.po-blok small{display:block;font-weight:600;opacity:.75;font-size:.68rem}
+@keyframes poDus{from{opacity:0;transform:translateY(-14px)}}
+.po-dinlen{margin:auto 0;text-align:center;font-size:.75rem;color:var(--kd-s);font-weight:700}
+.po-not{margin-top:.8rem;font-size:.85rem;color:var(--kd-s)}
+@media(max-width:980px){.po{grid-template-columns:1fr}.po-hafta{grid-template-columns:repeat(4,minmax(0,1fr))}.hy-alt{grid-template-columns:1fr}}
+@media(max-width:620px){.hy-ray{grid-template-columns:repeat(3,1fr);row-gap:16px}.hy-ray::before,.hy-dol{display:none}.po-hafta{grid-template-columns:repeat(2,minmax(0,1fr))}.po-gun{min-height:0}}
+@media(prefers-reduced-motion:reduce){.po-blok,.hy-kart *{animation:none!important}}
 </style>
 </head><body>
 <header class="nav"><div class="wrap nav-in">
@@ -126,6 +174,22 @@ html[data-theme=dark] .kd-wa{background:#12351F;color:#E7F8EC}
   <p class="kd-not">Planlar örnektir. Gerçek plan; seviye testi, okul programı ve ayırabildiğiniz süreye göre kurulur.</p>
 </div></section>
 
+<section class="sec" id="plan-olustur"><div class="wrap">
+  <div class="center"><span class="kicker">Deneyin</span><h2>Örnek Bir Haftalık Plan Oluşturun</h2>
+  <p class="sub">Koçun ilk işi, çocuğun gerçekten uygulayabileceği bir hafta kurmak. Sınıfı, çalışabildiği günleri ve günlük süreyi seçin; planın nasıl şekillendiğini görün.</p></div>
+  <div class="po">
+    <div class="po-ayar">
+      <h4>Sınıf</h4><div class="po-chip" id="poSinif"><button type="button" data-v="57">5–7</button><button type="button" data-v="8" aria-pressed="true">8 · LGS</button><button type="button" data-v="911">9–11</button><button type="button" data-v="12">12 · YKS</button></div>
+      <h4>Çalışabildiği günler</h4><div class="po-chip" id="poGun"></div>
+      <h4>Günlük süre</h4><div class="po-chip" id="poSure"><button type="button" data-v="30">30 dk</button><button type="button" data-v="60" aria-pressed="true">1 saat</button><button type="button" data-v="90">1,5 saat</button><button type="button" data-v="120">2 saat</button></div>
+      <div class="po-ozet" id="poOzet"></div>
+    </div>
+    <div>
+      <div class="po-hafta" id="poHafta"></div>
+      <p class="po-not">Bu bir örnektir. Gerçek plan, ilk haftadaki seviye testinden sonra çocuğun eksik konularına ve okulun haftalık programına göre koç tarafından kurulur ve her pazartesi güncellenir.</p>
+    </div>
+  </div>
+</div></section>
 <section class="sec" id="etut"><div class="wrap">
   <div class="center"><span class="kicker">Birebir Etüt</span><h2>20 Dakikada Ne Yapılır?</h2>
   <p class="sub">Etüt baştan konu anlatımı değildir. Koç, haftanın verisine bakıp tek bir takılma noktası seçer ve yalnızca ona çalışır.</p></div>
@@ -133,6 +197,25 @@ html[data-theme=dark] .kd-wa{background:#12351F;color:#E7F8EC}
   <dl class="kd-kural"><div><dt>Nereden katılıyoruz?</dt><dd>Gün, saat ve görüntülü görüşme bağlantısı koçun haftalık notunda yazar.</dd></div><div><dt>O gün müsait değilsek?</dt><dd>En az 24 saat önce haber verin, etüt aynı hafta içinde ertelenir.</dd></div><div><dt>Haber vermeden katılmazsak?</dt><dd>O haftanın etüt hakkı kullanılmış sayılır.</dd></div><div><dt>Koç iptal ederse?</dt><dd>Etüt telafi edilir, hakkınız kaybolmaz.</dd></div><div><dt>Veli izleyebilir mi?</dt><dd>Evet, dilerseniz görüşmeye katılabilirsiniz.</dd></div><div><dt>Görüşme kaydediliyor mu?</dt><dd>Hayır, etütler kayda alınmaz.</dd></div></dl>
 </div></section>
 
+<section class="sec alt" id="yolculuk"><div class="wrap">
+  <div class="center"><span class="kicker">Koçluk İş Başında</span><h2>Bir Hatanın Yolculuğu</h2>
+  <p class="sub">Koçluğun farkı, bir yanlışın kaybolup gitmemesi. Salı günü yapılan tek bir hatanın, pazar günü veli özetine “ilerledi” olarak düşene kadar izlediği yolu adım adım izleyin.</p></div>
+  <div class="hy" id="hy">
+    <div class="hy-ray" role="list"><span class="hy-dol" id="hyDol"></span>
+      <button type="button" data-i="0"><i>✏️</i><small>Salı</small><b>Soru yanlış</b></button>
+      <button type="button" data-i="1"><i>📒</i><small>Salı</small><b>Hata defteri</b></button>
+      <button type="button" data-i="2"><i>🔎</i><small>Çarşamba</small><b>Koç fark eder</b></button>
+      <button type="button" data-i="3"><i>🧑‍🏫</i><small>Perşembe</small><b>Birebir etüt</b></button>
+      <button type="button" data-i="4"><i>🔁</i><small>Cumartesi</small><b>Eksik kapanır</b></button>
+      <button type="button" data-i="5"><i>📬</i><small>Pazar</small><b>Veli özeti</b></button>
+    </div>
+    <div class="hy-alt">
+      <div class="hy-kart" id="hyKart" aria-live="polite"></div>
+      <div class="hy-acik" id="hyAcik"></div>
+    </div>
+    <button type="button" class="hy-dur" id="hyDur">Durdur</button>
+  </div>
+</div></section>
 <section class="sec alt" id="basla"><div class="wrap">
   <div class="center"><span class="kicker">İlk 30 Gün</span><h2>Koçluk Nasıl Başlar?</h2>
   <p class="sub">İlk ay tanımak ve doğru planı kurmak içindir. Ay sonunda ne değiştiğini birlikte görürüz.</p></div>
@@ -240,6 +323,72 @@ html[data-theme=dark] .kd-wa{background:#12351F;color:#E7F8EC}
   function yaz(){var m='Merhaba, Koçlu Takip için tanışma görüşmesi istiyorum. Öğrenci: '+S.value+'. Durumu: '+Z.value.toLocaleLowerCase('tr')+'. Bana uygun zaman: '+V.value.toLocaleLowerCase('tr')+'.';
     document.getElementById('kdM').textContent=m;document.getElementById('kdG').href='https://wa.me/905339269617?text='+encodeURIComponent(m)}
   [S,Z,V].forEach(function(e){e.addEventListener('change',yaz)});yaz();
+})();
+</script>
+<script>
+(function(){
+  var az=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Bir hatanın yolculuğu */
+  var A=[
+    {kim:'Öğrenci',b:'Salı: test çözerken yanlış',p:'Elif planındaki Üslü İfadeler testini çözüyor. (−2)⁴ sorusunda parantezi gözden kaçırıp −16 diyor.',k:'<div class="ust"><span>Üslü İfadeler · Test 3</span><span>Salı 19.40</span></div><div class="soru">(−2)⁴ = ?</div><div class="cev"><span class="yanlis">Elif: −16 ✗</span></div>'},
+    {kim:'Platform',b:'Hata defterine kendiliğinden düşer',p:'Yanlış cevap; konusu, tarihi ve soru tipiyle birlikte hata defterine kaydedilir. Kimsenin not tutmasına gerek kalmaz.',k:'<div class="ust"><span>📒 Hata defteri</span><span>+1 soru</span></div><div class="soru">(−2)⁴ = ?</div><div class="cev"><span class="mavi">Üslü İfadeler</span><span class="mavi">Negatif taban</span><span class="yanlis">Yanlış: −16</span></div>'},
+    {kim:'Koç',b:'Çarşamba: koç örüntüyü görür',p:'Koç haftanın ortasında hata defterine bakar. Aynı tip hata bu hafta 3 kez tekrar etmiş: sorun dikkatsizlik değil, kural. Perşembe etüdünün konusu belli oldu.',k:'<div class="ust"><span>Koç ekranı · Elif</span><span>Çarşamba</span></div><div class="soru" style="font-size:1.15rem">Negatif tabanlı üsler</div><div class="cev"><span class="yanlis">(−2)⁴ ✗</span><span class="yanlis">(−3)² ✗</span><span class="yanlis">(−1)⁶ ✗</span></div><div class="yaz">🎯 Perşembe etüdü: parantez ve işaret kuralı</div>'},
+    {kim:'Koç + öğrenci',b:'Perşembe: 20 dakikalık birebir etüt',p:'Koç hatanın başladığı adımı gösterir: parantez varsa işaret de üsse girer. Sonra benzer soruyu Elif kendi anlatarak çözer.',k:'<div class="ust"><span>🎥 Birebir etüt · 20 dk</span><span>Perşembe 18.00</span></div><div class="soru">(−2)⁴ = (−2)·(−2)·(−2)·(−2)</div><div class="cev"><span class="dogru">= +16 ✓</span><span class="etk">ama −2⁴ = −16</span></div>'},
+    {kim:'Öğrenci',b:'Cumartesi: eksik kapanır',p:'Hata defterindeki sorular ve benzerleri yeniden çözülür. Doğru çözülen soru defterden silinir; defter küçüldükçe eksik kapanır.',k:'<div class="ust"><span>🔁 Eksik kapatma</span><span>Cumartesi</span></div><div class="soru" style="font-size:1.15rem">Benzer 5 soru</div><div class="cev"><span class="dogru">✓</span><span class="dogru">✓</span><span class="dogru">✓</span><span class="dogru">✓</span><span class="dogru">✓</span></div><div class="yaz">📒 3 soru hata defterinden silindi.</div>'},
+    {kim:'Veli',b:'Pazar: veli özetinde görünür',p:'Pazar günü veli özetine düşer: hangi konuda zorlandı, etütte ne çalışıldı, şimdi nerede. Velinin “bu hafta ne yaptı?” diye sormasına gerek kalmaz.',k:'<div class="ust"><span>📬 Veli özeti · Elif</span><span>Pazar</span></div><div class="cev" style="margin-top:.8rem"><span class="dogru">İlerledi</span><span class="mavi">Üslü İfadeler · Orta → İleri</span></div><div class="yaz"><b>Koç notu:</b> Negatif tabanlı üslerde kuralı oturttu, cumartesi 5 sorunun 5’ini doğru çözdü. Haftaya Kareköklü İfadeler.</div>'}
+  ];
+  var hb=[].slice.call(document.querySelectorAll('#hy .hy-ray button')),ha=0,hz,hoto=!az;
+  function hgos(i){ha=i;hb.forEach(function(b,j){b.classList.toggle('gecti',j<i);if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    document.getElementById('hyDol').style.width=(84*i/(A.length-1))+'%';
+    document.getElementById('hyKart').innerHTML=A[i].k;
+    document.getElementById('hyAcik').innerHTML='<span class="kim"></span><h3></h3><p></p>';
+    var ac=document.getElementById('hyAcik');ac.querySelector('.kim').textContent=A[i].kim;ac.querySelector('h3').textContent=A[i].b;ac.querySelector('p').textContent=A[i].p}
+  function hdur(d){hoto=d;clearInterval(hz);if(d)hz=setInterval(function(){hgos((ha+1)%A.length)},4200);document.getElementById('hyDur').textContent=d?'Durdur':'Oynat'}
+  hb.forEach(function(b,i){b.addEventListener('click',function(){hgos(i);hdur(false)})});
+  document.getElementById('hyDur').addEventListener('click',function(){hdur(!hoto)});
+  hgos(0);
+  var hy=document.getElementById('hy'),hbas=false;
+  if('IntersectionObserver' in window&&!az)new IntersectionObserver(function(e){if(e[0].isIntersecting&&!hbas){hbas=true;hgos(0);hdur(true)}},{threshold:.4}).observe(hy);else hdur(false);
+
+  /* Plan oluşturucu */
+  var DERS={
+    '57':['Matematik','Türkçe','Fen Bilimleri','Sosyal Bilgiler','İngilizce'],
+    '8':['Matematik','Türkçe','Fen Bilimleri','İnkılap Tarihi','İngilizce','Din Kültürü'],
+    '911':['Matematik','Fizik','Kimya','Biyoloji','Edebiyat','Tarih'],
+    '12':['TYT Matematik','TYT Türkçe','AYT Matematik','Fizik','Kimya','Biyoloji']};
+  var REN={'Matematik':'#BFDBFE','TYT Matematik':'#BFDBFE','AYT Matematik':'#93C5FD','Türkçe':'#FDE68A','TYT Türkçe':'#FDE68A','Edebiyat':'#FDE68A','Fen Bilimleri':'#BBF7D0','Fizik':'#BBF7D0','Kimya':'#A7F3D0','Biyoloji':'#D9F99D','Sosyal Bilgiler':'#FED7AA','İnkılap Tarihi':'#FED7AA','Tarih':'#FED7AA','İngilizce':'#E9D5FF','Din Kültürü':'#FBCFE8','Hata defteri':'#FECACA','Deneme':'#0F172A','Kitap okuma':'#F5D0FE','Haftalık tekrar':'#E2E8F0'};
+  var GUN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],sec={sinif:'8',sure:60,gun:[1,1,1,1,1,1,0]};
+  var pg=document.getElementById('poGun');
+  GUN.forEach(function(g,i){var b=document.createElement('button');b.type='button';b.textContent=g;b.setAttribute('aria-pressed',sec.gun[i]?'true':'false');b.addEventListener('click',function(){var acik=sec.gun.filter(Boolean).length;if(sec.gun[i]&&acik<=2)return;sec.gun[i]=sec.gun[i]?0:1;b.setAttribute('aria-pressed',sec.gun[i]?'true':'false');ciz()});pg.appendChild(b)});
+  function tek(id,key,num){[].forEach.call(document.querySelectorAll('#'+id+' button'),function(b){b.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('#'+id+' button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});sec[key]=num?+b.getAttribute('data-v'):b.getAttribute('data-v');ciz()})})}
+  tek('poSinif','sinif',false);tek('poSure','sure',true);
+  function ciz(){
+    var d=DERS[sec.sinif],h=document.getElementById('poHafta'),k=0,top=0,blok=0,deneme=null,gecikme=0;h.innerHTML='';
+    var hs=(sec.sinif==='8'||sec.sinif==='12');
+    // deneme günü: seçili hafta sonu günü (Cmt öncelikli), yoksa son seçili gün
+    if(hs){deneme=sec.gun[5]?5:(sec.gun[6]?6:null)}
+    GUN.forEach(function(g,i){
+      var c=document.createElement('div');c.className='po-gun';var t=document.createElement('h5');t.textContent=g;c.appendChild(t);
+      if(!sec.gun[i]){c.classList.add('bos');var r=document.createElement('div');r.className='po-dinlen';r.textContent='Dinlenme';c.appendChild(r);h.appendChild(c);return}
+      var L=[];
+      if(i===deneme){L.push(['Deneme',(sec.sinif==='8'?'LGS':'TYT')+' formatı + analiz',sec.sure]);}
+      else if(i===6&&!hs||(i===6&&deneme!==6&&hs&&sec.gun[5])){L.push(['Haftalık tekrar','Hata defteri + zayıf konular',sec.sure])}
+      else{
+        var kalan=sec.sure,hd=sec.sure>=60?15:0;
+        if(sec.sinif==='57'&&kalan>=60){L.push(['Kitap okuma','',20]);kalan-=20}
+        kalan-=hd;var n=Math.max(1,Math.floor(kalan/25)),bd=Math.floor(kalan/n/5)*5;hd+=kalan-bd*n;
+        for(var q=0;q<n;q++)L.push([d[k++%d.length],sec.sure<=30?'Kısa konu tekrarı + soru':'Konu + soru',bd]);
+        if(hd)L.push(['Hata defteri','Dünün yanlışları',hd]);
+      }
+      L.forEach(function(x){var b=document.createElement('div');b.className='po-blok';b.style.background=REN[x[0]]||'#E2E8F0';if(x[0]==='Deneme'){b.style.color='#FACC15';b.style.border='1px solid #FACC15'}
+        b.style.animationDelay=(gecikme++*22)+'ms';b.style.minHeight=Math.max(34,x[2]*0.9)+'px';
+        b.innerHTML='<span></span><small></small>';b.firstChild.textContent=x[0];b.lastChild.textContent=x[2]+' dk'+(x[1]?' · '+x[1]:'');c.appendChild(b);top+=x[2];blok++});
+      h.appendChild(c);
+    });
+    var gs=sec.gun.filter(Boolean).length,sa=Math.floor(top/60),dk=top%60;
+    document.getElementById('poOzet').innerHTML='Haftada <b>'+gs+' gün</b>, toplam <b>'+(sa?sa+' saat ':'')+(dk?dk+' dk':'')+'</b> çalışma.'+(hs?(deneme!==null?' Deneme günü: <b>'+['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'][deneme]+'</b>.':' Hafta sonu bir gün seçerseniz deneme o güne konur.'):'')+(sec.sure>=60?' Her çalışma gününün sonunda kısa bir <b>hata defteri</b> tekrarı var.':' Süre kısa olduğu için her gün tek derse odaklanılıyor.');
+  }
+  ciz();
 })();
 </script>
 <script src="/menu.js" defer></script>
