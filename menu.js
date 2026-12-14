@@ -1,3 +1,17 @@
+/* Üst menüye "Günün Sorusu" bağlantısı (bütün sayfalar; telefon menüsüne de geçer) */
+(function () {
+  var links = document.querySelector(".nav .links");
+  if (!links || links.querySelector('a[href*="gunun-sorusu"]')) return;
+  var a = document.createElement("a"); a.href = "gunun-sorusu.html"; a.className = "nav-gs"; a.textContent = "🔥 Günün Sorusu";
+  if ((location.pathname.split("/").pop() || "") === "gunun-sorusu.html") a.setAttribute("aria-current", "page");
+  var st = document.createElement("style");
+  st.textContent = ".nav .links a.nav-gs{font-weight:700;color:#EA580C}html[data-theme=dark] .nav .links a.nav-gs{color:#FDBA74}@media(min-width:961px) and (max-width:1260px){.nav .brand span{display:none}}@media(min-width:1261px) and (max-width:1440px){.nav .links{gap:.95rem;font-size:.86rem}}";
+  document.head.appendChild(st);
+  links.insertBefore(a, links.firstChild);
+  // yer açmak için uzun etiketi kısalt
+  [].forEach.call(links.querySelectorAll('a[href="dene.html"]'), function (x) { if (x.textContent.trim() === "Ücretsiz Seviye Testi") x.textContent = "Seviye Testi"; });
+})();
+
 /* Kurşun Kalem · telefon menüsü. Bütün sayfalar bu dosyayı kullanır; bağlantı eklemek için EK listesini düzenleyin. */
 (function () {
   var nav = document.querySelector(".nav"), cta = nav && nav.querySelector(".nav-cta"), links = nav && nav.querySelector(".links");
