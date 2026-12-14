@@ -21,6 +21,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ücretli mi?", "acceptedAnswer": {"@type": "Answer", "text": "Pilot döneminde öğretmen hesabı ücretsizdir; kart bilgisi istenmez. Veli hesabı da ücretsizdir. Bireysel öğrenci paketlerinin fiyatları uygulama içinde ve Ön Bilgilendirme Formu’nda yazar; satın alımdan sonraki 14 gün içinde kullanılmayan soru haklarının bedeli iade edilir."}}, {"@type": "Question", "name": "Yapay zekânın ürettiği sorular doğru mu?", "acceptedAnswer": {"@type": "Answer", "text": "Yapay zekâ hata yapabilir. Bu yüzden her soru önce taslak olarak gelir; öğretmen okuyup düzeltmeden ve onaylamadan öğrenciye gitmez. Bireysel paketlerde de öğrencinin ürettiği testler, ekibimizdeki bir öğretmen onaylayınca açılır. Yalnızca seviye testi ve ders sonundaki mini soru anında hazırlanır ve uygulamada böyle işaretlenir."}}, {"@type": "Question", "name": "Animasyonlu ders nasıl çalışıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Sınıfı, dersi ve kazanımı seçersiniz; yapay zekâ konuyu 6–8 sahnelik bir derse çevirir. Her sahnede satırlar kalemle yazılır, önemli yer vurgulanır, anlatım tarayıcının Türkçe sesiyle okunur ve ders mini bir soruyla biter. Video dosyası indirilmez, ders sayfada oynar. Öğretmen dersi izleyip düzeltir, onayladığını sınıfıyla paylaşır; kendi video bağlantılarını da aynı yere ekleyebilir. Yapay zekâ hata yapabileceği için öğretmen onaylı dersler ayrıca işaretlenir."}}, {"@type": "Question", "name": "Seviye nasıl belirleniyor?", "acceptedAnswer": {"@type": "Answer", "text": "Öğrenci bir kazanımda kolaydan zora 6 soruluk kısa bir test çözer; zor soruları bilmek daha çok sayılır. Sonuca göre o konudaki seviyesi Temel, Orta ya da İleri olur ve öğretmenin ödevleri çözüldükçe güncellenir. Seviye çocuğa değil konuya verilir; veli ekranında çocuğunuz 'zayıf' diye etiketlenmez."}}, {"@type": "Question", "name": "Veli olarak ne görürüm?", "acceptedAnswer": {"@type": "Answer", "text": "Ücretsiz veli hesabı açıp çocuğunuzun Profil sayfasındaki 6 haneli bağlantı koduyla hesapları eşleştirirsiniz. Çalışma günlerini, çözülen soru sayısını, doğru-yanlış dağılımını ve zorlandığı kazanımları görürsünüz; yalnızca kendi çocuğunuzu."}}, {"@type": "Question", "name": "Çocuğumun öğretmeni bu sistemi kullanmıyor; yine de kullanabilir miyiz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Bireysel paketlerle çocuğunuz fotoğrafla soru çözümü, mini deneme, hata defteri ve haftalık çalışma planını kullanabilir."}}, {"@type": "Question", "name": "Çocuğumun verileri güvende mi?", "acceptedAnswer": {"@type": "Answer", "text": "Veriler bulut veritabanında, şifreli bağlantıyla saklanır; şifreler tek yönlü şifrelenir. 18 yaşından küçük öğrenciler platformu velilerinin bilgisi ve izniyle kullanır. Çocuğunuz adına verilere erişme, düzeltme ve silinmesini isteme haklarınızı KVKK Aydınlatma Metni'ndeki başvuru yoluyla kullanabilirsiniz."}}, {"@type": "Question", "name": "Kurum olarak nasıl kullanırız?", "acceptedAnswer": {"@type": "Answer", "text": "Öğretmenleriniz tek tek ücretsiz başlayabilir. Kurum genelinde kullanım, ortak soru hakkı ve kurum logolu çıktılar için bize yazın; birlikte bir pilot planlayalım."}}]}</script>
 <script>try{var hh=location.hash.slice(1);if(hh=="nasil"){location.replace("fiyatlar.html#nasil");}if(hh=="kademe"){location.hash="iki-yol";}if(hh=="kazan"||hh=="neden"){location.hash="fark";}if(["fiyatlar","ortaokul-paketleri","yks-paketleri","ogretmenim-bilir"].indexOf(hh)>-1){location.replace("fiyatlar.html"+(hh=="fiyatlar"?"":"#"+hh));}}catch(e){}</script>
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var kkS=0,kkN=Date.now();try{kkS=+localStorage.getItem('kkIntro')||0;}catch(e){}if(kkN-kkS>6048e5){document.documentElement.classList.add('intro-on');try{localStorage.setItem('kkIntro',kkN);}catch(e){}}}}catch(e){}</script>
+<style>html.intro-on .intro{background:#FACC15!important}html.intro-on .intro-m{opacity:0}</style>
 <link rel="manifest" href="/manifest.webmanifest"/>
 <meta name="theme-color" content="#1D4ED8"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
@@ -396,7 +397,7 @@ body:not(:has(#rhPanel:not([hidden]))) #hxKart{display:none}.wa-float{padding:.8
   [cv, kv].forEach(function (c) { c.width = W * dpr; c.height = Hh * dpr; });
   var c = cv.getContext('2d'), k = kv.getContext('2d'); c.scale(dpr, dpr); k.scale(dpr, dpr);
   // sarı sayfa + yazı
-  c.fillStyle = '#FACC15'; c.fillRect(0, 0, W, Hh);
+  c.fillStyle = '#FACC15'; c.fillRect(0, 0, W, Hh); it.style.setProperty('background', 'none', 'important');
   c.globalAlpha = .18; c.fillStyle = '#F59E0B';
   for (var x = -Hh; x < W; x += 46) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 16, 0); c.lineTo(x + 16 + Hh, Hh); c.lineTo(x + Hh, Hh); c.fill(); }
   c.globalAlpha = 1; c.textAlign = 'center'; c.fillStyle = '#0F172A';
@@ -409,7 +410,7 @@ body:not(:has(#rhPanel:not([hidden]))) #hxKart{display:none}.wa-float{padding:.8
   var segL = [], tot = 0; for (var i = 1; i < pts.length; i++) { var d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segL.push(d); tot += d; }
   function nokta(f) { var hedef = f * tot; for (var i = 0; i < segL.length; i++) { if (hedef <= segL[i]) { var t = hedef / segL[i]; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t]; } hedef -= segL[i]; } return pts[pts.length - 1]; }
   var mw = Math.max(90, Math.min(150, W * .14)), mh = mw * 72 / 62; m.style.width = mw + 'px';
-  var T0 = performance.now(), SIL = 1250, BIT = 1800, onceki = nokta(0), kir = [], bitti = false;
+  var BEK = 500, T0 = performance.now() + BEK, SIL = 1250, BIT = 1800, onceki = nokta(0), kir = [], bitti = false;
   c.globalCompositeOperation = 'destination-out'; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = bw;
   function kapat() {
     if (bitti) return; bitti = true; it.classList.add('intro-bitti'); H.classList.add('intro-oldu');
@@ -417,7 +418,13 @@ body:not(:has(#rhPanel:not([hidden]))) #hxKart{display:none}.wa-float{padding:.8
   }
   function kare(now) {
     if (bitti) return;
-    var t = now - T0, f = Math.min(1, t / SIL), e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+    var t = now - T0;
+    if (t < 0) {
+      var p0 = nokta(0); m.style.transform = 'translate(' + (p0[0] - mw * .52) + 'px,' + (p0[1] - mh * .71) + 'px) rotate(180deg)';
+      requestAnimationFrame(kare); return;
+    }
+    m.style.opacity = 1;
+    var f = Math.min(1, t / SIL), e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
     var p = nokta(e);
     c.beginPath(); c.moveTo(onceki[0], onceki[1]); c.lineTo(p[0], p[1]); c.stroke();
     if (f < 1 && Math.random() < .9) for (var j = 0; j < 2; j++) kir.push({ x: p[0], y: p[1] + bw * .2, vx: (Math.random() - .5) * 4, vy: -Math.random() * 3, r: 2 + Math.random() * 4, c: Math.random() < .6 ? '#F472B6' : '#E5E7EB', o: 1 });
@@ -441,7 +448,7 @@ body:not(:has(#rhPanel:not([hidden]))) #hxKart{display:none}.wa-float{padding:.8
   requestAnimationFrame(kare);
   document.getElementById('introGec').addEventListener('click', function (ev) { ev.stopPropagation(); kapat(); });
   it.addEventListener('click', kapat);
-  setTimeout(kapat, 4000);
+  setTimeout(kapat, 4600);
 })();
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
