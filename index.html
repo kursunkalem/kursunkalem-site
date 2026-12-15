@@ -903,7 +903,8 @@ bekle();
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet"/>
 <div id="kd-modal" hidden role="dialog" aria-modal="true" aria-label="Kurşun Kalem nerede doğdu?">
   <div class="kd-kutu">
-    <div class="kd-ust"><b>Kurşun Kalem nerede doğdu?</b><button type="button" id="kd-kapat" class="kd-x" aria-label="Kapat">✕</button></div>
+    <div class="kd-ust"><b>Kurşun Kalem nerede doğdu?</b><span class="kd-sag"><button type="button" id="kd-ses" class="kd-x" aria-pressed="true" aria-label="Sesi kapat"></button><button type="button" id="kd-kapat" class="kd-x" aria-label="Kapat">✕</button></span></div>
+    <audio id="kd-muzik" src="kursun-kalem-marsi-kisa.mp3" preload="auto"></audio>
 <div class="stage" id="kd-stage">
 <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Fatih'te eski bir evde gece, çalışma masasında bir kurşun kalem maskota dönüşüyor">
 <defs>
@@ -1150,6 +1151,10 @@ bekle();
 #kd-modal .kd-kutu{width:min(1100px,100%);color:#fff;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
 #kd-modal .kd-ust{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font-size:clamp(17px,2.4vw,24px)}
 #kd-modal .kd-x{min-width:44px;height:44px;padding:0 14px;border-radius:999px;font-weight:800;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;flex:none}
+#kd-modal .kd-sag{display:flex;gap:8px}
+#kd-modal #kd-ses{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#kd-modal #kd-ses svg{width:20px;height:20px;display:block;flex:none}
+#kd-modal #kd-ses.kd-uyar{background:#FACC15;color:#0F172A}
 #kd-modal .kd-alt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 #kd-modal .kd-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:#FACC15;color:#0F172A;font:800 15px "Plus Jakarta Sans",Inter,sans-serif;text-decoration:none;cursor:pointer}
 #kd-modal .kd-ikincil{background:rgba(255,255,255,.14);color:#fff}
@@ -1342,11 +1347,27 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 function play(){T0=performance.now();measure()}
-$('kd-replay').addEventListener('click',play);
+$('kd-replay').addEventListener('click',()=>{play();muzikBasla()});
 const md=$('kd-modal'),kart=document.getElementById('kkAcilis'),HEDEF=Date.UTC(2026,11,31,21,0,0);
 let sonOdak=null;
-function ac(oto){acik=true;md.hidden=false;$('kd-kapat').textContent=oto?'Geç ✕':'✕';$('kd-kapat').setAttribute('aria-label',oto?'Geç':'Kapat');try{localStorage.setItem('kdHikayeIzlendi','1')}catch(e){}document.documentElement.style.overflow='hidden';sonOdak=document.activeElement;play();requestAnimationFrame(frame);$('kd-kapat').focus()}
-function kapa(){acik=false;md.hidden=true;document.documentElement.style.overflow='';if(sonOdak)try{sonOdak.focus()}catch(e){}}
+const muz=$('kd-muzik'),sesB=$('kd-ses');muz.volume=.7;
+let sesAcik=true;try{sesAcik=localStorage.getItem('kdSes')!=='0'}catch(e){}
+const IK_ACIK='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const IK_KAPALI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function sesCiz(uyar){sesB.innerHTML=sesAcik?IK_ACIK:IK_KAPALI+(uyar?' Sesi aç':'');sesB.setAttribute('aria-pressed',sesAcik);sesB.setAttribute('aria-label',sesAcik?'Sesi kapat':'Sesi aç');sesB.classList.toggle('kd-uyar',!!uyar)}
+function muzikBasla(){
+  if(!sesAcik){muz.pause();sesCiz(false);return}
+  const t=Math.max(0,(performance.now()-T0)/1000);
+  if(t>20.5){muz.pause();return}
+  try{muz.currentTime=t}catch(e){}
+  const pr=muz.play();
+  if(pr&&pr.catch)pr.catch(()=>{sesAcik=false;sesCiz(true)});
+  sesCiz(false);
+}
+sesB.addEventListener('click',()=>{sesAcik=!sesAcik;try{localStorage.setItem('kdSes',sesAcik?'1':'0')}catch(e){}if(sesAcik)muzikBasla();else{muz.pause();sesCiz(false)}});
+sesCiz(false);
+function ac(oto){acik=true;md.hidden=false;if(!oto){try{sesAcik=localStorage.getItem('kdSes')!=='0'}catch(e){sesAcik=true}}$('kd-kapat').textContent=oto?'Geç ✕':'✕';$('kd-kapat').setAttribute('aria-label',oto?'Geç':'Kapat');try{localStorage.setItem('kdHikayeIzlendi','1')}catch(e){}document.documentElement.style.overflow='hidden';sonOdak=document.activeElement;play();muzikBasla();requestAnimationFrame(frame);$('kd-kapat').focus()}
+function kapa(){acik=false;md.hidden=true;muz.pause();document.documentElement.style.overflow='';if(sonOdak)try{sonOdak.focus()}catch(e){}}
 if(kart)kart.addEventListener('click',e=>{if(Date.now()<HEDEF){e.preventDefault();ac(false)}});
 // İlk girişte bir kez: sitenin kısa açılışı bitince hikâye kendiliğinden başlar (1 Ocak'a kadar)
 let izlendi=false;try{izlendi=localStorage.getItem('kdHikayeIzlendi')==='1'}catch(e){}
