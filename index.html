@@ -1149,7 +1149,7 @@ bekle();
 #kd-modal[hidden]{display:none}
 #kd-modal .kd-kutu{width:min(1100px,100%);color:#fff;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
 #kd-modal .kd-ust{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font-size:clamp(17px,2.4vw,24px)}
-#kd-modal .kd-x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;flex:none}
+#kd-modal .kd-x{min-width:44px;height:44px;padding:0 14px;border-radius:999px;font-weight:800;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;flex:none}
 #kd-modal .kd-alt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 #kd-modal .kd-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:#FACC15;color:#0F172A;font:800 15px "Plus Jakarta Sans",Inter,sans-serif;text-decoration:none;cursor:pointer}
 #kd-modal .kd-ikincil{background:rgba(255,255,255,.14);color:#fff}
@@ -1345,9 +1345,13 @@ function play(){T0=performance.now();measure()}
 $('kd-replay').addEventListener('click',play);
 const md=$('kd-modal'),kart=document.getElementById('kkAcilis'),HEDEF=Date.UTC(2026,11,31,21,0,0);
 let sonOdak=null;
-function ac(){acik=true;md.hidden=false;document.documentElement.style.overflow='hidden';sonOdak=document.activeElement;play();requestAnimationFrame(frame);$('kd-kapat').focus()}
+function ac(oto){acik=true;md.hidden=false;$('kd-kapat').textContent=oto?'Geç ✕':'✕';$('kd-kapat').setAttribute('aria-label',oto?'Geç':'Kapat');try{localStorage.setItem('kdHikayeIzlendi','1')}catch(e){}document.documentElement.style.overflow='hidden';sonOdak=document.activeElement;play();requestAnimationFrame(frame);$('kd-kapat').focus()}
 function kapa(){acik=false;md.hidden=true;document.documentElement.style.overflow='';if(sonOdak)try{sonOdak.focus()}catch(e){}}
-if(kart)kart.addEventListener('click',e=>{if(Date.now()<HEDEF){e.preventDefault();ac()}});
+if(kart)kart.addEventListener('click',e=>{if(Date.now()<HEDEF){e.preventDefault();ac(false)}});
+// İlk girişte bir kez: sitenin kısa açılışı bitince hikâye kendiliğinden başlar (1 Ocak'a kadar)
+let izlendi=false;try{izlendi=localStorage.getItem('kdHikayeIzlendi')==='1'}catch(e){}
+function otoBak(){const H=document.documentElement;if(H.classList.contains('intro-on')&&!H.classList.contains('intro-oldu')){setTimeout(otoBak,150);return}setTimeout(()=>{if(!acik)ac(true)},500)}
+if(!izlendi&&Date.now()<HEDEF)otoBak();
 $('kd-kapat').addEventListener('click',kapa);
 md.addEventListener('click',e=>{if(e.target===md)kapa()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&acik)kapa()});
