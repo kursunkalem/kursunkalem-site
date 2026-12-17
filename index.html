@@ -1083,7 +1083,7 @@ bekle();
     <div class="kd-ust"><b>Kurşun Kalem nerede doğdu?</b><span class="kd-sag"><button type="button" id="kd-ses" class="kd-x" aria-pressed="true" aria-label="Sesi kapat"></button><button type="button" id="kd-kapat" class="kd-x" aria-label="Kapat">✕</button></span></div>
     <audio id="kd-muzik" src="kursun-kalem-marsi-kisa.mp3" preload="auto"></audio>
 <div class="stage" id="kd-stage">
-<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Fatih'te eski bir evde gece, çalışma masasında bir kurşun kalem maskota dönüşüyor">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Gece, bir çalışma masasında bir kurşun kalem maskota dönüşüyor">
 <defs>
   <linearGradient id="kd-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2046"/><stop offset="1" stop-color="#2a2550"/></linearGradient>
   <linearGradient id="kd-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b26"/><stop offset=".75" stop-color="#232a6a"/><stop offset="1" stop-color="#3b3a7a"/></linearGradient>
@@ -1378,7 +1378,7 @@ bekle();
   <div class="k">Kurşun Kalem <b>burada doğdu.</b></div>
   <div class="date">1 Ocak 2027</div>
   <div class="d2">Kapılarımızı açıyoruz.</div>
-  <div class="y">İstanbul, Fatih'te kurucumuzun yaşadığı eski ev. İki kedi, iki akvaryum, kitaplığın üstündeki küçük yuvasında bir su kaplumbağası, ağzına kadar dolu iki kitaplık, iki kırık kanepe, aralarında eski bir sehpa ve sabahlara kadar açık kalan bir bilgisayar.</div>
+  <div class="y">Bir masa, bir kalem ve bir fikir.</div>
   <div class="l">Kurşun Kalem Dijital Okul</div>
 </div>
 </div>
@@ -1504,7 +1504,7 @@ const lerp=(a,b,k)=>a+(b-a)*k;
 let W1=150,W2=200,W3=300;
 function measure(){try{W1=$('kd-t1').getComputedTextLength();W2=$('kd-t2').getComputedTextLength();W3=$('kd-t3').getComputedTextLength()}catch(e){}}
 
-const subs=[[.4,2.8,"İstanbul, Fatih. Kurucumuzun yaşadığı eski ev, gece yarısı…"],[3,6.6,"Kurucumuz her gece aynı kelimeyi düşünüyordu."],[6.9,8.2,"Sonra bu masada bir fikir canlandı."],[13.9,15.9,"Ve sabah oldu…"]];
+const subs=[[.4,2.8,"Her şey bir gece, bir masada başladı."],[3,6.6,"Kurucumuz her gece aynı kelimeyi düşünüyordu."],[6.9,8.2,"Sonra bu masada bir fikir canlandı."],[13.9,15.9,"Ve sabah oldu…"]];
 const sub=$('kd-sub'),fin=$('kd-final'),cam=$('kd-cam'),pen=$('kd-pen'),mas=$('kd-mas'),spark=$('kd-spark');
 const X0=880,END=21;
 let T0=performance.now(),lastSub='';
