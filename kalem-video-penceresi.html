@@ -1,0 +1,130 @@
+<!-- =====================================================================
+     KURŞUN KALEM NEREDE DOĞDU? — VİDEO PENCERESİ
+     Kurulum:
+       1) "kursunkalem-hikaye-mars.mp4" dosyasını sitenizin klasörüne koyun
+          (başka bir klasöre koyarsanız aşağıdaki VIDEO_YOLU'nu değiştirin).
+       2) Bu dosyanın TAMAMINI index.html içinde </body> etiketinin hemen
+          üstüne yapıştırın. Eski video penceresinin kodu varsa onu silin.
+       3) Pencereyi açacak butonlara  data-kalem-video  ekleyin, örnek:
+            <button data-kalem-video>Hikâyemizi izle</button>
+     Davranış:
+       - İlk ziyarette sayfa açılınca pencere kendiliğinden açılır.
+         Tarayıcılar sesli otomatik oynatmayı engellediği için video sessiz
+         başlar; "Sesi aç" düğmesi marşı açar. Butonla açılınca sesli başlar.
+       - Aynı ziyaretçiye kendiliğinden bir kez açılır; butonla her zaman açılır.
+       - Esc tuşu, X düğmesi veya pencere dışına tıklama kapatır.
+     ===================================================================== -->
+<div id="kk-video" class="kk-video" role="dialog" aria-modal="true" aria-labelledby="kk-video-baslik" hidden>
+  <div class="kk-video__kutu">
+    <div class="kk-video__ust">
+      <h2 id="kk-video-baslik">Kurşun Kalem nerede doğdu?</h2>
+      <div class="kk-video__ust-dugmeler">
+        <button type="button" class="kk-yuvarlak" id="kk-ses" aria-label="Sesi aç">🔇</button>
+        <button type="button" class="kk-yuvarlak" id="kk-kapat" aria-label="Kapat">✕</button>
+      </div>
+    </div>
+    <div class="kk-video__ekran">
+      <video id="kk-oynatici" playsinline preload="metadata"></video>
+      <button type="button" class="kk-ses-ipucu" id="kk-ses-ipucu" hidden>🔊 Sesi aç, marşı dinle</button>
+    </div>
+    <div class="kk-video__alt">
+      <button type="button" class="kk-dugme kk-dugme--gri" id="kk-bastan">Baştan oynat</button>
+      <a class="kk-dugme kk-dugme--sari" id="kk-paketler" href="#paketler">Açılış paketlerini gör →</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .kk-video{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+    padding:20px;background:rgba(15,23,42,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .kk-video[hidden]{display:none}
+  .kk-video__kutu{width:min(920px,100%);animation:kk-gir .35s ease}
+  @keyframes kk-gir{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  .kk-video__ust{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:#fff}
+  .kk-video__ust h2{margin:0;font:800 clamp(18px,2.2vw,22px)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}
+  .kk-video__ust-dugmeler{display:flex;gap:8px}
+  .kk-yuvarlak{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;font-size:16px;
+    background:rgba(255,255,255,.16);color:#fff;transition:background .2s}
+  .kk-yuvarlak:hover{background:rgba(255,255,255,.28)}
+  .kk-video__ekran{position:relative;border-radius:18px;overflow:hidden;background:#0b1020;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);aspect-ratio:16/9}
+  .kk-video__ekran video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+  .kk-ses-ipucu{position:absolute;left:50%;top:18px;transform:translateX(-50%);border:0;border-radius:999px;
+    padding:10px 18px;cursor:pointer;font:700 15px/1 system-ui,sans-serif;background:#FACC15;color:#111827;
+    box-shadow:0 6px 18px rgba(0,0,0,.3);animation:kk-nabiz 1.6s ease-in-out infinite}
+  .kk-ses-ipucu[hidden]{display:none}
+  @keyframes kk-nabiz{50%{transform:translateX(-50%) scale(1.05)}}
+  .kk-video__alt{display:flex;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .kk-dugme{display:inline-flex;align-items:center;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;
+    text-decoration:none;font:700 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;transition:transform .15s}
+  .kk-dugme:hover{transform:translateY(-1px)}
+  .kk-dugme--gri{background:rgba(255,255,255,.18);color:#fff}
+  .kk-dugme--sari{background:#FACC15;color:#111827}
+  .kk-yuvarlak:focus-visible,.kk-dugme:focus-visible,.kk-ses-ipucu:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.kk-video__kutu,.kk-ses-ipucu{animation:none}}
+</style>
+
+<script>
+(function () {
+  var VIDEO_YOLU = 'kursunkalem-hikaye-mars.mp4';   // video dosyasının yolu
+  var KENDILIGINDEN_AC = true;                       // ilk ziyarette otomatik açılsın mı?
+  var HAFIZA = 'kkVideoIzlendi';
+
+  var pencere = document.getElementById('kk-video');
+  var video   = document.getElementById('kk-oynatici');
+  var sesBtn  = document.getElementById('kk-ses');
+  var ipucu   = document.getElementById('kk-ses-ipucu');
+  var sonOdak = null;
+
+  function sesGoster() {
+    sesBtn.textContent = video.muted ? '🔇' : '🔊';
+    sesBtn.setAttribute('aria-label', video.muted ? 'Sesi aç' : 'Sesi kapat');
+    ipucu.hidden = !video.muted;
+  }
+
+  function ac(sesli) {
+    sonOdak = document.activeElement;
+    if (!video.src) video.src = VIDEO_YOLU;
+    pencere.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    video.currentTime = 0;
+    video.muted = !sesli;
+    var p = video.play();
+    if (p && p.catch) p.catch(function () { video.muted = true; sesGoster(); video.play().catch(function(){}); });
+    sesGoster();
+    document.getElementById('kk-kapat').focus();
+    try { localStorage.setItem(HAFIZA, '1'); } catch (e) {}
+  }
+
+  function kapat() {
+    video.pause();
+    pencere.hidden = true;
+    document.documentElement.style.overflow = '';
+    if (sonOdak && sonOdak.focus) sonOdak.focus();
+  }
+
+  function sesAcKapat() { video.muted = !video.muted; if (video.paused) video.play(); sesGoster(); }
+
+  sesBtn.addEventListener('click', sesAcKapat);
+  ipucu.addEventListener('click', sesAcKapat);
+  document.getElementById('kk-kapat').addEventListener('click', kapat);
+  document.getElementById('kk-bastan').addEventListener('click', function () {
+    video.currentTime = 0; video.play(); });
+  document.getElementById('kk-paketler').addEventListener('click', kapat);
+  video.addEventListener('click', function () { video.paused ? video.play() : video.pause(); });
+  pencere.addEventListener('click', function (e) { if (e.target === pencere) kapat(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pencere.hidden) kapat(); });
+
+  // data-kalem-video olan her buton pencereyi sesli açar
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-kalem-video]');
+    if (b) { e.preventDefault(); ac(true); }
+  });
+
+  if (KENDILIGINDEN_AC) {
+    var izlendi = false;
+    try { izlendi = localStorage.getItem(HAFIZA) === '1'; } catch (e) {}
+    if (!izlendi) window.addEventListener('load', function () { ac(false); });
+  }
+})();
+</script>
