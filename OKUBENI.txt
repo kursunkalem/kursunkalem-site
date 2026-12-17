@@ -1,31 +1,11 @@
-KURŞUN KALEM — "Bir Okulun Hikâyesi" videosunun kaynak kodları
-==============================================================
-
-Dosyalar
-  anim.py    Oda çizimi (Kürşat Bey'in odası: kitaplık, akvaryumlar, masa,
-             iki Scottish Fold kedi) ve ortak çizim yardımcıları.
-  anim2.py   Yeni çizilen sahneler:
-               A  0:00–0:19  Gece yarısı, Kürşat Bey masada, öğrenci soruları,
-                             Elif'in sorusu ("Hocam, ben nerede eksiğim?")
-               B  0:34–0:40  Kalemin aklına fikir gelir, ekrana atlar
-               C  1:14–1:18  Gün batımı, Kürşat Bey erkenden evinde
-  fixai.py   Orijinal videodaki yapay zekâ sahnesinin (0:44–0:54) yazılarını
-             değiştirir.
-
-Gerekenler
-  Python 3, ffmpeg, pip install cairocffi opencv-python numpy
-  Yazı tipi: DM Sans (Google Fonts)
-
-Üretim
-  python3 anim2.py render A segA.mp4
-  python3 anim2.py render B segB.mp4
-  python3 anim2.py render C segC.mp4
-  python3 fixai.py render segD.mp4
-  Ardından parçalar orijinal videoyla birleştirilir (kare numaraları):
-    A 0–569 | orijinal 570–1019 | B 1020–1199 | orijinal 1200–1319 |
-    D 1320–1620 | orijinal 1621–2222 | C 2223–2339 | orijinal 2340–son
-  Ses: kurşun-kalem-marşı.mp3, ilk 93,5 sn, sonda 3,5 sn kısılarak.
-
-Not: Kodlardaki dosya yolları (/mnt/user-data/..., /home/claude/ref/...)
-bu çalışma ortamına göredir; kendi bilgisayarınızda çalıştırırken
-orijinal videonun ve referans karelerin yolunu değiştirin.
+SİTEYE YÜKLEME — 3 adım
+1) kursunkalem-hikaye.mp4 ve kursunkalem-hikaye-kapak.jpg dosyalarını sitenin
+   ana klasörüne (index.html ile aynı yere) yükleyin; eski dosyaların ÜZERİNE yazın.
+   -> "Hikâyemizi izleyin" butonu bu adımla yeni videoyu oynatır.
+2) kd-video-yama.html dosyasını Not Defteri ile açın, içindekilerin tamamını kopyalayın,
+   index.html'de en sondaki </body> satırının hemen üstüne yapıştırıp kaydedin
+   ve index.html'i de yükleyin.
+   -> "Kurşun Kalem nerede doğdu?" penceresi çizimli animasyon yerine bu videoyu oynatır.
+      Ses, kapat ve "Baştan oynat" düğmeleri videoya bağlıdır; video bitince
+      "1 Ocak 2027" kartı görünür.
+3) Siteyi Ctrl+F5 ile yenileyin (tarayıcı eski videoyu hafızada tutabilir).

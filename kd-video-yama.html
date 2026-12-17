@@ -1,0 +1,69 @@
+<!-- =====================================================================
+     KURŞUN KALEM · "Nerede doğdu?" penceresinde ARTIK VİDEO OYNAR
+     Nereye: index.html içinde, en sondaki </body> etiketinin HEMEN ÜSTÜNE
+             (mevcut "Nerede doğdu?" kodunun altına) yapıştırın.
+     Mevcut kodu silmenize gerek yok: bu parça çizimli animasyonu gizler,
+     yerine videoyu koyar ve var olan düğmeleri (ses, kapat, Baştan oynat)
+     videoya bağlar. Video bitince "1 Ocak 2027" kartı yine görünür.
+     Video dosyası: kursunkalem-hikaye.mp4 (sitenin ana klasöründe).
+     ===================================================================== -->
+<style>
+#kd-modal .stage.kd-video-modu > svg,
+#kd-modal .stage.kd-video-modu > .sub{display:none!important}
+#kd-modal .stage.kd-video-modu::after{display:none}
+#kd-modal .stage.kd-video-modu > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b1020;cursor:pointer}
+#kd-modal .stage.kd-video-modu > .final{opacity:0;pointer-events:none}
+#kd-modal .stage.kd-video-modu > .final.kd-son{opacity:1;pointer-events:auto}
+</style>
+<script>
+(function () {
+  var VIDEO = 'kursunkalem-hikaye.mp4';
+  var md = document.getElementById('kd-modal'), stage = document.getElementById('kd-stage');
+  var sesB = document.getElementById('kd-ses'), muz = document.getElementById('kd-muzik');
+  var fin = document.getElementById('kd-final'), tekrar = document.getElementById('kd-replay');
+  if (!md || !stage) return;
+
+  // eski marş artık videonun içinde: ayrı çalan müzik susturulur
+  if (muz) { muz.muted = true; muz.play = function () { return Promise.resolve(); }; muz.pause = function () {}; }
+
+  var v = document.createElement('video');
+  v.src = VIDEO; v.setAttribute('playsinline', ''); v.preload = 'metadata';
+  v.poster = 'kursunkalem-hikaye-kapak.jpg';
+  stage.classList.add('kd-video-modu');
+  stage.insertBefore(v, stage.firstChild);
+
+  var zorlaSessiz = false;
+  function sesIstendi() { return sesB ? sesB.getAttribute('aria-pressed') === 'true' : true; }
+  function uyar(on) {
+    if (!sesB) return;
+    sesB.classList.toggle('kd-uyar', on);
+    if (on) sesB.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sesi aç';
+    else sesB.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  }
+  function oynat() {
+    fin && fin.classList.remove('kd-son');
+    v.currentTime = 0;
+    v.muted = !sesIstendi(); zorlaSessiz = false;
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {          // tarayıcı sesli başlatmaya izin vermedi
+      v.muted = true; zorlaSessiz = sesIstendi(); if (zorlaSessiz) uyar(true); v.play().catch(function () {});
+    });
+  }
+
+  // pencere açılınca baştan oynat, kapanınca durdur
+  new MutationObserver(function () { md.hidden ? v.pause() : oynat(); })
+    .observe(md, { attributes: true, attributeFilter: ['hidden'] });
+  if (!md.hidden) oynat();
+
+  // ses düğmesi: tarayıcı sesi kapattıysa tek dokunuşla aç
+  if (sesB) {
+    sesB.addEventListener('click', function (e) {
+      if (zorlaSessiz) { e.stopImmediatePropagation(); zorlaSessiz = false; v.muted = false; uyar(false); }
+    }, true);
+    sesB.addEventListener('click', function () { if (!zorlaSessiz) v.muted = !sesIstendi(); });
+  }
+  if (tekrar) tekrar.addEventListener('click', oynat);
+  v.addEventListener('click', function () { v.paused ? v.play() : v.pause(); });
+  v.addEventListener('ended', function () { fin && fin.classList.add('kd-son', 'on'); });
+})();
+</script>
