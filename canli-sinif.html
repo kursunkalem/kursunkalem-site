@@ -394,8 +394,265 @@ html[data-theme=dark] .kg-sira span.oldu{background:#1E40AF}
 <section class="sec"><div class="wrap">
   <div class="center"><span class="kicker">Haftalık Döngü</span><h2>Ders Bitince Çalışma Bitmiyor</h2>
   <p class="sub">Canlı ders haftanın omurgası; arası ödev, soru ve denemeyle dolar. Gün ve saatler sınıfa göre değişir, döngü aynı kalır.</p></div>
-  <ol class="cs-hafta"><li class="cs-g-ders"><small>Pzt</small><b>Ders</b><span>Canlı ders 1</span></li><li class="cs-g-odev"><small>Sal</small><b>Ödev</b><span>Derste verilen ödev</span></li><li class="cs-g-ders"><small>Çar</small><b>Ders</b><span>Canlı ders 2</span></li><li class="cs-g-soru"><small>Per</small><b>Soru</b><span>Takıldığı soruyu öğretmene gönderir</span></li><li class="cs-g-ders"><small>Cum</small><b>Ders</b><span>Canlı ders 3</span></li><li class="cs-g-deneme"><small>Cmt</small><b>Deneme</b><span>Haftalık mini deneme</span></li><li class="cs-g-rapor"><small>Paz</small><b>Rapor</b><span>Haftalık rapor velide</span></li></ol>
+  <ol class="cs-hafta"><li class="cs-g-ders"><small>Pzt</small><b>Ders</b><span>Canlı ders 1</span></li><li class="cs-g-odev"><small>Sal</small><b>Ödev</b><span>Derste verilen ödev</span></li><li class="cs-g-ders"><small>Çar</small><b>Ders</b><span>Canlı ders 2</span></li><li class="cs-g-soru"><small>Per</small><b>Soru</b><span>Takıldığı soruyu Anlamadım butonuyla öğretmene sorar</span></li><li class="cs-g-ders"><small>Cum</small><b>Ders</b><span>Canlı ders 3</span></li><li class="cs-g-deneme"><small>Cmt</small><b>Deneme</b><span>Haftalık mini deneme</span></li><li class="cs-g-rapor"><small>Paz</small><b>Rapor</b><span>Haftalık rapor velide</span></li></ol>
 </div></section>
+
+<!-- ================= ANLAMADIM BUTONU (Canlı Sınıf) ================= -->
+<style id="an-stil">
+.an-sec{background:#0F172A;color:#CBD5E1}
+.an-sec h2{color:#fff}.an-sec h2 em{color:#FACC15;font-style:italic}
+.an-rozet{display:inline-block;font:800 .78rem "Plus Jakarta Sans",sans-serif;letter-spacing:.05em;padding:6px 12px;border-radius:999px;margin-bottom:14px;background:#FACC15;color:#0F172A}
+.an-ust{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.an-p{font-size:1.08rem;line-height:1.65;margin:0 0 1.4rem;color:#CBD5E1}
+.an-adim{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.an-adim button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:34px 1fr;gap:4px 14px;align-items:center;padding:10px 12px;border-radius:14px;transition:background .25s}
+.an-adim button:hover{background:rgba(255,255,255,.05)}
+.an-adim button:focus-visible{outline:3px solid #FACC15;outline-offset:2px}
+.an-adim b{grid-row:span 2;width:34px;height:34px;border-radius:50%;background:#1E293B;color:#94A3B8;display:grid;place-items:center;font:800 .95rem "Plus Jakarta Sans",sans-serif;transition:background .25s,color .25s}
+.an-adim strong{color:#E2E8F0;font-weight:700}
+.an-adim small{color:#94A3B8;font-size:.88rem;line-height:1.5;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s,opacity .35s}
+.an-adim i{grid-column:2;height:3px;border-radius:2px;background:#1E293B;overflow:hidden;opacity:0}
+.an-adim i::before{content:"";display:block;height:100%;width:var(--an-ilerle,0%);background:#FACC15}
+.an-adim li.an-on button{background:rgba(250,204,21,.08)}
+.an-adim li.an-on b{background:#FACC15;color:#0F172A}
+.an-adim li.an-on small{max-height:6em;opacity:1}
+.an-adim li.an-on i{opacity:1}
+.an-adim li.an-bitti b{background:#1D4ED8;color:#fff}
+.an-kontrol{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:1.4rem}
+.an-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:14px;background:#FACC15;color:#0F172A;font:800 1.1rem "Plus Jakarta Sans",Inter,sans-serif;box-shadow:0 5px 0 #A16207;text-decoration:none}
+.an-btn:hover{background:#FDE047;color:#0F172A}
+.an-oynat{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #334155;background:transparent;color:#E2E8F0;font:700 .92rem Inter,sans-serif;cursor:pointer}
+.an-oynat:focus-visible{outline:3px solid #FACC15;outline-offset:2px}
+.an-demo{display:flex;flex-direction:column;align-items:center;gap:10px}
+.an-tel{position:relative;width:min(100%,330px);height:600px;background:#fff;color:#0F172A;border-radius:36px;border:10px solid #1E293B;padding:22px 18px 18px;box-shadow:0 30px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.an-tel-ust{display:flex;justify-content:space-between;font-size:.75rem;font-weight:700;color:#64748B}
+.an-soru{margin:0;font:700 1.05rem/1.4 "Plus Jakarta Sans",sans-serif}
+.an-sik{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.an-sik span{border:1.5px solid #E2E8F0;border-radius:10px;padding:9px;text-align:center;font-weight:700}
+.an-sik span.an-dogru{border-color:#22C55E;background:#F0FDF4;color:#15803D;transition:all .3s}
+.an-alan{position:relative;flex:1}
+.an-pan{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;pointer-events:none}
+.an-tel[data-s="1"] .an-p1,.an-tel[data-s="2"] .an-p2,.an-tel[data-s="3"] .an-p3,.an-tel[data-s="4"] .an-p4,.an-tel[data-s="5"] .an-p5{opacity:1;transform:none}
+.an-tusw{position:relative;align-self:flex-start;margin-top:6px}
+.an-tus{display:inline-flex;align-items:center;gap:8px;background:#FACC15;color:#0F172A;font:800 1rem "Plus Jakarta Sans",sans-serif;padding:12px 20px;border-radius:12px;box-shadow:0 3px 0 #A16207}
+.an-parmak{position:absolute;left:62%;top:70%;font-size:30px;line-height:1;opacity:0}
+.an-halka{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:rgba(29,78,216,.35);opacity:0}
+.an-ipucu{font-size:.85rem;color:#64748B;margin:4px 0 0}
+.an-tel.an-oyna[data-s="1"] .an-parmak{animation:anParmak 3.2s both}
+.an-tel.an-oyna[data-s="1"] .an-tus{animation:anTus 3.2s both}
+.an-tel.an-oyna[data-s="1"] .an-halka{animation:anHalka 3.2s both}
+@keyframes anParmak{0%,20%{opacity:0;transform:translate(40px,40px)}40%{opacity:1;transform:translate(0,0)}52%{transform:translate(-2px,4px) scale(.92)}62%,100%{opacity:1;transform:translate(0,0)}}
+@keyframes anTus{0%,48%{transform:none}54%{transform:scale(.9);background:#EAB308;box-shadow:0 1px 0 #A16207}64%,100%{transform:none}}
+@keyframes anHalka{0%,50%{opacity:0;transform:scale(.4)}54%{opacity:1;transform:scale(.6)}80%,100%{opacity:0;transform:scale(2)}}
+.an-baslik{font:800 .95rem "Plus Jakarta Sans",sans-serif;margin:0}
+.an-cip{display:flex;flex-direction:column;gap:7px}
+.an-cip span{border:1.5px solid #E2E8F0;border-radius:12px;padding:9px 12px;font-size:.88rem;font-weight:600;transition:all .3s}
+.an-cip span.an-secili{border-color:#1D4ED8;background:#EFF6FF;color:#1D4ED8}
+.an-gitti{align-self:center;background:#0F172A;color:#fff;font-size:.8rem;font-weight:700;padding:8px 14px;border-radius:999px;opacity:0;transform:translateY(8px);transition:all .35s}
+.an-gitti.an-on{opacity:1;transform:none}
+.an-yaziyor{display:flex;align-items:center;gap:8px;font-size:.8rem;color:#64748B;opacity:0;transition:opacity .3s}
+.an-yaziyor.an-on{opacity:1}
+.an-nokta{display:inline-flex;gap:3px}.an-nokta i{width:6px;height:6px;border-radius:50%;background:#94A3B8;animation:anNokta 1s infinite}
+.an-nokta i:nth-child(2){animation-delay:.15s}.an-nokta i:nth-child(3){animation-delay:.3s}
+@keyframes anNokta{50%{transform:translateY(-4px);background:#1D4ED8}}
+.an-ogr{display:flex;align-items:center;gap:10px}
+.an-avatar{width:36px;height:36px;border-radius:50%;background:#DBEAFE;display:grid;place-items:center;font-size:18px}
+.an-ogr b{display:block;font-size:.85rem}.an-ogr small{display:block;font-size:.72rem;color:#64748B}
+.an-balon{background:#EFF6FF;border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:.9rem;line-height:1.5;display:flex;flex-direction:column;gap:6px}
+.an-balon p{margin:0;opacity:0;transform:translateY(6px);transition:all .35s}
+.an-balon p.an-on{opacity:1;transform:none}
+.an-balon mark{background:#FEF08A;padding:0 3px;border-radius:4px}
+.an-ses{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#0F172A;color:#fff;border-radius:999px;padding:7px 14px 7px 8px;font-size:.8rem;font-weight:700;opacity:0;transition:opacity .35s}
+.an-ses.an-on{opacity:1}
+.an-ses>span:first-child{width:24px;height:24px;border-radius:50%;background:#FACC15;color:#0F172A;display:grid;place-items:center;font-size:.7rem}
+.an-dalga{display:inline-flex;align-items:center;gap:2px;height:16px}
+.an-dalga i{width:3px;background:#94A3B8;border-radius:2px;height:30%;animation:anDalga 1s ease-in-out infinite}
+.an-dalga i:nth-child(odd){animation-delay:.2s}.an-dalga i:nth-child(3n){animation-delay:.4s}
+@keyframes anDalga{50%{height:100%;background:#FACC15}}
+.an-pek{background:#FEFCE8;border:1.5px dashed #EAB308;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.an-pek b{font-size:.78rem;color:#A16207;letter-spacing:.03em}
+.an-pek p{margin:0;font:700 1rem "Plus Jakarta Sans",sans-serif}
+.an-pek .an-sik span{background:#fff}
+.an-tik{align-self:center;color:#15803D;font:800 .95rem "Plus Jakarta Sans",sans-serif;opacity:0;transition:opacity .3s}
+.an-tik.an-on{opacity:1}
+.an-anladim{align-self:flex-end;background:#22C55E;color:#fff;font:800 1rem "Plus Jakarta Sans",sans-serif;padding:11px 18px;border-radius:16px 4px 16px 16px;transform:scale(.6);opacity:0;transition:all .35s cubic-bezier(.2,1.6,.4,1)}
+.an-anladim.an-on{transform:none;opacity:1}
+.an-rapor{margin-top:auto;background:#0F172A;color:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;transform:translateY(120%);transition:transform .5s cubic-bezier(.2,1.2,.4,1)}
+.an-rapor.an-on{transform:none}
+.an-rapor-ust{display:flex;justify-content:space-between;font-size:.72rem;color:#94A3B8;font-weight:700}
+.an-rapor-satir{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;background:#1E293B;border-radius:10px;padding:8px 10px}
+.an-rapor-satir em{font-style:normal;color:#4ADE80;font-weight:800}
+.an-maskot{position:absolute;left:22px;top:205px;width:64px;opacity:0;transition:opacity .3s}
+.an-tel[data-s="5"] .an-maskot{opacity:1}
+.an-maskot.an-zipla{animation:anZipla 1s}
+@keyframes anZipla{30%{transform:translateY(-26px) rotate(-10deg)}55%{transform:translateY(0) rotate(4deg)}75%{transform:translateY(-10px)}}
+.an-not{margin:0;font-size:.78rem;color:#94A3B8}
+.an-kartlar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
+.an-kart{background:#111C33;border:1px solid #1E293B;border-radius:18px;padding:20px}
+.an-kart span{font-size:1.5rem}
+.an-kart h3{color:#fff;font-size:1.02rem;margin:.5rem 0 .35rem}
+.an-kart p{margin:0;font-size:.9rem;line-height:1.55;color:#94A3B8}
+@media (max-width:980px){.an-kartlar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.an-ust{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media (max-width:520px){.an-kartlar{grid-template-columns:minmax(0,1fr)}.an-tel{height:580px}}
+html[data-theme=dark] .an-sec{background:#0B1222}
+html[data-theme=dark] .an-tel{background:#1B2640;color:#F1F5F9;border-color:#334155}
+html[data-theme=dark] .an-sik span,html[data-theme=dark] .an-cip span{border-color:#334155}
+html[data-theme=dark] .an-balon{background:#0F1A33}
+html[data-theme=dark] .an-pek{background:#2A2410}
+html[data-theme=dark] .an-pek .an-sik span{background:#1B2640}
+html[data-theme=dark] .an-cip span.an-secili{background:#172554;color:#93C5FD}
+html[data-theme=dark] .an-sik span.an-dogru{background:#052E16;color:#4ADE80}
+</style>
+
+<section class="sec an-sec" id="anlamadim" aria-labelledby="anBaslik"><div class="wrap">
+  <div class="an-ust">
+    <div>
+      <span class="an-rozet">ANLAMADIM BUTONU</span>
+      <h2 id="anBaslik">Takıldın mı? <em>Butona bas, öğretmenin anlatsın.</em></h2>
+      <p class="an-p">Canlı ders bitince sorular bitmez. Her sorunun ve her konunun yanında sarı bir Anlamadım butonu var. Bastığında soru, nerede takıldığınla birlikte gerçek bir öğretmene gider ve sana özel kısa bir açıklamayla döner.</p>
+      <ol class="an-adim" id="anAdim">
+        <li><button type="button" data-s="1"><b>1</b><strong>Takıldığın soruda Anlamadım'a bas</strong><small>Ödevde, denemede ya da konu anlatımında; buton her zaman sorunun yanında.</small><i></i></button></li>
+        <li><button type="button" data-s="2"><b>2</b><strong>Nerede takıldığını seç</strong><small>“Soruyu anlamadım”, “Başlayamadım” ya da “Bir adımda takıldım”. Soru, seçtiğin notla birlikte öğretmenine gider.</small><i></i></button></li>
+        <li><button type="button" data-s="3"><b>3</b><strong>Gerçek bir öğretmen sana özel anlatsın</strong><small>Açıklama adım adım yazılır; gerekirse kısa bir sesli anlatım eklenir. Kopyala-yapıştır cevap değil, senin sorunun cevabı.</small><i></i></button></li>
+        <li><button type="button" data-s="4"><b>4</b><strong>Benzer bir soruyla pekiştir</strong><small>Anladığını göstermek için aynı kurala dayanan bir soru gelir. Çözersen konu oturmuş demektir.</small><i></i></button></li>
+        <li><button type="button" data-s="5"><b>5</b><strong>“Anladım!” de; velin de raporda görsün</strong><small>Hangi konuda takıldığın ve anlayıp anlamadığın haftalık veli raporuna yansır.</small><i></i></button></li>
+      </ol>
+      <div class="an-kontrol"><a class="an-btn" href="dene.html">Ücretsiz dene</a><button type="button" class="an-oynat" id="anOynat" aria-pressed="false">❚❚ Durdur</button></div>
+    </div>
+
+    <div class="an-demo">
+      <div class="an-tel" id="anTel" data-s="1" aria-hidden="true">
+        <div class="an-tel-ust"><span>8. sınıf · Matematik</span><span>Soru 7</span></div>
+        <p class="an-soru">2³ · 2⁴ işleminin sonucu kaçtır?</p>
+        <div class="an-sik" id="anSik"><span data-d="1">2⁷</span><span>2¹²</span><span>4⁷</span><span>4¹²</span></div>
+        <div class="an-alan">
+          <div class="an-pan an-p1">
+            <div class="an-tusw"><span class="an-tus">Anlamadım</span><span class="an-halka"></span><span class="an-parmak">👆</span></div>
+            <p class="an-ipucu">Takıldığın her sorunun yanında bu sarı buton var.</p>
+          </div>
+          <div class="an-pan an-p2">
+            <p class="an-baslik">Nerede takıldın?</p>
+            <div class="an-cip" id="anCip"><span>Soruyu anlamadım</span><span>Çözüme başlayamadım</span><span data-sec="1">Bir adımda takıldım</span></div>
+            <div class="an-gitti" id="anGitti">✓ Matematik öğretmenine gönderildi</div>
+            <div class="an-yaziyor" id="anYaz"><span class="an-nokta"><i></i><i></i><i></i></span> Öğretmenin yazıyor…</div>
+          </div>
+          <div class="an-pan an-p3">
+            <div class="an-ogr"><span class="an-avatar">👩‍🏫</span><span><b>Matematik öğretmenin</b><small>Sana özel açıklama</small></span></div>
+            <div class="an-balon" id="anBalon">
+              <p>Tabanlara bak: ikisi de <mark>2</mark>. Taban aynıysa çarparken üsler <mark>toplanır</mark>.</p>
+              <p>2³ · 2⁴ = 2³⁺⁴ = <mark>2⁷</mark></p>
+              <p>Tabanı çarpıp 4 yapmak en sık yapılan hata. Doğru cevap 2⁷.</p>
+            </div>
+            <div class="an-ses" id="anSes"><span>▶</span><span class="an-dalga"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> Sesli anlatım</div>
+          </div>
+          <div class="an-pan an-p4">
+            <div class="an-pek">
+              <b>ŞİMDİ SEN DENE</b>
+              <p>3² · 3⁵ = ?</p>
+              <div class="an-sik" id="anPek"><span>9⁷</span><span data-d="1">3⁷</span><span>3¹⁰</span><span>9¹⁰</span></div>
+            </div>
+            <div class="an-tik" id="anTik">✓ Doğru! Kural yerine oturdu.</div>
+          </div>
+          <div class="an-pan an-p5">
+            <div class="an-anladim" id="anAnl">Anladım! ✓</div>
+            <div class="an-rapor" id="anRapor">
+              <div class="an-rapor-ust"><span>VELİ RAPORU · BU HAFTA</span><span>Matematik</span></div>
+              <div class="an-rapor-satir"><span>Üslü ifadeler: 1 soru</span><em>Anladı ✓</em></div>
+              <div class="an-rapor-satir"><span>Benzer soru</span><em>Doğru ✓</em></div>
+            </div>
+          </div>
+        </div>
+        <img class="an-maskot" id="anMaskot" src="maskot.svg?v=2" alt="" width="64" height="76">
+      </div>
+      <p class="an-not">Örnek gösterim</p>
+    </div>
+  </div>
+
+  <div class="an-kartlar">
+    <div class="an-kart"><span>📍</span><h3>Nerede var?</h3><p>Ödevlerde, denemelerde ve konu anlatımlarında; her sorunun ve her konunun yanında.</p></div>
+    <div class="an-kart"><span>👩‍🏫</span><h3>Kim anlatır?</h3><p>Gerçek bir öğretmen. Yapay zekâ işi hızlandırır; açıklamayı öğretmen yazar ve onaylar.</p></div>
+    <div class="an-kart"><span>🔁</span><h3>Anlamazsam?</h3><p>Yeniden bas. Öğretmenin konuyu başka bir yoldan, başka bir örnekle anlatır.</p></div>
+    <div class="an-kart"><span>📊</span><h3>Veli ne görür?</h3><p>Hangi konuda takıldığını ve sonunda anlayıp anlamadığını haftalık raporda.</p></div>
+  </div>
+</div></section>
+
+<script>
+(function () {
+  var tel = document.getElementById('anTel'); if (!tel) return;
+  var adimlar = [].slice.call(document.querySelectorAll('#anAdim li'));
+  var oynatB = document.getElementById('anOynat');
+  var SURE = [3200, 4600, 6200, 4400, 5200];
+  var $ = function (id) { return document.getElementById(id); };
+  var s = 1, t0 = 0, durdu = false, kalan = 0, zamanlar = [], raf = 0;
+  var azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function temizle() { zamanlar.forEach(clearTimeout); zamanlar = []; }
+  function sonra(ms, f) { zamanlar.push(setTimeout(f, ms)); }
+  function sifirla() {
+    ['anGitti', 'anYaz', 'anSes', 'anTik', 'anAnl', 'anRapor'].forEach(function (id) { $(id).classList.remove('an-on'); });
+    [].forEach.call(document.querySelectorAll('#anCip span'), function (e) { e.classList.remove('an-secili'); });
+    [].forEach.call(document.querySelectorAll('#anBalon p'), function (e) { e.classList.remove('an-on'); });
+    [].forEach.call(document.querySelectorAll('#anPek span, #anSik span'), function (e) { e.classList.remove('an-dogru'); });
+    $('anMaskot').classList.remove('an-zipla');
+  }
+  function sahne(n) {
+    if (n === 2) {
+      sonra(900, function () { document.querySelector('#anCip [data-sec]').classList.add('an-secili'); });
+      sonra(1900, function () { $('anGitti').classList.add('an-on'); });
+      sonra(2800, function () { $('anYaz').classList.add('an-on'); });
+    }
+    if (n === 3) {
+      [].forEach.call(document.querySelectorAll('#anBalon p'), function (p, i) { sonra(400 + i * 1200, function () { p.classList.add('an-on'); }); });
+      sonra(4200, function () { $('anSes').classList.add('an-on'); });
+      sonra(2000, function () { document.querySelector('#anSik [data-d]').classList.add('an-dogru'); });
+    }
+    if (n === 4) {
+      document.querySelector('#anSik [data-d]').classList.add('an-dogru');
+      sonra(1600, function () { document.querySelector('#anPek [data-d]').classList.add('an-dogru'); });
+      sonra(2300, function () { $('anTik').classList.add('an-on'); });
+    }
+    if (n === 5) {
+      document.querySelector('#anSik [data-d]').classList.add('an-dogru');
+      sonra(300, function () { $('anAnl').classList.add('an-on'); var m = $('anMaskot'); m.classList.remove('an-zipla'); void m.offsetWidth; m.classList.add('an-zipla'); });
+      sonra(1500, function () { $('anRapor').classList.add('an-on'); });
+    }
+  }
+  function git(n, bekle) {
+    temizle(); sifirla();
+    s = n; tel.dataset.s = n;
+    tel.classList.remove('an-oyna'); void tel.offsetWidth; tel.classList.add('an-oyna');
+    adimlar.forEach(function (li, i) { li.classList.toggle('an-on', i === n - 1); li.classList.toggle('an-bitti', i < n - 1); });
+    sahne(n);
+    t0 = performance.now(); kalan = SURE[n - 1];
+    if (!durdu && !bekle) sonra(SURE[n - 1], function () { git(n % 5 + 1); });
+  }
+  function ilerleme() {
+    var li = adimlar[s - 1];
+    if (li) { var oran = durdu ? 1 - kalan / SURE[s - 1] : Math.min(1, (performance.now() - t0) / SURE[s - 1]); li.querySelector('i').style.setProperty('--an-ilerle', (oran * 100).toFixed(1) + '%'); }
+    raf = requestAnimationFrame(ilerleme);
+  }
+  adimlar.forEach(function (li, i) { li.querySelector('button').addEventListener('click', function () { git(i + 1); }); });
+  oynatB.addEventListener('click', function () {
+    durdu = !durdu;
+    oynatB.textContent = durdu ? '▶ Oynat' : '❚❚ Durdur'; oynatB.setAttribute('aria-pressed', durdu);
+    if (durdu) { kalan = Math.max(0, SURE[s - 1] - (performance.now() - t0)); temizle(); }
+    else { git(s); }
+  });
+  // bölüm ekrana ilk girdiğinde baştan başlar, sonra kendi kendine döner
+  var basladi = false;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting && !basladi) { basladi = true; io.disconnect(); if (!durdu) git(1); }
+    }, { threshold: .2 });
+    io.observe(tel);
+  } else { basladi = true; git(1); }
+  if (azHareket) { durdu = true; oynatB.textContent = '▶ Oynat'; git(5, true); }
+  ilerleme();
+})();
+</script>
+<!-- ================= /ANLAMADIM BUTONU ================= -->
+
 <section class="sec alt" id="program"><div class="wrap">
   <div class="center"><span class="kicker">Kademeler</span><h2>Her Sınıfa Kendi Programı</h2>
   <p class="sub">Planlanan çerçeve aşağıda. Ders saatleri ve sınıf grupları açılışta ön kayıt tercihlerine göre kesinleşir.</p></div>
