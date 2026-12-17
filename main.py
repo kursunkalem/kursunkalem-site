@@ -10745,6 +10745,92 @@ def render_landing() -> None:
         show_kvkk_dialog()
 
 
+# Giriş ekranı: siteden (uygulama.html) gelen ziyaretçi eski tanıtım sayfası yerine bunu görür
+AUTH_SCREEN_CSS = """
+[data-testid="stSidebar"],[data-testid="stSidebarCollapsedControl"],[data-testid="stHeader"]{display:none}
+.stApp{background:#F8FAFC}
+.block-container{max-width:1080px;padding-top:2.2rem;padding-bottom:2rem}
+.ka-sol{background:#1D4ED8;color:#fff;border-radius:28px;padding:2.2rem 2rem;font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.ka-sol img{width:54px;height:54px;border-radius:14px;background:#fff;padding:6px}
+.ka-sol h1{color:#fff!important;font-size:2.3rem;line-height:1.08;letter-spacing:-.02em;margin:1.2rem 0 .7rem;padding:0}
+.ka-sol p{color:#DBEAFE;font-size:1.05rem;line-height:1.6;margin:0 0 1.2rem}
+.ka-sol ul{list-style:none;margin:0 0 1.6rem;padding:0}
+.ka-sol li{position:relative;padding:.35rem 0 .35rem 1.9rem;font-weight:600;font-size:1rem}
+.ka-sol li:before{content:"";position:absolute;left:0;top:.55rem;width:1.15rem;height:1.15rem;border-radius:50%;background:#FACC15}
+.ka-sol a{display:inline-block;color:#FACC15!important;font-weight:700;text-decoration:none}
+.st-key-ka_kart{background:#fff;border:1px solid #E2E8F0;border-radius:28px;padding:1.6rem 1.6rem 1.2rem}
+.ka-alt{text-align:center;color:#64748B;font-size:.85rem;margin-top:1.6rem}
+.ka-alt a{color:#64748B!important}
+@media(max-width:640px){[data-testid="stHorizontalBlock"]:has(.ka-sol){flex-direction:column;gap:1rem}[data-testid="stHorizontalBlock"]:has(.ka-sol)>[data-testid="stColumn"]{width:100%!important;flex:1 1 auto!important;min-width:0}.ka-sol p{margin:0 0 .6rem}.block-container{padding-top:1rem}.ka-sol{padding:1.5rem 1.3rem}.ka-sol h1{font-size:1.8rem}.ka-sol ul{display:none}.st-key-ka_kart{padding:1.1rem 1rem}}
+"""
+
+
+def render_auth_screen() -> None:
+    """Giriş yapmamış ziyaretçiye sade giriş / kayıt ekranı."""
+    mode = st.session_state.pop("lp_auth_mode", None)
+    if mode:
+        st.session_state["_auth_screen_mode"] = mode
+    is_reg = st.session_state.get("_auth_screen_mode", "login") == "register"
+    st.markdown(f"<style>{AUTH_SCREEN_CSS}</style>", unsafe_allow_html=True)
+    sol, sag = st.columns([0.9, 1.1], gap="large", vertical_alignment="center")
+    with sol:
+        baslik = "Ücretsiz hesabını aç" if is_reg else "Tekrar hoş geldin"
+        alt = ("Bir dakikada kayıt ol, seviyeni gör ve çalışmaya başla." if is_reg
+               else "Kaldığın yerden devam et. Veli ve öğretmen hesapları da buradan giriş yapar.")
+        st.markdown(
+            f'''<div class="ka-sol"><img src="{LOGO_DATA_URI}" alt=""/>
+            <h1>{baslik}</h1><p>{alt}</p>
+            <ul><li>Kart bilgisi gerekmez</li><li>Veli hesabı ücretsiz</li><li>5. sınıftan YKS’ye kadar</li></ul>
+            <a class="kk-geri" href="{APP_PUBLIC_URL}" target="_blank" rel="noopener">← Siteye dön</a></div>''',
+            unsafe_allow_html=True,
+        )
+        # Uygulama Streamlit'in kısıtlı çerçevesinde çalışır: "_top" bağlantısı tarayıcıca engellenir.
+        # Site (uygulama.html) içindeysek ona mesaj gönderip aynı sekmede siteye döneriz; değilsek yeni sekmede açarız.
+        import streamlit.components.v1 as components
+        components.html(
+            """<script>(function(){var P=window.parent,SITE=%s;
+            function ust(){try{var a=window.location.ancestorOrigins;return a&&a.length?a[a.length-1]:null}catch(e){return null}}
+            function bagla(){var el=P.document.querySelector('.ka-sol a.kk-geri');if(!el){setTimeout(bagla,300);return}
+              if(el.dataset.kk)return;el.dataset.kk='1';
+              el.addEventListener('click',function(e){var top=ust();
+                if(top===SITE){e.preventDefault();try{window.top.postMessage({kk:'siteye-don'},SITE)}catch(x){}return}
+                if(top===null){e.preventDefault();var ok=false;window.addEventListener('message',function(m){if(m.data&&m.data.kk==='tamam')ok=true});
+                  try{window.top.postMessage({kk:'siteye-don'},'*')}catch(x){}
+                  setTimeout(function(){if(!ok)window.open(el.href,'_blank','noopener')},500)}
+              });}
+            bagla();})();</script>""" % json.dumps(APP_PUBLIC_URL),
+            height=0,
+        )
+    with sag:
+        with st.container(key="ka_kart"):
+            intent_title = st.session_state.get("post_login_title")
+            if intent_title:
+                st.markdown(
+                    f'<div class="kp-banner kp-banner-review"><b>{html.escape(intent_title)}</b> için önce ücretsiz '
+                    f'hesabını aç ya da giriş yap; ardından doğrudan oraya götüreceğiz.</div>',
+                    unsafe_allow_html=True,
+                )
+            if is_reg:
+                t_reg, t_login = st.tabs(["Ücretsiz hesap aç", "Giriş yap"])
+            else:
+                t_login, t_reg = st.tabs(["Giriş yap", "Ücretsiz hesap aç"])
+            with t_login:
+                _login_form()
+            with t_reg:
+                _register_form()
+    st.markdown(
+        f'<div class="ka-alt">Yardım için: {SUPPORT_EMAIL} · '
+        f'<a href="{APP_PUBLIC_URL}/kvkk.html" target="_blank">KVKK</a> · '
+        f'<a href="{APP_PUBLIC_URL}/kullanim-sartlari.html" target="_blank">Kullanım Şartları</a></div>',
+        unsafe_allow_html=True,
+    )
+    legal_key = st.session_state.pop("lp_legal_open", None)
+    if legal_key:
+        show_legal_dialog(legal_key)
+    elif st.session_state.pop("lp_kvkk_open", False):
+        show_kvkk_dialog()
+
+
 if not current_user():
     if st.session_state.pop("_remember_clear", False):
         _cookie_script("", 0)  # çıkış: bu cihazdaki "beni hatırla" çerezi silinir
@@ -10800,8 +10886,7 @@ if not current_user():
     if st.session_state.get("_pay_return"):
         st.info("Ödemeniz için teşekkürler! Paketinizin açılması için ödemeyi başlattığınız hesapla giriş yapın; "
                 "ödeme otomatik olarak doğrulanacak.", icon=":material/verified:")
-    render_landing()
-    render_pencil_helper(None, "Tanıtım sayfası")
+    render_auth_screen()  # eski tanıtım sayfası (render_landing) artık gösterilmiyor
     st.stop()
 apply_pending_cookie()
 

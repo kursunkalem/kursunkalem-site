@@ -34,6 +34,15 @@ html,body{margin:0;height:100%;background:#F8FAFC;font-family:Inter,"Segoe UI",A
   f.addEventListener("load", function(){ setTimeout(function(){ y.style.opacity = 0; setTimeout(function(){ y.remove(); }, 400); }, 1200); });
   setTimeout(function(){ if (a) a.style.display = "inline-block"; }, 9000);
 })();
+// Uygulamadaki "Siteye dön" bağlantısı buraya mesaj gönderir; aynı sekmede siteye döneriz.
+window.addEventListener("message", function (e) {
+  var h = ""; try { h = new URL(e.origin).hostname; } catch (x) {}
+  if (!/\.streamlit\.app$/.test(h)) return;
+  if (e.data && e.data.kk === "siteye-don") {
+    try { e.source.postMessage({ kk: "tamam" }, e.origin); } catch (x) {}
+    location.href = "/";
+  }
+});
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 </body></html>
