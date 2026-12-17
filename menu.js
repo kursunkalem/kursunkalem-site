@@ -12,6 +12,23 @@
   [].forEach.call(links.querySelectorAll('a[href="dene.html"]'), function (x) { if (x.textContent.trim() === "Ücretsiz Seviye Testi") x.textContent = "Seviye Testi"; });
 })();
 
+/* Üst menüye "Yanlış Müzesi" bağlantısı (bütün sayfalar; telefon menüsüne de geçer) */
+(function () {
+  var links = document.querySelector(".nav .links");
+  if (!links) return;
+  var a = links.querySelector('a.nav-ym, a[href*="yanlis-muzesi"]');
+  if (!a) {
+    a = document.createElement("a"); a.className = "nav-ym"; a.textContent = "Yanlış Müzesi";
+    var once = links.querySelector('a[href="dene.html"]');
+    links.insertBefore(a, once || null);
+  }
+  a.href = "yanlis-muzesi.html";
+  if ((location.pathname.split("/").pop() || "") === "yanlis-muzesi.html") a.setAttribute("aria-current", "page");
+  var st = document.createElement("style");
+  st.textContent = ".nav .links a.nav-ym{display:inline-flex;font-weight:700;color:#B45309}html[data-theme=dark] .nav .links a.nav-ym{color:#FCD34D}@media(min-width:961px) and (max-width:1440px){.nav .links{gap:.8rem;font-size:.84rem}}@media(min-width:961px) and (max-width:1180px){.nav .nav-cta .btn.ghost{display:none}}";
+  document.head.appendChild(st);
+})();
+
 /* Kurşun Kalem · telefon menüsü. Bütün sayfalar bu dosyayı kullanır; bağlantı eklemek için EK listesini düzenleyin. */
 (function () {
   var nav = document.querySelector(".nav"), cta = nav && nav.querySelector(".nav-cta"), links = nav && nav.querySelector(".links");
