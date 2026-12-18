@@ -197,7 +197,54 @@ html[data-theme=dark] .od-f b,html[data-theme=dark] .od-p h3,html[data-theme=dar
 html[data-theme=dark] .od-fiyat[data-kademe=oo],html[data-theme=dark] .od-fiyat[data-kademe=li]{background:#0F172A}
 html[data-theme=dark] .od-son{background:#13234A}html[data-theme=dark] .od-son p{color:#E2E8F0}html[data-theme=dark] .od-yol b{box-shadow:0 0 0 6px #0F172A}
 </style>
-</head><body>
+<style id="od-stil2">
+.od-kap{text-align:center;margin:1.4rem 0 0;font-weight:700;color:#475569}
+.od-kime{margin:0 0 .9rem;font-size:.86rem;line-height:1.5;color:#475569;background:#F8FAFC;border-radius:12px;padding:.55rem .7rem}.od-kime b{color:#0F172A}
+.od-tasarruf{display:inline-block;align-self:flex-start;margin:.1rem 0 .7rem;font-size:.76rem;font-weight:800;color:#15803D;background:#DCFCE7;border-radius:999px;padding:.22rem .6rem}
+.od-bilgi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 1.1rem}.od-bilgi div{background:#F8FAFC;border:1px solid #EEF2F7;border-radius:10px;padding:.45rem .55rem}
+.od-bilgi dt{font-size:.68rem;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:.04em}.od-bilgi dd{margin:2px 0 0;font-weight:700;font-size:.88rem;color:#0F172A}
+.od-p.secili{box-shadow:0 0 0 3px #22C55E,0 30px 60px -30px rgba(34,197,94,.6)!important}
+.od-p.secili:after{content:'Size uygun ✓';position:absolute;bottom:-13px;left:50%;translate:-50% 0;background:#22C55E;color:#fff;font-size:.72rem;font-weight:800;padding:.3rem .7rem;border-radius:999px;animation:odPop .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes odPop{from{transform:scale(0)}to{transform:scale(1)}}
+.od-bundle.secili{box-shadow:0 0 0 3px #22C55E,0 30px 60px -30px rgba(34,197,94,.6)}
+.od-b-l{list-style:none;padding:0;margin:.8rem 0 0;display:flex;flex-wrap:wrap;gap:6px 14px}.od-b-l li{display:flex;align-items:center;gap:6px;font-size:.86rem;font-weight:600;color:#E2E8F0}
+.od-b-l svg{width:18px;height:18px;padding:3px;border-radius:50%;background:rgba(250,204,21,.2);color:#FACC15}
+.od-bundle-f{flex-direction:column;align-items:flex-end}.od-bundle-f s{color:#94A3B8;font-weight:600}.od-bundle-f span{font-size:.85rem}
+.od-bul{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:1.4rem auto 0;max-width:900px}
+.od-bul b{width:100%;text-align:center;font-size:1.05rem;color:#0F172A}.od-bul span{font-size:.85rem;color:#64748B;font-weight:600}
+.od-bul button{border:1px solid #E2E8F0;background:#fff;border-radius:999px;padding:.5rem .9rem;font-weight:700;font-size:.86rem;color:#0F172A;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.od-bul button:hover{transform:translateY(-2px);border-color:#A5B4FC}.od-bul button[aria-pressed=true]{background:#0F172A;color:#fff;border-color:#0F172A}
+.od-fiyat[data-kademe=oo] .od-bul button[aria-pressed=true]{background:linear-gradient(90deg,#EC4899,#F59E0B);border-color:transparent}
+.od-fiyat[data-kademe=li] .od-bul button[aria-pressed=true]{background:linear-gradient(90deg,#4F46E5,#0891B2);border-color:transparent}
+.od-tablo-k{margin-top:26px;overflow-x:auto;border-radius:20px;border:1px solid #E2E8F0;background:#fff}
+.od-tablo{width:100%;border-collapse:collapse;min-width:640px;font-size:.9rem}
+.od-tablo caption{text-align:left;padding:1rem 1.1rem .6rem;font-weight:800;color:#0F172A}
+.od-tablo th,.od-tablo td{padding:.65rem .9rem;border-top:1px solid #F1F5F9;text-align:center;color:#334155}
+.od-tablo tbody th{text-align:left;color:#0F172A;font-weight:700}.od-tablo thead th{font-weight:800;color:#0F172A;font-size:.85rem}
+.od-tablo .vurgu{background:#F5F3FF;font-weight:700;color:#4338CA}
+.od-fiyat[data-kademe=oo] .od-tablo .vurgu{background:#FDF2F8;color:#BE185D}
+.od-tablo tbody tr{opacity:0;transform:translateX(-10px);transition:opacity .4s,transform .4s}
+.od-panel.on .od-tablo tbody tr{opacity:1;transform:none}
+.od-panel.on .od-tablo tbody tr:nth-child(1){transition-delay:0.36s}.od-panel.on .od-tablo tbody tr:nth-child(2){transition-delay:0.42s}.od-panel.on .od-tablo tbody tr:nth-child(3){transition-delay:0.48s}.od-panel.on .od-tablo tbody tr:nth-child(4){transition-delay:0.54s}.od-panel.on .od-tablo tbody tr:nth-child(5){transition-delay:0.60s}.od-panel.on .od-tablo tbody tr:nth-child(6){transition-delay:0.66s}.od-panel.on .od-tablo tbody tr:nth-child(7){transition-delay:0.72s}
+.od-akis{margin-top:34px;background:#fff;border:1px solid #E2E8F0;border-radius:24px;padding:1.5rem 1.6rem 3rem}
+.od-akis h3{margin:0;font-size:1.25rem;color:#0F172A}.od-akis-alt{margin:.2rem 0 1rem;color:#64748B;font-size:.88rem}
+.od-zaman{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.od-zaman li{border-left:4px solid var(--r);padding:.2rem .7rem}
+.od-zaman b{display:block;font-size:.76rem;color:#94A3B8}.od-zaman span{display:block;font-weight:800;color:#0F172A;margin:.1rem 0}.od-zaman small{color:#475569;font-size:.84rem;line-height:1.45}
+.od-zaman li:nth-child(1){--r:#F59E0B}.od-zaman li:nth-child(2){--r:#4F46E5}.od-zaman li:nth-child(3){--r:#0891B2}.od-zaman li:nth-child(4){--r:#16A34A}
+.od-cizgi{position:relative;display:flex;height:14px;border-radius:999px;overflow:visible;margin-top:1.2rem;background:#F1F5F9}
+.od-cizgi i{display:block;height:100%;width:0;transition:width .9s ease}
+.od-cizgi i:nth-child(1){background:#F59E0B;border-radius:999px 0 0 999px}.od-cizgi i:nth-child(2){background:#4F46E5}.od-cizgi i:nth-child(3){background:#0891B2}.od-cizgi i:nth-child(4){background:#16A34A;border-radius:0 999px 999px 0}
+.od-akis.gor .od-cizgi i{width:var(--w)}
+.od-akis.gor .od-cizgi i:nth-child(2){transition-delay:.5s}.od-akis.gor .od-cizgi i:nth-child(3){transition-delay:1.2s}.od-akis.gor .od-cizgi i:nth-child(4){transition-delay:1.8s}
+.od-rap-ok{position:absolute;right:-6px;top:22px;background:#0F172A;color:#fff;font-size:.76rem;font-weight:800;padding:.3rem .65rem;border-radius:999px;opacity:0;transform:translateY(8px);transition:opacity .4s 2.6s,transform .5s cubic-bezier(.3,1.7,.5,1) 2.6s}
+.od-akis.gor .od-rap-ok{opacity:1;transform:none}
+@media (max-width:760px){.od-zaman{grid-template-columns:1fr 1fr}.od-bundle-f{align-items:flex-start}}
+html[data-theme=dark] .od-kime,html[data-theme=dark] .od-bilgi div{background:#0F1830;border-color:#26324D;color:#CBD5E1}html[data-theme=dark] .od-kime b,html[data-theme=dark] .od-bilgi dd,html[data-theme=dark] .od-bul b{color:#F1F5F9}
+html[data-theme=dark] .od-tablo-k,html[data-theme=dark] .od-akis,html[data-theme=dark] .od-bul button{background:#131D33;border-color:#26324D;color:#E2E8F0}
+html[data-theme=dark] .od-tablo th,html[data-theme=dark] .od-tablo td,html[data-theme=dark] .od-tablo caption,html[data-theme=dark] .od-akis h3,html[data-theme=dark] .od-zaman span{color:#E2E8F0;border-color:#26324D}
+html[data-theme=dark] .od-tablo .vurgu{background:#1E1B4B;color:#C7D2FE}html[data-theme=dark] .od-zaman small{color:#A8B4C7}html[data-theme=dark] .od-cizgi{background:#26324D}
+</style></head><body>
 <header class="nav"><div class="wrap nav-in">
   <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"/><span>Kurşun Kalem Dijital Okul</span></a>
   <nav class="links" aria-label="Ana menü">
@@ -233,40 +280,93 @@ html[data-theme=dark] .od-son{background:#13234A}html[data-theme=dark] .od-son p
 </div></section>
 
 <section class="sec od-fiyat" id="paketler" data-kademe="oo"><div class="wrap">
- <div class="center"><span class="kicker">Paketler</span><h2>Kademenize Göre Fiyatlar</h2><p class="sub">Tüm fiyatlar KDV dahil. Ders süresi 60 dakika.</p></div>
+ <div class="center"><span class="kicker">Paketler</span><h2>Kademenize Göre Fiyatlar</h2><p class="sub">Tüm fiyatlar KDV dahil. Ders süresi 60 dakika. Ödeme öncesi sizinle görüşüp öğretmeni ve saati birlikte planlıyoruz.</p></div>
  <div class="iy2-sec od-sec" role="tablist" aria-label="Kademe"><span class="iy2-pil" aria-hidden="true"></span>
   <button type="button" role="tab" aria-selected="true" aria-controls="odOO" data-k="oo"><b>Ortaokul</b><small>5–8. sınıf · LGS</small></button>
   <button type="button" role="tab" aria-selected="false" aria-controls="odLI" data-k="li"><b>Lise</b><small>9–12. sınıf · YKS</small></button></div>
+ <div class="od-bul" id="odBul"><b>Hangi paket size uygun?</b><span>Çocuğunuzun ihtiyacı:</span>
+  <button type="button" data-p="1">🎯 Tek bir konu / yaklaşan sınav</button><button type="button" data-p="4">📅 Düzenli, haftalık destek</button><button type="button" data-p="8">🚀 Sınav yılı, yoğun tempo</button><button type="button" data-p="kb">🧭 Plan + takip + ders</button></div>
  <div class="od-panel" id="odOO" role="tabpanel">
+ <p class="od-kap">Ortaokul: LGS konuları ve okul derslerine destek</p>
  <div class="od-paketler">
-  <article class="od-p"><h3>Tek Ders</h3><p class="od-f"><b>750 ₺</b><span>/ ders</span></p><p class="od-d">Bir konuya hızlı destek, sınav öncesi takviye.</p>
-   <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>60 dakika online, birebir</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ders sonrası veli raporu</li></ul>
+  <article class="od-p" data-p="1"><h3>Tek Ders</h3><p class="od-f"><b>750 ₺</b><span>/ ders</span></p>
+   <p class="od-kime"><b>Kime uygun?</b> Yarınki sınavdan önce bir konuyu toparlamak isteyenlere</p>
+   <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>60 dakika online, birebir</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ders sonrası veli raporu</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yanlışlar hata defterine</li></ul>
+   <dl class="od-bilgi"><div><dt>Önerilen sıklık</dt><dd>İhtiyaç oldukça</dd></div><div><dt>Geçerlilik</dt><dd>2 hafta</dd></div></dl>
    <a class="btn ghost" href="https://wa.me/905339269617?text=Merhaba%2C%20Ortaokul%20i%C3%A7in%20tek%20%C3%B6zel%20ders%20almak%20istiyorum." rel="noopener">Ders isteyin</a></article>
-  <article class="od-p od-one"><span class="od-etiket">En çok tercih edilen</span><h3>4 Derslik Paket</h3><p class="od-f"><b>2.800 ₺</b><span>/ ders başı 700 ₺</span></p><p class="od-d">Haftada bir ders; bir ay boyunca aynı öğretmen.</p>
-   <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>4 × 60 dakika birebir ders</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Her dersten sonra veli raporu</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yanlışlar hata defterine</li></ul>
+  <article class="od-p od-one" data-p="4"><span class="od-etiket">En çok tercih edilen</span><h3>4 Derslik Paket</h3><p class="od-f"><b>2.800 ₺</b><span>/ ders başı 700 ₺</span></p>
+   <span class="od-tasarruf">Tek derse göre 200 ₺ (%7) tasarruf</span>
+   <p class="od-kime"><b>Kime uygun?</b> Düzenli destek isteyen, haftada bir dersle ilerleyen öğrencilere</p>
+   <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>4 × 60 dakika birebir ders</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Her dersten sonra veli raporu</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yanlışlar hata defterine</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Her hafta aynı öğretmen</li></ul>
+   <dl class="od-bilgi"><div><dt>Önerilen sıklık</dt><dd>Haftada 1</dd></div><div><dt>Geçerlilik</dt><dd>6 hafta</dd></div></dl>
    <a class="btn primary" href="https://wa.me/905339269617?text=Merhaba%2C%20Ortaokul%20i%C3%A7in%204%20derslik%20%C3%B6zel%20ders%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener">Paketi seçin</a></article>
-  <article class="od-p"><h3>8 Derslik Paket</h3><p class="od-f"><b>5.200 ₺</b><span>/ ders başı 650 ₺</span></p><p class="od-d">Haftada iki ders ya da daha uzun soluklu çalışma.</p>
-   <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>8 × 60 dakika birebir ders</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Her dersten sonra veli raporu</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yanlışlar hata defterine</li></ul>
+  <article class="od-p" data-p="8"><h3>8 Derslik Paket</h3><p class="od-f"><b>5.200 ₺</b><span>/ ders başı 650 ₺</span></p>
+   <span class="od-tasarruf">Tek derse göre 800 ₺ (%13) tasarruf</span>
+   <p class="od-kime"><b>Kime uygun?</b> LGS yılında iki derse birden destek ya da yoğun tempo isteyenlere</p>
+   <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>8 × 60 dakika birebir ders</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Her dersten sonra veli raporu</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yanlışlar hata defterine</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ay sonunda gelişim özeti</li></ul>
+   <dl class="od-bilgi"><div><dt>Önerilen sıklık</dt><dd>Haftada 2</dd></div><div><dt>Geçerlilik</dt><dd>10 hafta</dd></div></dl>
    <a class="btn ghost" href="https://wa.me/905339269617?text=Merhaba%2C%20Ortaokul%20i%C3%A7in%208%20derslik%20%C3%B6zel%20ders%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener">Paketi seçin</a></article>
  </div>
- <div class="od-bundle"><div><span class="od-etiket2">En avantajlı</span><h3>Koçluk + Özel Ders</h3><p>Koçlu Takip (haftalık plan, koç notu, ayda 4 etüt) ve ayda 4 birebir özel ders birlikte. Ayrı ayrı almaktan 300 ₺ daha uygun.</p></div>
-  <div class="od-bundle-f"><b>4.990 ₺</b><span>/ ay</span><a class="btn primary" href="https://wa.me/905339269617?text=Merhaba%2C%20Ortaokul%20i%C3%A7in%20Ko%C3%A7luk%20%2B%20%C3%96zel%20Ders%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener">Bilgi alın</a></div></div>
+ <div class="od-bundle"><div><span class="od-etiket2">En avantajlı</span><h3>Koçluk + Özel Ders</h3><p>Koç haftayı planlar ve takip eder, özel ders öğretmeni eksik konuyu birebir anlatır. İkisi aynı raporda buluşur.</p>
+  <ul class="od-b-l"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Haftalık plan ve koç notu</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ayda 4 koç etüdü (20 dk)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ayda 4 özel ders (60 dk)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tek veli raporu</li></ul></div>
+  <div class="od-bundle-f"><s>5.290 ₺</s><b>4.990 ₺</b><span>/ ay · 300 ₺ daha uygun</span><a class="btn primary" href="https://wa.me/905339269617?text=Merhaba%2C%20Ortaokul%20i%C3%A7in%20Ko%C3%A7luk%20%2B%20%C3%96zel%20Ders%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener">Bilgi alın</a></div></div>
+ <div class="od-tablo-k"><table class="od-tablo"><caption>Paketleri karşılaştırın · Ortaokul</caption>
+  <thead><tr><th></th><th>Tek Ders</th><th class="vurgu">4 Ders</th><th>8 Ders</th><th>Koçluk + 4 Ders</th></tr></thead>
+  <tbody>
+   <tr><th>Toplam ücret</th><td>750 ₺</td><td class="vurgu">2.800 ₺</td><td>5.200 ₺</td><td>4.990 ₺ / ay</td></tr>
+   <tr><th>Ders başı ücret</th><td>750 ₺</td><td class="vurgu">700 ₺</td><td>650 ₺</td><td>—</td></tr>
+   <tr><th>Birebir ders</th><td>1 × 60 dk</td><td class="vurgu">4 × 60 dk</td><td>8 × 60 dk</td><td>4 × 60 dk</td></tr>
+   <tr><th>Geçerlilik</th><td>2 hafta</td><td class="vurgu">6 hafta</td><td>10 hafta</td><td>Aylık</td></tr>
+   <tr><th>Veli raporu</th><td>Her dersten sonra</td><td class="vurgu">Her dersten sonra</td><td>Her dersten sonra</td><td>Her ders + her hafta</td></tr>
+   <tr><th>Hata defteri</th><td>✓</td><td class="vurgu">✓</td><td>✓</td><td>✓</td></tr>
+   <tr><th>Haftalık plan ve koç</th><td>—</td><td class="vurgu">—</td><td>—</td><td>✓</td></tr>
+  </tbody></table></div>
  <p class="od-branş"><b>İlk dönem açılan dersler:</b> <span>Matematik</span><span>Fen Bilimleri</span><span>Türkçe</span></p></div>
  <div class="od-panel" id="odLI" role="tabpanel" hidden>
+ <p class="od-kap">Lise: TYT–AYT konuları ve okul yazılılarına destek</p>
  <div class="od-paketler">
-  <article class="od-p"><h3>Tek Ders</h3><p class="od-f"><b>900 ₺</b><span>/ ders</span></p><p class="od-d">Bir konuya hızlı destek, sınav öncesi takviye.</p>
-   <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>60 dakika online, birebir</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ders sonrası veli raporu</li></ul>
+  <article class="od-p" data-p="1"><h3>Tek Ders</h3><p class="od-f"><b>900 ₺</b><span>/ ders</span></p>
+   <p class="od-kime"><b>Kime uygun?</b> Yazılı öncesi ya da tek bir konuda takılanlara</p>
+   <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>60 dakika online, birebir</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ders sonrası veli raporu</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yanlışlar hata defterine</li></ul>
+   <dl class="od-bilgi"><div><dt>Önerilen sıklık</dt><dd>İhtiyaç oldukça</dd></div><div><dt>Geçerlilik</dt><dd>2 hafta</dd></div></dl>
    <a class="btn ghost" href="https://wa.me/905339269617?text=Merhaba%2C%20Lise%20i%C3%A7in%20tek%20%C3%B6zel%20ders%20almak%20istiyorum." rel="noopener">Ders isteyin</a></article>
-  <article class="od-p od-one"><span class="od-etiket">En çok tercih edilen</span><h3>4 Derslik Paket</h3><p class="od-f"><b>3.400 ₺</b><span>/ ders başı 850 ₺</span></p><p class="od-d">Haftada bir ders; bir ay boyunca aynı öğretmen.</p>
-   <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>4 × 60 dakika birebir ders</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Her dersten sonra veli raporu</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yanlışlar hata defterine</li></ul>
+  <article class="od-p od-one" data-p="4"><span class="od-etiket">En çok tercih edilen</span><h3>4 Derslik Paket</h3><p class="od-f"><b>3.400 ₺</b><span>/ ders başı 850 ₺</span></p>
+   <span class="od-tasarruf">Tek derse göre 200 ₺ (%6) tasarruf</span>
+   <p class="od-kime"><b>Kime uygun?</b> Bir derste düzenli ilerlemek isteyen öğrencilere</p>
+   <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>4 × 60 dakika birebir ders</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Her dersten sonra veli raporu</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yanlışlar hata defterine</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Her hafta aynı öğretmen</li></ul>
+   <dl class="od-bilgi"><div><dt>Önerilen sıklık</dt><dd>Haftada 1</dd></div><div><dt>Geçerlilik</dt><dd>6 hafta</dd></div></dl>
    <a class="btn primary" href="https://wa.me/905339269617?text=Merhaba%2C%20Lise%20i%C3%A7in%204%20derslik%20%C3%B6zel%20ders%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener">Paketi seçin</a></article>
-  <article class="od-p"><h3>8 Derslik Paket</h3><p class="od-f"><b>6.400 ₺</b><span>/ ders başı 800 ₺</span></p><p class="od-d">Haftada iki ders ya da daha uzun soluklu çalışma.</p>
-   <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>8 × 60 dakika birebir ders</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Her dersten sonra veli raporu</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yanlışlar hata defterine</li></ul>
+  <article class="od-p" data-p="8"><h3>8 Derslik Paket</h3><p class="od-f"><b>6.400 ₺</b><span>/ ders başı 800 ₺</span></p>
+   <span class="od-tasarruf">Tek derse göre 800 ₺ (%11) tasarruf</span>
+   <p class="od-kime"><b>Kime uygun?</b> YKS yılında yoğun tempo ya da iki branşa destek isteyenlere</p>
+   <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>8 × 60 dakika birebir ders</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Her dersten sonra veli raporu</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yanlışlar hata defterine</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ay sonunda gelişim özeti</li></ul>
+   <dl class="od-bilgi"><div><dt>Önerilen sıklık</dt><dd>Haftada 2</dd></div><div><dt>Geçerlilik</dt><dd>10 hafta</dd></div></dl>
    <a class="btn ghost" href="https://wa.me/905339269617?text=Merhaba%2C%20Lise%20i%C3%A7in%208%20derslik%20%C3%B6zel%20ders%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener">Paketi seçin</a></article>
  </div>
- <div class="od-bundle"><div><span class="od-etiket2">En avantajlı</span><h3>Koçluk + Özel Ders</h3><p>Koçlu Takip (haftalık plan, koç notu, ayda 4 etüt) ve ayda 4 birebir özel ders birlikte. Ayrı ayrı almaktan 300 ₺ daha uygun.</p></div>
-  <div class="od-bundle-f"><b>5.590 ₺</b><span>/ ay</span><a class="btn primary" href="https://wa.me/905339269617?text=Merhaba%2C%20Lise%20i%C3%A7in%20Ko%C3%A7luk%20%2B%20%C3%96zel%20Ders%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener">Bilgi alın</a></div></div>
+ <div class="od-bundle"><div><span class="od-etiket2">En avantajlı</span><h3>Koçluk + Özel Ders</h3><p>Koç haftayı planlar ve takip eder, özel ders öğretmeni eksik konuyu birebir anlatır. İkisi aynı raporda buluşur.</p>
+  <ul class="od-b-l"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Haftalık plan ve koç notu</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ayda 4 koç etüdü (20 dk)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ayda 4 özel ders (60 dk)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tek veli raporu</li></ul></div>
+  <div class="od-bundle-f"><s>5.890 ₺</s><b>5.590 ₺</b><span>/ ay · 300 ₺ daha uygun</span><a class="btn primary" href="https://wa.me/905339269617?text=Merhaba%2C%20Lise%20i%C3%A7in%20Ko%C3%A7luk%20%2B%20%C3%96zel%20Ders%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener">Bilgi alın</a></div></div>
+ <div class="od-tablo-k"><table class="od-tablo"><caption>Paketleri karşılaştırın · Lise</caption>
+  <thead><tr><th></th><th>Tek Ders</th><th class="vurgu">4 Ders</th><th>8 Ders</th><th>Koçluk + 4 Ders</th></tr></thead>
+  <tbody>
+   <tr><th>Toplam ücret</th><td>900 ₺</td><td class="vurgu">3.400 ₺</td><td>6.400 ₺</td><td>5.590 ₺ / ay</td></tr>
+   <tr><th>Ders başı ücret</th><td>900 ₺</td><td class="vurgu">850 ₺</td><td>800 ₺</td><td>—</td></tr>
+   <tr><th>Birebir ders</th><td>1 × 60 dk</td><td class="vurgu">4 × 60 dk</td><td>8 × 60 dk</td><td>4 × 60 dk</td></tr>
+   <tr><th>Geçerlilik</th><td>2 hafta</td><td class="vurgu">6 hafta</td><td>10 hafta</td><td>Aylık</td></tr>
+   <tr><th>Veli raporu</th><td>Her dersten sonra</td><td class="vurgu">Her dersten sonra</td><td>Her dersten sonra</td><td>Her ders + her hafta</td></tr>
+   <tr><th>Hata defteri</th><td>✓</td><td class="vurgu">✓</td><td>✓</td><td>✓</td></tr>
+   <tr><th>Haftalık plan ve koç</th><td>—</td><td class="vurgu">—</td><td>—</td><td>✓</td></tr>
+  </tbody></table></div>
  <p class="od-branş"><b>İlk dönem açılan dersler:</b> <span>Matematik</span><span>Fizik</span><span>Kimya</span><span>Türkçe (TYT)</span></p></div>
+ <div class="od-akis"><h3>Bir özel ders nasıl geçer?</h3><p class="od-akis-alt">60 dakikanın örnek akışı</p>
+  <ol class="od-zaman">
+   <li style="--w:8%"><b>0–5. dk</b><span>Isınma</span><small>Geçen dersin hata defteri sorusuyla başlar.</small></li>
+   <li style="--w:58%"><b>5–40. dk</b><span>Konu anlatımı</span><small>Takıldığı konu birebir, adım adım anlatılır.</small></li>
+   <li style="--w:25%"><b>40–55. dk</b><span>Birlikte soru çözümü</span><small>Yeni nesil sorularla pekiştirilir.</small></li>
+   <li style="--w:9%"><b>55–60. dk</b><span>Özet ve ödev</span><small>Sonraki derse kadar küçük bir görev.</small></li>
+  </ol>
+  <div class="od-cizgi" aria-hidden="true"><i style="--w:8%"></i><i style="--w:58%"></i><i style="--w:25%"></i><i style="--w:9%"></i><span class="od-rap-ok">📋 Veli raporu</span></div>
+ </div>
 </div></section>
 
 <section class="sec od-adim"><div class="wrap">
@@ -329,4 +429,11 @@ tb.forEach(function(t){t.addEventListener('click',function(){sec(t.getAttribute(
 var ilk='oo';try{var k=localStorage.getItem('kkKademe');if(k==='li'||k==='oo')ilk=k}catch(e){}
 if(/[?&]kademe=lise/.test(location.search))ilk='li';if(/[?&]kademe=ortaokul/.test(location.search))ilk='oo';
 sec(ilk);
+})();</script><script>(function(){var b=document.getElementById('odBul');if(!b)return;var s=document.getElementById('paketler');
+b.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');x.addEventListener('click',function(){var p=x.getAttribute('data-p');b.querySelectorAll('button').forEach(function(y){y.setAttribute('aria-pressed',y===x)});
+ s.querySelectorAll('.od-p,.od-bundle').forEach(function(c){c.classList.remove('secili')});
+ var pan=s.querySelector('.od-panel:not([hidden])');var hedef=p==='kb'?pan.querySelector('.od-bundle'):pan.querySelector('.od-p[data-p="'+p+'"]');
+ if(hedef){void hedef.offsetWidth;hedef.classList.add('secili');var r=hedef.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight)hedef.scrollIntoView({behavior:'smooth',block:'center'})}})});
+s.querySelectorAll('[role=tab]').forEach(function(t){t.addEventListener('click',function(){var on=b.querySelector('[aria-pressed=true]');if(on)setTimeout(function(){on.click()},50)})});
+var a=document.querySelector('.od-akis');if(a){if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){a.classList.add('gor');io.disconnect()}})},{threshold:.4});io.observe(a)}else a.classList.add('gor')}
 })();</script></body></html>
