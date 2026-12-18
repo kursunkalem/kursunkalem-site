@@ -684,6 +684,34 @@ html[data-theme=dark] .ko-damga{background:#131D33}
 #intro .kk-selam img{display:block;animation:kkSal .5s ease-in-out infinite alternate;transform-origin:50% 100%}
 @keyframes kkSal{from{rotate:-7deg}to{rotate:7deg}}
 #intro .kk-balon{margin-bottom:62%;background:#fff;color:#1E1B4B;font:800 clamp(13px,1.6vw,19px)/1.2 "Plus Jakarta Sans",Inter,sans-serif;padding:.5em .8em;border-radius:14px 14px 4px 14px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);white-space:nowrap}
+</style><style id="dz-fark-canli">
+.fk-canli .fk-yol{animation:fkAk 1.2s linear infinite}
+@keyframes fkAk{to{stroke-dashoffset:-14}}
+.fk-canli .fu svg{transition:transform .3s,box-shadow .3s}
+.fk-canli .fu.al svg{animation:fkAl .7s ease}
+@keyframes fkAl{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
+.fk-canli .fu.al:before{content:'';position:absolute;left:50%;top:29px;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:3px solid var(--fk,#1D4ED8);animation:fkHalka .8s ease-out forwards;pointer-events:none}
+@keyframes fkHalka{from{transform:scale(1);opacity:.9}to{transform:scale(1.8);opacity:0}}
+.fu-ogt{--fk:#DB2777}.fu-ogr{--fk:#1D4ED8}.fu-veli{--fk:#16A34A}
+.fk-mesaj{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%) scale(.6);opacity:0;background:#0F172A;color:#fff;font-size:.78rem;font-weight:700;line-height:1.25;padding:.45rem .7rem;border-radius:999px;white-space:nowrap;box-shadow:0 12px 24px -12px rgba(15,23,42,.7);transition:left 1.5s cubic-bezier(.45,0,.25,1),top 1.5s cubic-bezier(.45,0,.25,1),opacity .3s,transform .3s;pointer-events:none}
+.fk-mesaj.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.fk-mesaj.c-ogt{background:#DB2777}.fk-mesaj.c-ogr{background:#1D4ED8}.fk-mesaj.c-veli{background:#16A34A}
+.fk-canli .fark-maskot.zipla{animation:fkZip .5s cubic-bezier(.3,1.6,.5,1),kkBob 3.2s ease-in-out .5s infinite}
+@keyframes fkZip{0%{transform:translate(-50%,-50%) rotate(-6deg)}40%{transform:translate(-50%,-72%) rotate(6deg)}100%{transform:translate(-50%,-50%) rotate(-6deg)}}
+.fk-durum{text-align:center;margin:.6rem auto 0;max-width:380px;min-height:1.4em;font-family:Caveat,cursive;font-weight:700;font-size:1.4rem;color:#1D4ED8;transition:opacity .25s}
+.fk-durum.gizle{opacity:0}
+.fk-liste li{position:relative;overflow:hidden;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s,border-color .3s,box-shadow .3s,background .3s}
+.fark-sec.gor .fk-liste li{opacity:1;transform:none}
+.fark-sec.gor .fk-liste li:nth-child(2){transition-delay:.08s,.08s,0s,0s,0s}.fark-sec.gor .fk-liste li:nth-child(3){transition-delay:.16s,.16s,0s,0s,0s}.fark-sec.gor .fk-liste li:nth-child(4){transition-delay:.24s,.24s,0s,0s,0s}.fark-sec.gor .fk-liste li:nth-child(5){transition-delay:.32s,.32s,0s,0s,0s}
+.fk-liste li:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#1D4ED8,#FACC15);transform:scaleY(0);transform-origin:top;transition:transform .4s}
+.fk-liste li.aktif{border-color:#BFDBFE;background:#F8FBFF;box-shadow:0 16px 32px -22px rgba(29,78,216,.6);transform:translateX(6px)!important}
+.fk-liste li.aktif:before{transform:scaleY(1)}
+.fk-liste li > b{transition:background .3s,color .3s,transform .3s}
+.fk-liste li.aktif > b{background:#FACC15;color:#0F172A;transform:rotate(-8deg) scale(1.08)}
+@media (max-width:900px){.fk-mesaj{font-size:.72rem;white-space:normal;width:max-content;max-width:180px;text-align:center;border-radius:14px}}
+@media (prefers-reduced-motion:reduce){.fk-canli *,.fk-liste li{animation:none!important;transition:none!important}.fk-liste li{opacity:1;transform:none}}
+html[data-theme=dark] .fk-durum{color:#93C5FD}
+html[data-theme=dark] .fk-liste li.aktif{background:#13234A;border-color:#3B82F6}
 </style></head><body>
 <div class="intro" id="intro" aria-hidden="true"><div class="kk-sahne" id="kkSahne"><div class="kk-ayak" id="kkAyak"></div><div class="kk-kagit" id="kkKagit"></div><div class="kk-ciz" id="kkCiz" aria-hidden="true"><svg viewBox="0 0 100 100" style="left:9%;top:12%;--d:0.1s"><path pathLength="400" d="M50 8 L61 38 L93 38 L67 57 L77 88 L50 69 L23 88 L33 57 L7 38 L39 38 Z" stroke="#EC4899"/></svg><svg viewBox="0 0 100 100" style="left:82%;top:14%;--d:0.3s"><path pathLength="400" d="M50 85 C20 62 6 45 8 30 C10 15 30 8 50 28 C70 8 90 15 92 30 C94 45 80 62 50 85 Z" stroke="#EF4444"/></svg><svg viewBox="0 0 100 100" style="left:6%;top:60%;--d:0.45s"><path pathLength="400" d="M50 50 a5 5 0 1 1 10 0 a10 10 0 1 1 -20 0 a15 15 0 1 1 30 0 a20 20 0 1 1 -40 0 a25 25 0 1 1 50 0" stroke="#3B82F6"/></svg><svg viewBox="0 0 100 100" style="left:20%;top:78%;--d:0.6s"><path pathLength="400" d="M50 10 a40 40 0 1 1 -0.1 0 Z M36 38 v8 M64 38 v8 M30 60 q20 20 40 0" stroke="#F97316"/></svg><svg viewBox="0 0 100 100" style="left:76%;top:78%;--d:0.75s"><path pathLength="400" d="M58 6 L28 54 L50 54 L40 94 L74 40 L52 40 Z" stroke="#8B5CF6"/></svg><svg viewBox="0 0 100 100" style="left:70%;top:5%;--d:0.25s"><path pathLength="400" d="M50 32 a18 18 0 1 1 -0.1 0 Z M50 4 v12 M50 84 v12 M4 50 h12 M84 50 h12 M17 17 l9 9 M74 74 l9 9 M83 17 l-9 9 M26 74 l-9 9" stroke="#EAB308"/></svg><b style="left:24%;top:7%;color:#2563EB;--d:.35s">ABC</b><b style="right:5%;top:58%;color:#16A34A;--d:.85s">2+2=4 ✓</b><b style="left:34%;top:85%;color:#DB2777;--d:.95s">★ ★</b></div><div class="kk-ekran" id="kkEkran"></div><canvas class="kk-ifw" id="kkIntroFw"></canvas><div class="kk-cerceve" id="kkCerceve"></div><div class="kk-yazi" id="kkYazi"><i class="kk-fos" id="kkFos"></i>Kurşun Kalem</div><div class="kk-alt" id="kkAlt"></div><div class="kk-mesaj" id="kkMesaj"></div><div class="kk-isik" id="kkIsik"></div></div><img class="intro-m" id="introM" src="maskot.svg?v=2" alt="" width="62" height="72"/><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
 <div class="duyuru" id="duyuru" role="region" aria-label="Duyuru"><div class="wrap duyuru-in">
@@ -850,15 +878,15 @@ html[data-theme=dark] .ko-damga{background:#131D33}
     <span class="kicker">Ne Farklı?</span>
     <h2 id="farkBaslik">Öğretmen, Veli ve Öğrenci Aynı Sayfada</h2>
     <p class="sub left">Kurşun Kalem okulun yerine geçmeye çalışmaz. Çocuğunuzun öğretmenini, sizi ve çocuğunuzu tek yerde buluşturur.</p>
-    <div class="fark-uc" aria-hidden="true">
-      <svg class="fark-cizgi" viewBox="0 0 300 260"><path d="M150 40 L50 210 L250 210 Z" fill="none" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="7 7"/></svg>
+    <div class="fark-uc fk-canli" id="fkUc" aria-hidden="true"><span class="fk-mesaj" id="fkMesaj"></span>
+      <svg class="fark-cizgi" viewBox="0 0 300 260"><path class="fk-yol" d="M150 40 L50 210 L250 210 Z" fill="none" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="7 7"/></svg>
       <span class="fu fu-ogt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.8-3.6 3.8-6 7.5-6s6.7 2.4 7.5 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Öğretmen</em><small>ödev · onay · rapor</small></span>
       <span class="fu fu-ogr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Öğrenci</em><small>ders · soru · seviye</small></span>
       <span class="fu fu-veli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Veli</em><small>haftalık rapor</small></span>
       <img class="fark-maskot" src="maskot.svg?v=2" alt="" width="64" height="79"/>
-    </div>
+    </div><p class="fk-durum" id="fkDurum">Öğretmen, öğrenci ve veli arasında bir hafta…</p>
   </div>
-  <ol class="fark-liste"><li><b>1</b><div><h3>Öğretmenle birlikte, onun yerine değil</h3><p>Çocuğunuzun kendi öğretmeni ücretsiz katılır; ödevi, kazanım raporunu ve veli raporunu aynı yerden yönetir. Okul ile ev arasında kopukluk kalmaz.</p></div></li><li><b>2</b><div><h3>Her şey öğretmenin eseri</h3><p>Öğrenciye giden her soruyu, açıklamayı ve ödevi öğretmen hazırlar. Yapay zekâ yalnızca süreci hızlandırır.</p></div></li><li><b>3</b><div><h3>Veliye şeffaf</h3><p>Not ve net değil: kaç gün çalıştı, kaç soru çözdü, nerede zorlandı. Seviye konuya verilir, çocuğa “zayıf” denmez.</p></div></li><li><b>4</b><div><h3>Yeni müfredata göre</h3><p>Maarif Modeli formatında, bağlam temelli sorular; her sorunun yanında ölçtüğü beceri yazar.</p></div></li><li><b>5</b><div><h3>Ulaşılabilir</h3><p>Veli hesabı ücretsiz. LGS’ye kadar tüm dersler ayda yaklaşık 570 ₺.</p></div></li></ol>
+  <ol class="fark-liste fk-liste" id="fkListe"><li><b>1</b><div><h3>Öğretmenle birlikte, onun yerine değil</h3><p>Çocuğunuzun kendi öğretmeni ücretsiz katılır; ödevi, kazanım raporunu ve veli raporunu aynı yerden yönetir. Okul ile ev arasında kopukluk kalmaz.</p></div></li><li><b>2</b><div><h3>Her şey öğretmenin eseri</h3><p>Öğrenciye giden her soruyu, açıklamayı ve ödevi öğretmen hazırlar. Yapay zekâ yalnızca süreci hızlandırır.</p></div></li><li><b>3</b><div><h3>Veliye şeffaf</h3><p>Not ve net değil: kaç gün çalıştı, kaç soru çözdü, nerede zorlandı. Seviye konuya verilir, çocuğa “zayıf” denmez.</p></div></li><li><b>4</b><div><h3>Yeni müfredata göre</h3><p>Maarif Modeli formatında, bağlam temelli sorular; her sorunun yanında ölçtüğü beceri yazar.</p></div></li><li><b>5</b><div><h3>Ulaşılabilir</h3><p>Veli hesabı ücretsiz. LGS’ye kadar tüm dersler ayda yaklaşık 570 ₺.</p></div></li></ol>
 </div><div class="wrap fark-vs yz2" id="yzKarsi">
 <div class="yz2-bas"><span class="kicker">Yapay Zekâ mı, Öğretmen mi?</span><h3>“Yapay Zekâya <mark>Ben de Sorarım</mark>” mı Diyorsunuz?</h3><p>Sorabilirsiniz. Ama bir cevap almak ile çocuğunuzun gerçekten öğrenip öğrenmediğini bilmek aynı şey değil. Farkı izleyin:</p></div>
 <div class="yz2-sahne" aria-hidden="true">
@@ -2465,4 +2493,22 @@ function hepsi(){gun.forEach(function(g){g.classList.add('bitti')});cz.style.wid
 var gor={};function bak(ad){return function(v){gor[ad]=v;var g=gor.a||gor.b;if(g){sec.classList.add('gor');if(RM){hepsi();return}if(!calis){calis=true;dongu()}}else if(calis){calis=false;tm.forEach(clearTimeout);tm=[];hepsi()}}}
 gozle(h,bak('a'),.6);gozle(k,bak('b'),.35);
 })();
+})();</script><script id="dz-fark-canli-js">(function(){var sec=document.getElementById('fark'),uc=document.getElementById('fkUc');if(!sec||!uc)return;
+var m=document.getElementById('fkMesaj'),d=document.getElementById('fkDurum'),ma=uc.querySelector('.fark-maskot'),li=document.querySelectorAll('#fkListe > li');
+var N={ogt:[50,15,uc.querySelector('.fu-ogt')],ogr:[16.6,80.7,uc.querySelector('.fu-ogr')],veli:[83.4,80.7,uc.querySelector('.fu-veli')]};
+var A=[['ogt','ogr','📄 Ödev: Maarif formatında 10 soru','Öğretmen ödevi gönderdi.',3],['ogr','ogt','✋ 7. soruda takıldım','Öğrenci takıldığı yeri sordu.',0],['ogt','ogr','✏️ Adım adım çözüm','Öğretmen çözümü kendisi hazırladı.',1],['ogt','veli','📊 Rapor: 5 gün · 64 soru','Veli haftayı tek ekranda gördü.',2],['veli','ogt','🙏 Teşekkürler hocam!','Veli hesabı ücretsiz; herkes aynı sayfada.',4]];
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,tm=[],i=0,calis=false;
+function T(f,ms){tm.push(setTimeout(f,ms))}
+function L(a,b,k){return a+(b-a)*k}
+function adim(){var s=A[i%A.length];i++;var p=N[s[0]],q=N[s[1]];
+ li.forEach(function(x){x.classList.remove('aktif')});if(li[s[4]])li[s[4]].classList.add('aktif');
+ d.classList.add('gizle');setTimeout(function(){d.textContent=s[3];d.classList.remove('gizle')},250);
+ m.style.transition='none';m.className='fk-mesaj c-'+s[0];m.textContent=s[2];m.style.left=L(p[0],q[0],.3)+'%';m.style.top=L(p[1],q[1],.3)+'%';void m.offsetWidth;m.style.transition='';
+ T(function(){m.classList.add('on')},30);
+ T(function(){m.style.left=L(p[0],q[0],.72)+'%';m.style.top=L(p[1],q[1],.72)+'%'},350);
+ T(function(){m.classList.remove('on');var n=q[2];n.classList.remove('al');void n.offsetWidth;n.classList.add('al');ma.classList.remove('zipla');void ma.offsetWidth;ma.classList.add('zipla')},1950);
+ T(adim,3200)}
+function dur(){calis=false;tm.forEach(clearTimeout);tm=[];m.classList.remove('on')}
+if(!('IntersectionObserver' in window)){sec.classList.add('gor');return}
+new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){sec.classList.add('gor');if(!RM&&!calis){calis=true;T(adim,500)}}else if(calis)dur()})},{threshold:.3}).observe(uc);
 })();</script></body></html>
