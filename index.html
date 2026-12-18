@@ -675,6 +675,8 @@ html[data-theme=dark] .ko-damga{background:#131D33}
 #intro .kk-alt span{display:inline-block;animation:kkHarf .5s cubic-bezier(.3,1.9,.5,1) both;text-shadow:0 3px 0 rgba(15,23,42,.35)}
 @keyframes kkHarf{from{transform:translateY(.6em) scale(.3) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
 #intro .kk-mesaj{text-shadow:0 2px 12px rgba(30,27,75,.6)}
+#intro .kk-ucak{position:absolute;left:0;top:0;pointer-events:none;z-index:5;overflow:visible}
+#intro .kk-ucak-yol{fill:none;stroke:#7C3AED;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 12;opacity:.8}
 #intro .kk-kutu{position:absolute;overflow:hidden;border-radius:26px;pointer-events:none}
 #intro .kk-konf{position:absolute;top:-16px;border-radius:2px;animation:kkKonf var(--s) cubic-bezier(.25,.6,.45,1) forwards;animation-delay:var(--dl)}
 @keyframes kkKonf{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
@@ -1162,6 +1164,16 @@ html[data-theme=dark] .ko-damga{background:#131D33}
   var altImlec = document.createElement('span'); altImlec.className = 'kk-imlec'; altImlec.style.display = 'none'; alt.innerHTML = ''; alt.appendChild(altImlec);
   var kutu = document.createElement('div'); kutu.className = 'kk-kutu'; kutu.style.cssText = 'left:' + bx + 'px;top:' + by + 'px;width:' + bw + 'px;height:' + bh + 'px'; sahne.insertBefore(kutu, yazi);
   var selam = null;
+  // kâğıt uçak katmanı
+  var ucS = Math.min(bw, bh) * .62, ucX = W / 2, ucY = by + bh * .5, cz = 12;
+  var UCP = [[[-.5, -.3], [.62, 0], [-.28, .02], [-.28, .02]], [[-.28, .02], [.62, 0], [-.5, .14], [-.5, .14]], [[-.5, .14], [.62, 0], [-.22, .32], [-.22, .32]]];
+  var UCR = [[255, 255, 255], [224, 231, 255], [165, 180, 252]];
+  var ucR = [0, 1, 2].map(function (i) { var x0 = bx + bw * i / 3, x1 = bx + bw * (i + 1) / 3; return [[x0, by], [x1, by], [x1, by + bh], [x0, by + bh]]; });
+  var NS = 'http://www.w3.org/2000/svg', ucak = document.createElementNS(NS, 'svg');
+  ucak.setAttribute('class', 'kk-ucak'); ucak.setAttribute('width', W); ucak.setAttribute('height', Hh); ucak.style.opacity = 0;
+  var ucYol = document.createElementNS(NS, 'path'); ucYol.setAttribute('class', 'kk-ucak-yol'); ucak.appendChild(ucYol);
+  var ucPar = [0, 1, 2].map(function () { var p = document.createElementNS(NS, 'polygon'); p.setAttribute('stroke', '#1E1B4B'); p.setAttribute('stroke-linejoin', 'round'); ucak.appendChild(p); return p; });
+  var ucIz = []; it.appendChild(ucak);
   if (W >= 700) { selam = document.createElement('div'); selam.className = 'kk-selam'; selam.style.transform = 'translateY(110%)'; selam.innerHTML = '<span class="kk-balon" style="opacity:0">Hoş geldin! 👋</span><img src="maskot.svg?v=2" alt="" style="width:' + Math.round(bw * .12) + 'px">'; kutu.appendChild(selam); }
   function iz(x, y) { var d = document.createElement('i'); d.className = 'kk-iz'; d.style.background = HR[Math.floor(Math.random() * HR.length)]; d.style.transform = 'translate(' + (x - 4 + (Math.random() - .5) * 14) + 'px,' + (y - 4 + (Math.random() - .5) * 10) + 'px)'; d.style.setProperty('--ix', ((Math.random() - .5) * 30) + 'px'); sahne.appendChild(d); setTimeout(function () { d.remove(); }, 800); }
   function konfeti() { for (var q = 0; q < 54; q++) { var c = document.createElement('i'); c.className = 'kk-konf'; var w = 6 + Math.random() * 6; c.style.cssText = 'left:' + (Math.random() * bw) + 'px;width:' + w + 'px;height:' + (w * 1.6) + 'px;background:' + HR[q % HR.length] + ';--s:' + (1.6 + Math.random() * 1.4) + 's;--dl:' + (Math.random() * .6) + 's;--dx:' + ((Math.random() - .5) * 120) + 'px;--dy:' + (bh + 30) + 'px;--r:' + ((Math.random() - .5) * 900) + 'deg'; kutu.appendChild(c); } }
@@ -1230,12 +1242,39 @@ html[data-theme=dark] .ko-damga{background:#131D33}
       q.el.style.transform = 'translate(' + (W / 2 + Math.cos(q.a) * rr2 * 1.4 - 4) + 'px,' + (by + bh * .5 + Math.sin(q.a) * rr2 - 4) + 'px) rotate(' + (pk * 180) + 'deg)';
     });
     // 4) Kamera ekranın içine girer, site açılır (4700-5200 ms)
-    var z = sg(t, 4700, 5200);
-    if (z > 0) {
-      sahne.style.transform = 'scale(' + (1 + z * 2.4) + ')';
-      it.style.opacity = 1 - sg(t, 4850, 5200);
+    // 4) Ekran kâğıt uçağa katlanır ve uçar (4300-6100 ms)
+    if (t > 4250) {
+      var gz = sg(t, 4300, 4480);
+      sahne.style.opacity = 1 - gz; ucak.style.opacity = gz;
+      var mf = sg(t, 4450, 5050), uf = cl((t - 5050) / 950), ue = uf * uf * (3 - 2 * uf);
+      // uçuş yolu (kübik bezier)
+      function bz(a, b, c, d, q) { var u = 1 - q; return u * u * u * a + 3 * u * u * q * b + 3 * u * q * q * c + q * q * q * d; }
+      var P0x = ucX, P0y = ucY, P1x = ucX + W * .14, P1y = ucY + Hh * .07, P2x = W * .86, P2y = Hh * .32, P3x = W + ucS * 1.6, P3y = -ucS * 1.3;
+      var px = bz(P0x, P1x, P2x, P3x, ue), py = bz(P0y, P1y, P2y, P3y, ue);
+      var qx = bz(P0x, P1x, P2x, P3x, Math.min(1, ue + .01)) - px, qy = bz(P0y, P1y, P2y, P3y, Math.min(1, ue + .01)) - py;
+      var ang = uf > 0 ? Math.atan2(qy, qx) * (cl(uf * 6)) + (-0.14) * (1 - cl(uf * 6)) : -0.14 * mf;
+      var sc2 = (1 - .45 * ue) * (1 + Math.sin(mf * Math.PI) * .06);
+      var ca = Math.cos(ang), sa = Math.sin(ang);
+      for (var pi = 0; pi < 3; pi++) {
+        var pts = [];
+        for (var qi = 0; qi < 4; qi++) {
+          var R = ucR[pi][qi], L = UCP[pi][qi];
+          var lx = L[0] * ucS * sc2, ly = L[1] * ucS * sc2;
+          var tx2 = px + lx * ca - ly * sa, ty2 = py + lx * sa + ly * ca;
+          var em = e3(mf);
+          pts.push((R[0] + (tx2 - R[0]) * em).toFixed(1) + ',' + (R[1] + (ty2 - R[1]) * em).toFixed(1));
+        }
+        ucPar[pi].setAttribute('points', pts.join(' '));
+        ucPar[pi].setAttribute('fill', karis([109, 40, 217], UCR[pi], e3(mf)));
+        ucPar[pi].setAttribute('stroke-width', (cz * (1 - e3(mf)) + 2.5).toFixed(1));
+      }
+      if (uf > 0) { ucIz.push(px.toFixed(1) + ',' + py.toFixed(1)); ucYol.setAttribute('d', 'M' + ucIz.join(' L')); }
+      // arka plan çözülür, uçak sitenin üzerinden uçar
+      var ac = 1 - sg(t, 5100, 5700);
+      it.style.setProperty('background', 'rgba(241,245,249,' + ac + ')', 'important');
+      ucYol.style.opacity = 1 - sg(t, 5600, 6100);
     }
-    if (t >= 5200) { kapat(); return; }
+    if (t >= 6100) { kapat(); return; }
     requestAnimationFrame(kare);
   }
   requestAnimationFrame(kare);
