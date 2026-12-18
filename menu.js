@@ -175,3 +175,28 @@
   var a = document.createElement("a"); a.href = "yariyil-tyt-kampi.html"; a.textContent = "Yarıyıl TYT Kampı";
   if (l) { l.parentNode.insertBefore(a, l.nextSibling); l.parentNode.insertBefore(document.createTextNode(" · "), a); } else k.appendChild(a);
 })();
+
+
+/* Üst menüye "Özel Ders" bağlantısı (Koçluk'un yanına; bütün sayfalar, telefon menüsü dahil) */
+(function () {
+  var links = document.querySelector(".nav .links");
+  if (!links || links.querySelector('a[href*="ozel-ders"]')) return;
+  var a = document.createElement("a"); a.href = "ozel-ders.html"; a.textContent = "Özel Ders";
+  if ((location.pathname.split("/").pop() || "") === "ozel-ders.html") a.setAttribute("aria-current", "page");
+  var k = links.querySelector('a[href="kocluk.html"]');
+  if (k && k.nextSibling) links.insertBefore(a, k.nextSibling); else links.appendChild(a);
+})();
+
+/* Menü sığmazsa marka yazısını gizle (yalnızca masaüstünde) */
+(function () {
+  var links = document.querySelector(".nav .links"); if (!links) return;
+  var kap = links.parentElement, ad = document.querySelector(".nav .brand span");
+  if (!kap || !ad) return;
+  function sigdir() {
+    ad.style.display = "";
+    if (innerWidth <= 960) return;
+    if (kap.scrollWidth > kap.clientWidth + 1) ad.style.display = "none";
+  }
+  sigdir(); addEventListener("resize", sigdir);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);
+})();
