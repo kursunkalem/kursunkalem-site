@@ -190,6 +190,220 @@ html[data-theme=dark] .am-sik span{border-color:#334155}
 html[data-theme=dark] .am-cevap{background:#0F1A33}
 html[data-theme=dark] .ym-form{border:1px solid #2B3A5C}
 </style>
+<style id="hx-v3">
+/* ===== Giriş bölümü v3: daha düzenli, daha dikkat çekici ===== */
+.hx{padding:48px 0 30px}
+.hx .hero-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.hx .kk-acilis{margin:0 0 20px;flex-wrap:nowrap;width:100%;max-width:36rem;justify-content:space-between}
+.hx .kk-ac-sol b{white-space:nowrap}
+.hx-eyebrow{font-size:.82rem}
+.hx h1{font-size:clamp(2.4rem,4.3vw,3.55rem);line-height:1.02;letter-spacing:-.04em;margin:1rem 0 1.1rem}
+.hx h1 em{display:block;position:relative;width:fit-content}
+.hx .lead{max-width:33rem;margin:0 0 1.6rem;font-size:1.08rem}
+.hx .lead b{display:block;margin-bottom:.35rem;font-size:1.2rem;color:#0F172A;letter-spacing:-.01em}
+.hx .cta-row{gap:.75rem;align-items:center}
+.hx .cta-row .btn.lg{min-height:58px;font-size:1.05rem}
+.hx .cta-row .btn.primary{padding:1rem 1.8rem}
+.hx-meta{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;margin-top:1.4rem;padding-top:1.2rem;border-top:1px dashed #E2E8F0;max-width:36rem}
+.hx-meta .hx-fiyat{margin:0}
+.hx-meta .hx-trust{margin:0;gap:.35rem 1rem}
+/* sağ: telefon + hareketli kartlar */
+.hx-visual{min-height:600px}
+.hx-blob{width:380px;height:480px}
+.hx .phone{width:280px}
+.hx-ogr{top:34px;left:-34px}
+.hx-ogr .hx-av{background:#FACC15;color:#0F172A}
+.hx-c3{bottom:12px;left:-44px;width:200px;padding:12px 14px;animation-delay:-1.6s}
+.hx-c3h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hx-c3h small{color:#16A34A !important}
+.hx-c3 .hx-bars{height:40px;margin:10px 0 6px}
+.hx-c3f{display:block}
+.hx-c3f b{display:inline;font-size:inherit;color:#16A34A}
+.hx-c2{bottom:28px;right:-8px}
+/* alt şerit: sınıf seçici */
+.hx-sinifbar{position:relative;margin-top:26px}
+.hx-sinifbar .rh{margin-top:0;padding:18px 22px 18px 18px;gap:18px 22px;box-shadow:0 28px 60px -36px rgba(15,23,42,.55)}
+.hx-sinifbar .rh-maskot{width:78px}
+.hx-sinifbar .rh-balon b{font-size:1.18rem}
+.hx-sinifbar .rh-sinif{display:grid;grid-template-columns:repeat(8,64px);gap:8px}
+.hx-sinifbar .rh-sinif button{width:100%;height:60px;border-radius:16px}
+.hx-sinifbar .rh-sinif button b{font-size:1.25rem}
+.hx-sinifbar .rh-sinif button[data-s="8"]{background:#FACC15;border-color:#EAB308}
+.hx-sinifbar .rh-sinif button[data-s="8"] small,.hx-sinifbar .rh-sinif button[data-s="8"] b{color:#0F172A}
+.hx-sinifbar .rh-sinif button[data-s="12"]{background:#1D4ED8;border-color:#1D4ED8}
+.hx-sinifbar .rh-sinif button[data-s="12"] small,.hx-sinifbar .rh-sinif button[data-s="12"] b{color:#fff}
+.hx-sinifbar .rh-sinif button[aria-pressed="true"]{outline:3px solid #0F172A;outline-offset:2px}
+@media (max-width:1100px){.hx-sinifbar .rh-sinif{grid-column:1/-1;grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:980px){
+  .hx .hero-in{grid-template-columns:minmax(0,1fr);gap:20px}
+  .hx .kk-acilis{flex-wrap:wrap;max-width:100%}
+  .hx .kk-ac-sol b{white-space:normal}
+  .hx h1 em{width:auto}
+  .hx-visual{min-height:540px}
+  .hx-ogr{left:calc(50% - 250px)}
+  .hx-c3{left:calc(50% - 250px)}
+  .hx-c2{right:calc(50% - 250px)}
+}
+@media (max-width:560px){
+  .hx{padding:32px 0 20px}
+  .hx .cta-row .btn.lg{width:100%;justify-content:center}
+  .hx-visual{min-height:500px}
+  .hx .phone{width:230px}
+  .hx-blob{width:290px;height:390px}
+  .hx-ogr{left:0;top:18px}
+  .hx-c3{display:none}
+  .hx-c2{right:0;bottom:12px}
+  .hx-sinifbar .rh-sinif{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hx-sinifbar .rh-maskot{width:56px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hx-ogr{animation:hxPop .6s cubic-bezier(.2,.8,.2,1) .9s both,hxFloat 5s ease-in-out 1.5s infinite}
+  .hx-c3{animation:hxPop .6s cubic-bezier(.2,.8,.2,1) 1.2s both,hxFloat 5s ease-in-out 1.8s infinite}
+  .hx-sinifbar .rh-sinif button[data-s="8"],.hx-sinifbar .rh-sinif button[data-s="12"]{animation:hxNabiz 2.4s ease-in-out 2s infinite}
+  .hx-sinifbar .rh-sinif button[data-s="12"]{animation-delay:3.2s}
+}
+@keyframes hxNabiz{0%,70%,100%{transform:none}80%{transform:translateY(-4px)}90%{transform:translateY(0)}}
+html[data-theme=dark] .hx-meta{border-top-color:#334155}
+html[data-theme=dark] .hx .lead b{color:#F1F5F9}
+</style>
+<style id="hx-defter">
+/* ===== Giriş bölümü: DEFTER SAYFASI ===== */
+.hx-defter{background:
+  radial-gradient(circle at 22px 18px,#E2E8F0 6px,#CBD5E1 7px,transparent 8px) 0 0/44px 64px repeat-y,
+  #FFFDF7}
+.hx-defter::before{opacity:1;background-image:repeating-linear-gradient(to bottom,transparent 0 35px,rgba(96,165,250,.22) 35px 36px);background-size:auto;-webkit-mask-image:none;mask-image:none}
+.hx-defter::after{content:"";position:absolute;top:0;bottom:0;left:max(52px,calc(50% - 620px));width:2px;background:rgba(239,68,68,.5);box-shadow:5px 0 0 rgba(239,68,68,.22);pointer-events:none}
+.hx-defter .wrap{position:relative;z-index:1}
+.hx-defter .hx-copy{position:relative}
+/* geri sayım: bantla yapıştırılmış etiket */
+.hx-defter .kk-acilis{rotate:-1.2deg;overflow:visible}
+.hx-defter .kk-acilis::after{content:"";position:absolute;top:-12px;left:28px;width:84px;height:24px;background:rgba(250,204,21,.6);rotate:-6deg;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.hx-defter .hx-eyebrow{background:#FFFDF7;border:1.5px dashed #93C5FD;box-shadow:none}
+/* başlık: kalem fosforla altını çizer */
+.hx-defter h1 em{position:relative;width:fit-content;animation:none;
+  background:linear-gradient(100deg,rgba(250,204,21,0) 0,#FACC15 2%,#FDE047 97%,rgba(250,204,21,0) 100%) no-repeat 0 92%/0% 46%;
+  animation:dzFosfor 1s cubic-bezier(.6,0,.3,1) 1.4s forwards}
+.hx-defter h1 em::before{content:"";position:absolute;left:-6px;bottom:-10px;width:44px;height:54px;background:url(maskot.svg?v=2) no-repeat center/contain;rotate:32deg;opacity:0;pointer-events:none;
+  animation:dzKalem 1s cubic-bezier(.6,0,.3,1) 1.4s forwards}
+@keyframes dzFosfor{to{background-size:100% 46%}}
+@keyframes dzKalem{0%{left:-6px;opacity:1}100%{left:calc(100% - 8px);opacity:1}}
+/* el yazısı notlar */
+.dz-not{display:flex;align-items:center;gap:6px;font:700 1.55rem/1 Caveat,"Segoe Print",cursive;color:#DC2626;pointer-events:none;white-space:nowrap}
+.dz-not svg{flex:none;width:58px;height:40px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dz-not-cta{margin:.35rem 0 0 1.2rem;rotate:-3deg;width:fit-content}
+.dz-not-soru{position:absolute;z-index:4;top:6px;right:-6px;color:#1D4ED8;rotate:4deg;flex-direction:column;align-items:flex-end}
+.dz-not-soru svg{width:64px;height:46px;margin-right:34px}
+/* soru: deftere bantla yapıştırılmış sayfa */
+.hx-defter .hx-blob,.hx-defter .hx-notch{display:none}
+.hx-defter .phone{width:330px;aspect-ratio:auto;padding:0;background:none;box-shadow:none;border-radius:0}
+.hx-defter .hero-phone .pq{height:auto;min-height:460px;rotate:-2deg;border-radius:3px;padding:46px 20px 18px 46px;
+  background:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(96,165,250,.28) 27px 28px) 0 40px/100% calc(100% - 40px) no-repeat,#fff;
+  box-shadow:0 2px 0 #E2E8F0,0 34px 60px -30px rgba(15,23,42,.5);overflow:visible}
+.hx-defter .hero-phone .pq::before{content:"";position:absolute;top:0;bottom:0;left:32px;width:2px;background:rgba(239,68,68,.45)}
+.hx-defter .hero-phone .pq::after{content:"";position:absolute;top:-14px;left:50%;width:118px;height:30px;margin-left:-59px;background:rgba(250,204,21,.6);rotate:3deg;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.hx-defter .pq-et{background:none;color:#64748B;padding:0;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.hx-defter .pq-ba{font:700 1.75rem/1 Caveat,cursive;color:#1E3A8A;letter-spacing:0}
+.hx-defter .pq-s{background:linear-gradient(transparent 8%,#FEF08A 8%,#FEF08A 92%,transparent 92%);border-radius:2px;font-size:16px}
+.hx-defter .pq-k{gap:10px}
+.hx-defter .pq-k button{background:#fff;border:2px solid #94A3B8;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;font-size:18px}
+.hx-defter .pq-k button:not(:disabled):hover{border-color:#1D4ED8;background:#EFF6FF}
+.hx-defter .pq-k .ok{background:#fff;color:#15803D;border:3px solid #16A34A;border-radius:50%/45%;position:relative}
+.hx-defter .pq-k .ok::after{content:"✓";position:absolute;right:-6px;top:-14px;font:700 1.9rem/1 Caveat,cursive;color:#16A34A}
+.hx-defter .pq-k .yok{background:#fff;color:#DC2626;border-color:#FCA5A5;text-decoration:line-through 3px #DC2626}
+.hx-defter .pq-g{font:700 1.3rem/1.15 Caveat,cursive;color:#475569;min-height:3.2em}
+.hx-defter .pq-g b{color:inherit}
+.hx-defter .pq:has(.yok) .pq-g{color:#DC2626}
+.hx-defter .pq:has(.ok) .pq-g{color:#15803D}
+.hx-defter .pq-cta{border-radius:10px}
+.hx-defter .pq-gun{font-size:.85rem}
+/* yapışkan notlar */
+.hx-defter .hx-card{border:0;border-radius:2px;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 14px 20px -12px rgba(15,23,42,.35)}
+.hx-defter .hx-ogr{background:#FEF08A;rotate:-5deg;top:8px;left:-40px}
+.hx-defter .hx-ogr .hx-av{background:#0F172A;color:#FACC15}
+.hx-defter .hx-c3{background:#FBCFE8;rotate:4deg;left:-104px;bottom:-6px}
+.hx-defter .hx-c3 .hx-bars i{background:#DB2777}
+.hx-defter .hx-c3 .hx-bars i:nth-child(4){background:#0F172A}
+.hx-defter .hx-c2{background:#BFDBFE;rotate:-3deg}
+/* sınıf seçici: defter satırı */
+.hx-defter .hx-sinifbar .rh{background:#fff;border-radius:6px}
+.hx-defter .hx-sinifbar .rh::before{border-radius:8px;background:repeating-linear-gradient(90deg,#1D4ED8 0 14px,transparent 14px 22px)}
+.hx-defter .rh-balon{background:#FEF9C3}
+.hx-defter .rh-balon::before{background:#FEF9C3}
+.hx-defter .hx-sinifbar .rh-balon b{font:700 1.85rem/1.05 Caveat,cursive;color:#0F172A}
+.hx-defter .hx-sinifbar .rh-sinif button{border-radius:255px 15px 225px 15px/15px 225px 15px 255px;border-width:2px}
+@media (max-width:980px){
+  .hx-defter::after{left:44px}
+  .dz-not-soru{right:calc(50% - 230px)}
+  .hx-defter .hx-ogr{left:calc(50% - 250px)}
+}
+@media (max-width:560px){
+  .hx-defter{background:#FFFDF7}
+  .hx-defter::after{left:14px}
+  .hx-defter .phone{width:min(310px,88vw)}
+  .hx-defter .hero-phone .pq{padding:40px 14px 14px 38px;min-height:420px}
+  .hx-defter .hero-phone .pq::before{left:26px}
+  .dz-not-soru{top:-6px;right:0;font-size:1.3rem}
+  .dz-not-soru svg{width:48px;height:34px}
+  .hx-defter .hx-ogr{left:-4px;top:-22px;rotate:-3deg}
+  .hx-defter .hx-visual{padding-top:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hx-defter h1 em{animation:none;background-size:100% 46%}
+  .hx-defter h1 em::before{animation:none;opacity:1;left:calc(100% - 8px)}
+}
+html[data-theme=dark] .hx-defter{background:radial-gradient(circle at 22px 18px,#1E293B 6px,#334155 7px,transparent 8px) 0 0/44px 64px repeat-y,#0B1222}
+html[data-theme=dark] .hx-defter::before{background-image:repeating-linear-gradient(to bottom,transparent 0 35px,rgba(148,163,184,.12) 35px 36px)}
+html[data-theme=dark] .hx-defter .hero-phone .pq{background:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(148,163,184,.16) 27px 28px) 0 40px/100% calc(100% - 40px) no-repeat,#1B2640;color:#F1F5F9}
+html[data-theme=dark] .hx-defter .pq-ba{color:#FDE68A}
+html[data-theme=dark] .hx-defter .pq-s{color:#0F172A}
+html[data-theme=dark] .hx-defter .pq-k button{background:#0F172A;color:#F1F5F9;border-color:#475569}
+html[data-theme=dark] .hx-defter .hx-eyebrow{background:#0B1222}
+html[data-theme=dark] .hx-defter .hx-sinifbar .rh{background:#111C33}
+</style>
+<style id="dz-zeka">
+/* öğretmenin kırmızı kalemi */
+.dz-puan{position:absolute;z-index:3;top:26px;right:10px;min-width:96px;padding:10px 12px;display:grid;place-items:center;font:700 1.55rem/1 Caveat,cursive;color:#DC2626;border:3px solid #DC2626;border-radius:50%;rotate:-12deg;opacity:0;scale:2;transition:opacity .2s,scale .45s cubic-bezier(.3,1.7,.5,1);pointer-events:none;white-space:nowrap}
+.pq:has(.ok) .dz-puan,.pq:has(.yok) .dz-puan{opacity:1;scale:1}
+.dz-puan::before{content:"Aferin!"}
+.pq:has(.yok) .dz-puan::before{content:"Bir daha?"}
+.pq:has(.yok):has(.ok) .dz-puan::before{content:"Oldu!"}
+.pq:has(.yok ~ .yok) .dz-puan::before,.pq:has(.yok):has(.yok ~ .ok ~ .yok) .dz-puan::before{content:"Birlikte bakalım"}
+.pq:has(.yok ~ .yok) .dz-puan{font-size:1.2rem}
+/* karalama */
+.dz-cizim{position:absolute;inset:0;z-index:0;pointer-events:none}
+.dz-ipucu{display:none;margin-top:1.1rem;font-size:1.35rem;color:#64748B;rotate:-1.5deg;white-space:normal;max-width:30rem;transition:opacity .4s}
+.dz-ipucu b{color:#1D4ED8;font-weight:700}
+.hx-defter.dz-hover .dz-ipucu{display:block}
+.hx-defter.dz-hover{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(45 16 16)'%3E%3Crect x='12' y='3' width='8' height='19' fill='%23FACC15' stroke='%230F172A' stroke-width='1.5'/%3E%3Crect x='12' y='0.8' width='8' height='4' rx='1' fill='%23F472B6' stroke='%230F172A' stroke-width='1.5'/%3E%3Cpath d='M12 22 L16 30 L20 22 Z' fill='%23F5D0A9' stroke='%230F172A' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M14.6 27.2 L16 30 L17.4 27.2Z' fill='%230F172A'/%3E%3C/g%3E%3C/svg%3E") 6 26,crosshair}
+.hx-defter.dz-hover :not(a,button,input,select,textarea,label,a *,button *,.pq-k *,.rh-sinif *){cursor:inherit}
+.hx-defter.dz-ciziyor,.hx-defter.dz-ciziyor *{user-select:none;-webkit-user-select:none}
+@keyframes dzSalla{0%,100%{rotate:-1.5deg}50%{rotate:1deg}}
+.dz-ipucu.dz-yeni{animation:dzSalla .5s 2}
+</style>
+<style id="dz-teshis-stil">
+.dz-not-soru span{text-align:right;line-height:1.05}
+.hx-defter .dz-not-soru{top:-46px;right:-30px}
+@media (max-width:980px){.hx-defter .dz-not-soru{top:-40px;right:calc(50% - 230px)}}
+@media (max-width:560px){.hx-defter .dz-not-soru{top:0;right:0}.hx-defter .hx-visual{padding-top:96px}.hx-defter .hx-ogr{top:40px}}
+.dz-not-soru u{text-decoration:underline wavy #DC2626 2px;text-underline-offset:4px}
+.dz-teshis{position:relative;margin:2px -6px 4px -18px;padding:10px 12px 10px 16px;border-left:4px solid #DC2626;background:rgba(254,226,226,.55);border-radius:2px 10px 10px 2px;font:700 1.22rem/1.12 Caveat,cursive;color:#991B1B;rotate:-.6deg;animation:dzTeshis .55s cubic-bezier(.3,1.5,.5,1) both}
+.dz-teshis[hidden]{display:none}
+.dz-teshis b{display:block;font:800 .72rem/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#DC2626;margin-bottom:4px}
+.dz-teshis em{font-style:normal;color:#0F172A}
+.dz-teshis small{display:block;margin-top:6px;font:700 1.05rem/1.1 Caveat,cursive;color:#1D4ED8}
+.dz-teshis.dz-saglam{border-left-color:#16A34A;background:rgba(220,252,231,.6);color:#166534}
+.dz-teshis.dz-saglam b{color:#16A34A}
+@keyframes dzTeshis{from{opacity:0;transform:translateX(-14px) scale(.96)}to{opacity:1;transform:none}}
+.hx-defter .hx-c3f#dzRapor{transition:background .3s}
+.hx-c3.dz-rapor-yeni{animation:dzRaporPop .7s cubic-bezier(.3,1.6,.5,1)}
+.hx-c3.dz-rapor-yeni #dzRapor{background:#fff;color:#0F172A;padding:2px 6px;border-radius:4px;font-weight:800}
+@keyframes dzRaporPop{0%{scale:1}40%{scale:1.12}100%{scale:1}}
+@media (max-width:560px){.dz-teshis{margin-left:-10px;font-size:1.12rem}.hx-defter .hx-c3.dz-rapor-yeni{display:block;position:relative;left:auto;bottom:auto;margin:14px auto 0;rotate:-2deg}}
+@media (prefers-reduced-motion:reduce){.dz-teshis,.hx-c3.dz-rapor-yeni{animation:none}}
+html[data-theme=dark] .dz-teshis{background:rgba(127,29,29,.35);color:#FECACA}
+html[data-theme=dark] .dz-teshis em{color:#F1F5F9}
+html[data-theme=dark] .dz-teshis.dz-saglam{background:rgba(20,83,45,.4);color:#BBF7D0}
+</style>
 </head><body>
 <div class="intro" id="intro" aria-hidden="true"><div class="kk-sahne" id="kkSahne"><div class="kk-ayak" id="kkAyak"></div><div class="kk-kagit" id="kkKagit"></div><div class="kk-ekran" id="kkEkran"></div><canvas class="kk-ifw" id="kkIntroFw"></canvas><div class="kk-cerceve" id="kkCerceve"></div><div class="kk-yazi" id="kkYazi">Kurşun Kalem</div><div class="kk-alt" id="kkAlt"></div><div class="kk-mesaj" id="kkMesaj"></div><div class="kk-isik" id="kkIsik"></div></div><img class="intro-m" id="introM" src="maskot.svg?v=2" alt="" width="62" height="72"/><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
 <div class="duyuru" id="duyuru" role="region" aria-label="Duyuru"><div class="wrap duyuru-in">
@@ -207,7 +421,7 @@ html[data-theme=dark] .ym-form{border:1px solid #2B3A5C}
   <div class="nav-cta"><button type="button" class="tema-btn" aria-label="Gece modunu aç/kapat" title="Gece modu"><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="btn ghost" href="/uygulama.html?baslat=giris">Giriş Yap</a><a class="btn primary" href="dene.html">Ücretsiz Deneyin</a></div>
 </div></header>
 <main>
-<section class="hero hx"><div class="wrap hero-in">
+<section class="hero hx hx-defter"><div class="wrap hero-in">
   <div class="hx-copy">
     <a class="kk-acilis" id="kkAcilis" href="fiyatlar.html" hidden><canvas class="kk-fw" id="kkFw" aria-hidden="true"></canvas><span class="kk-ac-sol"><small id="kkAcUst">YENİ YIL · YENİ OKUL</small><b id="kkAcYazi">1 Ocak'ta kapılarımızı açıyoruz</b></span><span class="kk-acilis-s" id="kkAcSayac"><span><i id="kkAcG">00</i><small>gün</small></span><em>:</em><span><i id="kkAcSa">00</i><small>saat</small></span><em>:</em><span><i id="kkAcDk">00</i><small>dk</small></span><em>:</em><span><i id="kkAcSn">00</i><small>sn</small></span></span></a>
     <span class="hx-eyebrow"><i></i>Gerçek öğretmenler · Haftalık veli raporu</span>
@@ -215,32 +429,37 @@ html[data-theme=dark] .ym-form{border:1px solid #2B3A5C}
     <p class="lead"><b>Öğrenci çalışır, öğretmen yönlendirir, veli görür.</b> Konu konu seviye, takıldığı soruyu çözen gerçek öğretmenler
     ve her hafta elinize gelen gelişim raporu. 5. sınıftan YKS'ye kadar.</p>
     <div class="cta-row"><a class="btn primary lg" href="dene.html">Ücretsiz Deneyin <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button type="button" class="btn ghost lg kk-film-ac" aria-haspopup="dialog"><span class="kk-film-ikon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg></span>Hikâyemizi izleyin</button></div>
+    <div class="dz-not dz-not-cta" aria-hidden="true"><svg viewBox="0 0 70 44" aria-hidden="true"><path d="M64 38C46 40 22 34 12 10"/><path d="M5 17l7-9 9 6"/></svg><span>buradan başla!</span></div>
     
-    <a class="hx-fiyat" href="fiyatlar.html"><span>Paketler ayda <b>356 ₺</b>’den</span><i aria-hidden="true">·</i><span>Veli hesabı <b>ücretsiz</b></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <div class="rh" id="rehber">
-  <img class="rh-maskot" src="maskot.svg?v=2" alt="" width="84" height="98"/>
-  <div class="rh-balon"><b id="rhBaslik">Merhaba! Ben Kurşun Kalem. Kaçıncı sınıftasın?</b><small id="rhAlt">Seç, sana uygun olanı hemen göstereyim.</small></div>
-  <div class="rh-sinif" role="group" aria-label="Sınıf seçin"><button type="button" data-s="5"><b>5</b><small>sınıf</small></button><button type="button" data-s="6"><b>6</b><small>sınıf</small></button><button type="button" data-s="7"><b>7</b><small>sınıf</small></button><button type="button" data-s="8"><b>8</b><small>LGS</small></button><button type="button" data-s="9"><b>9</b><small>sınıf</small></button><button type="button" data-s="10"><b>10</b><small>sınıf</small></button><button type="button" data-s="11"><b>11</b><small>sınıf</small></button><button type="button" data-s="12"><b>12</b><small>YKS</small></button></div>
-</div>
-    <ul class="hx-trust"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kart bilgisi gerekmez</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kurulum yok</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>MEB kazanımlarına uygun</li></ul>
+    <div class="hx-meta"><a class="hx-fiyat" href="fiyatlar.html"><span>Paketler ayda <b>356 ₺</b>’den</span><i aria-hidden="true">·</i><span>Veli hesabı <b>ücretsiz</b></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <ul class="hx-trust"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kart bilgisi gerekmez</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kurulum yok</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>MEB kazanımlarına uygun</li></ul></div>
+    <div class="dz-not dz-ipucu" id="dzIpucu" aria-hidden="true"><span id="dzIpucuY">psst… burası bir defter. <b>Boş bir yere basılı tutup karala!</b></span></div>
   </div>
   <div class="hx-visual" aria-hidden="false">
+    <div class="dz-not dz-not-soru" aria-hidden="true"><span>Bilerek <u>yanlış</u> bir şık seç,<br>bak ne olacak!</span><svg viewBox="0 0 70 50" aria-hidden="true"><path d="M6 6c22 0 46 10 54 34"/><path d="M50 37l10 6 4-11"/></svg></div>
     <div class="hx-blob"></div>
-    <div class="phone hero-phone"><span class="hx-notch"></span><div class="pq" id="pq" role="group" aria-labelledby="pqS">
+    <div class="phone hero-phone"><span class="hx-notch"></span><div class="pq" id="pq" role="group" aria-labelledby="pqS"><span class="dz-puan" aria-hidden="true"></span>
 <small class="pq-et" id="pqE">8. sınıf · LGS</small>
 <b class="pq-ba">Çocuğunuz bunu çözebilir mi?</b>
 <p class="pq-s" id="pqS"></p>
 <div class="pq-k" id="pqK"></div>
 <p class="pq-g" id="pqG" aria-live="polite">Bir şıkka dokunun.</p>
+<div class="dz-teshis" id="dzTeshis" aria-live="polite" hidden></div>
 <a class="pq-cta" id="pqC" href="dene.html" hidden><span class="pq-uz">Hangi konuda takıldığını görmek için </span>6 soruluk seviye testine geç →</a><a class="pq-gun" href="gunun-sorusu.html">🔥 Her gün yeni bir soru: Günün LGS Sorusu →</a>
 <img class="pq-m" id="pqM" src="maskot.svg?v=2" alt="" width="64" height="76"/>
 </div></div>
+    <div class="hx-card hx-c1 hx-ogr" aria-hidden="true"><span class="hx-av">Ö</span><span><b>Öğretmenin cevapladı</b><small>Adım adım açıklama</small></span><span class="hx-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="hx-card hx-c3" aria-hidden="true"><div class="hx-c3h"><b>Haftalık veli raporu</b><small>Hazır</small></div><div class="hx-bars"><i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:50%"></i><i style="--h:74%"></i><i style="--h:88%"></i></div><small class="hx-c3f" id="dzRapor">Konu konu ilerleme</small></div>
     <a class="hx-card hx-c2 hx-dyn" id="hxKart" href="yariyil-kampi.html">
       <div class="hx-c2h"><b id="hxkB">Yarıyıl LGS Kampı</b><small class="hxd-tag" id="hxkT">YENİ</small></div>
       <div class="hxd-say"><div><b id="hxkN1">47</b><small id="hxkL1">gün kaldı</small></div><div><b id="hxkN2">20</b><small id="hxkL2">kişilik grup</small></div></div>
       <small class="hx-c2f" id="hxkF">25 Ocak – 5 Şubat · Yerini ayırt →</small></a>
   </div>
-</div><div class="wrap" id="rhGenisYer"><div class="rh rh-panel secili" id="rhPanel" hidden aria-live="polite">
+</div><div class="wrap hx-sinifbar"><div class="rh" id="rehber">
+  <img class="rh-maskot" src="maskot.svg?v=2" alt="" width="84" height="98"/>
+  <div class="rh-balon"><b id="rhBaslik">Merhaba! Ben Kurşun Kalem. Kaçıncı sınıftasın?</b><small id="rhAlt">Seç, sana uygun olanı hemen göstereyim.</small></div>
+  <div class="rh-sinif" role="group" aria-label="Sınıf seçin"><button type="button" data-s="5"><b>5</b><small>sınıf</small></button><button type="button" data-s="6"><b>6</b><small>sınıf</small></button><button type="button" data-s="7"><b>7</b><small>sınıf</small></button><button type="button" data-s="8"><b>8</b><small>LGS</small></button><button type="button" data-s="9"><b>9</b><small>sınıf</small></button><button type="button" data-s="10"><b>10</b><small>sınıf</small></button><button type="button" data-s="11"><b>11</b><small>sınıf</small></button><button type="button" data-s="12"><b>12</b><small>YKS</small></button></div>
+</div></div><div class="wrap" id="rhGenisYer"><div class="rh rh-panel secili" id="rhPanel" hidden aria-live="polite">
   <img class="rh-maskot" src="maskot.svg?v=2" alt="" width="84" height="98"/>
   <div class="rh-balon"><b id="rhPB"></b><small id="rhPA"></small><div class="rh-chips" id="rhChips"></div></div>
   <div class="rh-genis" id="rhGenis">
@@ -1679,6 +1898,106 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&acik)kapa()});
   if (tekrar) tekrar.addEventListener('click', oynat);
   v.addEventListener('click', function () { v.paused ? v.play() : v.pause(); });
   v.addEventListener('ended', function () { fin && fin.classList.add('kd-son', 'on'); });
+})();
+</script>
+<script id="dz-karala">
+(function(){
+  var sec=document.querySelector('.hx-defter'); if(!sec) return;
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  sec.classList.add('dz-hover');
+  var cv=document.createElement('canvas'); cv.className='dz-cizim'; cv.setAttribute('aria-hidden','true'); sec.insertBefore(cv, sec.firstChild);
+  var cx=cv.getContext('2d'), W=0, H=0, dpr=Math.min(2, window.devicePixelRatio||1);
+  var cizgiler=[], aktif=null, raf=0, YASAM=9000, SOL=1600, ilk=true;
+  var YASAK='a,button,input,select,textarea,label,summary,video,.pq,.kk-acilis,.hx-card,.rh,.rh-panel';
+  var ip=document.getElementById('dzIpucu'), ipY=document.getElementById('dzIpucuY');
+  function boy(){var r=sec.getBoundingClientRect(); W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); cv.style.width=W+'px'; cv.style.height=H+'px'; ciz();}
+  function nokta(e){var r=sec.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top];}
+  function ciz(){
+    var now=performance.now(); cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,H); cx.lineCap='round'; cx.lineJoin='round';
+    cizgiler=cizgiler.filter(function(c){return c===aktif || now-c.t < YASAM+SOL;});
+    cizgiler.forEach(function(c){
+      var a = c===aktif ? 1 : Math.max(0, Math.min(1, 1-((now-c.t)-YASAM)/SOL)); if(a<=0) return;
+      cx.strokeStyle='rgba(51,65,85,'+(0.82*a).toFixed(3)+')'; cx.lineWidth=2.4; cx.beginPath(); cx.moveTo(c.p[0][0], c.p[0][1]);
+      if(c.p.length===1){cx.lineTo(c.p[0][0]+0.1, c.p[0][1]);}
+      for(var i=1;i<c.p.length-1;i++){var mx=(c.p[i][0]+c.p[i+1][0])/2, my=(c.p[i][1]+c.p[i+1][1])/2; cx.quadraticCurveTo(c.p[i][0], c.p[i][1], mx, my);}
+      if(c.p.length>1){var l=c.p[c.p.length-1]; cx.lineTo(l[0], l[1]);}
+      cx.stroke();
+    });
+    return cizgiler.length>0;
+  }
+  function dongu(){ if(raf) return; var adim=function(){ if(ciz()) raf=requestAnimationFrame(adim); else raf=0; }; raf=requestAnimationFrame(adim); }
+  function ipucu(m){ if(!ipY) return; ipY.innerHTML=m; ip.classList.remove('dz-yeni'); void ip.offsetWidth; ip.classList.add('dz-yeni'); }
+  sec.addEventListener('pointerdown', function(e){
+    if(e.button!==0 || e.pointerType==='touch' || e.target.closest(YASAK)) return;
+    e.preventDefault();
+    aktif={p:[nokta(e)], t:performance.now()}; cizgiler.push(aktif); sec.classList.add('dz-ciziyor'); dongu();
+  });
+  window.addEventListener('pointermove', function(e){
+    if(!aktif) return; var p=nokta(e), son=aktif.p[aktif.p.length-1];
+    if(Math.abs(p[0]-son[0])+Math.abs(p[1]-son[1]) < 2) return;
+    aktif.p.push(p); aktif.t=performance.now(); dongu();
+  });
+  window.addEventListener('pointerup', function(){
+    if(!aktif) return; var uzun=aktif.p.length>8; aktif=null; sec.classList.remove('dz-ciziyor');
+    if(ilk && uzun){ ilk=false; ipucu('Harika çizim! ✏️ <b>Silmek için çift tıkla.</b> Bizde her karalama bir başlangıç.'); }
+  });
+  sec.addEventListener('dblclick', function(e){
+    if(e.target.closest(YASAK) || !cizgiler.length) return;
+    var now=performance.now(); cizgiler.forEach(function(c){ c.t=now-YASAM; }); dongu();
+    ipucu('Silindi! Silgisi olan bir kalem, <b>hata yapmaktan korkmaz.</b>');
+  });
+  if('ResizeObserver' in window) new ResizeObserver(boy).observe(sec); else window.addEventListener('resize', boy);
+  boy();
+})();
+</script>
+<script id="dz-teshis">
+(function(){
+  var K=document.getElementById('pqK'), S=document.getElementById('pqS'), kutu=document.getElementById('dzTeshis'),
+      rapor=document.getElementById('dzRapor'), raporKart=document.querySelector('.hx-c3');
+  if(!K||!S||!kutu) return;
+  var RAPOR0 = rapor ? rapor.textContent : '';
+  // her yanlış şık = farklı bir eksik   [şık metni]: [takıldığı yer, açıklama]
+  var T = {
+    o: {anahtar:'3/8', saglam:['Kesirle bütünün parçasını bulmak', 'Kesri doğru uyguladı ve soruyu sonuna kadar okudu.'],
+        y:{ '9':['Soruyu sonuna kadar okumak', 'Gözlüklüleri doğru buldu (9) ama soru “gözlüklü <em>olmayanları</em>” soruyordu.'],
+            '12':['Kesrin anlamı', '3/8’i “yarısı” gibi düşündü; 24’ün yarısını aldı.'],
+            '18':['Pay ile payda', '3/8 yerine 1/4 hesapladı: 24’ten 6 çıkardı. Pay ile paydayı karıştırıyor.'] }},
+    l: {anahtar:'3⁴', saglam:['Üslü ifadelerde işlemler', 'Çarpmada üsleri topladı, bölmede çıkardı. Kural yerine oturmuş.'],
+        y:{ '3':['Üs ile sonucu ayırmak', 'Üssü doğru hesapladı (4 + 2 − 3 = 3) ama sonucu üs sandı: 3³ yerine 3 yazdı.'],
+            '9':['Çarpma–bölme kuralları', 'Çarparken de üsleri çıkardı. İki kuralı birbirine karıştırıyor.'],
+            '81':['İşlem sırası', 'Sadece ilk terime baktı (3⁴ = 81), gerisini takip etmedi.'] }},
+    t: {anahtar:'|x', saglam:['Mutlak değerli denklemler', 'İki durumu da buldu: x = 8 ve x = −2.'],
+        y:{ '2':['Negatif sayılarla işlem', 'x = −2’yi buldu ama eksiyi düşürdü, 2 yazdı.'],
+            '8':['Mutlak değerin iki yönü', 'Sadece x − 3 = 5 durumunu çözdü; x − 3 = −5’i unuttu.'],
+            '10':['İşaret takibi', '8 ile 2’yi topladı: −2’nin eksisini yolda kaybetti.'] }},
+    y: {anahtar:'log', saglam:['Logaritmanın tanımı', '“Kaçıncı kuvvet?” sorusunu doğru sordu: 3 + 2 = 5.'],
+        y:{ '4':['Logaritmanın tanımı', 'log₃ 9’u 1 aldı. Logaritmanın “kaçıncı kuvvet” olduğu oturmamış.'],
+            '6':['Toplama mı, çarpma mı?', 'İki logaritmayı buldu (3 ve 2) ama toplayacağı yerde çarptı.'],
+            '17':['Logaritmanın anlamı', 'log’u yok sayıp 8 + 9 topladı. Logaritmanın ne demek olduğunda takılıyor.'] }}
+  };
+  function hangi(){ var m=S.textContent; for(var k in T){ if(m.indexOf(T[k].anahtar)>-1) return T[k]; } return null; }
+  var yanlisSayisi=0;
+  function sifirla(){ kutu.hidden=true; kutu.className='dz-teshis'; kutu.innerHTML=''; yanlisSayisi=0;
+    if(rapor){ rapor.textContent=RAPOR0; } if(raporKart) raporKart.classList.remove('dz-rapor-yeni'); }
+  function raporla(konu){ if(!rapor||!raporKart) return; rapor.textContent='Rapora eklendi: '+konu;
+    raporKart.classList.remove('dz-rapor-yeni'); void raporKart.offsetWidth; raporKart.classList.add('dz-rapor-yeni'); }
+  K.addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b||!K.contains(b)) return;
+    var q=hangi(); if(!q) return;
+    var metin=b.textContent.trim();
+    if(b.classList.contains('ok') && yanlisSayisi===0){
+      kutu.className='dz-teshis dz-saglam';
+      kutu.innerHTML='<b>Sağlam olduğu yer</b>'+q.saglam[0]+'. '+q.saglam[1]+'<small>Şimdi bilerek yanlış bir şık seçseydiniz, nerede takıldığını da görürdünüz.</small>';
+      kutu.hidden=false; raporla(q.saglam[0]+' ✓'); return;
+    }
+    var d=q.y[metin]; if(!d) return;
+    yanlisSayisi++;
+    kutu.className='dz-teshis';
+    kutu.innerHTML='<b>Takıldığı yer: '+d[0]+'</b>'+d[1]+'<small>Her yanlış şık ayrı bir eksiği gösterir. Biz şıkka değil, nedene bakarız.</small>';
+    kutu.hidden=false; void kutu.offsetWidth; kutu.style.animation='none'; void kutu.offsetWidth; kutu.style.animation='';
+    raporla(d[0]);
+  });
+  new MutationObserver(sifirla).observe(S,{childList:true,characterData:true,subtree:true});
 })();
 </script>
 </body></html>
