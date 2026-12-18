@@ -658,8 +658,32 @@ html[data-theme=dark] .ko-hafta div.bitti{background:#12351F;border-color:#16653
 html[data-theme=dark] .ko-durum{color:#93C5FD}
 html[data-theme=dark] .ko-bildirim{background:#020617;border:1px solid #26324D}
 html[data-theme=dark] .ko-damga{background:#131D33}
+</style><style id="dz-intro-renk">
+#intro .kk-ciz{position:absolute;inset:0;pointer-events:none}
+#intro .kk-ciz svg{position:absolute;width:clamp(42px,7vw,92px);height:clamp(42px,7vw,92px);overflow:visible;animation:kkCizZ .5s cubic-bezier(.3,1.7,.5,1) both;animation-delay:var(--d)}
+#intro .kk-ciz path{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;stroke-dashoffset:400;animation:kkCizA .7s ease forwards;animation-delay:var(--d)}
+#intro .kk-ciz svg:nth-child(odd){rotate:-8deg}#intro .kk-ciz svg:nth-child(even){rotate:10deg}
+#intro .kk-ciz b{position:absolute;font:700 clamp(22px,3.4vw,44px)/1 Caveat,cursive;animation:kkCizZ .45s cubic-bezier(.3,1.8,.5,1) both;animation-delay:var(--d);rotate:-6deg;white-space:nowrap}
+@keyframes kkCizA{to{stroke-dashoffset:0}}
+@keyframes kkCizZ{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+#intro .kk-yazi{isolation:isolate}
+#intro .kk-fos{position:absolute;left:-2%;right:-2%;bottom:.06em;height:.34em;border-radius:.12em;background:linear-gradient(90deg,#FDE047,#F9A8D4,#93C5FD,#86EFAC);z-index:-1;opacity:.9}
+#intro .kk-iz{position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;pointer-events:none;animation:kkIz .75s ease-out forwards}
+@keyframes kkIz{from{opacity:1;scale:1}to{opacity:0;scale:0;translate:var(--ix) 18px}}
+#intro .kk-ekran{background:radial-gradient(55% 55% at 15% 20%,rgba(236,72,153,.75),transparent 70%),radial-gradient(50% 55% at 88% 25%,rgba(245,158,11,.7),transparent 70%),radial-gradient(60% 55% at 70% 95%,rgba(16,185,129,.65),transparent 70%),radial-gradient(55% 50% at 10% 90%,rgba(56,189,248,.6),transparent 70%),linear-gradient(135deg,#2563EB,#7C3AED 55%,#312E81);background-size:160% 160%,160% 160%,160% 160%,160% 160%,100% 100%;animation:kkAurora 5s ease-in-out infinite alternate}
+@keyframes kkAurora{0%{background-position:0% 0%,100% 0%,100% 100%,0% 100%,0 0}100%{background-position:40% 30%,60% 40%,50% 60%,40% 60%,0 0}}
+#intro .kk-alt span{display:inline-block;animation:kkHarf .5s cubic-bezier(.3,1.9,.5,1) both;text-shadow:0 3px 0 rgba(15,23,42,.35)}
+@keyframes kkHarf{from{transform:translateY(.6em) scale(.3) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
+#intro .kk-mesaj{text-shadow:0 2px 12px rgba(30,27,75,.6)}
+#intro .kk-kutu{position:absolute;overflow:hidden;border-radius:26px;pointer-events:none}
+#intro .kk-konf{position:absolute;top:-16px;border-radius:2px;animation:kkKonf var(--s) cubic-bezier(.25,.6,.45,1) forwards;animation-delay:var(--dl)}
+@keyframes kkKonf{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+#intro .kk-selam{position:absolute;right:3%;bottom:-4px;display:flex;align-items:flex-end;gap:8px}
+#intro .kk-selam img{display:block;animation:kkSal .5s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes kkSal{from{rotate:-7deg}to{rotate:7deg}}
+#intro .kk-balon{margin-bottom:62%;background:#fff;color:#1E1B4B;font:800 clamp(13px,1.6vw,19px)/1.2 "Plus Jakarta Sans",Inter,sans-serif;padding:.5em .8em;border-radius:14px 14px 4px 14px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);white-space:nowrap}
 </style></head><body>
-<div class="intro" id="intro" aria-hidden="true"><div class="kk-sahne" id="kkSahne"><div class="kk-ayak" id="kkAyak"></div><div class="kk-kagit" id="kkKagit"></div><div class="kk-ekran" id="kkEkran"></div><canvas class="kk-ifw" id="kkIntroFw"></canvas><div class="kk-cerceve" id="kkCerceve"></div><div class="kk-yazi" id="kkYazi">Kurşun Kalem</div><div class="kk-alt" id="kkAlt"></div><div class="kk-mesaj" id="kkMesaj"></div><div class="kk-isik" id="kkIsik"></div></div><img class="intro-m" id="introM" src="maskot.svg?v=2" alt="" width="62" height="72"/><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
+<div class="intro" id="intro" aria-hidden="true"><div class="kk-sahne" id="kkSahne"><div class="kk-ayak" id="kkAyak"></div><div class="kk-kagit" id="kkKagit"></div><div class="kk-ciz" id="kkCiz" aria-hidden="true"><svg viewBox="0 0 100 100" style="left:9%;top:12%;--d:0.1s"><path pathLength="400" d="M50 8 L61 38 L93 38 L67 57 L77 88 L50 69 L23 88 L33 57 L7 38 L39 38 Z" stroke="#EC4899"/></svg><svg viewBox="0 0 100 100" style="left:82%;top:14%;--d:0.3s"><path pathLength="400" d="M50 85 C20 62 6 45 8 30 C10 15 30 8 50 28 C70 8 90 15 92 30 C94 45 80 62 50 85 Z" stroke="#EF4444"/></svg><svg viewBox="0 0 100 100" style="left:6%;top:60%;--d:0.45s"><path pathLength="400" d="M50 50 a5 5 0 1 1 10 0 a10 10 0 1 1 -20 0 a15 15 0 1 1 30 0 a20 20 0 1 1 -40 0 a25 25 0 1 1 50 0" stroke="#3B82F6"/></svg><svg viewBox="0 0 100 100" style="left:20%;top:78%;--d:0.6s"><path pathLength="400" d="M50 10 a40 40 0 1 1 -0.1 0 Z M36 38 v8 M64 38 v8 M30 60 q20 20 40 0" stroke="#F97316"/></svg><svg viewBox="0 0 100 100" style="left:76%;top:78%;--d:0.75s"><path pathLength="400" d="M58 6 L28 54 L50 54 L40 94 L74 40 L52 40 Z" stroke="#8B5CF6"/></svg><svg viewBox="0 0 100 100" style="left:70%;top:5%;--d:0.25s"><path pathLength="400" d="M50 32 a18 18 0 1 1 -0.1 0 Z M50 4 v12 M50 84 v12 M4 50 h12 M84 50 h12 M17 17 l9 9 M74 74 l9 9 M83 17 l-9 9 M26 74 l-9 9" stroke="#EAB308"/></svg><b style="left:24%;top:7%;color:#2563EB;--d:.35s">ABC</b><b style="right:5%;top:58%;color:#16A34A;--d:.85s">2+2=4 ✓</b><b style="left:34%;top:85%;color:#DB2777;--d:.95s">★ ★</b></div><div class="kk-ekran" id="kkEkran"></div><canvas class="kk-ifw" id="kkIntroFw"></canvas><div class="kk-cerceve" id="kkCerceve"></div><div class="kk-yazi" id="kkYazi"><i class="kk-fos" id="kkFos"></i>Kurşun Kalem</div><div class="kk-alt" id="kkAlt"></div><div class="kk-mesaj" id="kkMesaj"></div><div class="kk-isik" id="kkIsik"></div></div><img class="intro-m" id="introM" src="maskot.svg?v=2" alt="" width="62" height="72"/><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
 <div class="duyuru" id="duyuru" role="region" aria-label="Duyuru"><div class="wrap duyuru-in">
   <span class="duyuru-rozet">YENİ</span>
   <span class="duyuru-txt"><b class="uz">Yarıyıl LGS Kampı: 25 Ocak – 5 Şubat, erken kayıt 31 Aralık’a kadar.</b><b class="kisa">Yarıyıl LGS Kampı ·</b> <span class="duyuru-sayac">LGS’ye <b id="lgsGun">191</b> · YKS’ye <b id="yksGun">197</b> gün</span></span>
@@ -1134,6 +1158,13 @@ html[data-theme=dark] .ko-damga{background:#131D33}
   function sg(t, a, b, f) { return (f || e3)((t - a) / (b - a)); }
   function karis(a, b, k) { return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * k); }).join(',') + ')'; }
   var T0 = performance.now(), bitti = false, son = { x: 0, y: 0 };
+  var ciz = $('kkCiz'), fos = $('kkFos'), HR = ['#FACC15','#F472B6','#34D399','#60A5FA','#FB923C','#C084FC'], altN = 0, sonIz = 0, konfOldu = false;
+  var altImlec = document.createElement('span'); altImlec.className = 'kk-imlec'; altImlec.style.display = 'none'; alt.innerHTML = ''; alt.appendChild(altImlec);
+  var kutu = document.createElement('div'); kutu.className = 'kk-kutu'; kutu.style.cssText = 'left:' + bx + 'px;top:' + by + 'px;width:' + bw + 'px;height:' + bh + 'px'; sahne.insertBefore(kutu, yazi);
+  var selam = null;
+  if (W >= 700) { selam = document.createElement('div'); selam.className = 'kk-selam'; selam.style.transform = 'translateY(110%)'; selam.innerHTML = '<span class="kk-balon" style="opacity:0">Hoş geldin! 👋</span><img src="maskot.svg?v=2" alt="" style="width:' + Math.round(bw * .12) + 'px">'; kutu.appendChild(selam); }
+  function iz(x, y) { var d = document.createElement('i'); d.className = 'kk-iz'; d.style.background = HR[Math.floor(Math.random() * HR.length)]; d.style.transform = 'translate(' + (x - 4 + (Math.random() - .5) * 14) + 'px,' + (y - 4 + (Math.random() - .5) * 10) + 'px)'; d.style.setProperty('--ix', ((Math.random() - .5) * 30) + 'px'); sahne.appendChild(d); setTimeout(function () { d.remove(); }, 800); }
+  function konfeti() { for (var q = 0; q < 54; q++) { var c = document.createElement('i'); c.className = 'kk-konf'; var w = 6 + Math.random() * 6; c.style.cssText = 'left:' + (Math.random() * bw) + 'px;width:' + w + 'px;height:' + (w * 1.6) + 'px;background:' + HR[q % HR.length] + ';--s:' + (1.6 + Math.random() * 1.4) + 's;--dl:' + (Math.random() * .6) + 's;--dx:' + ((Math.random() - .5) * 120) + 'px;--dy:' + (bh + 30) + 'px;--r:' + ((Math.random() - .5) * 900) + 'deg'; kutu.appendChild(c); } }
   function kapat() {
     if (bitti) return; bitti = true; it.classList.add('intro-bitti'); H.classList.add('intro-oldu');
     setTimeout(function () { it.remove(); }, 420); videoBas();
@@ -1161,19 +1192,24 @@ html[data-theme=dark] .ko-damga{background:#131D33}
     // 3) "Dijital Okul" ekrana yazılır (1750-2250 ms)
     var n = Math.floor(ALT.length * sg(t, 1750, 2250, function (x) { return cl(x); }));
     var imlec = Math.floor(t / 260) % 2 === 0;
-    alt.innerHTML = ALT.slice(0, n) + (t > 1700 && t < 2350 ? '<span class="kk-imlec" style="opacity:' + (imlec ? 1 : 0) + '"></span>' : '');
+    for (; altN < n; altN++) { var hs = document.createElement('span'); hs.textContent = ALT[altN] === ' ' ? '\u00a0' : ALT[altN]; hs.style.color = HR[altN % HR.length]; alt.insertBefore(hs, altImlec); }
+    altImlec.style.display = (t > 1700 && t < 2350) ? '' : 'none'; altImlec.style.visibility = imlec ? 'visible' : 'hidden';
     // 3b) Mesaj ekrana yazılır (2350-3900 ms) ve havai fişekler patlar (2250-4300 ms)
     var mn = Math.floor(MSGN * sg(t, 2350, 3900, function (x) { return cl(x); }));
     mesaj.innerHTML = t < 2350 ? '' : '<b>' + MSG1.slice(0, mn) + '</b>' + MSG2.slice(0, Math.max(0, mn - MSG1.length)) +
       '<span class="kk-imlec" style="opacity:' + (imlec ? 1 : 0) + '"></span>';
     mesaj.style.transform = 'translate(-50%,0) scale(' + (1 - .28 * k) + ')';
     fisek(t);
+    if (t > 2250 && !konfOldu) { konfOldu = true; konfeti(); }
+    if (selam) { var sp = cl((t - 2700) / 520); selam.style.transform = 'translateY(' + ((1 - eb(sp)) * 110) + '%)'; selam.firstChild.style.opacity = cl((t - 3150) / 200); }
+    ciz.style.opacity = 1 - sg(t, 1050, 1350); fos.style.opacity = .9 * (1 - k);
     alt.style.transform = 'translate(-50%,0) scale(' + (1 - .28 * k) + ')';
     // Maskot: yazarken ucu yazının kenarında, sonra ekrana dalış
     var uX = r.left + r.width * (.02 + .96 * yaz), uY = r.top + r.height * .78 + Math.sin(t / 38) * 4;
     if (t < 1100) {
       var gir = sg(t, 0, 200, eo);
       son = { x: uX, y: uY };
+      if (t > 150 && t - sonIz > 32) { sonIz = t; iz(uX, uY); }
       m.style.opacity = gir;
       m.style.transform = 'translate(' + (uX - mw * .5) + 'px,' + (uY - mh * .92 - (1 - gir) * 60) + 'px) rotate(' + (8 + Math.sin(t / 55) * 6) + 'deg)';
     } else {
