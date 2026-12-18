@@ -29,6 +29,16 @@
   document.head.appendChild(st);
 })();
 
+/* Üst menüye "Kalemdaş" (birebir özel ders) bağlantısı (Koçluk'un yanına; bütün sayfalar, telefon menüsü dahil) */
+(function () {
+  var links = document.querySelector(".nav .links");
+  if (!links || links.querySelector('a[href*="ozel-ders"]')) return;
+  var a = document.createElement("a"); a.href = "ozel-ders.html"; a.textContent = "Kalemdaş"; a.title = "Kalemdaş · Birebir özel ders";
+  if ((location.pathname.split("/").pop() || "") === "ozel-ders.html") a.setAttribute("aria-current", "page");
+  var k = links.querySelector('a[href="kocluk.html"]');
+  if (k && k.nextSibling) links.insertBefore(a, k.nextSibling); else links.appendChild(a);
+})();
+
 /* Kurşun Kalem · telefon menüsü. Bütün sayfalar bu dosyayı kullanır; bağlantı eklemek için EK listesini düzenleyin. */
 (function () {
   var nav = document.querySelector(".nav"), cta = nav && nav.querySelector(".nav-cta"), links = nav && nav.querySelector(".links");
@@ -177,15 +187,7 @@
 })();
 
 
-/* Üst menüye "Kalemdaş" (birebir özel ders) bağlantısı (Koçluk'un yanına; bütün sayfalar, telefon menüsü dahil) */
-(function () {
-  var links = document.querySelector(".nav .links");
-  if (!links || links.querySelector('a[href*="ozel-ders"]')) return;
-  var a = document.createElement("a"); a.href = "ozel-ders.html"; a.textContent = "Kalemdaş"; a.title = "Kalemdaş · Birebir özel ders";
-  if ((location.pathname.split("/").pop() || "") === "ozel-ders.html") a.setAttribute("aria-current", "page");
-  var k = links.querySelector('a[href="kocluk.html"]');
-  if (k && k.nextSibling) links.insertBefore(a, k.nextSibling); else links.appendChild(a);
-})();
+
 
 /* Renkli menü: her sekmeye renk + simge, üzerine gelince kalem çizgisi, bulunulan sayfa fosforlu */
 (function () {
@@ -201,12 +203,14 @@
     ["yanlis-muzesi", "#D97706", "🏛️"],
     ["dene.html", "#15803D", "🎯"]
   ];
-  [].forEach.call(links.querySelectorAll("a"), function (a) {
+  [].forEach.call(document.querySelectorAll(".nav .links a, .mn-p li a"), function (a) {
+    if (a.classList.contains("btn")) return;
     var h = a.getAttribute("href") || "", r = null;
     R.forEach(function (x) { if (h.indexOf(x[0]) > -1) r = x; });
     if (!r) return;
-    a.classList.add("nv"); a.style.setProperty("--c", r[1]);
+    a.classList.add(a.closest(".mn-p") ? "mn-nv" : "nv"); a.style.setProperty("--c", r[1]);
     if (r[0] === "kocluk" || r[0] === "ozel-ders") a.classList.add("nv-one");
+    if (a.classList.contains("mn-nv") && !r[2]) { a.textContent = a.textContent.replace(/^🔥\s*/, ""); r = [r[0], r[1], "🔥"]; }
     if (r[2] && !a.querySelector(".nv-ik")) {
       var i = document.createElement("span"); i.className = "nv-ik" + (r[2] === "nokta" ? " nv-nokta" : ""); i.setAttribute("aria-hidden", "true");
       if (r[2] !== "nokta") i.textContent = r[2];
@@ -228,6 +232,12 @@
     ".nv-nokta{width:.5em;height:.5em;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent);animation:nvNabiz 1.8s ease-out infinite}" +
     "@keyframes nvNabiz{70%{box-shadow:0 0 0 6px transparent}100%{box-shadow:0 0 0 0 transparent}}" +
     ".nav .links.nv-dar .nv-ik:not(.nv-nokta){display:none}" +
+    ".mn-p li a.mn-nv{color:color-mix(in srgb,var(--c) 85%,#0F172A)!important;gap:12px}" +
+    ".mn-p li a.mn-nv .nv-ik{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:1.1rem;background:color-mix(in srgb,var(--c) 13%,#fff);flex:none}" +
+    ".mn-p li a.mn-nv .nv-ik.nv-nokta{background:color-mix(in srgb,var(--c) 13%,#fff);box-shadow:none;animation:none;position:relative}.mn-p li a.mn-nv .nv-nokta:after{content:'';width:10px;height:10px;border-radius:50%;background:var(--c);animation:nvNabiz 1.8s ease-out infinite}" +
+    ".mn-p li a.mn-nv.nv-one{margin:4px 0;padding:0 .6rem;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,#fff);font-weight:800}" +
+    ".mn-p li a.mn-nv[aria-current]{color:var(--c)!important;font-weight:800}" +
+    "html[data-theme=dark] .mn-p li a.mn-nv{color:color-mix(in srgb,var(--c) 45%,#fff)!important}html[data-theme=dark] .mn-p li a.mn-nv .nv-ik,html[data-theme=dark] .mn-p li a.mn-nv.nv-one{background:color-mix(in srgb,var(--c) 20%,#0F1830)}" +
     ".nav .links a.nv.nv-one{font-weight:800;color:var(--c);padding:.32rem .7rem;border-radius:999px;background:color-mix(in srgb,var(--c) 11%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 35%,transparent);transition:background .2s,color .2s,transform .2s,box-shadow .2s}" +
     ".nav .links a.nv.nv-one:hover{background:var(--c);color:#fff;transform:translateY(-2px) rotate(-1.5deg);box-shadow:0 8px 18px -8px var(--c)}" +
     ".nav .links a.nv.nv-one:after{display:none}" +

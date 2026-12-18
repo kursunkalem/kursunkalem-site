@@ -952,6 +952,95 @@ html[data-theme=dark] .fark-sec{background:#0F172A!important}
 html[data-theme=dark] .fk-liste li.aktif,html[data-theme=dark] .fk-liste li:hover{background:color-mix(in srgb,var(--fk-c) 18%,#131D33)!important}
 html[data-theme=dark] .fk-durum,html[data-theme=dark] .fark-sec .fu small{background:#131D33}
 html[data-theme=dark] .fk-r:after{opacity:.25}
+</style><style id="ks-stil">
+.ks-sec{background:linear-gradient(180deg,#fff,#F5F3FF 55%,#fff)}
+.ks-kutu{max-width:960px;margin:2rem auto 0;border-radius:28px;overflow:hidden;background:#0F172A;box-shadow:0 40px 80px -46px rgba(30,27,75,.8);border:4px solid #fff;outline:2px solid #E9D5FF}
+.ks-ekran{position:relative;aspect-ratio:16/8.2;min-height:340px;overflow:hidden;background:radial-gradient(500px 300px at 15% 20%,rgba(236,72,153,.18),transparent 70%),radial-gradient(500px 320px at 90% 80%,rgba(59,130,246,.2),transparent 70%),#FFFDF7;background-image:radial-gradient(500px 300px at 15% 20%,rgba(236,72,153,.14),transparent 70%),radial-gradient(500px 320px at 90% 80%,rgba(59,130,246,.16),transparent 70%),repeating-linear-gradient(#FFFDF7 0 31px,#E3EAF6 31px 32px)}
+.ks-ornek{position:absolute;right:14px;top:12px;z-index:5;font-size:.7rem;font-weight:700;color:#94A3B8;background:#fff;border:1px solid #E2E8F0;border-radius:999px;padding:.15rem .55rem}
+.ks-s{position:absolute;inset:0;padding:22px 26px;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.ks-s.on{opacity:1;visibility:visible;transition:opacity .45s}
+.ks-gun{position:absolute;left:24px;top:18px;font:700 1.5rem/1 Caveat,cursive;color:#7C3AED;transform:rotate(-3deg)}
+.ks-kisi{position:absolute;left:6%;bottom:16%;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.ks-kisi i{font-style:normal;font-size:3.6rem;line-height:1;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:#FCE7F3;box-shadow:0 0 0 6px #fff,0 18px 30px -16px rgba(15,23,42,.5)}
+.ks-kisi img{width:64px;height:auto;padding:14px 16px;border-radius:50%;background:#EDE9FE;box-shadow:0 0 0 6px #fff,0 18px 30px -16px rgba(15,23,42,.5)}
+.ks-koc i{background:#DBEAFE}
+.ks-kisi b{margin-top:8px;font-size:1.05rem;color:#0F172A}.ks-kisi small{font-size:.75rem;color:#64748B;font-weight:600}
+.ks-s.on .ks-kisi{animation:ksGir .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes ksGir{from{transform:translateY(40px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+.ks-balon{position:absolute;max-width:34%;background:#fff;border:2px solid #0F172A;border-radius:18px;padding:.65rem .85rem;font-size:.95rem;line-height:1.35;color:#0F172A;box-shadow:0 6px 0 #0F172A;opacity:0;transform:scale(.6);transform-origin:left bottom}
+.ks-b1{left:19%;top:18%}.ks-b1:after{content:'';position:absolute;left:18px;bottom:-12px;width:16px;height:16px;background:inherit;border-right:2px solid #0F172A;border-bottom:2px solid #0F172A;transform:rotate(45deg)}
+.ks-b2{left:19%;bottom:44%;background:#FEF08A}
+.ks-mavi{background:#EFF6FF}.ks-morb{background:#F5F3FF}
+.ks-s.on .ks-b1{animation:ksPop .45s cubic-bezier(.3,1.7,.5,1) .5s both}
+.ks-s.on .ks-b2{animation:ksPop .45s cubic-bezier(.3,1.7,.5,1) 5.2s both}
+@keyframes ksPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+/* sağ panel ortak */
+.ks-kagit,.ks-takvim,.ks-soru,.ks-tahta,.ks-tel{position:absolute;right:5%;top:50%;width:44%;transform:translateY(-50%)}
+.ks-kagit{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 20px 40px -20px rgba(15,23,42,.45);rotate:2deg;border-top:6px solid #EF4444}
+.ks-kagit small,.ks-takvim small,.ks-soru small,.ks-tahta small,.ks-tel small{display:block;font-size:.75rem;font-weight:800;color:#64748B;text-transform:uppercase;letter-spacing:.04em}
+.ks-kagit b{display:block;font-size:2.6rem;color:#DC2626;line-height:1.1}.ks-kagit b span{font-size:1rem;color:#64748B}
+.ks-x{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0}
+.ks-x i{height:12px;border-radius:3px;background:#E2E8F0}
+.ks-s.on .ks-x i{animation:ksX .3s ease both}
+.ks-s.on .ks-x i:nth-child(1){animation-delay:0.90s;--c:#22C55E}.ks-s.on .ks-x i:nth-child(2){animation-delay:1.02s;--c:#EF4444}.ks-s.on .ks-x i:nth-child(3){animation-delay:1.14s;--c:#22C55E}.ks-s.on .ks-x i:nth-child(4){animation-delay:1.26s;--c:#EF4444}.ks-s.on .ks-x i:nth-child(5){animation-delay:1.38s;--c:#EF4444}.ks-s.on .ks-x i:nth-child(6){animation-delay:1.50s;--c:#22C55E}.ks-s.on .ks-x i:nth-child(7){animation-delay:1.62s;--c:#EF4444}.ks-s.on .ks-x i:nth-child(8){animation-delay:1.74s;--c:#22C55E}.ks-s.on .ks-x i:nth-child(9){animation-delay:1.86s;--c:#EF4444}.ks-s.on .ks-x i:nth-child(10){animation-delay:1.98s;--c:#22C55E}
+@keyframes ksX{to{background:var(--c)}}
+.ks-kagit em{font-style:normal;font-size:.85rem;font-weight:700;color:#B91C1C;background:#FEE2E2;border-radius:8px;padding:.25rem .5rem;opacity:0}
+.ks-s.on .ks-kagit em{animation:ksPop .4s ease 2.4s both}
+.ks-takvim{display:grid;gap:7px;background:#fff;border-radius:18px;padding:14px;box-shadow:0 20px 40px -20px rgba(29,78,216,.5);border:2px solid #BFDBFE}
+.ks-takvim>div{display:flex;align-items:center;gap:10px;background:#F8FAFC;border-radius:10px;padding:.4rem .6rem;font-size:.9rem;font-weight:600;color:#0F172A;opacity:0;transform:translateX(20px)}
+.ks-takvim>div b{width:38px;font-size:.75rem;color:#1D4ED8}
+.ks-takvim .ks-mor{background:#F5F3FF;box-shadow:inset 0 0 0 2px #C4B5FD}.ks-takvim .ks-mor b{color:#7C3AED}
+.ks-s.on .ks-takvim>div{animation:ksSag .4s cubic-bezier(.3,1.5,.5,1) both}
+.ks-s.on .ks-takvim>div:nth-of-type(1){animation-delay:1.20s}.ks-s.on .ks-takvim>div:nth-of-type(2){animation-delay:1.55s}.ks-s.on .ks-takvim>div:nth-of-type(3){animation-delay:1.90s}.ks-s.on .ks-takvim>div:nth-of-type(4){animation-delay:2.25s}.ks-s.on .ks-takvim>div:nth-of-type(5){animation-delay:2.60s}
+@keyframes ksSag{to{opacity:1;transform:none}}
+.ks-soru{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 20px 40px -20px rgba(15,23,42,.45)}
+.ks-bar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:#F1F5F9;margin:10px 0 6px}
+.ks-bar i{display:block;height:100%;width:0;transition:width 1s ease}.ks-bar .d{background:#22C55E}.ks-bar .y{background:#EF4444}
+.ks-s.on .ks-bar .d{width:40%;transition-delay:.8s}.ks-s.on .ks-bar .y{width:60%;transition-delay:1.6s}
+.ks-soru p{margin:0;font-size:.9rem}.ks-dg{color:#16A34A}.ks-yn{color:#DC2626}
+.ks-soru em{display:block;margin-top:10px;font-style:normal;font:700 1.25rem Caveat,cursive;color:#7C3AED;opacity:0}
+.ks-s.on .ks-soru em{animation:ksPop .4s ease 2.6s both}
+.ks-tahta{background:#14532D;border:7px solid #92400E;border-radius:16px;padding:14px 16px;font-family:"Comic Sans MS","Segoe Print",cursive;box-shadow:0 20px 40px -20px rgba(15,23,42,.6)}
+.ks-tahta small{color:#BBF7D0!important;text-align:center}
+.ks-tahta ol{margin:8px 0 0;padding-left:1.3rem;color:#F8FAFC;font-size:1.02rem;line-height:1.75}
+.ks-tahta li{clip-path:inset(0 100% 0 0)}.ks-tahta b{color:#FEF08A}
+.ks-s.on .ks-tahta li{animation:ksYaz 1.1s steps(26) both}
+.ks-s.on .ks-tahta li:nth-child(1){animation-delay:1.2s}.ks-s.on .ks-tahta li:nth-child(2){animation-delay:2.5s}.ks-s.on .ks-tahta li:nth-child(3){animation-delay:3.8s}
+@keyframes ksYaz{to{clip-path:inset(0 0 0 0)}}
+.ks-tel{width:40%;background:#0F172A;border-radius:26px;padding:12px;box-shadow:0 24px 44px -20px rgba(15,23,42,.7)}
+.ks-tel small{color:#94A3B8!important;padding:4px 6px 8px}
+.ks-r{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:.55rem .7rem;margin-top:7px;opacity:0;transform:translateY(12px)}
+.ks-r i{font-style:normal;font-size:1.2rem}.ks-r span{font-size:.84rem;color:#334155;line-height:1.35}.ks-r b{display:block;font-size:.8rem;color:#0F172A}
+.ks-rm{border-left:4px solid #2563EB}.ks-rk{border-left:4px solid #7C3AED}.ks-rn{border-left:4px solid #16A34A}
+.ks-net{font-style:normal;font-size:1.4rem;font-weight:800;color:#16A34A}
+.ks-s.on .ks-r{animation:ksSag .45s cubic-bezier(.3,1.5,.5,1) both}
+.ks-s.on .ks-r:nth-of-type(1){animation-delay:.8s}.ks-s.on .ks-r:nth-of-type(2){animation-delay:1.6s}.ks-s.on .ks-r:nth-of-type(3){animation-delay:2.4s}
+.ks-fin{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:22px}
+.ks-f{width:240px;background:#fff;border-radius:22px;padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 24px 44px -24px rgba(15,23,42,.5);opacity:0}
+.ks-f i{font-style:normal;font-size:2.6rem}.ks-f img{width:40px;height:auto}
+.ks-f b{font-size:1.25rem;color:#0F172A}.ks-f span{font-weight:800;font-size:.8rem;letter-spacing:.08em;padding:.2rem .6rem;border-radius:999px;color:#fff}.ks-f small{font-size:.86rem;color:#475569}
+.ks-fk{border:3px solid #2563EB}.ks-fk span{background:#2563EB}.ks-fd{border:3px solid #7C3AED}.ks-fd span{background:#7C3AED}
+.ks-arti{font-size:2.4rem;font-weight:800;color:#F59E0B;opacity:0}
+.ks-s.on .ks-fk{animation:ksGir .6s cubic-bezier(.3,1.6,.5,1) .3s both}.ks-s.on .ks-arti{animation:ksPop .4s ease .8s both}.ks-s.on .ks-fd{animation:ksGir .6s cubic-bezier(.3,1.6,.5,1) 1.1s both}
+.ks-slogan{position:absolute;left:0;right:0;bottom:9%;text-align:center;margin:0;font:700 2rem/1.1 Caveat,cursive;color:#0F172A;opacity:0}.ks-slogan b{color:#7C3AED}
+.ks-s.on .ks-slogan{animation:ksPop .5s ease 1.9s both}
+.ks-alt{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 18px;background:#0F172A;color:#E2E8F0}
+.ks-alt-y{margin:0;flex:1;min-width:240px;font-size:.95rem;line-height:1.45}.ks-alt-y b{color:#FDE047}
+.ks-kont{display:flex;align-items:center;gap:8px}
+.ks-btn{width:34px;height:34px;border-radius:50%;border:1px solid #334155;background:#1E293B;color:#fff;font-size:1.05rem;cursor:pointer;display:grid;place-items:center}
+.ks-btn:hover{background:#334155}.ks-dur{font-size:.7rem}
+.ks-nok{display:flex;gap:6px}.ks-nok button{width:28px;height:6px;border-radius:999px;border:0;background:#334155;cursor:pointer;padding:0;overflow:hidden;position:relative}
+.ks-nok button.on:after{content:'';position:absolute;inset:0;background:#FACC15;transform-origin:left;animation:ksDol var(--t,6s) linear both}
+.ks-nok button.gec{background:#FACC15}
+.ks-kutu.durdu .ks-nok button.on:after{animation-play-state:paused}
+@keyframes ksDol{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ks-cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:1.4rem}
+@media (max-width:760px){.ks-ekran{aspect-ratio:auto;height:560px}.ks-kisi{left:50%;top:60px;bottom:auto;transform:translateX(-50%)}.ks-s.on .ks-kisi{animation:none}.ks-kisi i{width:70px;height:70px;font-size:2.6rem}.ks-kisi img{width:48px;padding:11px 12px}
+ .ks-balon{max-width:none;left:16px!important;right:16px;top:200px!important;bottom:auto!important;font-size:.88rem}.ks-b1:after{display:none}.ks-b2{top:258px!important;left:auto!important;right:16px;width:auto}
+ .ks-kagit,.ks-takvim,.ks-soru,.ks-tahta,.ks-tel{left:16px;right:16px;width:auto;top:auto;bottom:16px;transform:none}.ks-s3 .ks-tahta{bottom:16px}
+ .ks-fin{flex-direction:column;gap:8px;top:46%}.ks-f{width:240px;padding:12px}.ks-slogan{font-size:1.5rem;bottom:4%}.ks-gun{font-size:1.2rem}}
+@media (prefers-reduced-motion:reduce){.ks-kutu *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
+html[data-theme=dark] .ks-sec{background:#0F172A}
 </style></head><body>
 <div class="intro" id="intro" aria-hidden="true"><div class="kk-sahne" id="kkSahne"><div class="kk-ayak" id="kkAyak"></div><div class="kk-kagit" id="kkKagit"></div><div class="kk-ciz" id="kkCiz" aria-hidden="true"><svg viewBox="0 0 100 100" style="left:9%;top:12%;--d:0.1s"><path pathLength="400" d="M50 8 L61 38 L93 38 L67 57 L77 88 L50 69 L23 88 L33 57 L7 38 L39 38 Z" stroke="#EC4899"/></svg><svg viewBox="0 0 100 100" style="left:82%;top:14%;--d:0.3s"><path pathLength="400" d="M50 85 C20 62 6 45 8 30 C10 15 30 8 50 28 C70 8 90 15 92 30 C94 45 80 62 50 85 Z" stroke="#EF4444"/></svg><svg viewBox="0 0 100 100" style="left:6%;top:60%;--d:0.45s"><path pathLength="400" d="M50 50 a5 5 0 1 1 10 0 a10 10 0 1 1 -20 0 a15 15 0 1 1 30 0 a20 20 0 1 1 -40 0 a25 25 0 1 1 50 0" stroke="#3B82F6"/></svg><svg viewBox="0 0 100 100" style="left:20%;top:78%;--d:0.6s"><path pathLength="400" d="M50 10 a40 40 0 1 1 -0.1 0 Z M36 38 v8 M64 38 v8 M30 60 q20 20 40 0" stroke="#F97316"/></svg><svg viewBox="0 0 100 100" style="left:76%;top:78%;--d:0.75s"><path pathLength="400" d="M58 6 L28 54 L50 54 L40 94 L74 40 L52 40 Z" stroke="#8B5CF6"/></svg><svg viewBox="0 0 100 100" style="left:70%;top:5%;--d:0.25s"><path pathLength="400" d="M50 32 a18 18 0 1 1 -0.1 0 Z M50 4 v12 M50 84 v12 M4 50 h12 M84 50 h12 M17 17 l9 9 M74 74 l9 9 M83 17 l-9 9 M26 74 l-9 9" stroke="#EAB308"/></svg><b style="left:24%;top:7%;color:#2563EB;--d:.35s">ABC</b><b style="right:5%;top:58%;color:#16A34A;--d:.85s">2+2=4 ✓</b><b style="left:34%;top:85%;color:#DB2777;--d:.95s">★ ★</b></div><div class="kk-ekran" id="kkEkran"></div><canvas class="kk-ifw" id="kkIntroFw"></canvas><div class="kk-cerceve" id="kkCerceve"></div><div class="kk-yazi" id="kkYazi"><i class="kk-fos" id="kkFos"></i>Kurşun Kalem</div><div class="kk-alt" id="kkAlt"></div><div class="kk-mesaj" id="kkMesaj"></div><div class="kk-isik" id="kkIsik"></div></div><img class="intro-m" id="introM" src="maskot.svg?v=2" alt="" width="62" height="72"/><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
 <div class="duyuru" id="duyuru" role="region" aria-label="Duyuru"><div class="wrap duyuru-in">
@@ -1154,6 +1243,61 @@ html[data-theme=dark] .fk-r:after{opacity:.25}
   </div>
   <div class="iy-dahil"><b>İki yolda da dahil</b><ul><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Soru bankası</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Haftalık deneme</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Hata defteri</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Veli raporu</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H8l-4 4zM9 10h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Takıldığı soruya öğretmen</li></ul></div>
 
+</div></section>
+<section class="sec ks-sec" id="koc-kalemdas" aria-labelledby="ksBaslik"><div class="wrap">
+ <div class="center"><span class="kicker">Koç mu, Kalemdaş mı?</span><h2 id="ksBaslik">Nursel’in Haftası: Farkı 1 Dakikada İzleyin</h2>
+ <p class="sub">Koç yolu gösterir, Kalemdaş yürümeyi öğretir. Bir öğrencinin haftasında ikisi ne yapar, birlikte izleyelim.</p></div>
+ <div class="ks-kutu" id="ksKutu">
+  <div class="ks-ekran" aria-hidden="true">
+   <span class="ks-ornek">Örnek hikâye</span>
+   <!-- 0: Pazartesi -->
+   <div class="ks-s ks-s0"><span class="ks-gun">Pazartesi</span>
+    <div class="ks-kisi ks-billur"><i>👧</i><b>Nursel</b><small>8. sınıf</small></div>
+    <div class="ks-balon ks-b1">Matematik yine düşük… <b>Nereden başlasam?</b> 😟</div>
+    <div class="ks-kagit"><small>Deneme 3 · Matematik</small><b>9 <span>/ 20 net</span></b><div class="ks-x"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><em>Oran–orantı: 6 soruda 5 yanlış</em></div>
+   </div>
+   <!-- 1: Koç -->
+   <div class="ks-s ks-s1"><span class="ks-gun">Pazartesi akşamı</span>
+    <div class="ks-kisi ks-koc"><i>🧭</i><b>Koç</b><small>Yön ve takip</small></div>
+    <div class="ks-balon ks-b1 ks-mavi">Denemene baktım: kayıpların <b>oran–orantıda</b>. Bu haftanın planı hazır!</div>
+    <div class="ks-takvim"><small>Nursel’in haftası</small>
+     <div><b>Pzt</b><span>Oran–orantı tekrarı</span></div><div><b>Çar</b><span>20 soru</span></div><div class="ks-mor"><b>Per</b><span>Kalemdaş dersi ✏️</span></div><div><b>Cum</b><span>Mini test</span></div><div><b>Paz</b><span>Koç notu</span></div></div>
+   </div>
+   <!-- 2: Çarşamba -->
+   <div class="ks-s ks-s2"><span class="ks-gun">Çarşamba</span>
+    <div class="ks-kisi ks-billur"><i>😕</i><b>Nursel</b><small>Plan tamam ama…</small></div>
+    <div class="ks-balon ks-b1">Ters orantıyı <b>hiç anlamıyorum</b>. Soruları çözsem de yanlış çıkıyor.</div>
+    <div class="ks-soru"><small>20 sorudan</small><div class="ks-bar"><i class="d"></i><i class="y"></i></div><p><b class="ks-dg">8 doğru</b> · <b class="ks-yn">12 yanlış</b></p><em>Plan var, ama konu anlaşılmamış.</em></div>
+   </div>
+   <!-- 3: Kalemdaş -->
+   <div class="ks-s ks-s3"><span class="ks-gun">Perşembe</span>
+    <div class="ks-kisi ks-kd"><img src="maskot.svg?v=2" alt="" width="46" height="56"/><b>Kalemdaş</b><small>Birebir özel ders</small></div>
+    <div class="ks-balon ks-b1 ks-morb">Gel, yan yana oturalım. <b>Adım adım</b> yapalım ✏️</div>
+    <div class="ks-tahta"><small>Ters orantı</small><ol><li>3 işçi → 12 gün</li><li>İşçi artarsa gün azalır: 3 × 12 = 36</li><li>6 işçi → 36 ÷ 6 = <b>6 gün</b> ✓</li></ol></div>
+    <div class="ks-balon ks-b2"><small style="display:block;font-size:.72rem;font-weight:800;color:#A16207">Nursel</small>Haa! <b>Şimdi anladım</b> 💡</div>
+   </div>
+   <!-- 4: Pazar -->
+   <div class="ks-s ks-s4"><span class="ks-gun">Pazar</span>
+    <div class="ks-kisi ks-billur"><i>😄</i><b>Nursel</b><small>Hafta tamam!</small></div>
+    <div class="ks-tel"><small>📱 Veli raporu · bu hafta</small>
+     <div class="ks-r ks-rm"><i>🧭</i><span><b>Koç notu</b>Planın %90’ı tamam, tebrikler! 👏</span></div>
+     <div class="ks-r ks-rk"><i>✏️</i><span><b>Kalemdaş</b>Ters orantıyı anladı ✓ 3 soru hata defterinde</span></div>
+     <div class="ks-r ks-rn"><i>📈</i><span><b>Deneme 4 · Matematik</b><em class="ks-net">9</em> net</span></div></div>
+   </div>
+   <!-- 5: Final -->
+   <div class="ks-s ks-s5">
+    <div class="ks-fin"><div class="ks-f ks-fk"><i>🧭</i><b>Koç</b><span>NE ve NE ZAMAN</span><small>Planı kurar, eksiği bulur, haftayı takip eder.</small></div>
+     <div class="ks-arti">+</div>
+     <div class="ks-f ks-fd"><img src="maskot.svg?v=2" alt="" width="40" height="49"/><b>Kalemdaş</b><span>NASIL</span><small>Konuyu birebir, adım adım anlatır.</small></div></div>
+    <p class="ks-slogan">Koç yolu gösterir, <b>Kalemdaş yürümeyi öğretir.</b></p>
+   </div>
+  </div>
+  <div class="ks-alt">
+   <p class="ks-alt-y" id="ksYazi" aria-live="polite"></p>
+   <div class="ks-kont"><button type="button" class="ks-btn" id="ksGeri" aria-label="Önceki sahne">‹</button><div class="ks-nok" id="ksNok"></div><button type="button" class="ks-btn" id="ksIleri" aria-label="Sonraki sahne">›</button><button type="button" class="ks-btn ks-dur" id="ksDur" aria-label="Duraklat">❚❚</button></div>
+  </div>
+ </div>
+ <div class="ks-cta"><a class="btn ghost lg" href="kocluk.html">🧭 Koçluğu İnceleyin</a><a class="btn primary lg" href="ozel-ders.html">✏️ Kalemdaş’ı İnceleyin</a></div>
 </div></section>
 
 <section class="sec fark-sec" id="fark" aria-labelledby="farkBaslik"><div class="wrap fark-in">
@@ -1791,7 +1935,7 @@ html[data-theme=dark] .fk-r:after{opacity:.25}
   g();setInterval(g,30000);
 })();
 </script>
-<script src="/menu.js?v=20261218c" defer></script>
+<script src="/menu.js?v=20261218d" defer></script>
 <dialog class="kk-film" id="kkFilm" aria-label="Kurşun Kalem Dijital Okul'un hikâyesi">
   <button type="button" class="kk-film-kapat" aria-label="Kapat">&times;</button>
   <video id="kkFilmVideo" src="kursunkalem-hikaye.mp4" poster="kursunkalem-hikaye-kapak.jpg" preload="none" playsinline controls></video>
@@ -2832,4 +2976,27 @@ k.addEventListener('click',tikla);ip.addEventListener('click',function(){if(!aci
 var tep=['Güzel soru! 👍','Bunu çok soruyorlar 😊','Hemen anlatayım ✏️','İyi ki sordunuz! 🙌','Kısa ve net anlatayım 📝'],ti=0;
 d.forEach(function(x){x.addEventListener('toggle',function(){if(x.open){balon(tep[ti++%tep.length]);k.classList.remove('salla','zipla');void k.offsetWidth;k.classList.add('salla')}})});
 if(location.hash==='#sss'){acik=true;ac()}
+})();</script><script>(function(){var k=document.getElementById('ksKutu');if(!k)return;
+var S=k.querySelectorAll('.ks-s'),Y=document.getElementById('ksYazi'),N=document.getElementById('ksNok'),D=document.getElementById('ksDur');
+var T=[['<b>Pazartesi:</b> Nursel’in denemesi kötü geçti. Nereden başlayacağını bilmiyor.',6000],
+['<b>🧭 Koç:</b> Ne çalışılacağını ve ne zaman çalışılacağını belirler. Eksiği bulur, haftayı planlar.',7000],
+['<b>Çarşamba:</b> Plan var, Nursel çalışıyor… ama konuyu anlamadığı için yanlışlar sürüyor.',6000],
+['<b>✏️ Kalemdaş:</b> Konuyu birebir, adım adım anlatır. Nursel’e nasıl çözeceğini öğretir.',8000],
+['<b>Pazar:</b> Veli ikisini tek raporda görür: koç notu, ders raporu ve deneme sonucu.',6500],
+['<b>Özetle:</b> Koç <b>ne</b> ve <b>ne zaman</b> çalışılacağını söyler, Kalemdaş <b>nasıl</b> yapılacağını öğretir. İkisi birlikte en güçlü hâl.',7500]];
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,i=-1,tm=null,dur=RM,gor=false;
+T.forEach(function(t,j){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(j+1)+'. sahne');b.addEventListener('click',function(){git(j)});N.appendChild(b)});
+var B=N.querySelectorAll('button'),net=k.querySelector('.ks-net');
+function git(j){i=(j+S.length)%S.length;S.forEach(function(s,x){s.classList.toggle('on',x===i)});
+ B.forEach(function(b,x){b.classList.toggle('on',x===i);b.classList.toggle('gec',x<i);b.style.setProperty('--t',T[x][1]+'ms')});
+ B[i].classList.remove('on');void B[i].offsetWidth;B[i].classList.add('on');
+ Y.innerHTML=T[i][0];
+ if(i===4&&net){var a=9,z=14,t0=null;net.textContent=a;setTimeout(function(){requestAnimationFrame(function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1200);net.textContent=Math.round(a+(z-a)*p)+(p===1?' 🎉':'');if(p<1)requestAnimationFrame(f)})},2600)}
+ clearTimeout(tm);if(!dur&&gor)tm=setTimeout(function(){git(i+1)},T[i][1])}
+function durum(d){dur=d;k.classList.toggle('durdu',d);D.textContent=d?'▶':'❚❚';D.setAttribute('aria-label',d?'Oynat':'Duraklat');clearTimeout(tm);if(!d&&gor)tm=setTimeout(function(){git(i+1)},2500)}
+D.addEventListener('click',function(){durum(!dur)});
+document.getElementById('ksGeri').addEventListener('click',function(){git(i-1)});
+document.getElementById('ksIleri').addEventListener('click',function(){git(i+1)});
+git(0);if(RM)durum(true);
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){e.forEach(function(x){var v=x.isIntersecting;if(v&&!gor){gor=true;git(i<0?0:i===0?0:i)}else if(!v&&gor){gor=false;clearTimeout(tm)}})},{threshold:.45}).observe(k)}else{gor=true;git(0)}
 })();</script></body></html>
