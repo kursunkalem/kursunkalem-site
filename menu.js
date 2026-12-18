@@ -1,3 +1,10 @@
+/* Market artık "Diji Kantin" (bütün sayfalardaki bağlantı yazıları) */
+(function () {
+  var re = /^\s*(Kurşun Kalem )?Market\s*$/;
+  [].forEach.call(document.querySelectorAll('a[href*="market.html"]'), function (a) {
+    if (a.children.length === 0 && re.test(a.textContent)) a.textContent = "Diji Kantin";
+  });
+})();
 /* Üst menüye "Günün Sorusu" bağlantısı (bütün sayfalar; telefon menüsüne de geçer) */
 (function () {
   var links = document.querySelector(".nav .links");
