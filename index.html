@@ -426,6 +426,75 @@ body:not(:has(#rhPanel:not([hidden]))) .hx-defter .hx-c3{grid-column:1/-1;justif
 @media (max-width:980px){.hx-defter .hx-visual{padding-top:112px}.hx-defter .hx-ogr{left:calc(50% - 240px)}.hx-defter .dz-not-soru{right:calc(50% - 240px)}}
 @media (max-width:560px){.hx-defter .hx-visual{padding-top:150px}.hx-defter .hx-ogr{top:62px;left:0}.hx-defter .dz-not-soru{top:0;right:0}}
 </style>
+<style id="dz-panel">
+/* ===== Sınıf paneli: görev haritası ===== */
+.hx-defter #rhPanel{background:#fff;border-radius:10px;padding:22px 24px}
+.hx-defter #rhPanel .rh-balon{background:#FEF9C3}
+.hx-defter #rhPanel .rh-balon::before{background:#FEF9C3}
+.hx-defter #rhPanel .rh-balon b{font:700 2.15rem/1 Caveat,cursive;color:#0F172A}
+.hx-defter #rhPanel .rh-chips span{rotate:-2deg;box-shadow:0 3px 0 rgba(15,23,42,.18)}
+.hx-defter #rhPanel .rh-chips span:nth-child(2){rotate:2deg}
+.hx-defter #rhPanel .rh-govde{gap:22px}
+.hx-defter #rhPanel .rh-govde h3{display:flex;align-items:center;gap:10px;font-size:.8rem;color:#1E3A8A}
+/* görevler */
+.hx-defter #rhPanel .rh-odak{position:relative;background:#F8FAFC repeating-linear-gradient(to bottom,transparent 0 31px,rgba(96,165,250,.18) 31px 32px);border:2px dashed #CBD5E1;border-radius:18px;padding:16px 16px 18px}
+.dz-ilerle{margin-left:auto;font:800 .78rem "Plus Jakarta Sans",sans-serif;background:#0F172A;color:#FACC15;padding:3px 9px;border-radius:999px;letter-spacing:0}
+.dz-bar{height:8px;border-radius:99px;background:#E2E8F0;overflow:hidden;margin:-2px 0 14px}
+.dz-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FACC15,#22C55E);border-radius:99px;transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+.hx-defter #rhPanel .rh-odak ul{position:relative;gap:10px}
+.hx-defter #rhPanel .rh-odak ul::before{content:"";position:absolute;left:21px;top:20px;bottom:20px;border-left:3px dotted #93C5FD}
+.hx-defter #rhPanel .rh-odak li{display:block;padding:0}
+.dz-g{all:unset;box-sizing:border-box;position:relative;width:100%;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 6px;border-radius:14px;cursor:pointer;transition:background .2s,transform .15s}
+.dz-g:hover{background:#EFF6FF;transform:translateX(3px)}
+.dz-g:focus-visible{outline:3px solid #FACC15;outline-offset:2px}
+.dz-no{position:relative;z-index:1;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid #1D4ED8;color:#1D4ED8;font:800 .9rem "Plus Jakarta Sans",sans-serif;transition:all .25s}
+.dz-gt{flex:1;font-weight:600;color:#0F172A;line-height:1.35}
+.dz-gt small{display:block;font:800 .62rem "Plus Jakarta Sans",sans-serif;letter-spacing:.1em;color:#64748B}
+.dz-kutu{flex:none;width:26px;height:26px;border-radius:7px;border:2.5px solid #94A3B8;display:grid;place-items:center;color:transparent;transition:all .2s}
+.hx-defter #rhPanel .rh-odak li .dz-kutu svg{width:16px;height:16px;padding:0;margin:0;background:none;border-radius:0;color:inherit;box-shadow:none}
+.dz-g[aria-pressed="true"] .dz-no{background:#22C55E;border-color:#22C55E;color:#fff}
+.dz-g[aria-pressed="true"] .dz-kutu{background:#22C55E;border-color:#22C55E;color:#fff;animation:dzTik .4s cubic-bezier(.3,1.8,.5,1)}
+.dz-g[aria-pressed="true"] .dz-gt>span{text-decoration:line-through 2px rgba(34,197,94,.7)}
+@keyframes dzTik{0%{scale:.4}100%{scale:1}}
+.dz-pirilti{position:absolute;right:10px;top:50%;pointer-events:none}
+.dz-pirilti i{position:absolute;font-style:normal;font-size:14px;animation:dzPir .8s ease-out forwards}
+@keyframes dzPir{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2)}}
+/* gizli görev */
+.dz-kilit a{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 6px;border-radius:14px;text-decoration:none;color:#0F172A;background:repeating-linear-gradient(135deg,#F1F5F9 0 10px,#E2E8F0 10px 20px);border:2px dashed #94A3B8;transition:all .3s}
+.dz-kilit .dz-no{border-color:#94A3B8;background:#fff;font-size:1rem}
+.dz-kilit .dz-gt{color:#475569}
+.dz-kilit .dz-gt b{color:#0F172A}
+.dz-kilit:not(.dz-acik) a{animation:dzSallan 3.2s ease-in-out infinite}
+@keyframes dzSallan{0%,86%,100%{rotate:0}89%{rotate:-1.2deg}92%{rotate:1.2deg}95%{rotate:-.6deg}}
+.dz-kilit.dz-acik a{background:linear-gradient(120deg,#FEF08A,#BBF7D0);border:2px solid #22C55E;animation:dzAcil .7s cubic-bezier(.3,1.6,.5,1)}
+.dz-kilit.dz-acik .dz-no{border-color:#22C55E}
+.dz-kilit.dz-acik .dz-gt{color:#14532D}
+@keyframes dzAcil{0%{scale:.92}60%{scale:1.04}100%{scale:1}}
+/* öneri kartları */
+.hx-defter #rhPanel .rh-oneri{gap:12px}
+.hx-defter #rhPanel .rh-oneri a{border:0;border-radius:16px;padding:14px 16px;box-shadow:0 12px 22px -16px rgba(15,23,42,.55);transition:transform .2s,box-shadow .2s}
+.hx-defter #rhPanel .rh-oneri a:nth-child(1){background:#FEF08A;rotate:-1deg}
+.hx-defter #rhPanel .rh-oneri a:nth-child(2){background:#BFDBFE;rotate:.8deg}
+.hx-defter #rhPanel .rh-oneri a:nth-child(3){background:#FBCFE8;rotate:-.6deg}
+.hx-defter #rhPanel .rh-oneri a:hover{transform:translateY(-4px);rotate:0deg;box-shadow:0 18px 28px -16px rgba(15,23,42,.6)}
+.hx-defter #rhPanel .rh-oneri .i{width:50px;height:50px;font-size:1.65rem;border-radius:14px}
+.hx-defter #rhPanel .rh-oneri a:hover .i{animation:dzKipir .5s ease-in-out 2}
+@keyframes dzKipir{25%{rotate:-12deg}75%{rotate:12deg}}
+.hx-defter #rhPanel .rh-oneri small{color:#334155}
+.hx-defter #rhPanel .rh-oneri svg{color:#0F172A}
+.hx-defter #rhPanel.dz-hepsi #rhCta{animation:dzNabiz2 1.4s ease-in-out infinite}
+.dz-psst{display:flex;align-items:center;gap:8px;margin-top:18px;font:700 1.45rem/1.1 Caveat,cursive;color:#1D4ED8;rotate:-2deg}
+.dz-psst svg{flex:none;width:58px;height:34px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#rhPanel.dz-hepsi .dz-psst{color:#16A34A}
+@media (max-width:860px){.dz-psst{display:none}}
+@keyframes dzNabiz2{50%{box-shadow:0 0 0 10px rgba(250,204,21,.45)}}
+@media (prefers-reduced-motion:reduce){.dz-kilit a,.dz-kilit.dz-acik a,#rhPanel .rh-oneri a:hover .i,#rhPanel.dz-hepsi #rhCta{animation:none!important}}
+html[data-theme=dark] .hx-defter #rhPanel{background:#111C33}
+html[data-theme=dark] .hx-defter #rhPanel .rh-odak{background:#0F172A}
+html[data-theme=dark] .dz-gt{color:#F1F5F9}
+html[data-theme=dark] .dz-kilit a{background:repeating-linear-gradient(135deg,#1E293B 0 10px,#0F172A 10px 20px)}
+html[data-theme=dark] .dz-kilit .dz-gt,html[data-theme=dark] .dz-kilit .dz-gt b{color:#E2E8F0}
+</style>
 </head><body>
 <div class="intro" id="intro" aria-hidden="true"><div class="kk-sahne" id="kkSahne"><div class="kk-ayak" id="kkAyak"></div><div class="kk-kagit" id="kkKagit"></div><div class="kk-ekran" id="kkEkran"></div><canvas class="kk-ifw" id="kkIntroFw"></canvas><div class="kk-cerceve" id="kkCerceve"></div><div class="kk-yazi" id="kkYazi">Kurşun Kalem</div><div class="kk-alt" id="kkAlt"></div><div class="kk-mesaj" id="kkMesaj"></div><div class="kk-isik" id="kkIsik"></div></div><img class="intro-m" id="introM" src="maskot.svg?v=2" alt="" width="62" height="72"/><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
 <div class="duyuru" id="duyuru" role="region" aria-label="Duyuru"><div class="wrap duyuru-in">
@@ -2020,6 +2089,68 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&acik)kapa()});
     raporla(d[0]);
   });
   new MutationObserver(sifirla).observe(S,{childList:true,characterData:true,subtree:true});
+})();
+</script>
+<script id="dz-gorev">
+(function(){
+  var pn=document.getElementById('rhPanel'), od=document.getElementById('rhOdak'), cta=document.getElementById('rhCta');
+  if(!pn||!od) return;
+  var h3=pn.querySelector('.rh-odak h3'), onH3=pn.querySelector('.rh-govde > div:last-child h3');
+  var TIK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var calisiyor=false, bar, say;
+  function anahtar(){ var s='x'; try{ s=localStorage.getItem('kk-sinif')||'x'; }catch(e){} return 'kk-gorev-'+s; }
+  function oku(){ try{ return JSON.parse(localStorage.getItem(anahtar())||'[]'); }catch(e){ return []; } }
+  function yaz(a){ try{ localStorage.setItem(anahtar(), JSON.stringify(a)); }catch(e){} }
+  function baslik(){
+    if(h3 && !h3.querySelector('.dz-ilerle')){ h3.innerHTML='Bu yılın görevleri <span class="dz-ilerle" id="dzSay">0/4</span>'; bar=document.createElement('div'); bar.className='dz-bar'; bar.innerHTML='<i></i>'; h3.after(bar); }
+    if(onH3) onH3.textContent='Keşfetmen gereken 3 kapı';
+    say=document.getElementById('dzSay');
+  }
+  function guncelle(pir){
+    var g=[].slice.call(od.querySelectorAll('.dz-g')), n=g.filter(function(b){return b.getAttribute('aria-pressed')==='true';}).length, t=g.length;
+    if(say) say.textContent=n+'/'+t+' görev';
+    if(bar) bar.firstChild.style.width=(t? n/t*100 : 0)+'%';
+    var k=od.querySelector('.dz-kilit'); if(!k) return;
+    var acik = t>0 && n===t;
+    k.classList.toggle('dz-acik', acik); pn.classList.toggle('dz-hepsi', acik);
+    var sag=pn.querySelector('.rh-govde > div:last-child'), ps=pn.querySelector('.dz-psst');
+    if(sag && !ps){ ps=document.createElement('div'); ps.className='dz-psst'; ps.setAttribute('aria-hidden','true'); sag.appendChild(ps); }
+    if(ps) ps.innerHTML = '<svg viewBox="0 0 60 36"><path d="M56 8C40 4 18 10 8 26"/><path d="M4 16l4 11 11-3"/></svg><span>' + (acik ? 'Aferin! Gizli görevin kilidini açtın 🎉' : 'Psst! Soldaki kilitli görevi merak ettin mi? ' + (t-n) + ' görev kaldı…') + '</span>';
+    k.querySelector('.dz-no').textContent = acik ? '🔓' : '🔒';
+    k.querySelector('.dz-gt').innerHTML = acik
+      ? '<small>GİZLİ GÖREV · KİLİT AÇILDI</small><b>Harika! Sıra seviye testinde:</b> nerede olduğunu gör →'
+      : '<small>GİZLİ GÖREV</small><b>Kilitli.</b> Tüm görevleri işaretle, kilit açılsın!';
+  }
+  function pirilti(btn){
+    var p=document.createElement('span'); p.className='dz-pirilti'; var e=['✨','⭐','🎉','✨','💫'];
+    for(var i=0;i<6;i++){ var x=document.createElement('i'); x.textContent=e[i%e.length]; x.style.setProperty('--x',(Math.random()*70-35)+'px'); x.style.setProperty('--y',(Math.random()*-50-10)+'px'); p.appendChild(x); }
+    btn.appendChild(p); setTimeout(function(){ p.remove(); }, 900);
+  }
+  function kur(){
+    if(calisiyor) return; calisiyor=true;
+    baslik();
+    var lis=[].slice.call(od.children).filter(function(li){ return !li.classList.contains('dz-kilit'); });
+    var kayit=oku();
+    lis.forEach(function(li,i){
+      if(li.querySelector('.dz-g')) return;
+      var metin=li.textContent.trim();
+      li.innerHTML='<button type="button" class="dz-g" aria-pressed="'+(kayit.indexOf(i)>-1)+'"><span class="dz-no">'+(i+1)+'</span><span class="dz-gt"><small>GÖREV '+(i+1)+'</small><span></span></span><span class="dz-kutu">'+TIK+'</span></button>';
+      li.querySelector('.dz-gt > span').textContent=metin;
+      li.querySelector('.dz-g').addEventListener('click', function(){
+        var b=this, on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed', on);
+        var a=oku().filter(function(x){return x!==i;}); if(on){ a.push(i); pirilti(b); } yaz(a); guncelle();
+      });
+    });
+    if(!od.querySelector('.dz-kilit')){
+      var k=document.createElement('li'); k.className='dz-kilit';
+      k.innerHTML='<a href="'+(cta?cta.getAttribute('href'):'dene.html')+'"><span class="dz-no">🔒</span><span class="dz-gt"></span></a>';
+      od.appendChild(k);
+    } else if(cta){ od.querySelector('.dz-kilit a').setAttribute('href', cta.getAttribute('href')); }
+    guncelle();
+    calisiyor=false;
+  }
+  new MutationObserver(function(){ if(!calisiyor) kur(); }).observe(od,{childList:true});
+  if(od.children.length) kur();
 })();
 </script>
 </body></html>
