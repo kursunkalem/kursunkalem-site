@@ -712,6 +712,103 @@ html[data-theme=dark] .ko-damga{background:#131D33}
 @media (prefers-reduced-motion:reduce){.fk-canli *,.fk-liste li{animation:none!important;transition:none!important}.fk-liste li{opacity:1;transform:none}}
 html[data-theme=dark] .fk-durum{color:#93C5FD}
 html[data-theme=dark] .fk-liste li.aktif{background:#13234A;border-color:#3B82F6}
+</style><style id="dz-iki-yol">
+.iy2{transition:background .5s}
+.iy2[data-kademe=oo]{background:radial-gradient(circle at 1px 1px,rgba(236,72,153,.13) 1.5px,transparent 0) 0 0/26px 26px,linear-gradient(180deg,#FFF7ED,#fff 60%)}
+.iy2[data-kademe=li]{background:linear-gradient(180deg,#F1F5F9,#fff 70%)}
+.iy2-sec{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:440px;margin:1.6rem auto 0;padding:6px;border-radius:999px;background:#fff;border:1px solid #E2E8F0;box-shadow:0 14px 30px -22px rgba(15,23,42,.5)}
+.iy2-sec button{position:relative;z-index:1;border:0;background:none;cursor:pointer;padding:.55rem .8rem;border-radius:999px;display:flex;flex-direction:column;align-items:center;line-height:1.15;color:#475569;transition:color .3s}
+.iy2-sec button b{font-size:1rem;font-weight:800}.iy2-sec button small{font-size:.74rem;font-weight:600;opacity:.8}
+.iy2-sec button[aria-selected=true]{color:#fff}
+.iy2-pil{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:999px;transition:transform .45s cubic-bezier(.3,1.3,.5,1),background .4s}
+.iy2[data-kademe=oo] .iy2-pil{background:linear-gradient(90deg,#EC4899,#F59E0B)}
+.iy2[data-kademe=li] .iy2-pil{transform:translateX(100%);background:#0F172A;transition:transform .45s cubic-bezier(.65,0,.35,1),background .4s}
+.iy2-panel .iy-grid{margin-top:1.8rem}
+.iy2-k ul li span{flex:1}
+.iy2-not{margin:-.6rem 0 1.2rem;font-size:.84rem;font-weight:600;opacity:.85}
+/* ---- ORTAOKUL: renkli, oyunlu ---- */
+.oo-canli{background:radial-gradient(380px 240px at 100% 0%,rgba(250,204,21,.45),transparent 70%),linear-gradient(150deg,#7C3AED,#DB2777);color:#fff;box-shadow:0 34px 60px -36px rgba(124,58,237,.9);border:4px solid #fff;outline:3px solid #7C3AED}
+.oo-canli .iy-rozet{background:#FACC15;color:#4C1D95}.oo-canli .iy-alt{color:#FDE68A}.oo-canli .iy-txt{color:#FCE7F3}.oo-canli li svg{background:rgba(255,255,255,.2);color:#FDE047}.oo-canli h3{color:#fff}
+.oo-koc{background:radial-gradient(380px 240px at 100% 0%,#BBF7D0,transparent 70%),#fff;border:4px solid #fff;outline:3px solid #22C55E;box-shadow:0 34px 60px -40px rgba(22,163,74,.8)}
+.oo-koc .iy-rozet{background:#22C55E;color:#fff}.oo-koc .iy-alt{color:#15803D}.oo-koc li svg{background:#FEF3C7;color:#D97706}
+.oo-cikartma{position:absolute;right:18px;bottom:18px;font-size:2.4rem;opacity:.9;animation:ooSall 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes ooSall{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg) translateY(-6px)}}
+.oo-sahne{position:relative;background:rgba(15,23,42,.35);border-radius:18px;padding:12px;margin:0 0 1.1rem;display:grid;gap:10px}
+.oo-tahta{background:#14532D;border:4px solid #92400E;border-radius:12px;padding:10px;text-align:center;font-family:"Comic Sans MS","Segoe Print",cursive}
+.oo-tahta span{display:block;font-size:.75rem;color:#BBF7D0}.oo-tahta b{font-size:1.5rem;color:#fff}
+.oo-sira{display:flex;gap:6px}.oo-sira i{position:relative;font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:.8rem;background:rgba(255,255,255,.15);color:#fff}
+.oo-sira i:nth-child(1){background:#FACC15;color:#4C1D95}.oo-sira i:nth-child(2){background:#22C55E}.oo-sira i:nth-child(4){background:#38BDF8}
+.oo-anla{position:absolute;right:12px;bottom:12px;border:0;background:#fff;color:#DB2777;font-weight:800;font-size:.8rem;padding:.4rem .75rem;border-radius:999px;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:ooNabiz 1.6s infinite;cursor:default}
+@keyframes ooNabiz{70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.oo-cevap{position:absolute;left:12px;right:12px;top:12px;background:#FACC15;color:#4C1D95;font-weight:800;font-size:.84rem;padding:.5rem .75rem;border-radius:12px 12px 12px 4px;opacity:0;transform:translateY(-8px) scale(.9);transition:opacity .3s,transform .4s cubic-bezier(.3,1.7,.5,1)}
+.oo-sahne.cvp .oo-cevap{opacity:1;transform:none}
+.oo-sahne.cvp .oo-anla{animation:none;background:#FDE047;color:#4C1D95;transform:scale(.94)}
+.oo-sahne.el .oo-el{background:#F472B6!important}
+.oo-sahne.el .oo-el:after{content:'✋';position:absolute;top:-20px;font-size:16px;animation:ooEl .5s ease-in-out infinite alternate}
+@keyframes ooEl{to{transform:rotate(18deg)}}
+.oo-tablo{background:#FFFBEB;border:2px dashed #FCD34D;border-radius:18px;padding:12px 14px;margin:0 0 1.1rem}
+.oo-tablo small{font-weight:800;color:#B45309;font-size:.78rem}
+.oo-gunler{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0}
+.oo-gunler span{position:relative;aspect-ratio:1;border-radius:12px;background:#fff;border:2px solid #FDE68A;display:grid;place-items:center;font-size:.66rem;font-weight:800;color:#A16207}
+.oo-gunler span.y:after{content:'⭐';position:absolute;inset:0;display:grid;place-items:center;font-size:1.25rem;background:#FEF3C7;border-radius:10px;animation:ooYildiz .5s cubic-bezier(.3,1.9,.5,1) both}
+@keyframes ooYildiz{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+.oo-madalya{display:inline-block;font-size:.86rem;color:#15803D;background:#DCFCE7;border-radius:999px;padding:.3rem .7rem;opacity:0;transform:scale(.6) rotate(-6deg);transition:opacity .3s,transform .45s cubic-bezier(.3,1.8,.5,1)}
+.oo-tablo.tamam .oo-madalya{opacity:1;transform:rotate(-3deg)}
+.iy2-oo .iy2-k{opacity:0;transform:translateY(30px) rotate(-2deg) scale(.96)}
+.iy2-oo .oo-koc{transform:translateY(30px) rotate(2deg) scale(.96)}
+.iy2.gor .iy2-oo.on .iy2-k{opacity:1;transform:rotate(-.6deg);transition:opacity .5s,transform .7s cubic-bezier(.3,1.6,.5,1)}
+.iy2.gor .iy2-oo.on .oo-koc{transform:rotate(.6deg);transition-delay:.12s}
+.iy2-oo .iy2-k:hover{transform:rotate(0) translateY(-4px)!important}
+.iy2-oo li{opacity:0;transform:scale(.7)}
+.iy2.gor .iy2-oo.on li{opacity:1;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.3,1.8,.5,1)}
+.iy2.gor .iy2-oo.on li:nth-child(1){transition-delay:0.44s}.iy2.gor .iy2-oo.on li:nth-child(2){transition-delay:0.53s}.iy2.gor .iy2-oo.on li:nth-child(3){transition-delay:0.62s}.iy2.gor .iy2-oo.on li:nth-child(4){transition-delay:0.71s}
+/* ---- LİSE: sade, ciddi ---- */
+.li-canli{background:linear-gradient(160deg,#0B1222,#1E293B);color:#fff;border:1px solid #334155;box-shadow:0 40px 70px -44px rgba(2,6,23,.9)}
+.li-canli .iy-rozet{background:transparent;color:#E2E8F0;border:1px solid #475569;letter-spacing:.1em}.li-canli .iy-alt{color:#94A3B8}.li-canli .iy-txt{color:#CBD5E1}.li-canli li svg{background:rgba(148,163,184,.15);color:#E2E8F0}.li-canli h3{color:#fff}
+.li-koc{background:#fff;border:1px solid #CBD5E1;box-shadow:0 40px 70px -50px rgba(15,23,42,.6)}
+.li-koc .iy-rozet{background:#0F172A;color:#fff}.li-koc .iy-alt{color:#4338CA}.li-koc li svg{background:#EEF2FF;color:#4338CA}
+.li-program{border:1px solid #334155;border-radius:14px;overflow:hidden;margin:0 0 1.1rem;font-size:.86rem}
+.li-p-bas{display:flex;justify-content:space-between;padding:.55rem .8rem;background:rgba(148,163,184,.08);color:#94A3B8;font-weight:600;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase}
+.li-canli-nokta{display:inline-flex;align-items:center;gap:6px;color:#F87171}.li-canli-nokta:before{content:'';width:7px;height:7px;border-radius:50%;background:#EF4444;animation:liNokta 1.6s ease-in-out infinite}
+@keyframes liNokta{50%{opacity:.25}}
+.li-satir{position:relative;display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:.6rem .8rem;border-top:1px solid #1E293B;color:#E2E8F0;transition:background .4s}
+.li-satir b{color:#94A3B8;font-weight:700}.li-satir i{font-style:normal;color:#94A3B8;font-variant-numeric:tabular-nums}
+.li-satir:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#60A5FA;transform:scaleY(0);transition:transform .4s}
+.li-satir.akt{background:rgba(96,165,250,.08)}.li-satir.akt:before{transform:scaleY(1)}.li-satir.akt i{color:#60A5FA}
+.li-grafik{border:1px solid #E2E8F0;border-radius:14px;padding:.8rem .9rem .7rem;margin:0 0 1.1rem;background:#F8FAFC}
+.li-g-bas{display:flex;justify-content:space-between;align-items:baseline;font-size:.8rem;font-weight:600;color:#475569}
+.li-g-bas em{font-style:normal;color:#94A3B8;font-weight:500}
+.li-net{font-size:1.5rem;color:#0F172A;font-variant-numeric:tabular-nums}.li-net:after{content:' net';font-size:.75rem;color:#64748B;font-weight:600}
+.li-grafik svg{display:block;width:100%;height:auto;max-height:110px;margin:6px 0 2px;overflow:visible}
+.li-izgara{stroke:#E2E8F0;stroke-width:1}
+.li-cizgi{fill:none;stroke:#4338CA;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+.li-grafik circle{fill:#fff;stroke:#4338CA;stroke-width:2;opacity:0;transition:opacity .3s}
+.li-g-alt{display:flex;justify-content:space-between;font-size:.7rem;color:#94A3B8}
+.li-teshis{margin:.55rem 0 0;font-size:.8rem;color:#334155;opacity:0;transform:translateY(4px);transition:opacity .5s 1.8s,transform .5s 1.8s}
+.li-teshis b{color:#B91C1C}
+.iy2-li.on.ciz .li-cizgi{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1) .3s}
+.iy2-li.on.ciz circle{opacity:1}.iy2-li.on.ciz circle:nth-of-type(1){transition-delay:.3s}.iy2-li.on.ciz circle:nth-of-type(2){transition-delay:.8s}.iy2-li.on.ciz circle:nth-of-type(3){transition-delay:1.3s}.iy2-li.on.ciz circle:nth-of-type(4){transition-delay:1.8s}
+.iy2-li.on.ciz .li-teshis{opacity:1;transform:none}
+.iy2-li .iy2-k{opacity:0;transform:translateY(16px)}
+.iy2.gor .iy2-li.on .iy2-k{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+.iy2.gor .iy2-li.on .li-koc{transition-delay:.1s}
+.iy2-li li{opacity:0}
+.iy2.gor .iy2-li.on li{opacity:1;transition:opacity .5s ease}
+.iy2.gor .iy2-li.on li:nth-child(1){transition-delay:0.37s}.iy2.gor .iy2-li.on li:nth-child(2){transition-delay:0.44s}.iy2.gor .iy2-li.on li:nth-child(3){transition-delay:0.51s}.iy2.gor .iy2-li.on li:nth-child(4){transition-delay:0.58s}
+.iy2[data-kademe=li] .iy-dahil i{background:#EEF2FF;color:#4338CA}
+.iy2[data-kademe=oo] .iy-dahil{background:#fff;border:2px dashed #F9A8D4}
+.iy2[data-kademe=oo] .iy-dahil li:nth-child(1) i{background:#FCE7F3;color:#DB2777}.iy2[data-kademe=oo] .iy-dahil li:nth-child(2) i{background:#FEF3C7;color:#D97706}.iy2[data-kademe=oo] .iy-dahil li:nth-child(3) i{background:#DCFCE7;color:#16A34A}.iy2[data-kademe=oo] .iy-dahil li:nth-child(4) i{background:#E0F2FE;color:#0284C7}.iy2[data-kademe=oo] .iy-dahil li:nth-child(5) i{background:#EDE9FE;color:#7C3AED}
+.iy2[data-kademe=oo] .iy-dahil li{transition:transform .3s cubic-bezier(.3,1.8,.5,1)}.iy2[data-kademe=oo] .iy-dahil li:hover{transform:translateY(-3px) rotate(-2deg)}
+@media (max-width:860px){.iy2-sec{max-width:100%}.oo-cikartma{font-size:1.9rem;top:16px;right:auto;left:auto;bottom:auto;position:absolute;right:16px;top:64px}}
+@media (max-width:420px){.oo-sira i:nth-child(n+4){display:none}}
+@media (prefers-reduced-motion:reduce){.iy2 *{animation:none!important;transition:none!important}.iy2 .iy2-k,.iy2 li{opacity:1!important;transform:none!important}.li-cizgi{stroke-dashoffset:0}.li-grafik circle,.li-teshis,.oo-madalya{opacity:1}}
+html[data-theme=dark] .iy2[data-kademe=oo]{background:radial-gradient(circle at 1px 1px,rgba(236,72,153,.18) 1.5px,transparent 0) 0 0/26px 26px,#131D33}
+html[data-theme=dark] .iy2[data-kademe=li]{background:#0F172A}
+html[data-theme=dark] .iy2-sec{background:#131D33;border-color:#26324D}html[data-theme=dark] .iy2-sec button{color:#A8B4C7}html[data-theme=dark] .iy2-sec button[aria-selected=true]{color:#fff}
+html[data-theme=dark] .oo-koc,html[data-theme=dark] .li-koc{background:#131D33;border-color:#26324D}
+html[data-theme=dark] .oo-tablo{background:#1F2937;border-color:#A16207}html[data-theme=dark] .oo-gunler span{background:#111827;border-color:#A16207}
+html[data-theme=dark] .li-grafik{background:#0F1830;border-color:#26324D}html[data-theme=dark] .li-net{color:#F1F5F9}html[data-theme=dark] .li-teshis{color:#CBD5E1}
+html[data-theme=dark] .iy2[data-kademe=oo] .iy-dahil{background:#131D33}
 </style></head><body>
 <div class="intro" id="intro" aria-hidden="true"><div class="kk-sahne" id="kkSahne"><div class="kk-ayak" id="kkAyak"></div><div class="kk-kagit" id="kkKagit"></div><div class="kk-ciz" id="kkCiz" aria-hidden="true"><svg viewBox="0 0 100 100" style="left:9%;top:12%;--d:0.1s"><path pathLength="400" d="M50 8 L61 38 L93 38 L67 57 L77 88 L50 69 L23 88 L33 57 L7 38 L39 38 Z" stroke="#EC4899"/></svg><svg viewBox="0 0 100 100" style="left:82%;top:14%;--d:0.3s"><path pathLength="400" d="M50 85 C20 62 6 45 8 30 C10 15 30 8 50 28 C70 8 90 15 92 30 C94 45 80 62 50 85 Z" stroke="#EF4444"/></svg><svg viewBox="0 0 100 100" style="left:6%;top:60%;--d:0.45s"><path pathLength="400" d="M50 50 a5 5 0 1 1 10 0 a10 10 0 1 1 -20 0 a15 15 0 1 1 30 0 a20 20 0 1 1 -40 0 a25 25 0 1 1 50 0" stroke="#3B82F6"/></svg><svg viewBox="0 0 100 100" style="left:20%;top:78%;--d:0.6s"><path pathLength="400" d="M50 10 a40 40 0 1 1 -0.1 0 Z M36 38 v8 M64 38 v8 M30 60 q20 20 40 0" stroke="#F97316"/></svg><svg viewBox="0 0 100 100" style="left:76%;top:78%;--d:0.75s"><path pathLength="400" d="M58 6 L28 54 L50 54 L40 94 L74 40 L52 40 Z" stroke="#8B5CF6"/></svg><svg viewBox="0 0 100 100" style="left:70%;top:5%;--d:0.25s"><path pathLength="400" d="M50 32 a18 18 0 1 1 -0.1 0 Z M50 4 v12 M50 84 v12 M4 50 h12 M84 50 h12 M17 17 l9 9 M74 74 l9 9 M83 17 l-9 9 M26 74 l-9 9" stroke="#EAB308"/></svg><b style="left:24%;top:7%;color:#2563EB;--d:.35s">ABC</b><b style="right:5%;top:58%;color:#16A34A;--d:.85s">2+2=4 ✓</b><b style="left:34%;top:85%;color:#DB2777;--d:.95s">★ ★</b></div><div class="kk-ekran" id="kkEkran"></div><canvas class="kk-ifw" id="kkIntroFw"></canvas><div class="kk-cerceve" id="kkCerceve"></div><div class="kk-yazi" id="kkYazi"><i class="kk-fos" id="kkFos"></i>Kurşun Kalem</div><div class="kk-alt" id="kkAlt"></div><div class="kk-mesaj" id="kkMesaj"></div><div class="kk-isik" id="kkIsik"></div></div><img class="intro-m" id="introM" src="maskot.svg?v=2" alt="" width="62" height="72"/><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
 <div class="duyuru" id="duyuru" role="region" aria-label="Duyuru"><div class="wrap duyuru-in">
@@ -851,26 +948,67 @@ html[data-theme=dark] .fk-liste li.aktif{background:#13234A;border-color:#3B82F6
   </article>
 </div></div></section>
 <div class="wrap" style="text-align:center;padding-bottom:3rem"><a class="btn ghost lg" href="kesfet.html">17 özelliğin hepsini keşfedin</a></div>
-<section class="sec iy-sec" id="iki-yol" aria-labelledby="iyBaslik"><div class="wrap">
+<section class="sec iy-sec iy2" id="iki-yol" data-kademe="oo" aria-labelledby="iyBaslik"><div class="wrap">
   <div class="center"><span class="kicker">İki Yol, Tek Platform</span><h2 id="iyBaslik">Çocuğunuza Hangisi Uygun?</h2>
-  <p class="sub">Konuyu anlatacak bir öğretmen mi lazım, yoksa çalışıyor ama yön gösterecek biri mi? İkisinin de cevabı burada.</p></div>
-  <div class="iy-grid">
-    <article class="iy-kart iy-canli">
+  <p class="sub">Konuyu anlatacak bir öğretmen mi lazım, yoksa çalışıyor ama yön gösterecek biri mi? Önce kademeyi seçin.</p></div>
+  <div class="iy2-sec" role="tablist" aria-label="Kademe seçimi"><span class="iy2-pil" aria-hidden="true"></span>
+   <button type="button" role="tab" aria-selected="true" aria-controls="iyOO" id="iyTabOO" data-k="oo"><b>Ortaokul</b><small>5–8. sınıf · LGS</small></button>
+   <button type="button" role="tab" aria-selected="false" aria-controls="iyLI" id="iyTabLI" data-k="li"><b>Lise</b><small>9–12. sınıf · YKS</small></button></div>
+
+  <div class="iy2-panel iy2-oo" id="iyOO" role="tabpanel" aria-labelledby="iyTabOO">
+   <div class="iy-grid">
+    <article class="iy-kart iy2-k oo-canli">
+      <span class="oo-cikartma" aria-hidden="true">✏️</span>
       <div class="iy-ust"><span class="iy-rozet">Ön kayıt açık</span><span class="iy-kim">Ders anlatımı lazımsa</span></div>
-      <h3>Canlı Sınıf</h3><p class="iy-alt">8–12. sınıf · LGS ve YKS</p>
-      <p class="iy-txt">Haftalık programla, gerçek öğretmenle, evden canlı ders. Okul kadar düzenli, ev kadar rahat.</p>
-      <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>En fazla 20 kişilik sınıf</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Her hafta aynı gün, aynı saat</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Her ders kaydedilir, video hep orada</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Her dersten sonra not ve veli raporu</li></ul>
+      <h3>Canlı Sınıf</h3><p class="iy-alt">8. sınıf · LGS yılı</p>
+      <p class="iy-txt">LGS yılında haftalık programla, gerçek öğretmenle canlı ders. Kalabalık yok, çekinmek yok.</p>
+      <div class="oo-sahne" aria-hidden="true"><div class="oo-tahta"><span>Kareköklü İfadeler</span><b>√16 = 4</b></div>
+       <div class="oo-sira"><i>E</i><i>A</i><i class="oo-el">Z</i><i>M</i><i>K</i></div>
+       <button class="oo-anla" tabindex="-1">✋ Anlamadım</button><span class="oo-cevap">Öğretmen: Hemen bir kez daha, adım adım! 👍</span></div>
+      <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>En fazla 20 kişilik sınıf, öğretmen herkesi adıyla tanır</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>“Anlamadım” butonuyla çekinmeden sor</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kaçırdığın ders kayıtta seni bekler</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Her dersten sonra veliye kısa rapor</span></li></ul>
+      <p class="iy2-not">Canlı Sınıf 8. sınıftan itibaren. 5–7. sınıflar için Birebir Koçluk ile başlayın.</p>
       <div class="iy-cta"><a class="btn white lg" href="canli-sinif.html">Canlı Sınıf’ı İnceleyin</a><a class="iy-link" href="canli-sinif.html#on-kayit">Ön kayıt bırakın <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </article>
-    <article class="iy-kart iy-koc">
+    <article class="iy-kart iy2-k oo-koc">
+      <span class="oo-cikartma" aria-hidden="true">⭐</span>
       <div class="iy-ust"><span class="iy-rozet">Hemen başlar</span><span class="iy-kim">Yön ve takip lazımsa</span></div>
-      <h3>Birebir Koçluk</h3><p class="iy-alt">5–12. sınıf · LGS ve YKS</p>
-      <p class="iy-txt">Çocuğunuzu tanıyan bir koç öğretmen haftasını planlar, eksiğini bulur, birebir çalışır.</p>
-      <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Size atanan koç öğretmen</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Her hafta kişisel koç notu</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Eksiğe göre birebir online etüt</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Veli her hafta görür</li></ul>
+      <h3>Birebir Koçluk</h3><p class="iy-alt">5–8. sınıf · Çalışma alışkanlığı ve LGS</p>
+      <p class="iy-txt">Ders çalışmayı alışkanlığa çeviren bir koç: küçük hedefler, her hafta bir tebrik, eksiğe göre etüt.</p>
+      <div class="oo-tablo" aria-hidden="true"><small>Bu haftaki yıldızların</small><div class="oo-gunler"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div><b class="oo-madalya">🏅 Haftanın rozeti: Düzenli Çalışan!</b></div>
+      <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Size atanan koç öğretmen</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Küçük, ulaşılabilir haftalık hedefler</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Her hafta kişisel koç notu</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Eksiğe göre birebir online etüt</span></li></ul>
       <div class="iy-cta"><a class="btn primary lg" href="kocluk.html">Koçluğu İnceleyin</a><span class="iy-fiyat"><b>2.490 ₺</b> / ay’dan</span></div>
     </article>
+   </div>
+  </div>
+
+  <div class="iy2-panel iy2-li" id="iyLI" role="tabpanel" aria-labelledby="iyTabLI" hidden>
+   <div class="iy-grid">
+    <article class="iy-kart iy2-k li-canli">
+      <div class="iy-ust"><span class="iy-rozet">Ön kayıt açık</span><span class="iy-kim">Ders anlatımı lazımsa</span></div>
+      <h3>Canlı Sınıf</h3><p class="iy-alt">9–12. sınıf · YKS (TYT–AYT)</p>
+      <p class="iy-txt">Yoğun bir yılda düzen: branş öğretmeniyle, haftalık programlı, planlı 60 dakikalık canlı dersler.</p>
+      <div class="li-program" aria-hidden="true"><div class="li-p-bas"><span>Örnek haftalık program</span><span class="li-canli-nokta">Canlı</span></div>
+       <div class="li-satir"><b>Pzt</b><span>Matematik · Fonksiyonlar</span><i>19:00</i></div>
+       <div class="li-satir"><b>Çar</b><span>Fizik · Kuvvet ve Hareket</span><i>19:00</i></div>
+       <div class="li-satir"><b>Cum</b><span>Türkçe · Paragraf</span><i>19:00</i></div></div>
+      <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>En fazla 20 kişilik sınıf</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Her hafta aynı gün, aynı saat</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Her ders kayıtlı; tekrar ve sınav öncesi için</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ders sonrası not ve veli raporu</span></li></ul>
+      <div class="iy-cta"><a class="btn white lg" href="canli-sinif.html">Canlı Sınıf’ı İnceleyin</a><a class="iy-link" href="canli-sinif.html#on-kayit">Ön kayıt bırakın <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </article>
+    <article class="iy-kart iy2-k li-koc">
+      <div class="iy-ust"><span class="iy-rozet">Hemen başlar</span><span class="iy-kim">Yön ve takip lazımsa</span></div>
+      <h3>Birebir Koçluk</h3><p class="iy-alt">9–12. sınıf · YKS hedef takibi</p>
+      <p class="iy-txt">Deneme sonuçlarını okuyan, haftayı hedefe ve eksiğe göre planlayan bir koç öğretmen.</p>
+      <div class="li-grafik" aria-hidden="true"><div class="li-g-bas"><span>TYT net gelişimi <em>(örnek)</em></span><b class="li-net" data-n="72">58</b></div>
+       <svg viewBox="0 0 300 90"><path class="li-izgara" d="M0 22H300M0 45H300M0 68H300"/><path class="li-cizgi" pathLength="100" d="M10 76 L100 58 L190 44 L290 18"/><circle cx="10" cy="76" r="4"/><circle cx="100" cy="58" r="4"/><circle cx="190" cy="44" r="4"/><circle cx="290" cy="18" r="4"/></svg>
+       <div class="li-g-alt"><span>1. deneme</span><span>2.</span><span>3.</span><span>4. deneme</span></div>
+       <p class="li-teshis"><b>Zayıf konu:</b> Fonksiyonlar → bu haftaki etüde eklendi</p></div>
+      <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Size atanan koç öğretmen</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Deneme analizi ve haftalık plan</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Eksiğe göre birebir online etüt</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Veli her hafta görür</span></li></ul>
+      <div class="iy-cta"><a class="btn primary lg" href="kocluk.html">Koçluğu İnceleyin</a><span class="iy-fiyat"><b>2.490 ₺</b> / ay’dan</span></div>
+    </article>
+   </div>
   </div>
   <div class="iy-dahil"><b>İki yolda da dahil</b><ul><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Soru bankası</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Haftalık deneme</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Hata defteri</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Veli raporu</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H8l-4 4zM9 10h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Takıldığı soruya öğretmen</li></ul></div>
+
 </div></section>
 
 <section class="sec fark-sec" id="fark" aria-labelledby="farkBaslik"><div class="wrap fark-in">
@@ -2511,4 +2649,27 @@ function adim(){var s=A[i%A.length];i++;var p=N[s[0]],q=N[s[1]];
 function dur(){calis=false;tm.forEach(clearTimeout);tm=[];m.classList.remove('on')}
 if(!('IntersectionObserver' in window)){sec.classList.add('gor');return}
 new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){sec.classList.add('gor');if(!RM&&!calis){calis=true;T(adim,500)}}else if(calis)dur()})},{threshold:.3}).observe(uc);
+})();</script><script id="dz-iki-yol-js">(function(){var s=document.getElementById('iki-yol');if(!s||!s.classList.contains('iy2'))return;
+var tabs=s.querySelectorAll('.iy2-sec [role=tab]'),P={oo:document.getElementById('iyOO'),li:document.getElementById('iyLI')};
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,tm=[],gor=false,ak='oo';
+function T(f,ms){tm.push(setTimeout(f,ms))}function temiz(){tm.forEach(clearTimeout);tm=[]}
+var sahne=P.oo.querySelector('.oo-sahne'),gun=P.oo.querySelectorAll('.oo-gunler span'),tablo=P.oo.querySelector('.oo-tablo');
+var sat=P.li.querySelectorAll('.li-satir'),net=P.li.querySelector('.li-net');
+function ooDongu(){sahne.classList.remove('el','cvp');gun.forEach(function(g){g.classList.remove('y')});tablo.classList.remove('tamam');
+ T(function(){sahne.classList.add('el')},700);T(function(){sahne.classList.add('cvp')},1900);T(function(){sahne.classList.remove('el')},2600);
+ [0,1,2,3,4].forEach(function(n){T(function(){gun[n].classList.add('y')},900+n*420)});T(function(){tablo.classList.add('tamam')},900+5*420+200);
+ T(ooDongu,7200)}
+function liDongu(){P.li.classList.remove('ciz');void P.li.offsetWidth;P.li.classList.add('ciz');
+ var a=58,b=+net.getAttribute('data-n'),t0=null;function say(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1900);net.textContent=Math.round(a+(b-a)*k);if(k<1)requestAnimationFrame(say)}T(function(){requestAnimationFrame(say)},300);
+ var i=0;function sir(){sat.forEach(function(x,j){x.classList.toggle('akt',j===i%sat.length)});i++;T(sir,2200)}sir()}
+function baslat(){temiz();if(RM){P.li.classList.add('ciz');net.textContent=net.getAttribute('data-n');gun.forEach(function(g,n){if(n<5)g.classList.add('y')});tablo.classList.add('tamam');return}
+ if(ak==='oo')ooDongu();else liDongu()}
+function sec(k,odak){ak=k;s.setAttribute('data-kademe',k);tabs.forEach(function(t){var on=t.getAttribute('data-k')===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&odak)t.focus()});
+ ['oo','li'].forEach(function(x){P[x].hidden=x!==k;P[x].classList.remove('on')});void P[k].offsetWidth;P[k].classList.add('on');try{localStorage.setItem('kkKademe',k)}catch(e){}
+ if(gor)baslat()}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){sec(t.getAttribute('data-k'))});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();sec(i?'oo':'li',true)}})});
+var ilk='oo';try{var k=localStorage.getItem('kkKademe');if(k==='li'||k==='oo')ilk=k}catch(e){}
+sec(ilk);
+if(!('IntersectionObserver' in window)){s.classList.add('gor');gor=true;baslat();return}
+new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){s.classList.add('gor');if(!gor){gor=true;baslat()}}else if(gor){gor=false;temiz()}})},{threshold:.2}).observe(s);
 })();</script></body></html>
