@@ -206,6 +206,7 @@
     R.forEach(function (x) { if (h.indexOf(x[0]) > -1) r = x; });
     if (!r) return;
     a.classList.add("nv"); a.style.setProperty("--c", r[1]);
+    if (r[0] === "kocluk" || r[0] === "ozel-ders") a.classList.add("nv-one");
     if (r[2] && !a.querySelector(".nv-ik")) {
       var i = document.createElement("span"); i.className = "nv-ik" + (r[2] === "nokta" ? " nv-nokta" : ""); i.setAttribute("aria-hidden", "true");
       if (r[2] !== "nokta") i.textContent = r[2];
@@ -227,6 +228,14 @@
     ".nv-nokta{width:.5em;height:.5em;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent);animation:nvNabiz 1.8s ease-out infinite}" +
     "@keyframes nvNabiz{70%{box-shadow:0 0 0 6px transparent}100%{box-shadow:0 0 0 0 transparent}}" +
     ".nav .links.nv-dar .nv-ik:not(.nv-nokta){display:none}" +
+    ".nav .links a.nv.nv-one{font-weight:800;color:var(--c);padding:.32rem .7rem;border-radius:999px;background:color-mix(in srgb,var(--c) 11%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 35%,transparent);transition:background .2s,color .2s,transform .2s,box-shadow .2s}" +
+    ".nav .links a.nv.nv-one:hover{background:var(--c);color:#fff;transform:translateY(-2px) rotate(-1.5deg);box-shadow:0 8px 18px -8px var(--c)}" +
+    ".nav .links a.nv.nv-one:after{display:none}" +
+    ".nav .links a.nv.nv-one[aria-current=page]{background:var(--c);color:#fff}" +
+    ".nav .links.nv-dar a.nv-one .nv-ik{display:inline-block!important}" +
+    ".nav .links.nv-sikis a.nv.nv-one{font-weight:800;padding:.3rem .55rem}" +
+    ".nav .links.nv-gizle a[href*=\"hakkimizda\"]{display:none!important}.nav .links.nv-kucuk{font-size:.8rem!important;gap:.5rem!important}" +
+    "html[data-theme=dark] .nav .links a.nv.nv-one{background:color-mix(in srgb,var(--c) 22%,#0F172A);color:color-mix(in srgb,var(--c) 40%,#fff)}html[data-theme=dark] .nav .links a.nv.nv-one:hover{background:var(--c);color:#fff}" +
     ".nav .links.nv-sikis{gap:.6rem!important}.nav .links.nv-sikis a.nv{font-weight:500}.nav-in.nv-sikis{gap:.9rem}.nav-in.nv-sikis .nav-cta .btn{padding-left:.8rem;padding-right:.8rem}" +
     ".nav-cta .btn.primary{position:relative;overflow:hidden}" +
     ".nav-cta .btn.primary:after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:nvParla 4.5s ease-in-out 2s infinite}" +
@@ -243,11 +252,13 @@
   if (!kap) return;
   function tasiyor() { return kap.scrollWidth > kap.clientWidth + 1; }
   function sigdir() {
-    if (ad) ad.style.display = ""; links.classList.remove("nv-dar", "nv-sikis"); kap.classList.remove("nv-sikis");
+    if (ad) ad.style.display = ""; links.classList.remove("nv-dar", "nv-sikis", "nv-gizle", "nv-kucuk"); kap.classList.remove("nv-sikis");
     if (innerWidth <= 960) return;
     if (tasiyor() && ad) ad.style.display = "none";
     if (tasiyor()) links.classList.add("nv-dar");
     if (tasiyor()) { links.classList.add("nv-sikis"); kap.classList.add("nv-sikis"); }
+    if (tasiyor()) links.classList.add("nv-gizle");
+    if (tasiyor()) links.classList.add("nv-kucuk");
   }
   sigdir(); addEventListener("resize", sigdir);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);
