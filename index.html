@@ -404,6 +404,28 @@ html[data-theme=dark] .dz-teshis{background:rgba(127,29,29,.35);color:#FECACA}
 html[data-theme=dark] .dz-teshis em{color:#F1F5F9}
 html[data-theme=dark] .dz-teshis.dz-saglam{background:rgba(20,83,45,.4);color:#BBF7D0}
 </style>
+<style id="dz-notlar-duzen">
+.hx-defter .hx-visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;align-items:start;row-gap:26px;column-gap:18px;min-height:0;padding-top:64px}
+.hx-defter .hx-visual>.phone{grid-column:1/-1}
+.hx-defter .hx-c3,.hx-defter .hx-c2{position:relative;top:auto;right:auto;bottom:auto;left:auto;margin:0}
+.hx-defter .hx-c3{justify-self:end;rotate:-3deg}
+.hx-defter .hx-c2{justify-self:start;rotate:3deg;width:222px}
+body:not(:has(#rhPanel:not([hidden]))) .hx-defter .hx-c3{grid-column:1/-1;justify-self:center}
+.hx-defter .hx-meta{gap:.5rem}
+@media (max-width:980px){.hx-defter .hx-visual{padding-top:70px}}
+@media (max-width:560px){
+  .hx-defter .hx-visual{grid-template-columns:minmax(0,1fr);padding-top:96px}
+  .hx-defter .hx-c3,.hx-defter .hx-c2{grid-column:1;justify-self:center}
+  .hx-defter .hx-c3{display:block}
+}
+</style>
+<style id="dz-ust-not">
+.hx-defter .hx-visual{padding-top:112px}
+.hx-defter .hx-ogr{top:6px;left:0;rotate:-4deg}
+.hx-defter .dz-not-soru{top:-4px;right:0}
+@media (max-width:980px){.hx-defter .hx-visual{padding-top:112px}.hx-defter .hx-ogr{left:calc(50% - 240px)}.hx-defter .dz-not-soru{right:calc(50% - 240px)}}
+@media (max-width:560px){.hx-defter .hx-visual{padding-top:150px}.hx-defter .hx-ogr{top:62px;left:0}.hx-defter .dz-not-soru{top:0;right:0}}
+</style>
 </head><body>
 <div class="intro" id="intro" aria-hidden="true"><div class="kk-sahne" id="kkSahne"><div class="kk-ayak" id="kkAyak"></div><div class="kk-kagit" id="kkKagit"></div><div class="kk-ekran" id="kkEkran"></div><canvas class="kk-ifw" id="kkIntroFw"></canvas><div class="kk-cerceve" id="kkCerceve"></div><div class="kk-yazi" id="kkYazi">Kurşun Kalem</div><div class="kk-alt" id="kkAlt"></div><div class="kk-mesaj" id="kkMesaj"></div><div class="kk-isik" id="kkIsik"></div></div><img class="intro-m" id="introM" src="maskot.svg?v=2" alt="" width="62" height="72"/><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
 <div class="duyuru" id="duyuru" role="region" aria-label="Duyuru"><div class="wrap duyuru-in">
@@ -431,8 +453,8 @@ html[data-theme=dark] .dz-teshis.dz-saglam{background:rgba(20,83,45,.4);color:#B
     <div class="cta-row"><a class="btn primary lg" href="dene.html">Ücretsiz Deneyin <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button type="button" class="btn ghost lg kk-film-ac" aria-haspopup="dialog"><span class="kk-film-ikon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg></span>Hikâyemizi izleyin</button></div>
     <div class="dz-not dz-not-cta" aria-hidden="true"><svg viewBox="0 0 70 44" aria-hidden="true"><path d="M64 38C46 40 22 34 12 10"/><path d="M5 17l7-9 9 6"/></svg><span>buradan başla!</span></div>
     
-    <div class="hx-meta"><a class="hx-fiyat" href="fiyatlar.html"><span>Paketler ayda <b>356 ₺</b>’den</span><i aria-hidden="true">·</i><span>Veli hesabı <b>ücretsiz</b></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <ul class="hx-trust"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kart bilgisi gerekmez</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kurulum yok</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>MEB kazanımlarına uygun</li></ul></div>
+    <div class="hx-meta">
+    <ul class="hx-trust"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kart bilgisi gerekmez</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kurulum yok</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Maarif Modeli ile birebir uyumlu</li></ul></div>
     <div class="dz-not dz-ipucu" id="dzIpucu" aria-hidden="true"><span id="dzIpucuY">psst… burası bir defter. <b>Boş bir yere basılı tutup karala!</b></span></div>
   </div>
   <div class="hx-visual" aria-hidden="false">
@@ -517,7 +539,7 @@ html[data-theme=dark] .dz-teshis.dz-saglam{background:rgba(20,83,45,.4);color:#B
       <div class="dv-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kurşun Kalem’de de bu konu</div>
     </div>
     <h3>Okulla Aynı Adımda</h3>
-    <p>MEB kazanımları ve Maarif Modeli’ne uygun. Okulda hangi konu işleniyorsa burada da o; öğretmeni katılırsa ödevler de buraya gelir.</p>
+    <p>Maarif Modeli ile birebir uyumlu. Okulda hangi konu işleniyorsa burada da o; öğretmeni katılırsa ödevler de buraya gelir.</p>
   </article>
   <article class="val deg">
     <div class="dv dv-yesil" aria-hidden="true">
@@ -539,7 +561,7 @@ html[data-theme=dark] .dz-teshis.dz-saglam{background:rgba(20,83,45,.4);color:#B
     </div>
     <h3>Hesaplı</h3>
     <p>Veli hesabı ücretsiz, kart bilgisi istenmez. Çocuğunuzun okul öğretmeni de ücretsiz katılıp ödev verebilir.</p>
-    <a class="val-fiyat" href="fiyatlar.html">Paketler ayda yaklaşık <b>356 ₺</b>’den başlar · Fiyatları gör →</a>
+    
   </article>
 </div></div></section>
 <div class="wrap" style="text-align:center;padding-bottom:3rem"><a class="btn ghost lg" href="kesfet.html">17 özelliğin hepsini keşfedin</a></div>
