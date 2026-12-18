@@ -177,11 +177,11 @@
 })();
 
 
-/* Üst menüye "Özel Ders" bağlantısı (Koçluk'un yanına; bütün sayfalar, telefon menüsü dahil) */
+/* Üst menüye "Kalemdaş" (birebir özel ders) bağlantısı (Koçluk'un yanına; bütün sayfalar, telefon menüsü dahil) */
 (function () {
   var links = document.querySelector(".nav .links");
   if (!links || links.querySelector('a[href*="ozel-ders"]')) return;
-  var a = document.createElement("a"); a.href = "ozel-ders.html"; a.textContent = "Özel Ders";
+  var a = document.createElement("a"); a.href = "ozel-ders.html"; a.textContent = "Kalemdaş"; a.title = "Kalemdaş · Birebir özel ders";
   if ((location.pathname.split("/").pop() || "") === "ozel-ders.html") a.setAttribute("aria-current", "page");
   var k = links.querySelector('a[href="kocluk.html"]');
   if (k && k.nextSibling) links.insertBefore(a, k.nextSibling); else links.appendChild(a);
