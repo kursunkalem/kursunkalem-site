@@ -1253,7 +1253,7 @@ html[data-theme=dark] .oo-od{background:linear-gradient(120deg,#3B2F0B,#3B0D2E);
   <div class="cn-sag"><div class="cs-ekran" aria-label="Canlı sınıf ekranı örneği">
     <div class="cs-ekran-ust"><span class="cs-canli"><i></i>CANLI</span><b id="csDers">8. Sınıf · Matematik</b><small class="cs-sure"><span class="cs-rec">● Kayıt</span><span id="csSure">00:14:32</span></small></div>
     <div class="cs-tahta"><i class="cs-tebesir" aria-hidden="true"></i><span id="csKonu">Üslü İfadeler</span><b id="csFormul" class="cs-yaz">2<sup>3</sup> · 2<sup>4</sup> = 2<sup>7</sup></b><small id="csNot" class="cs-not">Tabanlar aynıysa üsler toplanır.</small></div>
-    <div class="cs-kisiler" id="csKisiler"><span>E</span><span>A</span><span>Z</span><span>M</span><span>K</span><span class="cs-arti">+12</span></div>
+    <div class="cs-kisiler" id="csKisiler"><span>E</span><span>A</span><span>Z</span><span>A</span><span>K</span><span class="cs-arti">+12</span></div>
     <div class="cs-tepki" id="csTepki" aria-hidden="true"></div><div class="cs-balon" id="csBalon" aria-hidden="true"></div>
     <div class="cs-alt"><span>Yoklama: <b id="csYok">17</b> / 17</span><span id="csAltNot">Ders notu ve kayıt dersten sonra</span></div>
   </div></div>
@@ -2653,7 +2653,7 @@ function gozle(el,cb,th){if(!el)return;if(!('IntersectionObserver' in window)){c
 var $=function(id){return document.getElementById(id)};var ders=$('csDers'),konu=$('csKonu'),f=$('csFormul'),not=$('csNot'),kis=$('csKisiler'),bal=$('csBalon'),tep=$('csTepki'),yok=$('csYok'),sure=$('csSure'),alt=$('csAltNot');
 var tah=ek.querySelector('.cs-tahta'),teb=ek.querySelector('.cs-tebesir');var ogr=kis?kis.querySelectorAll('span'):[];
 var D=[{d:'8. Sınıf · Matematik',k:'Üslü İfadeler',f:'2<sup>3</sup> · 2<sup>4</sup> = 2<sup>7</sup>',n:'Tabanlar aynıysa üsler toplanır.',o:2,on:'Zeynep',s:'Hocam, üs negatif olursa ne olur?',c:'Harika soru Zeynep! Hemen bir örnek yapalım.'},
-{d:'10. Sınıf · Kimya',k:'Kimyasal Tepkimeler',f:'2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O',n:'Atom sayısı iki tarafta eşit olmalı.',o:3,on:'Mert',s:'Suyun başına neden 2 yazdık?',c:'Oksijenleri eşitlemek için, Mert. Birlikte sayalım.'},
+{d:'10. Sınıf · Kimya',k:'Kimyasal Tepkimeler',f:'2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O',n:'Atom sayısı iki tarafta eşit olmalı.',o:3,on:'Ahmet',s:'Suyun başına neden 2 yazdık?',c:'Oksijenleri eşitlemek için, Ahmet. Birlikte sayalım.'},
 {d:'12. Sınıf · Matematik',k:'Türev',f:'(x<sup>3</sup>)′ = 3x<sup>2</sup>',n:'Üs başa gelir, üs bir azalır.',o:1,on:'Ayşe',s:'Sabit bir sayının türevi kaç?',c:'Sıfır, Ayşe! Sıradaki örnekte görelim.'}];
 var i=0,tm=[],calis=false,sn=872;
 function T(fn,ms){tm.push(setTimeout(fn,ms))}
