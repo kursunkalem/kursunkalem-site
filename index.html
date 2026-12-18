@@ -582,6 +582,82 @@ html[data-theme=dark] .yz2-rap{background:#131D33;border-color:#26324D}
 html[data-theme=dark] .yz2-rap b{color:#F1F5F9}
 html[data-theme=dark] .yz2-damga{background:rgba(19,29,51,.9)}
 html[data-theme=dark] .yz2-ilke{background:#0B1222;border:1px solid #26324D}
+</style><style id="dz-canli-koc">
+/* Canlı sınıf */
+.cs-ekran{position:relative;overflow:visible}
+.cs-sure{display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.cs-rec{color:#FCA5A5;font-weight:700;animation:csBlink 1.4s steps(2) infinite}
+@keyframes csBlink{50%{opacity:.35}}
+.cs-tahta{position:relative;overflow:hidden;min-height:150px;align-content:center;transition:opacity .4s}
+.cs-tahta.cikis{opacity:0}
+.cs-tahta b{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s steps(22)}
+.cs-tahta b.on{clip-path:inset(0 0 0 0)}
+.cs-tahta small{opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.cs-tahta small.on{opacity:1;transform:none}
+.cs-tahta small.on:after{content:'';display:block;height:2px;margin:4px auto 0;width:0;background:#FEF08A;border-radius:2px;animation:csAlt .7s .3s forwards}
+@keyframes csAlt{to{width:70%}}
+.cs-tebesir{position:absolute;width:26px;height:7px;background:#F8FAFC;border-radius:2px;box-shadow:0 2px 4px rgba(0,0,0,.4);transform:rotate(-30deg);opacity:0;transition:left 1.3s steps(22),top .3s,opacity .3s;pointer-events:none}
+.cs-tebesir.on{opacity:1}
+.cs-kisiler span{position:relative;transition:transform .25s,box-shadow .25s}
+.cs-kisiler span.el{transform:translateY(-4px);box-shadow:0 0 0 3px #FACC15}
+.cs-kisiler span.el:after{content:'✋';position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:18px;animation:csEl .6s ease-in-out infinite alternate}
+@keyframes csEl{to{transform:translateX(-50%) rotate(14deg)}}
+.cs-balon{position:absolute;left:16px;bottom:96px;max-width:64%;background:#fff;color:#0F172A;font-size:.86rem;font-weight:600;line-height:1.35;padding:.55rem .8rem;border-radius:14px 14px 14px 4px;box-shadow:0 12px 28px -10px rgba(0,0,0,.55);opacity:0;transform:translateY(8px) scale(.96);transition:opacity .3s,transform .3s;pointer-events:none;z-index:3}
+.cs-balon.on{opacity:1;transform:none}
+.cs-balon small{display:block;font-size:.7rem;font-weight:800;color:#1D4ED8;margin-bottom:2px;letter-spacing:.02em}
+.cs-balon.ogt{left:auto;right:16px;border-radius:14px 14px 4px 14px;background:#FACC15}
+.cs-balon.ogt small{color:#78350F}
+.cs-tepki{position:absolute;right:26px;bottom:70px;width:40px;height:0;pointer-events:none;z-index:2}
+.cs-tepki i{position:absolute;bottom:0;font-style:normal;font-size:22px;animation:csUc 1.8s ease-out forwards}
+@keyframes csUc{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:1;transform:translate(0,-20px) scale(1.1)}100%{transform:translate(var(--x),-150px) scale(.9);opacity:0}}
+.cn-anim li{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.cn-sec.gor .cn-anim li{opacity:1;transform:none}
+.cn-sec.gor .cn-anim li:nth-child(2){transition-delay:.12s}.cn-sec.gor .cn-anim li:nth-child(3){transition-delay:.24s}.cn-sec.gor .cn-anim li:nth-child(4){transition-delay:.36s}
+.cn-sec .cs-ekran{transform:perspective(1200px) rotateY(-8deg) rotateX(3deg);transition:transform .6s}
+.cn-sec .cs-ekran:hover{transform:perspective(1200px) rotateY(0) rotateX(0)}
+/* Koçlu takip */
+.ko-hafta{position:relative;margin-bottom:.5rem}
+.ko-cizgi{position:absolute;left:12px;right:12px;top:-9px;height:4px;border-radius:4px;background:#E2E8F0;overflow:hidden}
+.ko-cizgi i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1D4ED8,#FACC15);border-radius:4px;transition:width .9s ease}
+.ko-hafta div{transition:transform .3s,border-color .3s,box-shadow .3s,background .3s}
+.ko-hafta div.on{border-color:#1D4ED8;background:#EFF6FF;transform:translateY(-4px);box-shadow:0 12px 22px -14px rgba(29,78,216,.7)}
+.ko-hafta div.bitti{border-color:#BBF7D0;background:#F0FDF4}
+.ko-hafta div.bitti i:after{content:' ✓';color:#16A34A}
+.ko-durum{min-height:1.5em;margin:0 0 1.3rem;font-family:Caveat,cursive;font-weight:700;font-size:1.35rem;color:#1D4ED8;transition:opacity .25s}
+.ko-durum.gizle{opacity:0}
+.ko-checks li{opacity:0;transform:translateX(-10px);transition:opacity .45s,transform .45s}
+.coach.gor .ko-checks li{opacity:1;transform:none}
+.coach.gor .ko-checks li:nth-child(2){transition-delay:.1s}.coach.gor .ko-checks li:nth-child(3){transition-delay:.2s}.coach.gor .ko-checks li:nth-child(4){transition-delay:.3s}.coach.gor .ko-checks li:nth-child(5){transition-delay:.4s}
+.ko-kart{position:relative}
+.ko-kart>p,.ko-kart .nc-sign{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.ko-kart>p.on,.ko-kart .nc-sign.on{opacity:1;transform:none}
+.ko-kart>p b{background:linear-gradient(transparent 60%,#FDE047 60%) no-repeat;background-size:0 100%;transition:background-size .7s .35s}
+.ko-kart>p.on b{background-size:100% 100%}
+.ko-kart .kalem:after{content:'▍';color:#B45309;animation:csBlink .8s steps(2) infinite}
+.ko-log{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:6px}.ko-log li{display:flex;gap:8px;align-items:center;font-size:.84rem;font-weight:600;color:#422006;background:#fff;border:1px solid #FDE68A;border-radius:10px;padding:.4rem .6rem;opacity:.0;transform:translateX(14px);transition:opacity .4s,transform .4s}.ko-log li.on{opacity:1;transform:none}.ko-log span{font-size:.66rem;font-weight:800;text-transform:uppercase;color:#1D4ED8;background:#EFF6FF;border-radius:6px;padding:.1rem .35rem}html[data-theme=dark] .ko-log li{background:#131D33;border-color:#3B2F0B;color:#E2E8F0}
+.ko-gun{display:flex;align-items:center;gap:10px;margin:-.2rem 0 1rem;font-size:.78rem}
+.ko-gun small{color:#A16207;font-weight:600}
+.ko-gun span{display:flex;gap:4px}
+.ko-gun i{width:14px;height:14px;border-radius:4px;background:#FDE68A;opacity:.45;transition:background .3s,opacity .3s,transform .3s}
+.ko-gun i.on{background:#16A34A;opacity:1;transform:scale(1.1)}
+.ko-gun b{margin-left:auto;color:#15803D;font-size:.9rem;opacity:0;transition:opacity .3s}
+.ko-gun b.on{opacity:1}
+.ko-bildirim{position:absolute;right:-14px;top:-26px;display:flex;align-items:center;gap:10px;background:#0F172A;color:#fff;border-radius:16px;padding:.55rem .85rem;font-size:.78rem;line-height:1.3;box-shadow:0 18px 30px -14px rgba(15,23,42,.7);transform:rotate(-1.2deg) translateY(-10px) scale(.9);opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1);z-index:2}
+.ko-bildirim span{font-size:1.2rem}
+.ko-bildirim b{display:block;font-size:.7rem;color:#93C5FD}
+.ko-bildirim.on{opacity:1;transform:rotate(-1.2deg) translateY(0) scale(1)}
+.ko-damga{position:absolute;left:18px;bottom:-16px;background:#fff;border:2px solid #F59E0B;color:#B45309;font-weight:800;font-size:.8rem;padding:.3rem .7rem;border-radius:999px;box-shadow:0 10px 20px -12px rgba(180,83,9,.7);opacity:0;transform:scale(1.8) rotate(-6deg);transition:opacity .2s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.ko-damga.on{opacity:1;transform:scale(1) rotate(-6deg)}
+.nc-eye.goz{animation:koGoz .9s ease 2}
+@keyframes koGoz{50%{background:#FEF08A;transform:scale(1.08)}}
+@media (max-width:960px){.ko-bildirim{right:8px}.ko-kart>p{max-height:0;margin:0;overflow:hidden;transition:opacity .45s,transform .45s,max-height .5s,margin .5s}.ko-kart>p.on{max-height:12em;margin:0 0 .7rem}.ko-log li{max-height:0;padding-top:0;padding-bottom:0;border-width:0;overflow:hidden;transition:opacity .4s,transform .4s,max-height .4s,padding .4s}.ko-log li.on{max-height:5em;padding:.4rem .6rem;border-width:1px}.ko-log{gap:0}.ko-log li.on+li.on,.ko-log li.on~li.on{margin-top:6px}.ko-kart .nc-sign{max-height:0;overflow:hidden;transition:opacity .45s,max-height .5s}.ko-kart .nc-sign.on{max-height:3em}.cn-sec .cs-ekran{transform:none}}
+@media (prefers-reduced-motion:reduce){.cn-sec *,.coach *{transition:none!important;animation:none!important}}
+html[data-theme=dark] .ko-cizgi{background:#26324D}
+html[data-theme=dark] .ko-hafta div.on{background:#13234A;border-color:#3B82F6}
+html[data-theme=dark] .ko-hafta div.bitti{background:#12351F;border-color:#166534}
+html[data-theme=dark] .ko-durum{color:#93C5FD}
+html[data-theme=dark] .ko-bildirim{background:#020617;border:1px solid #26324D}
+html[data-theme=dark] .ko-damga{background:#131D33}
 </style></head><body>
 <div class="intro" id="intro" aria-hidden="true"><div class="kk-sahne" id="kkSahne"><div class="kk-ayak" id="kkAyak"></div><div class="kk-kagit" id="kkKagit"></div><div class="kk-ekran" id="kkEkran"></div><canvas class="kk-ifw" id="kkIntroFw"></canvas><div class="kk-cerceve" id="kkCerceve"></div><div class="kk-yazi" id="kkYazi">Kurşun Kalem</div><div class="kk-alt" id="kkAlt"></div><div class="kk-mesaj" id="kkMesaj"></div><div class="kk-isik" id="kkIsik"></div></div><img class="intro-m" id="introM" src="maskot.svg?v=2" alt="" width="62" height="72"/><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
 <div class="duyuru" id="duyuru" role="region" aria-label="Duyuru"><div class="wrap duyuru-in">
@@ -910,7 +986,7 @@ html[data-theme=dark] .yz2-ilke{background:#0B1222;border:1px solid #26324D}
     <span class="kicker cn-k">Canlı Sınıf · Ön kayıt açık</span>
     <h2 id="cnBaslik">Okul Kadar Düzenli, <em>Ev Kadar Rahat.</em></h2>
     <p class="sub left">8–12. sınıflar için gerçek öğretmenle, haftalık programlı canlı dersler. Yol yok, kalabalık yok; her ders kaydedilir, veli her hafta görür.</p>
-    <ul class="cn-liste">
+    <ul class="cn-liste cn-anim">
       <li><b>20</b><span>En fazla 20 kişilik sınıf<small>Öğretmen her öğrenciyi adıyla tanır</small></span></li>
       <li><b>60</b><span>Dakikalık planlı dersler<small>Her hafta aynı gün, aynı saat</small></span></li>
       <li><b>▶</b><span>Her ders kaydedilir<small>Kaçıran izler, anlamayan tekrar izler</small></span></li>
@@ -919,11 +995,11 @@ html[data-theme=dark] .yz2-ilke{background:#0B1222;border:1px solid #26324D}
     <div class="cta-row"><a class="btn primary lg" href="canli-sinif.html#on-kayit">Ön Kayıt Bırakın <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ghost lg" href="canli-sinif.html">Canlı Sınıf’ı İnceleyin</a></div>
   </div>
   <div class="cn-sag"><div class="cs-ekran" aria-label="Canlı sınıf ekranı örneği">
-    <div class="cs-ekran-ust"><span class="cs-canli"><i></i>CANLI</span><b id="csDers">8. Sınıf · Matematik</b><small>Örnek</small></div>
-    <div class="cs-tahta"><span id="csKonu">Üslü İfadeler</span><b id="csFormul" class="cs-yaz">2<sup>3</sup> · 2<sup>4</sup> = 2<sup>7</sup></b><small id="csNot" class="cs-not">Tabanlar aynıysa üsler toplanır.</small></div>
+    <div class="cs-ekran-ust"><span class="cs-canli"><i></i>CANLI</span><b id="csDers">8. Sınıf · Matematik</b><small class="cs-sure"><span class="cs-rec">● Kayıt</span><span id="csSure">00:14:32</span></small></div>
+    <div class="cs-tahta"><i class="cs-tebesir" aria-hidden="true"></i><span id="csKonu">Üslü İfadeler</span><b id="csFormul" class="cs-yaz">2<sup>3</sup> · 2<sup>4</sup> = 2<sup>7</sup></b><small id="csNot" class="cs-not">Tabanlar aynıysa üsler toplanır.</small></div>
     <div class="cs-kisiler" id="csKisiler"><span>E</span><span>A</span><span>Z</span><span>M</span><span>K</span><span class="cs-arti">+12</span></div>
     <div class="cs-tepki" id="csTepki" aria-hidden="true"></div><div class="cs-balon" id="csBalon" aria-hidden="true"></div>
-    <div class="cs-alt"><span>Yoklama: <b id="csYok">17</b> / 17</span><span>Ders notu ve kayıt dersten sonra</span></div>
+    <div class="cs-alt"><span>Yoklama: <b id="csYok">17</b> / 17</span><span id="csAltNot">Ders notu ve kayıt dersten sonra</span></div>
   </div></div>
 </div></section>
 
@@ -931,29 +1007,29 @@ html[data-theme=dark] .yz2-ilke{background:#0B1222;border:1px solid #26324D}
   <div class="coach-txt">
     <span class="kicker">Koçlu Takip</span>
     <h2>Her Öğrenciye Bir <em>Koç Öğretmen.</em></h2>
-    <p class="sub left">Uygulama soruyu üretir, raporu hazırlar. Ama çocuğunuzu tanıyan, haftasına bakıp “şunu birlikte çalışalım” diyen bir öğretmendir.</p>
-    <ul class="checks">
+    <p class="sub left">Uygulama süreci hızlandırır, raporu hazırlar. Farkı yaratan ise çocuğunuzu tanıyan, haftasına bakıp “şunu birlikte çalışalım” diyen bir öğretmendir.</p>
+    <ul class="checks ko-checks">
       <li><b>Size uygun koç:</b> branşına ve sınıfına göre bir öğretmen atanır.</li>
       <li><b>Kalabalıkta kaybolmaz:</b> her koç sınırlı sayıda öğrenciyle çalışır.</li>
       <li><b>Her hafta kişisel not:</b> neyi iyi yaptı, neye çalışacak. Veli de görür.</li>
       <li><b>Eksiğe göre etüt:</b> haftada bir, 20 dakika, online ve birebir.</li>
       <li><b>Koçlar da yarışır:</b> öğrencisi haftayı zirvede bitiren koç “Haftanın Koçu” olur.</li>
     </ul>
-    <div class="week-strip">
+    <div class="week-strip ko-hafta" id="koHafta"><b class="ko-cizgi" aria-hidden="true"><i></i></b>
       <div><i>Pzt</i><span>Haftalık plan</span></div><div><i>Çar</i><span>Koç kontrolü</span></div>
       <div><i>Per</i><span>20 dk birebir etüt</span></div><div><i>Paz</i><span>Koç notu + veli özeti</span></div>
-    </div>
+    </div><p class="ko-durum" id="koDurum" aria-live="off">Bir koçlu hafta nasıl geçer? İzleyin.</p>
     <div class="coach-buy"><div class="coach-price"><b>2.490 ₺</b><span>/ ay · KDV dahil</span><small>Haftalık koç notu + ayda 4 birebir etüt</small><small class="coach-fark">Paketlerdeki koçluk: haftalık koç görüşmesi + ayda 2 etüt. Her hafta etüt isterseniz Koçlu Takip’i seçin.</small></div>
     <a class="btn primary lg" href="https://wa.me/905339269617?text=Merhaba%2C%20Ko%C3%A7lu%20Takip%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener">WhatsApp’tan Bilgi Alın</a></div>
     <p class="tiny coach-wa">Koç öğretmen ataması ve etüt saatleri için sizinle görüşüp planlıyoruz.</p>
     <a class="coach-detay" href="kocluk.html">Bir koçlu hafta nasıl geçer, ilk 30 gün, koç ne yapar ne yapmaz: Koçluğu detaylı inceleyin <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
-  <div class="note-card" aria-label="Örnek koç notu">
-    <div class="nc-head"><img src="maskot.svg?v=2" alt="" width="40" height="46"/><div><b>Koç Notu</b><small>Örnek · 24–30 Kasım Haftası</small></div><span class="nc-eye">👁 Veli de görür</span></div>
+  <div class="note-card ko-kart" id="koKart" aria-label="Örnek koç notu"><div class="ko-bildirim" aria-hidden="true"><span>📱</span><div><b>Veli telefonu · şimdi</b>Elif’in haftalık koç notu geldi</div></div>
+    <div class="nc-head"><img src="maskot.svg?v=2" alt="" width="40" height="46"/><div><b>Koç Notu</b><small>Örnek · 24–30 Kasım Haftası</small></div><span class="nc-eye">👁 Veli de görür</span></div><div class="ko-gun" aria-hidden="true"><small>Bu hafta çalıştığı günler</small><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>5/7</b></div><ul class="ko-log" aria-hidden="true"><li><span>Pzt</span>📋 Haftalık plan hazır: üslü ifadeler, 60 soru</li><li><span>Çar</span>🔎 Koç kontrolü: negatif üslerde 4 yanlış</li><li><span>Per</span>🎧 20 dakikalık birebir etüt yapıldı</li></ul>
     <p>Merhaba Elif! Bu hafta <b>5 gün</b> çalıştın, harika gidiyorsun. 👏</p>
     <p>Üslü ifadelerde <b>negatif üslere</b> takılıyorsun. Perşembe etüdümüzde onu birlikte çalışacağız.</p>
     <p>Sana bu konuda <b>2 kısa animasyonlu ders</b> gönderdim, etütten önce izlersen çok iyi olur.</p>
-    <div class="nc-sign">Koç öğretmenin · Matematik</div>
+    <div class="nc-sign">Koç öğretmenin · Matematik</div><span class="ko-damga" aria-hidden="true">🏆 Haftanın Koçu adayı</span>
   </div>
 </div></section>
 
@@ -2264,4 +2340,54 @@ function oyna(){s.classList.remove('on');y.classList.remove('bitti');void s.offs
 if(!('IntersectionObserver' in window)){s.classList.add('on','on2');y.classList.add('bitti');return}
 new IntersectionObserver(function(e,o){e.forEach(function(x){if(x.isIntersecting){oyna();o.disconnect()}})},{threshold:.35}).observe(s.querySelector('.yz2-sahne'));
 new IntersectionObserver(function(e,o){e.forEach(function(x){if(x.isIntersecting){s.classList.add('on2');o.disconnect()}})},{threshold:.3}).observe(t);
-s.querySelector('.yz2-tekrar').addEventListener('click',oyna)})();</script></body></html>
+s.querySelector('.yz2-tekrar').addEventListener('click',oyna)})();</script><script id="dz-canli-koc-js">(function(){
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function gozle(el,cb,th){if(!el)return;if(!('IntersectionObserver' in window)){cb(true);return}new IntersectionObserver(function(e){e.forEach(function(x){cb(x.isIntersecting)})},{threshold:th||.3}).observe(el)}
+/* ---- Canlı sınıf ---- */
+(function(){var sec=document.getElementById('canli');if(!sec)return;var ek=sec.querySelector('.cs-ekran');if(!ek)return;
+var $=function(id){return document.getElementById(id)};var ders=$('csDers'),konu=$('csKonu'),f=$('csFormul'),not=$('csNot'),kis=$('csKisiler'),bal=$('csBalon'),tep=$('csTepki'),yok=$('csYok'),sure=$('csSure'),alt=$('csAltNot');
+var tah=ek.querySelector('.cs-tahta'),teb=ek.querySelector('.cs-tebesir');var ogr=kis?kis.querySelectorAll('span'):[];
+var D=[{d:'8. Sınıf · Matematik',k:'Üslü İfadeler',f:'2<sup>3</sup> · 2<sup>4</sup> = 2<sup>7</sup>',n:'Tabanlar aynıysa üsler toplanır.',o:2,on:'Zeynep',s:'Hocam, üs negatif olursa ne olur?',c:'Harika soru Zeynep! Hemen bir örnek yapalım.'},
+{d:'10. Sınıf · Kimya',k:'Kimyasal Tepkimeler',f:'2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O',n:'Atom sayısı iki tarafta eşit olmalı.',o:3,on:'Mert',s:'Suyun başına neden 2 yazdık?',c:'Oksijenleri eşitlemek için, Mert. Birlikte sayalım.'},
+{d:'12. Sınıf · Matematik',k:'Türev',f:'(x<sup>3</sup>)′ = 3x<sup>2</sup>',n:'Üs başa gelir, üs bir azalır.',o:1,on:'Ayşe',s:'Sabit bir sayının türevi kaç?',c:'Sıfır, Ayşe! Sıradaki örnekte görelim.'}];
+var i=0,tm=[],calis=false,sn=872;
+function T(fn,ms){tm.push(setTimeout(fn,ms))}
+function temizle(){tm.forEach(clearTimeout);tm=[]}
+function tepki(){var e=['👏','💡','❤️','🔥','👏'];for(var k=0;k<5;k++)(function(k){T(function(){var x=document.createElement('i');x.textContent=e[k];x.style.setProperty('--x',(Math.random()*50-25)+'px');x.style.left=(Math.random()*20)+'px';tep.appendChild(x);setTimeout(function(){x.remove()},1900)},k*180)})(k)}
+function sahne(){var d=D[i%D.length];i++;
+ tah.classList.add('cikis');bal.classList.remove('on');
+ T(function(){ders.textContent=d.d;konu.textContent=d.k;f.innerHTML=d.f;f.classList.remove('on');not.textContent=d.n;not.classList.remove('on');tah.classList.remove('cikis');
+  var r=f.getBoundingClientRect(),t=tah.getBoundingClientRect();teb.style.transition='none';teb.style.left=(r.left-t.left-6)+'px';teb.style.top=(r.top-t.top+r.height*.55)+'px';void teb.offsetWidth;teb.style.transition='';
+  T(function(){teb.classList.add('on');f.classList.add('on');teb.style.left=(r.right-t.left-10)+'px'},250);
+  T(function(){teb.classList.remove('on');not.classList.add('on')},1700);
+  T(function(){var o=ogr[d.o];if(o)o.classList.add('el');bal.className='cs-balon';bal.innerHTML='<small>'+d.on+' soruyor</small>'+d.s;bal.classList.add('on')},3000);
+  T(function(){var o=ogr[d.o];if(o)o.classList.remove('el');bal.classList.remove('on')},5400);
+  T(function(){bal.className='cs-balon ogt';bal.innerHTML='<small>Öğretmen</small>'+d.c;void bal.offsetWidth;bal.classList.add('on');tepki()},5800);
+  T(function(){bal.classList.remove('on')},8600);
+  T(sahne,9300)},400)}
+function yoklama(){var n=0;yok.textContent='0';alt.textContent='Öğrenciler derse bağlanıyor…';var iv=setInterval(function(){n++;yok.textContent=n;if(n>=17){clearInterval(iv);alt.textContent='Ders notu ve kayıt dersten sonra'}},70)}
+setInterval(function(){if(!calis)return;sn++;var m=Math.floor(sn/60),s=sn%60;sure.textContent='00:'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s},1000);
+var ilk=true;
+gozle(ek,function(v){if(v){sec.classList.add('gor');if(RM){f.classList.add('on');not.classList.add('on');return}if(!calis){calis=true;if(ilk){ilk=false;yoklama();T(sahne,1300)}else sahne()}}else if(calis){calis=false;temizle();bal.classList.remove('on')}},.35);
+})();
+/* ---- Koçlu takip ---- */
+(function(){var sec=document.getElementById('kocluk');if(!sec)return;var h=document.getElementById('koHafta'),k=document.getElementById('koKart'),dur=document.getElementById('koDurum');if(!h||!k)return;
+var gun=h.querySelectorAll(':scope>div'),cz=h.querySelector('.ko-cizgi i'),ps=k.querySelectorAll(':scope>p'),imz=k.querySelector('.nc-sign'),kut=k.querySelectorAll('.ko-gun i'),kb=k.querySelector('.ko-gun b'),lg=k.querySelectorAll('.ko-log li'),bil=k.querySelector('.ko-bildirim'),dam=k.querySelector('.ko-damga'),goz=k.querySelector('.nc-eye');
+var M=['Pazartesi: Koç haftanın planını çıkarır. Hangi konu, kaç soru?','Çarşamba: Koç kontrol eder. Plan yürüyor mu, nerede takıldı?','Perşembe: 20 dakikalık birebir etüt. Eksik konu birlikte çalışılır.','Pazar: Koç notu yazılır, veliye haftalık özet gider.'];
+var tm=[],calis=false;function T(fn,ms){tm.push(setTimeout(fn,ms))}
+function sifirla(){gun.forEach(function(g){g.classList.remove('on','bitti')});cz.style.width='0';ps.forEach(function(p){p.classList.remove('on','kalem')});imz.classList.remove('on');kut.forEach(function(x){x.classList.remove('on')});kb.classList.remove('on');lg.forEach(function(x){x.classList.remove('on')});bil.classList.remove('on');dam.classList.remove('on')}
+function yaz(t){dur.classList.add('gizle');setTimeout(function(){dur.textContent=t;dur.classList.remove('gizle')},250)}
+function dongu(){sifirla();
+ [0,1,2,3].forEach(function(n){T(function(){if(n)gun[n-1].classList.replace('on','bitti');gun[n].classList.add('on');cz.style.width=((n+1)/4*100)+'%';yaz(M[n]);if(lg[n])setTimeout(function(){lg[n].classList.add('on')},600);
+  var hedef=[1,3,4,5][n];for(var q=0;q<hedef;q++)(function(q){setTimeout(function(){kut[q].classList.add('on')},q*90)})(q);if(n===3)setTimeout(function(){kb.classList.add('on')},500)},n*1900)});
+ var b=4*1900;
+ ps.forEach(function(p,n){T(function(){if(n)ps[n-1].classList.remove('kalem');p.classList.add('on','kalem')},b+n*1100)});
+ T(function(){ps[ps.length-1].classList.remove('kalem');imz.classList.add('on');gun[3].classList.replace('on','bitti')},b+ps.length*1100);
+ T(function(){bil.classList.add('on');goz.classList.remove('goz');void goz.offsetWidth;goz.classList.add('goz')},b+ps.length*1100+500);
+ T(function(){dam.classList.add('on');yaz('Öğrencisi haftayı iyi kapatan koç, “Haftanın Koçu” yarışına girer. 🏆')},b+ps.length*1100+1500);
+ T(dongu,b+ps.length*1100+7500)}
+function hepsi(){gun.forEach(function(g){g.classList.add('bitti')});cz.style.width='100%';ps.forEach(function(p){p.classList.add('on')});imz.classList.add('on');kut.forEach(function(x,q){if(q<5)x.classList.add('on')});kb.classList.add('on');lg.forEach(function(x){x.classList.add('on')})}
+var gor={};function bak(ad){return function(v){gor[ad]=v;var g=gor.a||gor.b;if(g){sec.classList.add('gor');if(RM){hepsi();return}if(!calis){calis=true;dongu()}}else if(calis){calis=false;tm.forEach(clearTimeout);tm=[];hepsi()}}}
+gozle(h,bak('a'),.6);gozle(k,bak('b'),.35);
+})();
+})();</script></body></html>
