@@ -187,15 +187,67 @@
   if (k && k.nextSibling) links.insertBefore(a, k.nextSibling); else links.appendChild(a);
 })();
 
-/* Menü sığmazsa marka yazısını gizle (yalnızca masaüstünde) */
+/* Renkli menü: her sekmeye renk + simge, üzerine gelince kalem çizgisi, bulunulan sayfa fosforlu */
+(function () {
+  var links = document.querySelector(".nav .links"); if (!links) return;
+  var R = [
+    ["gunun-sorusu", "#EA580C", ""],
+    ["canli-sinif", "#DC2626", "nokta"],
+    ["kocluk", "#2563EB", "🧭"],
+    ["ozel-ders", "#7C3AED", "✏️"],
+    ["fiyatlar", "#059669", "🏷️"],
+    ["market", "#DB2777", "🛍️"],
+    ["hakkimizda", "#0284C7", "👋"],
+    ["yanlis-muzesi", "#D97706", "🏛️"],
+    ["dene.html", "#15803D", "🎯"]
+  ];
+  [].forEach.call(links.querySelectorAll("a"), function (a) {
+    var h = a.getAttribute("href") || "", r = null;
+    R.forEach(function (x) { if (h.indexOf(x[0]) > -1) r = x; });
+    if (!r) return;
+    a.classList.add("nv"); a.style.setProperty("--c", r[1]);
+    if (r[2] && !a.querySelector(".nv-ik")) {
+      var i = document.createElement("span"); i.className = "nv-ik" + (r[2] === "nokta" ? " nv-nokta" : ""); i.setAttribute("aria-hidden", "true");
+      if (r[2] !== "nokta") i.textContent = r[2];
+      a.insertBefore(i, a.firstChild);
+    }
+  });
+  var dalga = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4 Q6 1 11 3.5 T21 3.5 T31 3.2 T39 2.5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E\")";
+  var st = document.createElement("style");
+  st.textContent =
+    ".nav .links a.nv{position:relative;display:inline-flex;align-items:center;gap:.28em;font-weight:600;color:color-mix(in srgb,var(--c) 82%,#0F172A);padding:.35rem .1rem;transition:color .2s,transform .2s}" +
+    ".nav .links a.nv:hover{color:var(--c);transform:translateY(-1px)}" +
+    ".nav{border-bottom:0!important}.nav:after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#EA580C,#DC2626,#DB2777,#7C3AED,#2563EB,#0284C7,#059669,#15803D,#D97706);opacity:.85}" +
+    ".nav .links a.nv:after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:6px;background:var(--c);-webkit-mask:" + dalga + " center/100% 100% no-repeat;mask:" + dalga + " center/100% 100% no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .35s ease}" +
+    ".nav .links a.nv:hover:after,.nav .links a.nv:focus-visible:after{clip-path:inset(0 0 0 0)}" +
+    ".nav .links a.nv[aria-current=page]{color:var(--c);font-weight:800;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 22%,transparent) 58% 92%,transparent 92%)}" +
+    ".nav .links a.nv[aria-current=page]:after{clip-path:inset(0 0 0 0)}" +
+    ".nv-ik{display:inline-block;font-size:.95em;line-height:1;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}" +
+    ".nav .links a.nv:hover .nv-ik{transform:rotate(-14deg) scale(1.25)}" +
+    ".nv-nokta{width:.5em;height:.5em;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent);animation:nvNabiz 1.8s ease-out infinite}" +
+    "@keyframes nvNabiz{70%{box-shadow:0 0 0 6px transparent}100%{box-shadow:0 0 0 0 transparent}}" +
+    ".nav .links.nv-dar .nv-ik:not(.nv-nokta){display:none}" +
+    ".nav .links.nv-sikis{gap:.6rem!important}.nav .links.nv-sikis a.nv{font-weight:500}.nav-in.nv-sikis{gap:.9rem}.nav-in.nv-sikis .nav-cta .btn{padding-left:.8rem;padding-right:.8rem}" +
+    ".nav-cta .btn.primary{position:relative;overflow:hidden}" +
+    ".nav-cta .btn.primary:after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:nvParla 4.5s ease-in-out 2s infinite}" +
+    "@keyframes nvParla{0%,70%{left:-60%}100%{left:130%}}" +
+    "html[data-theme=dark] .nav .links a.nv{color:color-mix(in srgb,var(--c) 45%,#fff)}html[data-theme=dark] .nav .links a.nv:hover,html[data-theme=dark] .nav .links a.nv[aria-current=page]{color:color-mix(in srgb,var(--c) 55%,#fff)}" +
+    "@media (prefers-reduced-motion:reduce){.nv-nokta,.nav-cta .btn.primary:after{animation:none}.nav .links a.nv:after{transition:none}}";
+  document.head.appendChild(st);
+})();
+
+/* Menü sığmazsa önce marka yazısını, gerekirse simgeleri gizle (yalnızca masaüstünde) */
 (function () {
   var links = document.querySelector(".nav .links"); if (!links) return;
   var kap = links.parentElement, ad = document.querySelector(".nav .brand span");
-  if (!kap || !ad) return;
+  if (!kap) return;
+  function tasiyor() { return kap.scrollWidth > kap.clientWidth + 1; }
   function sigdir() {
-    ad.style.display = "";
+    if (ad) ad.style.display = ""; links.classList.remove("nv-dar", "nv-sikis"); kap.classList.remove("nv-sikis");
     if (innerWidth <= 960) return;
-    if (kap.scrollWidth > kap.clientWidth + 1) ad.style.display = "none";
+    if (tasiyor() && ad) ad.style.display = "none";
+    if (tasiyor()) links.classList.add("nv-dar");
+    if (tasiyor()) { links.classList.add("nv-sikis"); kap.classList.add("nv-sikis"); }
   }
   sigdir(); addEventListener("resize", sigdir);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);
