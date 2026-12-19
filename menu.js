@@ -203,6 +203,38 @@
 
 
 
+/* Alt bilgide "Bizi sosyal medyada takip edin" (bütün sayfalar). Hesap adresini değiştirmek için HESAP'ı düzenleyin. */
+(function () {
+  var HESAP = {
+    tiktok: "https://www.tiktok.com/@kursunkalemdijitalokul",
+    youtube: "https://www.youtube.com/@kursunkalemdijitalokul",
+    instagram: "https://www.instagram.com/kursunkalemdijitalokul/"
+  };
+  var yer = document.querySelector(".foot .foot-top > div:first-child");
+  if (!yer || document.querySelector(".sm-takip")) return;
+  var IK = {
+    tiktok: ["TikTok", "#0F172A", '<path fill="#25F4EE" d="M15.2 3h-2.9v11.6a2.5 2.5 0 1 1-2.5-2.5c.27 0 .53.04.78.12V9.3a5.4 5.4 0 1 0 4.62 5.3V8.7a7 7 0 0 0 4.1 1.3V7.1a4.1 4.1 0 0 1-4.1-4.1z" transform="translate(-.7 -.6)"/><path fill="#FE2C55" d="M15.2 3h-2.9v11.6a2.5 2.5 0 1 1-2.5-2.5c.27 0 .53.04.78.12V9.3a5.4 5.4 0 1 0 4.62 5.3V8.7a7 7 0 0 0 4.1 1.3V7.1a4.1 4.1 0 0 1-4.1-4.1z" transform="translate(.7 .6)"/><path fill="#fff" d="M15.2 3h-2.9v11.6a2.5 2.5 0 1 1-2.5-2.5c.27 0 .53.04.78.12V9.3a5.4 5.4 0 1 0 4.62 5.3V8.7a7 7 0 0 0 4.1 1.3V7.1a4.1 4.1 0 0 1-4.1-4.1z"/>'],
+    youtube: ["YouTube", "#FF0000", '<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#fff"/><path d="M10.2 9v6l5-3z" fill="#FF0000"/>'],
+    instagram: ["Instagram", "linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF 80%,#515BD4)", '<rect x="4" y="4" width="16" height="16" rx="4.8" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16.9" cy="7.1" r="1.2" fill="#fff"/>']
+  };
+  var d = document.createElement("div"); d.className = "sm-takip";
+  var h = '<b>Bizi sosyal medyada takip edin</b><div class="sm-ik">';
+  ["tiktok", "youtube", "instagram"].forEach(function (k) {
+    if (!HESAP[k]) return;
+    h += '<a href="' + HESAP[k] + '" target="_blank" rel="noopener" style="--b:' + IK[k][1] + '" aria-label="' + IK[k][0] + '"><span class="sm-y"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + IK[k][2] + '</svg></span>' + IK[k][0] + '</a>';
+  });
+  d.innerHTML = h + "</div>"; yer.appendChild(d);
+  var st = document.createElement("style");
+  st.textContent = ".sm-takip{margin-top:1.1rem}.sm-takip>b{display:block;font-size:.95rem;margin-bottom:.6rem}" +
+    ".sm-ik{display:flex;flex-wrap:wrap;gap:.55rem}" +
+    ".sm-ik a{display:inline-flex;align-items:center;gap:.5rem;padding:.38rem .9rem .38rem .38rem;border-radius:999px;background:#fff;border:1.5px solid #E2E8F0;color:#0F172A;font-weight:700;font-size:.9rem;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}" +
+    ".sm-ik a:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(15,23,42,.45);border-color:#CBD5E1}" +
+    ".sm-y{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--b)}" +
+    "html[data-theme=dark] .sm-ik a{background:#1E293B;border-color:#334155;color:#F1F5F9}" +
+    "@media (prefers-reduced-motion:reduce){.sm-ik a{transition:none}}";
+  document.head.appendChild(st);
+})();
+
 /* Renkli menü: her sekmeye renk + simge, üzerine gelince kalem çizgisi, bulunulan sayfa fosforlu */
 (function () {
   var links = document.querySelector(".nav .links"); if (!links) return;
