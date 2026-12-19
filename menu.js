@@ -46,6 +46,13 @@
   if (k && k.nextSibling) links.insertBefore(a, k.nextSibling); else links.appendChild(a);
 })();
 
+/* "Hakkımızda" sekmesi "Günün Sorusu"nun hemen arkasında dursun (bütün sayfalar; telefon menüsüne de geçer) */
+(function () {
+  var links = document.querySelector(".nav .links"); if (!links) return;
+  var hk = links.querySelector('a[href*="hakkimizda"]'), gs = links.querySelector('a[href*="gunun-sorusu"]');
+  if (hk && gs && gs.nextSibling !== hk) gs.parentNode.insertBefore(hk, gs.nextSibling);
+})();
+
 /* Kurşun Kalem · telefon menüsü. Bütün sayfalar bu dosyayı kullanır; bağlantı eklemek için EK listesini düzenleyin. */
 (function () {
   var nav = document.querySelector(".nav"), cta = nav && nav.querySelector(".nav-cta"), links = nav && nav.querySelector(".links");
