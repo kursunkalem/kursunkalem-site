@@ -1080,7 +1080,26 @@ html[data-theme=dark] .dh-m{background:#0F1830;color:#CBD5E1}html[data-theme=dar
     <div class="dz-not dz-not-cta" aria-hidden="true"><svg viewBox="0 0 70 44" aria-hidden="true"><path d="M64 38C46 40 22 34 12 10"/><path d="M5 17l7-9 9 6"/></svg><span>buradan başla!</span></div>
     
     <div class="hx-meta">
-    <ul class="hx-trust"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kart bilgisi gerekmez</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kurulum yok</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Maarif Modeli ile birebir uyumlu</li></ul></div>
+    <ul class="gs-serit" aria-label="Güvenceler">
+<li style="--gc:#16A34A;--gb:#DCFCE7"><span class="gs-ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><div><b>14 gün cayma hakkı</b><small>Memnun kalmazsanız iade</small></div></li>
+<li style="--gc:#2563EB;--gb:#DBEAFE"><span class="gs-ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="9" rx="1.5"/><path d="M2 17h15"/><rect x="17.5" y="8" width="4.5" height="10" rx="1"/><path d="M19.7 16h.1"/></svg></span><div><b>Kurulum gerekmez</b><small>Telefon, tablet, bilgisayar</small></div></li>
+<li style="--gc:#CA8A04;--gb:#FEF3C7"><span class="gs-ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 1.6 4 2.2 6 2.2s4-.6 6-2.2v-5"/><path d="M22 9v6"/></svg></span><div><b>Maarif Modeli'ne uygun</b><small>Okulla aynı adımda</small></div></li>
+</ul>
+<style id="dz-guven">
+.gs-serit{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 6px 18px -12px rgba(15,23,42,.25);max-width:620px}
+.gs-serit li{display:flex;align-items:center;gap:.7rem;padding:.75rem .9rem;min-width:0}
+.gs-serit li+li{border-left:1px solid #E2E8F0}
+.gs-ik{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:var(--gc);background:var(--gb)}
+.gs-serit b{display:block;font-size:.86rem;line-height:1.25;color:#0F172A;font-weight:700}
+.gs-serit small{display:block;font-size:.74rem;line-height:1.3;color:#64748B;margin-top:2px}
+html[data-theme=dark] .gs-serit{background:#111827;border-color:#1F2937}
+html[data-theme=dark] .gs-serit li+li{border-color:#1F2937}
+html[data-theme=dark] .gs-serit b{color:#F1F5F9}
+html[data-theme=dark] .gs-serit small{color:#94A3B8}
+html[data-theme=dark] .gs-ik{background:color-mix(in srgb,var(--gc) 22%,#0F172A)}
+@media(max-width:640px){.gs-serit{grid-template-columns:1fr}.gs-serit li+li{border-left:0;border-top:1px solid #E2E8F0}html[data-theme=dark] .gs-serit li+li{border-color:#1F2937}}
+.hx-meta .gs-serit{flex:1 1 100%;max-width:600px}.gs-serit li{flex-direction:column;align-items:center;text-align:center;gap:.5rem;padding:.85rem .6rem}.gs-ik{width:36px;height:36px;border-radius:10px}.gs-ik svg{width:19px;height:19px}.gs-serit b{font-size:.82rem;white-space:nowrap}.gs-serit small{font-size:.72rem}@media(max-width:640px){.gs-serit li{flex-direction:row;align-items:center;text-align:left;padding:.7rem .9rem}}
+</style></div>
     <div class="dz-not dz-ipucu" id="dzIpucu" aria-hidden="true"><span id="dzIpucuY">psst… burası bir defter. <b>Boş bir yere basılı tutup karala!</b></span></div>
   </div>
   <div class="hx-visual" aria-hidden="false">
@@ -1390,7 +1409,7 @@ html[data-theme=dark] .dh-m{background:#0F1830;color:#CBD5E1}html[data-theme=dar
 </div></section>
 
 <section class="sec"><div class="wrap"><div class="band">
-  <div><h2>“İyi” Cevabının Arkasını Bu Hafta Görün.</h2><p>Kayıt bir dakika sürer. Kart bilgisi gerekmez, istediğiniz zaman bırakabilirsiniz.</p></div>
+  <div><h2>“İyi” Cevabının Arkasını Bu Hafta Görün.</h2><p>Kayıt bir dakika sürer. Denemek için kart bilgisi gerekmez, istediğiniz zaman bırakabilirsiniz.</p></div>
   <div class="band-cta"><a class="btn white lg" href="dene.html">Ücretsiz Deneyin</a>
   <a class="btn outline lg" href="https://wa.me/905339269617" rel="noopener">WhatsApp’tan Yazın</a></div>
 </div></div></section>
