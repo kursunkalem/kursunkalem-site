@@ -251,7 +251,7 @@
     ".nav .links a.nv.nv-one[aria-current=page]{background:var(--c);color:#fff}" +
     ".nav .links.nv-dar a.nv-one .nv-ik{display:inline-block!important}" +
     ".nav .links.nv-sikis a.nv.nv-one{font-weight:800;padding:.3rem .55rem}" +
-    ".nav .links.nv-gizle a[href*=\"hakkimizda\"]{display:none!important}.nav .links.nv-kucuk{font-size:.8rem!important;gap:.5rem!important}" +
+    ".nav .links.nv-gizle a[href*=\"yanlis-muzesi\"],.nav .links.nv-gizle2 a[href*=\"dene.html\"]{display:none!important}.nav .links.nv-mini{font-size:.76rem!important;gap:.38rem!important}.nav .links.nv-mini a.nv.nv-one{padding:.26rem .45rem}.nav-in.nv-mini{gap:.6rem}.nav-in.nv-mini .nav-cta{gap:.4rem}.nav-in.nv-mini .nav-cta .btn{padding-left:.65rem;padding-right:.65rem;font-size:.82rem}.nav .links.nv-kucuk{font-size:.8rem!important;gap:.5rem!important}" +
     "html[data-theme=dark] .nav .links a.nv.nv-one{background:color-mix(in srgb,var(--c) 22%,#0F172A);color:color-mix(in srgb,var(--c) 40%,#fff)}html[data-theme=dark] .nav .links a.nv.nv-one:hover{background:var(--c);color:#fff}" +
     ".nav .links.nv-sikis{gap:.6rem!important}.nav .links.nv-sikis a.nv{font-weight:500}.nav-in.nv-sikis{gap:.9rem}.nav-in.nv-sikis .nav-cta .btn{padding-left:.8rem;padding-right:.8rem}" +
     ".nav-cta .btn.primary{position:relative;overflow:hidden}" +
@@ -269,13 +269,15 @@
   if (!kap) return;
   function tasiyor() { return kap.scrollWidth > kap.clientWidth + 1; }
   function sigdir() {
-    if (ad) ad.style.display = ""; links.classList.remove("nv-dar", "nv-sikis", "nv-gizle", "nv-kucuk"); kap.classList.remove("nv-sikis");
+    if (ad) ad.style.display = ""; links.classList.remove("nv-dar", "nv-sikis", "nv-gizle", "nv-gizle2", "nv-kucuk", "nv-mini"); kap.classList.remove("nv-sikis", "nv-mini");
     if (innerWidth <= 960) return;
     if (tasiyor() && ad) ad.style.display = "none";
     if (tasiyor()) links.classList.add("nv-dar");
     if (tasiyor()) { links.classList.add("nv-sikis"); kap.classList.add("nv-sikis"); }
-    if (tasiyor()) links.classList.add("nv-gizle");
     if (tasiyor()) links.classList.add("nv-kucuk");
+    if (tasiyor()) { links.classList.add("nv-mini"); kap.classList.add("nv-mini"); }
+    if (tasiyor()) links.classList.add("nv-gizle");
+    if (tasiyor()) links.classList.add("nv-gizle2");
   }
   sigdir(); addEventListener("resize", sigdir);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);
