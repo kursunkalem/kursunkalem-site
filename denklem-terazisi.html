@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Denklem Terazisi · Kurşun Kalem Teneffüs</title>
+<meta name="description" content="Teraziyi dengede tutarak x'i bul! 6–8. sınıf ve LGS için eğlenceli denklem oyunu. Ücretsiz, tarayıcıda oynanır."/>
+<meta property="og:title" content="Denklem Terazisi · Kurşun Kalem Teneffüs"/>
+<meta property="og:description" content="Teraziyi dengede tutarak x'i bul! 6–8. sınıf ve LGS için ücretsiz denklem oyunu."/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0F172A;--mavi:#1D4ED8;--sari:#FACC15;--kagit:#FFFDF7;--cizgi:#DBE4F3;--x:#7C3AED;--x2:#EDE9FE;--b:#F97316;--b2:#FFEDD5;--yesil:#16A34A;--kirmizi:#DC2626}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--navy);background:var(--kagit);background-image:repeating-linear-gradient(var(--kagit) 0 31px,var(--cizgi) 31px 32px);min-height:100vh}
+button{font:inherit;cursor:pointer}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:960px;margin:0 auto;padding:.9rem 1rem}
+.ust a.marka{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--navy);font:800 1rem "Plus Jakarta Sans",sans-serif}
+.ust a.marka img{width:34px;height:34px}
+.ust a.geri{font-weight:600;font-size:.9rem;color:var(--mavi);text-decoration:none;background:#fff;border:1.5px solid #CBD5E1;padding:.45rem .9rem;border-radius:999px}
+main{max-width:960px;margin:0 auto;padding:0 1rem 3rem}
+.baslik{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:.5rem 0 1rem}
+.baslik h1{font:800 clamp(1.7rem,4vw,2.4rem)/1.05 "Plus Jakarta Sans",sans-serif;letter-spacing:-.5px}
+.baslik h1 mark{background:linear-gradient(transparent 55%,var(--sari) 55% 92%,transparent 92%);color:inherit}
+.baslik p{color:#475569;font-size:.95rem;margin-top:.35rem}
+.ilerleme{display:flex;gap:.4rem;align-items:center}
+.ilerleme span{width:34px;height:34px;border-radius:10px;border:2px solid #CBD5E1;display:grid;place-items:center;font:800 .85rem "Plus Jakarta Sans";background:#fff;color:#94A3B8}
+.ilerleme span.aktif{border-color:var(--mavi);color:var(--mavi);box-shadow:0 3px 0 var(--mavi)}
+.ilerleme span.bitti{background:var(--sari);border-color:var(--navy);color:var(--navy)}
+.sahne{background:#fff;border:2.5px solid var(--navy);border-radius:24px;box-shadow:0 8px 0 var(--navy);padding:1rem 1rem 1.2rem;position:relative;overflow:hidden}
+.ust-bar{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.etiket{font:700 .8rem Inter;background:#EFF6FF;color:var(--mavi);padding:.35rem .8rem;border-radius:999px}
+.puan{display:flex;gap:.8rem;font-weight:700;font-size:.9rem}
+.puan b{font-family:"Plus Jakarta Sans"}
+.denklem{text-align:center;font:800 clamp(1.8rem,5.5vw,2.8rem) "Plus Jakarta Sans",sans-serif;margin:.6rem 0 .2rem;letter-spacing:.5px;min-height:1.3em}
+.denklem .x{color:var(--x)}.denklem .n{color:var(--b)}
+.denklem.titre{animation:titre .4s}
+@keyframes titre{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* terazi */
+.terazi{position:relative;height:380px;margin-top:.4rem;--a:0deg;--dy:0px}
+.ayak{position:absolute;left:50%;bottom:8px;width:0;height:0}
+.ayak:before{content:"";position:absolute;left:-14px;bottom:0;width:28px;height:200px;background:linear-gradient(90deg,#64748B,#94A3B8,#64748B);border-radius:6px}
+.ayak:after{content:"";position:absolute;left:-90px;bottom:-6px;width:180px;height:22px;background:#475569;border-radius:12px 12px 6px 6px}
+.kol{position:absolute;left:50%;top:118px;width:min(640px,92%);height:14px;transform:translate(-50%,-50%) rotate(var(--a));background:linear-gradient(#475569,#334155);border-radius:8px;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.mil{position:absolute;left:50%;top:118px;width:30px;height:30px;transform:translate(-50%,-50%);border-radius:50%;background:var(--sari);border:3px solid var(--navy);z-index:3}
+.denge{position:absolute;left:50%;top:70px;transform:translateX(-50%);font:700 .72rem Inter;padding:.25rem .6rem;border-radius:999px;background:#DCFCE7;color:var(--yesil);transition:.3s;z-index:3;white-space:nowrap}
+.denge.bozuk{background:#FEE2E2;color:var(--kirmizi)}
+.kefe{position:absolute;top:118px;width:min(250px,40%);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.kefe.sol{left:calc(50% - min(320px,46%));transform:translate(-0%,calc(-1 * var(--dy)))}
+.kefe.sag{left:calc(50% + min(320px,46%) - min(250px,40%));transform:translate(0,var(--dy))}
+.ipler{position:absolute;left:0;top:0;width:100%;height:150px;pointer-events:none}
+.ipler line{stroke:#64748B;stroke-width:2}
+.kanca{position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#334155}
+.tepsi{position:absolute;left:0;right:0;top:150px;height:16px;background:linear-gradient(#CBD5E1,#94A3B8);border-radius:0 0 999px 999px;border:2px solid var(--navy)}
+.yuk{position:absolute;left:10px;right:10px;bottom:calc(100% - 150px);display:flex;flex-wrap:wrap-reverse;justify-content:center;align-content:flex-start;gap:4px;padding-bottom:2px;min-height:20px}
+.kutu{border:2px solid var(--navy);border-radius:9px;display:grid;place-items:center;font:800 1rem "Plus Jakarta Sans";transition:transform .2s,opacity .3s;user-select:none;-webkit-tap-highlight-color:transparent;padding:0}
+.kutu:hover{transform:translateY(-3px)}
+.kutu:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
+.kutu.xk{width:46px;height:46px;background:var(--x2);color:var(--x);box-shadow:0 3px 0 var(--x)}
+.kutu.bk{width:26px;height:26px;background:var(--b2);color:var(--b);font-size:.75rem;border-radius:7px;box-shadow:0 2px 0 var(--b)}
+.kutu.cik{opacity:0;transform:translateY(-40px) scale(.6);pointer-events:none}
+.kutu.isaret{animation:isaret 1s infinite}
+@keyframes isaret{50%{box-shadow:0 0 0 5px rgba(250,204,21,.9)}}
+.kutu.gir{animation:gir .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gir{from{transform:scale(.3);opacity:0}}
+/* araçlar */
+.araclar{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:.6rem}
+.btn{border:2px solid var(--navy);border-radius:14px;padding:.65rem 1rem;font-weight:700;font-size:.92rem;background:#fff;box-shadow:0 4px 0 var(--navy);transition:transform .1s,box-shadow .1s;display:inline-flex;align-items:center;gap:.4rem}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:0 4px 0 #94A3B8;border-color:#94A3B8}
+.btn.bir{background:var(--b2)}.btn.xb{background:var(--x2)}.btn.bol{background:#DBEAFE}.btn.ana{background:var(--mavi);color:#fff}
+.btn.hafif{box-shadow:none;border-width:1.5px;font-weight:600;padding:.5rem .85rem}
+/* maskot */
+.konusma{display:flex;align-items:flex-end;gap:.6rem;margin-top:1rem}
+.konusma img{width:64px;flex:none;transition:transform .3s}
+.konusma img.zipla{animation:zipla .6s}
+@keyframes zipla{30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+.balon{position:relative;background:#FEF9C3;border:2px solid var(--navy);border-radius:16px;padding:.7rem .95rem;font-size:.95rem;line-height:1.45;flex:1}
+.balon:before{content:"";position:absolute;left:-10px;bottom:14px;border:8px solid transparent;border-right-color:var(--navy)}
+.balon b{color:var(--mavi)}
+/* defter */
+.alt{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;margin-top:1.2rem}
+.kart{background:#fff;border:2px solid #E2E8F0;border-radius:18px;padding:1rem 1.1rem}
+.kart h2{font:800 1.05rem "Plus Jakarta Sans";margin-bottom:.5rem}
+.defter{list-style:none;font:700 1.35rem Caveat,cursive;color:#1E3A8A;line-height:1.5;max-height:220px;overflow:auto}
+.defter li small{font:600 .78rem Inter;color:#64748B;margin-left:.4rem}
+.ipucu li{margin:.35rem 0 .35rem 1.1rem;font-size:.9rem;color:#334155;line-height:1.45}
+/* kazandın */
+.perde{position:absolute;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;z-index:10;padding:1rem}
+.perde[hidden]{display:none}
+.tebrik{background:#fff;border:2.5px solid var(--navy);border-radius:22px;box-shadow:0 8px 0 var(--navy);padding:1.4rem 1.5rem;text-align:center;max-width:380px;width:100%;animation:gir .45s cubic-bezier(.3,1.6,.5,1)}
+.tebrik h3{font:800 1.6rem "Plus Jakarta Sans"}
+.yildiz{font-size:2.2rem;letter-spacing:.2rem;margin:.4rem 0}
+.yildiz .bos{filter:grayscale(1);opacity:.3}
+.tebrik p{color:#475569;margin:.3rem 0 1rem}
+#konfeti{position:absolute;inset:0;pointer-events:none;z-index:11}
+.son{text-align:center;padding:1rem 0}
+.son h2{font:800 1.8rem "Plus Jakarta Sans"}
+.cta{margin-top:1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:20px;padding:1.1rem 1.3rem}
+.cta b{font:800 1.1rem "Plus Jakarta Sans"}.cta p{color:#CBD5E1;font-size:.9rem;margin-top:.2rem}
+.cta a{background:var(--sari);color:var(--navy);font-weight:800;text-decoration:none;padding:.7rem 1.1rem;border-radius:12px;white-space:nowrap}
+@media(max-width:700px){.alt{grid-template-columns:1fr}.terazi{height:340px}.ipler,.ipler svg{height:120px}.tepsi{top:120px}.yuk{bottom:calc(100% - 120px);left:2px;right:2px}.kutu.xk{width:38px;height:38px;font-size:.9rem}.kutu.bk{width:22px;height:22px;font-size:.65rem}.btn{padding:.6rem .8rem;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <a class="geri" href="teneffus.html">← Teneffüs</a>
+</header>
+<main>
+  <div class="baslik">
+    <div><h1>Denklem <mark>Terazisi</mark></h1><p>Teraziyi dengede tut, <b>x</b>'i yalnız bırak. 6–8. sınıf · LGS</p></div>
+    <div class="ilerleme" id="ilerleme" aria-label="Bölümler"></div>
+  </div>
+
+  <section class="sahne" id="sahne">
+    <div class="ust-bar">
+      <span class="etiket" id="bolumAdi">1. Bölüm</span>
+      <div class="puan"><span>Soru <b id="soruNo">1/3</b></span><span>⭐ <b id="toplamYildiz">0</b></span><span>Hamle <b id="hamle">0</b></span></div>
+    </div>
+    <div class="denklem" id="denklem" aria-live="polite"></div>
+
+    <div class="terazi" id="terazi">
+      <div class="ayak"></div>
+      <div class="denge" id="denge">⚖️ Dengede</div>
+      <div class="kol"></div>
+      <div class="mil"></div>
+      <div class="kefe sol"><div class="ipler"><svg width="100%" height="150" preserveAspectRatio="none" viewBox="0 0 100 150"><line x1="50" y1="0" x2="2" y2="150" vector-effect="non-scaling-stroke"/><line x1="50" y1="0" x2="98" y2="150" vector-effect="non-scaling-stroke"/></svg><span class="kanca"></span></div><div class="yuk" id="yukSol"></div><div class="tepsi"></div></div>
+      <div class="kefe sag"><div class="ipler"><svg width="100%" height="150" preserveAspectRatio="none" viewBox="0 0 100 150"><line x1="50" y1="0" x2="2" y2="150" vector-effect="non-scaling-stroke"/><line x1="50" y1="0" x2="98" y2="150" vector-effect="non-scaling-stroke"/></svg><span class="kanca"></span></div><div class="yuk" id="yukSag"></div><div class="tepsi"></div></div>
+    </div>
+
+    <div class="araclar" id="araclar">
+      <button class="btn bir" id="btnBir" title="Her iki kefeden birer birim kaldır">➖ 1 <small>(iki taraftan)</small></button>
+      <button class="btn xb" id="btnX" title="Her iki kefeden birer x kaldır">➖ x <small>(iki taraftan)</small></button>
+      <button class="btn bol" id="btnBol" title="İki tarafı da aynı sayıya böl">➗ <span id="bolEtiket">böl</span></button>
+      <button class="btn hafif" id="btnGeri" title="Son hamleyi geri al">↩ Geri al</button>
+      <button class="btn hafif" id="btnYeni" title="Bu soruyu baştan başlat">⟳ Baştan</button>
+    </div>
+
+    <div class="konusma">
+      <img src="maskot.svg" alt="" id="maskot"/>
+      <div class="balon" id="balon" aria-live="polite"></div>
+    </div>
+
+    <div class="perde" id="perde" hidden>
+      <div class="tebrik" role="dialog" aria-labelledby="tebrikBaslik">
+        <h3 id="tebrikBaslik">Harika! 🎉</h3>
+        <div class="yildiz" id="yildiz"></div>
+        <p id="tebrikMetin"></p>
+        <button class="btn ana" id="btnDevam">Sonraki soru →</button>
+      </div>
+    </div>
+    <canvas id="konfeti"></canvas>
+  </section>
+
+  <div class="alt">
+    <div class="kart"><h2>📒 Çözüm defterim</h2><ol class="defter" id="defter"></ol></div>
+    <div class="kart"><h2>💡 Nasıl oynanır?</h2>
+      <ul class="ipucu">
+        <li>Kefedeki bir kutuya dokununca <b>sadece o taraftan</b> alırsın. Terazi bozulur!</li>
+        <li>Dengeyi korumak için <b>diğer taraftan da aynısını</b> al ya da alttaki düğmeleri kullan.</li>
+        <li>Sadece x'ler kalınca iki tarafı da <b>aynı sayıya böl</b>.</li>
+        <li>Bir kefede tek bir <b>x</b> kalınca kazanırsın. Az hamle = çok yıldız!</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div><b>Denklemlerde takıldığın bir soru mu var?</b><p>Kurşun Kalem öğretmenleri adım adım çözsün. İlk 2 soru ücretsiz.</p></div>
+    <a href="dene.html">Ücretsiz seviye testi →</a>
+  </div>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var BOLUMLER=[
+  {ad:"1. Bölüm · x + a = b",tur:1},
+  {ad:"2. Bölüm · ax = b",tur:2},
+  {ad:"3. Bölüm · ax + b = c",tur:3},
+  {ad:"4. Bölüm · x iki tarafta",tur:4}
+];
+var SORU_SAYISI=3;
+function r(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function uret(tur){
+  var x,a,b,c,d;
+  if(tur===1){x=r(2,9);b=r(1,7);return {x:x,s:{x:1,b:b},g:{x:0,b:x+b}}}
+  if(tur===2){a=r(2,4);x=r(2,5);return {x:x,s:{x:a,b:0},g:{x:0,b:a*x}}}
+  if(tur===3){a=r(2,3);x=r(2,5);b=r(1,5);return {x:x,s:{x:a,b:b},g:{x:0,b:a*x+b}}}
+  // ax + b = cx + d, a>c
+  c=r(1,2);a=c+r(1,2);x=r(1,4);b=r(0,4);d=(a-c)*x+b;
+  if(d>16){return uret(4)}
+  if(Math.random()<.5) return {x:x,s:{x:a,b:b},g:{x:c,b:d}};
+  return {x:x,s:{x:c,b:d},g:{x:a,b:b}};
+}
+function enAz(q){
+  // en az hamle: ortak x'ler + ortak birimler + (gerekirse bölme)
+  var s=q.s,g=q.g,m=Math.min(s.x,g.x),n=Math.min(s.b,g.b);
+  var kx=Math.abs(s.x-g.x);return m+n+(kx>1?1:0);
+}
+var durum={bolum:0,soru:0,yildiz:0,kayit:{}};
+try{var k=JSON.parse(localStorage.getItem("kk-denklem")||"null");if(k&&typeof k.yildiz==="number"){durum.yildiz=k.yildiz;durum.kayit=k.kayit||{}}}catch(e){}
+function kaydet(){try{localStorage.setItem("kk-denklem",JSON.stringify({yildiz:durum.yildiz,kayit:durum.kayit}))}catch(e){}}
+
+var q,es,gecmis,hamle,bekleyen,bitti;
+function yeniSoru(){
+  q=uret(BOLUMLER[durum.bolum].tur);
+  es={s:{x:q.s.x,b:q.s.b},g:{x:q.g.x,b:q.g.b}};
+  gecmis=[];hamle=0;bekleyen=null;bitti=false;
+  $("defter").innerHTML="";defterYaz(metin(es),"başlangıç");
+  ciz(true);
+  konus(ilkIpucu());
+}
+function ilkIpucu(){
+  var t=BOLUMLER[durum.bolum].tur;
+  if(t===1)return "Sol kefede bir <b>x</b> kutusu ve birimler var. x'i yalnız bırakmak için <b>iki taraftan da birer birim</b> kaldır!";
+  if(t===2)return "Şimdi x'ler gruplu. Sadece x kalınca <b>iki tarafı da aynı sayıya böl</b>.";
+  if(t===3)return "İki adımlı! Önce birimleri iki taraftan da kaldır, sonra böl.";
+  return "x'ler iki tarafta da var! Önce <b>iki taraftan birer x</b> kaldırarak x'leri bir tarafa topla.";
+}
+function terim(k){
+  var p=[];
+  if(k.x>0)p.push('<span class="x">'+(k.x===1?"":k.x)+'x</span>');
+  if(k.b>0||k.x===0)p.push('<span class="n">'+k.b+'</span>');
+  return p.join(" + ");
+}
+function metin(e){return terim(e.s)+" = "+terim(e.g)}
+function duz(e){return metin(e).replace(/<[^>]+>/g,"")}
+function agirlik(k){return k.x*q.x+k.b}
+function ciz(ilk){
+  $("bolumAdi").textContent=BOLUMLER[durum.bolum].ad;
+  $("soruNo").textContent=(durum.soru+1)+"/"+SORU_SAYISI;
+  $("hamle").textContent=hamle;
+  $("toplamYildiz").textContent=durum.yildiz;
+  $("denklem").innerHTML=metin(es);
+  kefe("yukSol","s",ilk);kefe("yukSag","g",ilk);
+  var fark=agirlik(es.g)-agirlik(es.s); // + ise sağ ağır
+  var a=Math.max(-14,Math.min(14,fark*2.2));
+  var T=$("terazi");T.style.setProperty("--a",a+"deg");
+  var L=Math.min(320,T.clientWidth*.46);T.style.setProperty("--dy",(Math.sin(a*Math.PI/180)*L).toFixed(1)+"px");
+  var d=$("denge");d.classList.toggle("bozuk",fark!==0);
+  d.textContent=fark===0?"⚖️ Dengede":(fark>0?"⚠️ Sağ taraf ağır!":"⚠️ Sol taraf ağır!");
+  // düğmeler
+  var ortakB=es.s.b>0&&es.g.b>0,ortakX=es.s.x>0&&es.g.x>0,bol=bolen();
+  $("btnBir").disabled=!ortakB||!!bekleyen||bitti;
+  $("btnX").disabled=!ortakX||!!bekleyen||bitti;
+  $("btnX").style.display=(BOLUMLER[durum.bolum].tur===4)?"":"none";
+  $("btnBol").disabled=!bol||!!bekleyen||bitti;
+  $("bolEtiket").textContent=bol?("iki tarafı "+bol+({2:"'ye",3:"'e",4:"'e",5:"'e",6:"'ya"}[bol]||"'e")+" böl"):"böl";
+  $("btnGeri").disabled=!gecmis.length||bitti;
+  ilerlemeCiz();
+}
+function bolen(){
+  var s=es.s,g=es.g;
+  if(s.x>1&&s.b===0&&g.x===0&&g.b%s.x===0)return s.x;
+  if(g.x>1&&g.b===0&&s.x===0&&s.b%g.x===0)return g.x;
+  return 0;
+}
+function kefe(id,taraf,ilk){
+  var el=$(id),k=es[taraf];el.innerHTML="";
+  for(var i=0;i<k.x;i++)el.appendChild(kutuYap("x",taraf,ilk));
+  for(var j=0;j<k.b;j++)el.appendChild(kutuYap("b",taraf,ilk));
+}
+function kutuYap(tip,taraf,ilk){
+  var b=document.createElement("button");b.type="button";
+  b.className="kutu "+(tip==="x"?"xk":"bk")+(ilk?" gir":"");
+  b.textContent=tip==="x"?"x":"1";
+  b.setAttribute("aria-label",(taraf==="s"?"Sol":"Sağ")+" kefeden bir "+(tip==="x"?"x":"birim")+" al");
+  if(bekleyen&&bekleyen.taraf!==taraf&&bekleyen.tip===tip)b.classList.add("isaret");
+  b.addEventListener("click",function(){dokun(tip,taraf,b)});
+  return b;
+}
+function sakla(){gecmis.push({es:JSON.parse(JSON.stringify(es)),hamle:hamle,bekleyen:bekleyen,defter:$("defter").innerHTML})}
+function dokun(tip,taraf,el){
+  if(bitti)return;
+  var obur=taraf==="s"?"g":"s";
+  if(bekleyen){
+    if(bekleyen.taraf===taraf){konus("Terazi zaten bozuk! Şimdi <b>diğer kefeden</b> bir "+(bekleyen.tip==="x"?"x":"birim")+" al ki denge geri gelsin.");titre();return}
+    if(bekleyen.tip!==tip){konus("Diğer taraftan da <b>aynı şeyi</b> almalısın: bir "+(bekleyen.tip==="x"?"x":"birim")+"!");titre();return}
+    el.classList.add("cik");
+    setTimeout(function(){es[taraf][tip==="x"?"x":"b"]--;bekleyen=null;hamle++;defterYaz(metin(es),tip==="x"?"iki taraftan −x":"iki taraftan −1");ciz();sevin();konus("Denge geri geldi! ✅ Bir tarafa ne yaparsan diğer tarafa da aynısını yapmalısın.");kontrol()},250);
+    return;
+  }
+  if(es[obur][tip==="x"?"x":"b"]===0){
+    konus("Diğer kefede "+(tip==="x"?"x":"birim")+" yok, bu yüzden bunu alırsan terazi bir daha dengelenmez. Başka bir hamle dene! 🤔");titre();return;
+  }
+  sakla();
+  el.classList.add("cik");
+  setTimeout(function(){es[taraf][tip==="x"?"x":"b"]--;bekleyen={tip:tip,taraf:taraf};ciz();
+    konus("Ups! Terazi bozuldu ⚖️ Sadece "+(taraf==="s"?"sol":"sağ")+" taraftan aldın. Dengelemek için <b>"+(taraf==="s"?"sağ":"sol")+" kefeden de bir "+(tip==="x"?"x":"birim")+"</b> al (parlayana dokun).")},250);
+}
+function ikiTaraf(tip){
+  if(bitti||bekleyen)return;sakla();
+  var k=tip==="x"?"x":"b";es.s[k]--;es.g[k]--;hamle++;
+  defterYaz(metin(es),tip==="x"?"iki taraftan −x":"iki taraftan −1");ciz();kontrol();
+  if(!bitti)konus(sonrakiIpucu());
+}
+function bol(){
+  var n=bolen();if(!n||bitti||bekleyen)return;sakla();
+  ["s","g"].forEach(function(t){es[t].x=es[t].x/n;es[t].b=es[t].b/n});hamle++;
+  defterYaz(metin(es),"iki tarafı ÷"+n);ciz(true);kontrol();
+}
+function sonrakiIpucu(){
+  var s=es.s,g=es.g;
+  if(s.x>0&&g.x>0)return "Güzel! x'ler hâlâ iki tarafta. Bir tane daha <b>iki taraftan x</b> kaldır.";
+  var xt=s.x>0?s:g,bt=s.x>0?g:s;
+  if(xt.b>0)return "Harika gidiyorsun! x'in yanında hâlâ <b>"+xt.b+" birim</b> var. Onları da iki taraftan kaldır.";
+  if(xt.x>1)return "Sadece x'ler kaldı! Şimdi <b>iki tarafı da "+xt.x+({2:"'ye",3:"'e",4:"'e"}[xt.x]||"'e")+" böl</b>.";
+  return "";
+}
+function kontrol(){
+  var s=es.s,g=es.g;
+  var ok=(s.x===1&&s.b===0&&g.x===0)||(g.x===1&&g.b===0&&s.x===0);
+  if(!ok)return;
+  bitti=true;ciz();
+  var enaz=enAz(q),y=hamle<=enaz?3:(hamle<=enaz+2?2:1);
+  var anahtar=durum.bolum+"-"+durum.soru;
+  var eski=durum.kayit[anahtar]||0;if(y>eski){durum.yildiz+=y-eski;durum.kayit[anahtar]=y;kaydet()}
+  defterYaz('<span class="x">x</span> = <span class="n">'+q.x+'</span> ✔',"");
+  $("yildiz").innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=y?"":"bos")+'">⭐</span>'}).join("");
+  $("tebrikMetin").innerHTML="<b>x = "+q.x+"</b> buldun! "+hamle+" hamlede çözdün"+(y===3?", en kısa yoldan! 🏆":(" (en kısa yol: "+enaz+" hamle)."));
+  var sonSoru=durum.soru===SORU_SAYISI-1,sonBolum=durum.bolum===BOLUMLER.length-1;
+  $("btnDevam").textContent=sonSoru?(sonBolum?"Oyunu bitir 🏁":"Sonraki bölüm →"):"Sonraki soru →";
+  $("tebrikBaslik").textContent=["Süper! 🎉","Harika! 🎉","Muhteşem! 🎉"][y-1];
+  setTimeout(function(){$("perde").hidden=false;konfeti();$("btnDevam").focus()},500);
+  zipla();
+}
+function devam(){
+  $("perde").hidden=true;
+  if(durum.soru<SORU_SAYISI-1){durum.soru++}
+  else if(durum.bolum<BOLUMLER.length-1){durum.bolum++;durum.soru=0}
+  else{return bitir()}
+  yeniSoru();
+}
+function bitir(){
+  $("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Tebrikler, denklem ustası! 🏆</h2><p style="color:#475569;margin:.5rem 0 1rem">4 bölümün hepsini bitirdin. Toplam <b>'+durum.yildiz+' ⭐</b> topladın (en fazla '+(BOLUMLER.length*SORU_SAYISI*3)+').</p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div><canvas id="konfeti"></canvas>';
+  konfeti();
+}
+function geriAl(){
+  if(!gecmis.length||bitti)return;var g=gecmis.pop();es=g.es;hamle=g.hamle;bekleyen=g.bekleyen;$("defter").innerHTML=g.defter;ciz();konus("Bir adım geri aldım. Tekrar dene! 🙂");
+}
+function defterYaz(m,not){var li=document.createElement("li");li.innerHTML=m+(not?" <small>("+not+")</small>":"");$("defter").appendChild(li);$("defter").scrollTop=1e5}
+function konus(h){$("balon").innerHTML=h}
+function titre(){var d=$("denklem");d.classList.remove("titre");void d.offsetWidth;d.classList.add("titre")}
+function zipla(){var m=$("maskot");m.classList.remove("zipla");void m.offsetWidth;m.classList.add("zipla")}
+function sevin(){zipla()}
+function ilerlemeCiz(){
+  var el=$("ilerleme");el.innerHTML="";
+  BOLUMLER.forEach(function(b,i){var s=document.createElement("span");s.textContent=i+1;s.title=b.ad;if(i<durum.bolum)s.className="bitti";else if(i===durum.bolum)s.className="aktif";el.appendChild(s)});
+}
+function konfeti(){
+  var c=$("konfeti");if(!c||!c.parentElement)return;var S=c.parentElement;c.width=S.clientWidth;c.height=S.clientHeight;var x=c.getContext("2d");
+  var R=["#FACC15","#1D4ED8","#7C3AED","#F97316","#16A34A","#EC4899"],P=[];
+  for(var i=0;i<110;i++)P.push({x:c.width/2+(Math.random()-.5)*120,y:c.height*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*11-3,r:Math.random()*6+3,c:R[i%R.length],a:Math.random()*6});
+  var t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++t<110)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})();
+}
+$("btnBir").addEventListener("click",function(){ikiTaraf("b")});
+$("btnX").addEventListener("click",function(){ikiTaraf("x")});
+$("btnBol").addEventListener("click",bol);
+$("btnGeri").addEventListener("click",geriAl);
+$("btnYeni").addEventListener("click",function(){if(!bitti){es={s:{x:q.s.x,b:q.s.b},g:{x:q.g.x,b:q.g.b}};gecmis=[];hamle=0;bekleyen=null;$("defter").innerHTML="";defterYaz(metin(es),"başlangıç");ciz(true);konus("Baştan başladık. "+ilkIpucu())}});
+$("btnDevam").addEventListener("click",devam);
+addEventListener("resize",function(){if(q)ciz()});
+window.__oyun={durum:function(){return {es:es,q:q,hamle:hamle,bitti:bitti,bekleyen:bekleyen,durum:durum}},bol:bol,ikiTaraf:ikiTaraf,devam:devam};
+yeniSoru();
+})();
+</script>
+</body>
+</html>

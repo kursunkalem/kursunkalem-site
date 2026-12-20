@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Teneffüs · Kurşun Kalem'in Eğitici Oyunları</title>
+<meta name="description" content="Kurşun Kalem Teneffüs: matematik, fen ve Türkçe için ücretsiz eğitici oyunlar. Oyna, öğren, zil çalmadan bitir! 5–8. sınıf ve LGS."/>
+<meta property="og:title" content="Teneffüs · Kurşun Kalem'in Eğitici Oyunları"/>
+<meta property="og:description" content="Matematik, fen ve Türkçe için ücretsiz eğitici oyunlar. Oyna, öğren, zil çalmadan bitir!"/>
+<link rel="canonical" href="https://kursunkalemdijitalokul.com.tr/teneffus.html"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0F172A;--mavi:#1D4ED8;--sari:#FACC15;--kagit:#FFFDF7;--cizgi:#DBE4F3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--navy);background:var(--kagit);background-image:repeating-linear-gradient(var(--kagit) 0 31px,var(--cizgi) 31px 32px);min-height:100vh}
+a{color:inherit}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:1040px;margin:0 auto;padding:.9rem 1rem}
+.ust a.marka{display:flex;align-items:center;gap:.55rem;text-decoration:none;font:800 1rem "Plus Jakarta Sans",sans-serif}
+.ust a.marka img{width:34px;height:34px}
+.ust a.geri{font-weight:600;font-size:.9rem;color:var(--mavi);text-decoration:none;background:#fff;border:1.5px solid #CBD5E1;padding:.45rem .9rem;border-radius:999px}
+main{max-width:1040px;margin:0 auto;padding:0 1rem 3rem}
+.kahraman{display:grid;grid-template-columns:1.3fr 1fr;gap:1.5rem;align-items:center;padding:1.5rem 0 2rem}
+.zil{display:inline-flex;align-items:center;gap:.45rem;background:var(--navy);color:var(--sari);font:800 .85rem "Plus Jakarta Sans";padding:.45rem 1rem;border-radius:999px}
+.zil i{font-style:normal;display:inline-block;animation:zil 1.6s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes zil{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(18deg)}20%,40%{transform:rotate(-18deg)}}
+h1{font:800 clamp(2.4rem,6vw,3.6rem)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-1.5px;margin:.8rem 0 .6rem}
+h1 mark{background:linear-gradient(transparent 55%,var(--sari) 55% 92%,transparent 92%);color:inherit}
+.alt-baslik{font:700 1.6rem Caveat,cursive;color:var(--mavi)}
+.kahraman p.ac{color:#475569;font-size:1.02rem;line-height:1.6;margin-top:.6rem;max-width:520px}
+.skor{display:flex;gap:.7rem;margin-top:1.2rem;flex-wrap:wrap}
+.skor span{background:#fff;border:2px solid var(--navy);border-radius:14px;box-shadow:0 4px 0 var(--navy);padding:.55rem .9rem;font-weight:700;font-size:.9rem}
+.skor b{font:800 1.1rem "Plus Jakarta Sans"}
+.bahce{position:relative;height:260px}
+.bahce .tahta{position:absolute;inset:20px 10px 40px 10px;background:#14532D;border:10px solid #92400E;border-radius:14px;box-shadow:0 10px 0 rgba(15,23,42,.15)}
+.bahce .tahta p{position:absolute;left:22px;top:18px;font:700 1.9rem Caveat,cursive;color:#F8FAFC;line-height:1.25;opacity:.92}
+.bahce img{position:absolute;right:6px;bottom:0;width:120px;animation:hop 2.4s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(4deg)}50%{transform:translateY(-14px) rotate(-4deg)}}
+.filtre{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 1.2rem}
+.filtre button{font:700 .9rem Inter;padding:.5rem 1rem;border-radius:999px;border:2px solid var(--navy);background:#fff;box-shadow:0 3px 0 var(--navy);cursor:pointer}
+.filtre button.on{background:var(--sari)}
+.izgara{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.kart{position:relative;background:#fff;border:2.5px solid var(--navy);border-radius:22px;box-shadow:0 7px 0 var(--navy);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.kart:hover{transform:translateY(-4px) rotate(-.5deg)}
+.kart .resim{height:150px;display:grid;place-items:center;font-size:4rem;background:var(--r,#EFF6FF);border-bottom:2.5px solid var(--navy);position:relative}
+.kart .ic{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.rozetler{display:flex;gap:.35rem;flex-wrap:wrap}
+.rozet{font:700 .72rem Inter;padding:.25rem .6rem;border-radius:999px;background:#F1F5F9;color:#334155}
+.rozet.mat{background:#EDE9FE;color:#6D28D9}.rozet.fen{background:#DCFCE7;color:#15803D}.rozet.tr{background:#FFE4E6;color:#BE123C}
+.kart h2{font:800 1.25rem "Plus Jakarta Sans"}
+.kart p{color:#475569;font-size:.9rem;line-height:1.5;flex:1}
+.oyna{align-self:flex-start;margin-top:.3rem;background:var(--mavi);color:#fff;text-decoration:none;font-weight:800;padding:.6rem 1.1rem;border-radius:12px;box-shadow:0 4px 0 #1E3A8A}
+.yakinda .oyna{background:#E2E8F0;color:#64748B;box-shadow:none;cursor:default}
+.yakinda .resim{filter:grayscale(.35)}
+.serit{position:absolute;top:14px;right:-34px;transform:rotate(35deg);background:var(--sari);border:2px solid var(--navy);font:800 .72rem "Plus Jakarta Sans";padding:.2rem 2.4rem}
+.yildizim{position:absolute;left:12px;top:12px;background:#fff;border:2px solid var(--navy);border-radius:999px;font:800 .78rem "Plus Jakarta Sans";padding:.2rem .6rem}
+.cta{margin-top:2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:20px;padding:1.2rem 1.4rem}
+.cta b{font:800 1.15rem "Plus Jakarta Sans"}.cta p{color:#CBD5E1;font-size:.9rem;margin-top:.2rem}
+.cta a{background:var(--sari);color:var(--navy);font-weight:800;text-decoration:none;padding:.7rem 1.1rem;border-radius:12px;white-space:nowrap}
+.kart[hidden]{display:none}
+@media(max-width:860px){.izgara{grid-template-columns:repeat(2,minmax(0,1fr))}.kahraman{grid-template-columns:1fr}.bahce{height:200px}}
+@media(max-width:560px){.izgara{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <a class="geri" href="index.html">← Ana sayfa</a>
+</header>
+<main>
+  <section class="kahraman">
+    <div>
+      <span class="zil"><i>🔔</i> Zil çaldı!</span>
+      <h1>Kurşun Kalem <mark>Teneffüs</mark></h1>
+      <div class="alt-baslik">Oyna, öğren, zil çalmadan bitir!</div>
+      <p class="ac">Matematik, fen ve Türkçe konularını oyunla pekiştir. Hepsi ücretsiz, tarayıcıda açılır, kurulum gerekmez. Kazandığın yıldızlar bu cihazda saklanır.</p>
+      <div class="skor"><span>⭐ Toplam yıldızın: <b id="toplam">0</b></span><span>🎮 Oyun sayısı: <b id="sayi">1</b></span></div>
+    </div>
+    <div class="bahce" aria-hidden="true">
+      <div class="tahta"><p>2x + 3 = 11<br>x = ?<br>🍕 3/8 + 1/8 = ?</p></div>
+      <img src="maskot.svg" alt=""/>
+    </div>
+  </section>
+
+  <div class="filtre" role="group" aria-label="Derse göre süz">
+    <button class="on" data-f="hepsi" aria-pressed="true">Tümü</button>
+    <button data-f="mat" aria-pressed="false">➗ Matematik</button>
+    <button data-f="fen" aria-pressed="false">🔬 Fen</button>
+    <button data-f="tr" aria-pressed="false">📖 Türkçe</button>
+  </div>
+
+  <div class="izgara" id="izgara">
+    <article class="kart" data-ders="mat" style="--r:#EDE9FE">
+      <div class="resim">⚖️<span class="yildizim" id="yDenklem" hidden></span></div>
+      <div class="ic">
+        <div class="rozetler"><span class="rozet mat">Matematik</span><span class="rozet">6–8. sınıf</span><span class="rozet">LGS</span></div>
+        <h2>Denklem Terazisi</h2>
+        <p>Teraziyi dengede tut, x'i yalnız bırak. Bir tarafa ne yaparsan diğer tarafa da yapmayı oynayarak öğren.</p>
+        <a class="oyna" href="denklem-terazisi.html">Oyna →</a>
+      </div>
+    </article>
+    <article class="kart yakinda" data-ders="mat" style="--r:#FFEDD5">
+      <div class="resim">🍕<span class="serit">YAKINDA</span></div>
+      <div class="ic"><div class="rozetler"><span class="rozet mat">Matematik</span><span class="rozet">5–6. sınıf</span></div>
+        <h2>Kesir Pizzacısı</h2><p>Siparişteki kesre göre pizzayı dilimle; denk kesirleri ve kesirlerle toplamayı öğren.</p><span class="oyna" aria-disabled="true">Çok yakında</span></div>
+    </article>
+    <article class="kart yakinda" data-ders="fen" style="--r:#DCFCE7">
+      <div class="resim">💡<span class="serit">YAKINDA</span></div>
+      <div class="ic"><div class="rozetler"><span class="rozet fen">Fen</span><span class="rozet">7–8. sınıf</span></div>
+        <h2>Devre Kur</h2><p>Pil, ampul ve anahtarı bağla. Seri ve paralel bağlamada ampullerin parlaklığı nasıl değişiyor, gör.</p><span class="oyna" aria-disabled="true">Çok yakında</span></div>
+    </article>
+    <article class="kart yakinda" data-ders="tr" style="--r:#FFE4E6">
+      <div class="resim">🧩<span class="serit">YAKINDA</span></div>
+      <div class="ic"><div class="rozetler"><span class="rozet tr">Türkçe</span><span class="rozet">5–6. sınıf</span></div>
+        <h2>Ek Ustası</h2><p>Köke doğru ekleri tak: ev → evler → evlerimiz. Yapım ve çekim eklerini oynayarak ayırt et.</p><span class="oyna" aria-disabled="true">Çok yakında</span></div>
+    </article>
+    <article class="kart yakinda" data-ders="mat" style="--r:#E0F2FE">
+      <div class="resim">🐸<span class="serit">YAKINDA</span></div>
+      <div class="ic"><div class="rozetler"><span class="rozet mat">Matematik</span><span class="rozet">6–7. sınıf</span></div>
+        <h2>Sayı Doğrusunda Kurbağa</h2><p>Kurbağa negatif ve pozitif sayılar arasında zıplasın; tam sayılarla toplama ve çıkarmayı gör.</p><span class="oyna" aria-disabled="true">Çok yakında</span></div>
+    </article>
+    <article class="kart yakinda" data-ders="fen" style="--r:#FEF3C7">
+      <div class="resim">🦊<span class="serit">YAKINDA</span></div>
+      <div class="ic"><div class="rozetler"><span class="rozet fen">Fen</span><span class="rozet">6–8. sınıf</span></div>
+        <h2>Besin Zinciri Ustası</h2><p>Canlıları doğru sıraya diz; bir halka eksilince ekosistemin nasıl etkilendiğini izle.</p><span class="oyna" aria-disabled="true">Çok yakında</span></div>
+    </article>
+  </div>
+
+  <div class="cta">
+    <div><b>Oyunda takıldın mı, derste mi?</b><p>Kurşun Kalem öğretmenleri adım adım anlatsın. Önce ücretsiz seviye testiyle nerede olduğunu gör.</p></div>
+    <a href="dene.html">Ücretsiz seviye testi →</a>
+  </div>
+</main>
+<script>
+(function(){
+  try{var k=JSON.parse(localStorage.getItem("kk-denklem")||"null");if(k&&k.yildiz){document.getElementById("toplam").textContent=k.yildiz;var y=document.getElementById("yDenklem");y.textContent="⭐ "+k.yildiz+"/36";y.hidden=false}}catch(e){}
+  document.getElementById("sayi").textContent=document.querySelectorAll(".kart:not(.yakinda)").length;
+  var B=document.querySelectorAll(".filtre button");
+  [].forEach.call(B,function(b){b.addEventListener("click",function(){var f=b.getAttribute("data-f");
+    [].forEach.call(B,function(x){x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});
+    [].forEach.call(document.querySelectorAll(".kart"),function(k){k.hidden=!(f==="hepsi"||k.getAttribute("data-ders")===f)});});});
+})();
+</script>
+</body>
+</html>
