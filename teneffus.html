@@ -80,7 +80,7 @@ h1 mark{background:linear-gradient(transparent 55%,var(--sari) 55% 92%,transpare
       <div class="skor"><span>⭐ Toplam yıldızın: <b id="toplam">0</b></span><span>🎮 Oyun sayısı: <b id="sayi">1</b></span></div>
     </div>
     <div class="bahce" aria-hidden="true">
-      <div class="tahta"><p>2x + 3 = 11<br>x = ?<br>🍕 3/8 + 1/8 = ?</p></div>
+      <div class="tahta"><p>2x + 3 = 11 → x = ?<br>göz + lük + çü + ler<br>🍕 3/8 + 1/8 = ?</p></div>
       <img src="maskot.svg" alt=""/>
     </div>
   </section>
@@ -102,6 +102,15 @@ h1 mark{background:linear-gradient(transparent 55%,var(--sari) 55% 92%,transpare
         <a class="oyna" href="denklem-terazisi.html">Oyna →</a>
       </div>
     </article>
+    <article class="kart" data-ders="tr" style="--r:#FFE4E6">
+      <div class="resim">🚂<span class="yildizim" id="yEk" hidden></span></div>
+      <div class="ic">
+        <div class="rozetler"><span class="rozet tr">Türkçe</span><span class="rozet">5–6. sınıf</span></div>
+        <h2>Ek Ustası</h2>
+        <p>Köke doğru ekleri doğru sırayla tak, kelime trenini kur: göz → gözlük → gözlükçüler. Yapım ve çekim eklerini, ünlü uyumunu oynayarak öğren.</p>
+        <a class="oyna" href="ek-ustasi.html">Oyna →</a>
+      </div>
+    </article>
     <article class="kart yakinda" data-ders="mat" style="--r:#FFEDD5">
       <div class="resim">🍕<span class="serit">YAKINDA</span></div>
       <div class="ic"><div class="rozetler"><span class="rozet mat">Matematik</span><span class="rozet">5–6. sınıf</span></div>
@@ -111,11 +120,6 @@ h1 mark{background:linear-gradient(transparent 55%,var(--sari) 55% 92%,transpare
       <div class="resim">💡<span class="serit">YAKINDA</span></div>
       <div class="ic"><div class="rozetler"><span class="rozet fen">Fen</span><span class="rozet">7–8. sınıf</span></div>
         <h2>Devre Kur</h2><p>Pil, ampul ve anahtarı bağla. Seri ve paralel bağlamada ampullerin parlaklığı nasıl değişiyor, gör.</p><span class="oyna" aria-disabled="true">Çok yakında</span></div>
-    </article>
-    <article class="kart yakinda" data-ders="tr" style="--r:#FFE4E6">
-      <div class="resim">🧩<span class="serit">YAKINDA</span></div>
-      <div class="ic"><div class="rozetler"><span class="rozet tr">Türkçe</span><span class="rozet">5–6. sınıf</span></div>
-        <h2>Ek Ustası</h2><p>Köke doğru ekleri tak: ev → evler → evlerimiz. Yapım ve çekim eklerini oynayarak ayırt et.</p><span class="oyna" aria-disabled="true">Çok yakında</span></div>
     </article>
     <article class="kart yakinda" data-ders="mat" style="--r:#E0F2FE">
       <div class="resim">🐸<span class="serit">YAKINDA</span></div>
@@ -136,7 +140,8 @@ h1 mark{background:linear-gradient(transparent 55%,var(--sari) 55% 92%,transpare
 </main>
 <script>
 (function(){
-  try{var k=JSON.parse(localStorage.getItem("kk-denklem")||"null");if(k&&k.yildiz){document.getElementById("toplam").textContent=k.yildiz;var y=document.getElementById("yDenklem");y.textContent="⭐ "+k.yildiz+"/36";y.hidden=false}}catch(e){}
+  var top=0;[["kk-denklem","yDenklem"],["kk-ek","yEk"]].forEach(function(o){try{var k=JSON.parse(localStorage.getItem(o[0])||"null");if(k&&k.yildiz){top+=k.yildiz;var y=document.getElementById(o[1]);y.textContent="⭐ "+k.yildiz+"/36";y.hidden=false}}catch(e){}});
+  document.getElementById("toplam").textContent=top;
   document.getElementById("sayi").textContent=document.querySelectorAll(".kart:not(.yakinda)").length;
   var B=document.querySelectorAll(".filtre button");
   [].forEach.call(B,function(b){b.addEventListener("click",function(){var f=b.getAttribute("data-f");

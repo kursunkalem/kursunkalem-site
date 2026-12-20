@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ek Ustası · Kurşun Kalem Teneffüs</title>
+<meta name="description" content="Köke doğru ekleri tak, kelimeyi kur! Yapım ve çekim eklerini, ünlü uyumunu oynayarak öğren. 5–6. sınıf Türkçe oyunu, ücretsiz."/>
+<meta property="og:title" content="Ek Ustası · Kurşun Kalem Teneffüs"/>
+<meta property="og:description" content="Köke doğru ekleri tak, kelimeyi kur! Yapım ve çekim eklerini oynayarak öğren."/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0F172A;--mavi:#1D4ED8;--sari:#FACC15;--kagit:#FFFDF7;--cizgi:#DBE4F3;--y:#16A34A;--y2:#DCFCE7;--c:#2563EB;--c2:#DBEAFE;--kirmizi:#DC2626}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--navy);background:var(--kagit);background-image:repeating-linear-gradient(var(--kagit) 0 31px,var(--cizgi) 31px 32px);min-height:100vh}
+button{font:inherit;cursor:pointer}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:960px;margin:0 auto;padding:.9rem 1rem}
+.ust a.marka{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--navy);font:800 1rem "Plus Jakarta Sans",sans-serif}
+.ust a.marka img{width:34px;height:34px}
+.ust a.geri{font-weight:600;font-size:.9rem;color:var(--mavi);text-decoration:none;background:#fff;border:1.5px solid #CBD5E1;padding:.45rem .9rem;border-radius:999px}
+main{max-width:960px;margin:0 auto;padding:0 1rem 3rem}
+.baslik{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:.5rem 0 1rem}
+.baslik h1{font:800 clamp(1.7rem,4vw,2.4rem)/1.05 "Plus Jakarta Sans",sans-serif;letter-spacing:-.5px}
+.baslik h1 mark{background:linear-gradient(transparent 55%,var(--sari) 55% 92%,transparent 92%);color:inherit}
+.baslik p{color:#475569;font-size:.95rem;margin-top:.35rem}
+.ilerleme{display:flex;gap:.4rem}
+.ilerleme span{width:34px;height:34px;border-radius:10px;border:2px solid #CBD5E1;display:grid;place-items:center;font:800 .85rem "Plus Jakarta Sans";background:#fff;color:#94A3B8}
+.ilerleme span.aktif{border-color:var(--mavi);color:var(--mavi);box-shadow:0 3px 0 var(--mavi)}
+.ilerleme span.bitti{background:var(--sari);border-color:var(--navy);color:var(--navy)}
+.sahne{background:#fff;border:2.5px solid var(--navy);border-radius:24px;box-shadow:0 8px 0 var(--navy);padding:1rem 1rem 1.2rem;position:relative;overflow:hidden}
+.ust-bar{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.etiket{font:700 .8rem Inter;background:#EFF6FF;color:var(--mavi);padding:.35rem .8rem;border-radius:999px}
+.puan{display:flex;gap:.8rem;font-weight:700;font-size:.9rem}
+.puan b{font-family:"Plus Jakarta Sans"}
+.hedef{text-align:center;margin:.9rem 0 .2rem}
+.hedef small{display:block;font:700 .78rem Inter;color:#64748B;letter-spacing:.04em}
+.hedef strong{display:block;font:800 clamp(1.9rem,6vw,2.8rem) "Plus Jakarta Sans";letter-spacing:.5px;margin-top:.1rem}
+.hedef em{font:700 1.35rem Caveat,cursive;color:var(--mavi);font-style:normal}
+/* tren */
+.tren{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:0;margin:1.2rem 0 .4rem;min-height:120px;padding-bottom:40px;position:relative}
+.tren:after{content:"";position:absolute;left:8%;right:8%;bottom:30px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#94A3B8 0 18px,transparent 18px 26px)}
+.vagon{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 3px}
+.vagon .g{min-width:64px;padding:.55rem .8rem;border:2.5px solid var(--navy);border-radius:14px 14px 8px 8px;font:800 1.5rem "Plus Jakarta Sans";text-align:center;background:#fff;box-shadow:0 4px 0 var(--navy)}
+.vagon.kok .g{background:var(--navy);color:var(--sari);font-size:1.7rem}
+.vagon.yap .g{background:var(--y2);color:var(--y)}
+.vagon.cek .g{background:var(--c2);color:var(--c)}
+.vagon .tek{display:flex;gap:14px;margin-top:-4px}
+.vagon .tek i{width:16px;height:16px;border-radius:50%;background:#334155;border:3px solid #CBD5E1}
+.vagon .ad{position:absolute;top:calc(100% + 14px);font:700 .66rem Inter;white-space:nowrap;color:#64748B}
+.vagon.yap .ad{color:var(--y)}.vagon.cek .ad{color:var(--c)}
+.vagon.yeni{animation:gel .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gel{from{transform:translateX(60px);opacity:0}}
+.vagon.bos .g{border-style:dashed;background:transparent;color:#CBD5E1;box-shadow:none}
+.lokomotif{font-size:2.4rem;margin-right:4px;align-self:center}
+.titre{animation:titre .4s}
+@keyframes titre{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+/* havuz */
+.havuz{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.4rem}
+.ek{border:2.5px solid var(--navy);border-radius:12px;background:#FEF9C3;padding:.55rem .9rem;font:800 1.2rem "Plus Jakarta Sans";box-shadow:0 4px 0 var(--navy);transition:transform .12s}
+.ek:hover{transform:translateY(-3px) rotate(-2deg)}
+.ek:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+.ek.kul{visibility:hidden}
+.ek.yanlis{background:#FEE2E2;animation:titre .4s}
+.ek:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
+.araclar{display:flex;justify-content:center;gap:.6rem;margin-top:1rem}
+.btn{border:2px solid var(--navy);border-radius:14px;padding:.6rem 1rem;font-weight:700;font-size:.9rem;background:#fff;box-shadow:0 4px 0 var(--navy)}
+.btn.hafif{box-shadow:none;border-width:1.5px;font-weight:600}
+.btn.ana{background:var(--mavi);color:#fff}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+.konusma{display:flex;align-items:flex-end;gap:.6rem;margin-top:1rem}
+.konusma img{width:64px;flex:none}
+.konusma img.zipla{animation:zipla .6s}
+@keyframes zipla{30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+.balon{position:relative;background:#FEF9C3;border:2px solid var(--navy);border-radius:16px;padding:.7rem .95rem;font-size:.95rem;line-height:1.45;flex:1}
+.balon:before{content:"";position:absolute;left:-10px;bottom:14px;border:8px solid transparent;border-right-color:var(--navy)}
+.balon b{color:var(--mavi)}
+.alt{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;margin-top:1.2rem}
+.kart{background:#fff;border:2px solid #E2E8F0;border-radius:18px;padding:1rem 1.1rem}
+.kart h2{font:800 1.05rem "Plus Jakarta Sans";margin-bottom:.5rem}
+.cozum{list-style:none}
+.cozum li{display:flex;gap:.6rem;align-items:baseline;padding:.35rem 0;border-bottom:1px dashed #E2E8F0;font-size:.92rem}
+.cozum li b{font:800 1rem "Plus Jakarta Sans";min-width:64px}
+.cozum .yap b{color:var(--y)}.cozum .cek b{color:var(--c)}
+.lejant{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:.5rem;font-size:.8rem;font-weight:700}
+.lejant span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:.35rem;vertical-align:-1px}
+.lejant .y:before{background:var(--y2);border:2px solid var(--y)}.lejant .c:before{background:var(--c2);border:2px solid var(--c)}
+.ipucu li{margin:.35rem 0 .35rem 1.1rem;font-size:.9rem;color:#334155;line-height:1.45}
+.perde{position:absolute;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;z-index:10;padding:1rem}
+.perde[hidden]{display:none}
+.tebrik{background:#fff;border:2.5px solid var(--navy);border-radius:22px;box-shadow:0 8px 0 var(--navy);padding:1.4rem 1.5rem;text-align:center;max-width:400px;width:100%;animation:gel .45s cubic-bezier(.3,1.6,.5,1)}
+.tebrik h3{font:800 1.6rem "Plus Jakarta Sans"}
+.yildiz{font-size:2.2rem;letter-spacing:.2rem;margin:.4rem 0}
+.yildiz .bos{filter:grayscale(1);opacity:.3}
+.tebrik p{color:#475569;margin:.3rem 0 1rem;line-height:1.5}
+#konfeti{position:absolute;inset:0;pointer-events:none;z-index:11}
+.son{text-align:center;padding:1rem 0}.son h2{font:800 1.8rem "Plus Jakarta Sans"}
+.cta{margin-top:1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:20px;padding:1.1rem 1.3rem}
+.cta b{font:800 1.1rem "Plus Jakarta Sans"}.cta p{color:#CBD5E1;font-size:.9rem;margin-top:.2rem}
+.cta a{background:var(--sari);color:var(--navy);font-weight:800;text-decoration:none;padding:.7rem 1.1rem;border-radius:12px;white-space:nowrap}
+@media(max-width:700px){.alt{grid-template-columns:1fr}.vagon .g{min-width:46px;padding:.45rem .55rem;font-size:1.15rem}.vagon.kok .g{font-size:1.3rem}.lokomotif{font-size:1.8rem}.ek{font-size:1.05rem;padding:.5rem .75rem}.vagon .ad{font-size:.6rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <a class="geri" href="teneffus.html">← Teneffüs</a>
+</header>
+<main>
+  <div class="baslik">
+    <div><h1>Ek <mark>Ustası</mark></h1><p>Köke doğru ekleri doğru sırayla tak, kelimeyi kur. 5–6. sınıf · Türkçe</p></div>
+    <div class="ilerleme" id="ilerleme" aria-label="Bölümler"></div>
+  </div>
+
+  <section class="sahne" id="sahne">
+    <div class="ust-bar">
+      <span class="etiket" id="bolumAdi"></span>
+      <div class="puan"><span>Kelime <b id="soruNo"></b></span><span>⭐ <b id="toplamYildiz">0</b></span><span>Hata <b id="hata">0</b></span></div>
+    </div>
+    <div class="hedef"><small>HEDEF KELİME</small><strong id="hedef"></strong><em id="anlam"></em></div>
+    <div class="tren" id="tren" aria-live="polite"></div>
+    <div class="havuz" id="havuz" aria-label="Ekler"></div>
+    <div class="araclar">
+      <button class="btn hafif" id="btnGeri">↩ Son eki çıkar</button>
+      <button class="btn hafif" id="btnIpucu">💡 İpucu</button>
+    </div>
+    <div class="konusma"><img src="maskot.svg" alt="" id="maskot"/><div class="balon" id="balon" aria-live="polite"></div></div>
+    <div class="perde" id="perde" hidden>
+      <div class="tebrik" role="dialog" aria-labelledby="tebrikBaslik">
+        <h3 id="tebrikBaslik">Harika! 🎉</h3>
+        <div class="yildiz" id="yildiz"></div>
+        <p id="tebrikMetin"></p>
+        <button class="btn ana" id="btnDevam">Sonraki kelime →</button>
+      </div>
+    </div>
+    <canvas id="konfeti"></canvas>
+  </section>
+
+  <div class="alt">
+    <div class="kart"><h2>🔍 Kelimenin yapısı</h2>
+      <div class="lejant"><span class="y">Yapım eki: yeni anlam</span><span class="c">Çekim eki: görev, anlam aynı</span></div>
+      <ul class="cozum" id="cozum"></ul></div>
+    <div class="kart"><h2>💡 Bilgi kutusu</h2>
+      <ul class="ipucu">
+        <li><b>Yapım eki</b> köke gelince <b>yeni bir kelime</b> türetir: göz → gözlük.</li>
+        <li><b>Çekim eki</b> anlamı değiştirmez, kelimeye <b>görev</b> verir: gözlük → gözlükler.</li>
+        <li>Sıra hep aynı: <b>kök + yapım ekleri + çekim ekleri</b>.</li>
+        <li><b>Ünlü uyumu</b>na dikkat: ev<b>ler</b>, okul<b>lar</b>.</li>
+      </ul></div>
+  </div>
+
+  <div class="cta">
+    <div><b>Türkçede takıldığın bir konu mu var?</b><p>Kurşun Kalem öğretmenleri adım adım anlatsın. İlk 2 soru ücretsiz.</p></div>
+    <a href="dene.html">Ücretsiz seviye testi →</a>
+  </div>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+// t: "y" yapım, "c" çekim; g: görevi
+var E={
+ ler:{t:"c",g:"çoğul eki"},lar:{t:"c",g:"çoğul eki"},
+ imiz:{t:"c",g:"iyelik eki (bizim)"},"ımız":{t:"c",g:"iyelik eki (bizim)"},
+ "ım":{t:"c",g:"iyelik eki (benim)"},im:{t:"c",g:"iyelik eki (benim)"},
+ de:{t:"c",g:"bulunma hâl eki"},da:{t:"c",g:"bulunma hâl eki"},
+ den:{t:"c",g:"ayrılma hâl eki"},dan:{t:"c",g:"ayrılma hâl eki"},
+ "lük":{t:"y",g:"isimden isim yapım eki"},luk:{t:"y",g:"isimden isim yapım eki"},lik:{t:"y",g:"isimden isim yapım eki"},"lık":{t:"y",g:"isimden isim yapım eki"},
+ "çü":{t:"y",g:"isimden isim yapım eki (meslek)"},"cü":{t:"y",g:"isimden isim yapım eki"},"çı":{t:"y",g:"isimden isim yapım eki (meslek)"},"cı":{t:"y",g:"isimden isim yapım eki"},cu:{t:"y",g:"isimden isim yapım eki"},ci:{t:"y",g:"isimden isim yapım eki"},
+ gi:{t:"y",g:"fiilden isim yapım eki"},"gı":{t:"y",g:"fiilden isim yapım eki"},
+ li:{t:"y",g:"isimden sıfat yapım eki"},"lı":{t:"y",g:"isimden sıfat yapım eki"},
+ "ı":{t:"y",g:"fiilden isim yapım eki"},i:{t:"y",g:"fiilden isim yapım eki"}
+};
+var BOLUMLER=[
+ {ad:"1. Bölüm · Çekim ekleri",ipucu:"Bu bölümde sadece <b>çekim ekleri</b> var. Çoğul eki genellikle ilk gelir!",k:[
+  {kok:"ev",ek:["ler","imiz","de"],yan:["lar","ımız","da"],anlam:"bizim evlerin içinde"},
+  {kok:"kitap",ek:["lar","ım"],yan:["ler","im"],anlam:"benim kitaplarım"},
+  {kok:"okul",ek:["lar","ımız","dan"],yan:["ler","imiz","den"],anlam:"bizim okullardan"},
+  {kok:"defter",ek:["im","de"],yan:["ım","da","ler"],anlam:"benim defterimin içinde"}]},
+ {ad:"2. Bölüm · Yapım ekleri",ipucu:"Şimdi <b>yapım ekleri</b>! Her yapım eki yepyeni bir kelime türetir.",k:[
+  {kok:"göz",ek:["lük","çü"],yan:["luk","cü","ler"],anlam:"gözlük yapan ya da satan kişi"},
+  {kok:"kalem",ek:["lik"],yan:["lık","ci"],anlam:"kalemlerin konduğu kutu"},
+  {kok:"bil",ek:["gi","li"],yan:["gı","lı"],anlam:"bilgisi çok olan"},
+  {kok:"yol",ek:["cu","luk"],yan:["cı","lük"],anlam:"yola çıkma, seyahat"}]},
+ {ad:"3. Bölüm · Hepsi bir arada",ipucu:"Karışık! Unutma: önce <b>yapım</b>, sonra <b>çekim</b> ekleri gelir.",k:[
+  {kok:"göz",ek:["lük","çü","ler"],yan:["lar","luk"],anlam:"gözlük yapan ya da satan kişiler"},
+  {kok:"kalem",ek:["lik","ler","imiz"],yan:["lar","ımız"],anlam:"bizim kalemliklerimiz"},
+  {kok:"balık",ek:["çı","lar","dan"],yan:["ler","den","cı"],anlam:"balık tutan kişilerden"},
+  {kok:"yaz",ek:["ı","cı","lar"],yan:["i","ci","ler"],anlam:"çıktı alınan makineler"}]}
+];
+var durum={b:0,s:0,yildiz:0,kayit:{}};
+try{var k=JSON.parse(localStorage.getItem("kk-ek")||"null");if(k&&typeof k.yildiz==="number"){durum.yildiz=k.yildiz;durum.kayit=k.kayit||{}}}catch(e){}
+function kaydet(){try{localStorage.setItem("kk-ek",JSON.stringify({yildiz:durum.yildiz,kayit:durum.kayit}))}catch(e){}}
+var soru,takili,hata,bitti;
+function karistir(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function yeni(){
+  soru=BOLUMLER[durum.b].k[durum.s];takili=[];hata=0;bitti=false;
+  $("bolumAdi").textContent=BOLUMLER[durum.b].ad;
+  $("soruNo").textContent=(durum.s+1)+"/"+BOLUMLER[durum.b].k.length;
+  $("hedef").textContent=soru.kok+soru.ek.join("");
+  $("anlam").textContent="“"+soru.anlam+"”";
+  var h=$("havuz");h.innerHTML="";
+  karistir(soru.ek.concat(soru.yan)).forEach(function(e){
+    var b=document.createElement("button");b.type="button";b.className="ek";b.textContent="-"+e;b.dataset.e=e;
+    b.setAttribute("aria-label","-"+e+" ekini tak");
+    b.addEventListener("click",function(){tak(e,b)});h.appendChild(b);
+  });
+  ciz(true);konus(durum.s===0?BOLUMLER[durum.b].ipucu:"Yeni kelime: <b>"+$("hedef").textContent+"</b>. Kökü <b>"+soru.kok+"</b>, ekleri sen tak!");
+}
+function kelime(){return soru.kok+takili.join("")}
+function ciz(ilk){
+  var t=$("tren");t.innerHTML='<span class="lokomotif" aria-hidden="true">🚂</span>';
+  t.appendChild(vagon(soru.kok,"kok","kök",ilk));
+  takili.forEach(function(e,i){var v=vagon("-"+e,E[e].t==="y"?"yap":"cek",E[e].t==="y"?"yapım eki":"çekim eki",i===takili.length-1&&!ilk);t.appendChild(v)});
+  for(var i=takili.length;i<soru.ek.length;i++)t.appendChild(vagon("?","bos","",false));
+  $("hata").textContent=hata;$("toplamYildiz").textContent=durum.yildiz;
+  $("btnGeri").disabled=!takili.length||bitti;
+  var c=$("cozum");c.innerHTML='<li><b>'+soru.kok+'</b><span>kök</span></li>';
+  takili.forEach(function(e){c.innerHTML+='<li class="'+(E[e].t==="y"?"yap":"cek")+'"><b>-'+e+'</b><span>'+(E[e].t==="y"?"yapım eki · ":"çekim eki · ")+E[e].g+'</span></li>'});
+  ilerleme();
+}
+function vagon(y,cls,ad,yeni){
+  var v=document.createElement("div");v.className="vagon "+cls+(yeni?" yeni":"");
+  v.innerHTML='<div class="g"></div><div class="tek" aria-hidden="true"><i></i><i></i></div>'+(ad?'<span class="ad">'+ad+'</span>':"");
+  v.querySelector(".g").textContent=y;return v;
+}
+function tak(e,b){
+  if(bitti)return;
+  var sira=takili.length,dogru=soru.ek[sira];
+  if(e===dogru){
+    takili.push(e);b.classList.add("kul");ciz();
+    var tip=E[e].t==="y"?"yapım eki":"çekim eki";
+    if(takili.length===soru.ek.length)return bitir();
+    konus("Doğru! <b>-"+e+"</b> bir "+tip+": "+E[e].g+". Kelime şimdi <b>"+kelime()+"</b>.");
+    return;
+  }
+  hata++;b.classList.remove("yanlis");void b.offsetWidth;b.classList.add("yanlis");setTimeout(function(){b.classList.remove("yanlis")},900);
+  var t=$("tren");t.classList.remove("titre");void t.offsetWidth;t.classList.add("titre");
+  $("hata").textContent=hata;
+  var kalan=soru.ek.slice(sira);
+  if(kalan.indexOf(e)>0){
+    if(E[e].t==="c"&&E[dogru].t==="y")konus("Sıra yanlış! <b>Önce yapım ekleri</b> gelir, çekim ekleri en sona. -"+e+" biraz beklesin.");
+    else konus("Bu ek kelimede var ama <b>sırası şimdi değil</b>. Önce hangisi gelmeli, bir düşün.");
+    return;
+  }
+  if(benzer(e,dogru)){
+    if(e.charAt(0)!==dogru.charAt(0)&&/[cç]/.test(e.charAt(0)))konus("Ünsüz benzeşmesi! <b>"+kelime()+"</b> sert bir ünsüzle bitiyor, bu yüzden ek <b>ç</b> ile başlar: <b>-"+dogru+"</b>.");
+    else konus("Ünlü uyumu! <b>"+kelime()+"</b> kelimesinin son ünlüsüne <b>-"+dogru+"</b> uyar, -"+e+" uymaz.");
+    return;
+  }
+  konus("Bu ek bu kelimede yok. Hedef kelimeye tekrar bak: <b>"+$("hedef").textContent+"</b>");
+}
+function benzer(a,b){
+  var n=function(s){return s.replace(/[ıiuü]/g,"I").replace(/[ae]/g,"A").replace(/[cç]/g,"C")};
+  return a!==b&&n(a)===n(b);
+}
+function bitir(){
+  bitti=true;ciz();zipla();
+  var y=hata===0?3:(hata<=2?2:1),anahtar=durum.b+"-"+durum.s,eski=durum.kayit[anahtar]||0;
+  if(y>eski){durum.yildiz+=y-eski;durum.kayit[anahtar]=y;kaydet()}$("toplamYildiz").textContent=durum.yildiz;
+  var yapim=takili.filter(function(e){return E[e].t==="y"}).length,cekim=takili.length-yapim;
+  $("yildiz").innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=y?"":"bos")+'">⭐</span>'}).join("");
+  $("tebrikBaslik").textContent=["İyi iş! 🎉","Harika! 🎉","Ek ustası! 🏆"][y-1];
+  $("tebrikMetin").innerHTML="<b>"+kelime()+"</b> kelimesini kurdun! İçinde "+(yapim?yapim+" yapım eki":"")+(yapim&&cekim?" ve ":"")+(cekim?cekim+" çekim eki":"")+" var."+(hata?" ("+hata+" hata)":" Hiç hata yapmadın!");
+  var sonS=durum.s===BOLUMLER[durum.b].k.length-1,sonB=durum.b===BOLUMLER.length-1;
+  $("btnDevam").textContent=sonS?(sonB?"Oyunu bitir 🏁":"Sonraki bölüm →"):"Sonraki kelime →";
+  konus("Süper! <b>"+kelime()+"</b> tamam. Aşağıda kelimenin yapısını görebilirsin.");
+  setTimeout(function(){$("perde").hidden=false;konfeti();$("btnDevam").focus()},450);
+}
+function devam(){
+  $("perde").hidden=true;
+  if(durum.s<BOLUMLER[durum.b].k.length-1)durum.s++;
+  else if(durum.b<BOLUMLER.length-1){durum.b++;durum.s=0}
+  else return son();
+  yeni();
+}
+function son(){
+  var top=BOLUMLER.reduce(function(a,b){return a+b.k.length},0)*3;
+  $("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Tebrikler, Ek Ustası! 🏆</h2><p style="color:#475569;margin:.5rem 0 1rem">12 kelimenin hepsini kurdun. Toplam <b>'+durum.yildiz+' ⭐</b> topladın (en fazla '+top+').</p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div><canvas id="konfeti"></canvas>';
+  konfeti();
+}
+function geri(){
+  if(!takili.length||bitti)return;var e=takili.pop();
+  var b=[].filter.call(document.querySelectorAll(".ek.kul"),function(x){return x.dataset.e===e})[0];if(b)b.classList.remove("kul");
+  ciz();konus("Son eki çıkardım: -"+e+". Tekrar dene!");
+}
+function ipucu(){
+  if(bitti)return;var d=soru.ek[takili.length];
+  konus("Sıradaki ek bir <b>"+(E[d].t==="y"?"yapım eki":"çekim eki")+"</b>: "+E[d].g+". Hangisi olabilir?");
+}
+function konus(h){$("balon").innerHTML=h}
+function zipla(){var m=$("maskot");if(!m)return;m.classList.remove("zipla");void m.offsetWidth;m.classList.add("zipla")}
+function ilerleme(){var el=$("ilerleme");el.innerHTML="";BOLUMLER.forEach(function(b,i){var s=document.createElement("span");s.textContent=i+1;s.title=b.ad;s.className=i<durum.b?"bitti":(i===durum.b?"aktif":"");el.appendChild(s)})}
+function konfeti(){
+  var c=$("konfeti");if(!c||!c.parentElement)return;var S=c.parentElement;c.width=S.clientWidth;c.height=S.clientHeight;var x=c.getContext("2d");
+  var R=["#FACC15","#1D4ED8","#16A34A","#F97316","#EC4899","#7C3AED"],P=[];
+  for(var i=0;i<110;i++)P.push({x:c.width/2+(Math.random()-.5)*120,y:c.height*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*11-3,r:Math.random()*6+3,c:R[i%R.length],a:Math.random()*6});
+  var t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++t<110)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})();
+}
+$("btnGeri").addEventListener("click",geri);$("btnIpucu").addEventListener("click",ipucu);$("btnDevam").addEventListener("click",devam);
+window.__oyun={durum:function(){return {soru:soru,takili:takili,bitti:bitti,durum:durum}},tak:function(e){var b=[].filter.call(document.querySelectorAll(".ek:not(.kul)"),function(x){return x.dataset.e===e})[0];tak(e,b)},devam:devam};
+yeni();
+})();
+</script>
+</body>
+</html>
