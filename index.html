@@ -583,7 +583,7 @@ html[data-theme=dark] .yz2-rap b{color:#F1F5F9}
 html[data-theme=dark] .yz2-damga{background:rgba(19,29,51,.9)}
 html[data-theme=dark] .yz2-ilke{background:#0B1222;border:1px solid #26324D}
 </style><style id="dz-intro-oda">
-#intro .kk-oda{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 50% 40%,#FFFFFF 0,rgba(255,255,255,0) 45%),linear-gradient(180deg,#DBEAFE 0%,#EDE9FE 55%,#FCE7F3 100%)}
+#intro .kk-oda{z-index:0;position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 50% 40%,#FFFFFF 0,rgba(255,255,255,0) 45%),linear-gradient(180deg,#DBEAFE 0%,#EDE9FE 55%,#FCE7F3 100%)}
 #intro .kk-oda:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(124,58,237,.13) 1.6px,transparent 2px);background-size:26px 26px}
 #intro .kk-isin{position:absolute;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.75) 0 7deg,rgba(255,255,255,0) 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);animation:kkIsin 40s linear infinite}
 @keyframes kkIsin{to{transform:rotate(360deg)}}
@@ -606,6 +606,28 @@ html[data-theme=dark] .yz2-ilke{background:#0B1222;border:1px solid #26324D}
 #intro .kk-uc{position:absolute;animation:kkUc var(--u) ease-in-out infinite alternate}
 @keyframes kkUc{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-22px) rotate(8deg)}}
 @media (prefers-reduced-motion:reduce){#intro .kk-isin,#intro .kk-balonx,#intro .kk-uc,#intro .kk-bayrak{animation:none}}
+#intro .kk-masa{display:none}
+#intro .kk-zemin{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#E9D5FF 0,#F5F3FF 70%);border-top:3px solid rgba(124,58,237,.18)}
+#intro .kk-masa2{position:absolute}
+#intro .kk-masa2 i{position:absolute;display:block}
+#intro .kk-masa2 .ust{left:0;right:0;top:0;height:16px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,#FDE3BD,#F2C48A);box-shadow:0 7px 0 #D4975A,0 22px 26px rgba(30,27,75,.16);z-index:2}
+#intro .kk-masa2 .bck{top:18px;bottom:0;width:clamp(12px,1.3vw,20px);background:linear-gradient(90deg,#D08E50,#B87336);border-radius:0 0 6px 6px}
+#intro .kk-masa2 .s1{left:6%}#intro .kk-masa2 .s2{right:6%}
+#intro .kk-masa2 .cek{top:21px;right:12%;width:24%;height:clamp(34px,4vw,54px);background:#EBB77A;border-radius:0 0 12px 12px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.07)}
+#intro .kk-masa2 .cek:after{content:"";position:absolute;left:36%;width:28%;top:42%;height:6px;border-radius:3px;background:#92400E}
+#intro .kk-dans{position:absolute;animation:kkZipla .7s cubic-bezier(.3,1.8,.5,1) 1.5s both}
+#intro .kk-dans img{position:relative;display:block;width:100%;transform-origin:50% 100%;animation:kkDans .42s ease-in-out infinite alternate}
+#intro .kk-dans:after{content:"";position:absolute;left:15%;right:15%;bottom:-4px;height:8px;border-radius:50%;background:rgba(30,27,75,.18);animation:kkGol .42s ease-in-out infinite alternate}
+@keyframes kkDans{0%{transform:rotate(-14deg) scaleY(.94)}50%{transform:translateY(-16%) rotate(0) scaleY(1.05)}100%{transform:rotate(14deg) scaleY(.94)}}
+@keyframes kkGol{50%{transform:scaleX(.7);opacity:.6}}
+#intro .kk-nota{position:absolute;top:5%;font:800 clamp(18px,2vw,28px)/1 "Plus Jakarta Sans",sans-serif;font-style:normal;opacity:0;animation:kkNota 1.5s ease-out infinite}
+#intro .kk-nota.n1{left:-22%;color:#7C3AED;--x:-18px}#intro .kk-nota.n2{right:-22%;color:#EC4899;--x:18px;animation-delay:.75s}
+@keyframes kkNota{0%{opacity:0;transform:translate(0,10px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(var(--x),-60px) scale(1.1) rotate(15deg)}}
+#intro .kk-dbalon{position:absolute;left:50%;bottom:100%;translate:-50% -12px;white-space:nowrap;background:#fff;border-radius:14px;padding:7px 13px;font:800 clamp(13px,1.2vw,16px)/1 "Plus Jakarta Sans",sans-serif;color:#1E1B4B;box-shadow:0 4px 0 rgba(30,27,75,.12);opacity:0;z-index:3}
+#intro .kk-dbalon:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
+#intro .kk-ucs{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+#intro .kk-ucs svg{position:absolute;left:0;top:0;overflow:visible;transform-origin:50% 50%;filter:drop-shadow(0 4px 3px rgba(30,27,75,.2))}
+#intro .kk-bayrak polygon{transform-box:fill-box;transform-origin:50% 50%}
 </style><style id="dz-intro-renk">
 #intro .kk-ciz{position:absolute;inset:0;pointer-events:none}
 #intro .kk-ciz svg{position:absolute;width:clamp(42px,7vw,92px);height:clamp(42px,7vw,92px);overflow:visible;animation:kkCizZ .5s cubic-bezier(.3,1.7,.5,1) both;animation-delay:var(--d)}
@@ -1561,7 +1583,7 @@ html[data-theme=dark] .tn-oyunlar span{background:#0F172A;border-color:#475569;c
   var kutu = document.createElement('div'); kutu.className = 'kk-kutu'; kutu.style.cssText = 'left:' + bx + 'px;top:' + by + 'px;width:' + bw + 'px;height:' + bh + 'px'; sahne.insertBefore(kutu, yazi);
   /* sahne: ekranın etrafı canlı bir oda */
   var oda = document.createElement('div'); oda.className = 'kk-oda'; oda.style.opacity = 0;
-  var masaY = by + bh + 14 + Math.max(16, bw * .03), dar = W < 700, ES = Math.round(Math.max(34, Math.min(72, bw * .085)));
+  var masaY = by + bh + (parseFloat(getComputedStyle(cer).borderTopWidth) || 12) + (parseFloat(getComputedStyle(ayak).height) || 14) - 2, dar = W < 700, ES = Math.round(Math.max(34, Math.min(72, bw * .085)));
   var odaH = '<div class="kk-isin" style="left:' + (W / 2) + 'px;top:' + (by + bh * .5) + 'px"></div>';
   odaH += '<svg class="kk-bayrak" viewBox="0 0 1000 90" preserveAspectRatio="none"><path d="M0 12 Q250 70 500 22 T1000 18" fill="none" stroke="#475569" stroke-width="2"/>';
   for (var bi = 0; bi < 16; bi++) { var fx0 = bi * 62 + 20, fy0 = 12 + Math.sin(bi / 15 * Math.PI) * 34 - (bi > 8 ? (bi - 8) * 2 : 0); odaH += '<polygon points="' + fx0 + ',' + fy0 + ' ' + (fx0 + 40) + ',' + (fy0 + 2) + ' ' + (fx0 + 20) + ',' + (fy0 + 42) + '" fill="' + HR[bi % HR.length] + '"/>'; }
@@ -1569,20 +1591,56 @@ html[data-theme=dark] .tn-oyunlar span{background:#0F172A;border-color:#475569;c
   var BAL = ['#F472B6', '#60A5FA', '#FACC15', '#34D399', '#C084FC', '#FB923C'];
   for (var bl = 0; bl < (dar ? 4 : 8); bl++) { var bxp = bl % 2 ? (W - bx * .5 - 20 + (Math.random() - .5) * bx * .6) : (bx * .5 - 20 + (Math.random() - .5) * bx * .6); if (dar) bxp = bl % 2 ? W - 46 : 6;
     odaH += '<span class="kk-balonx" style="left:' + bxp + 'px;--c:' + BAL[bl % BAL.length] + ';--g:' + (1.1 + bl * .22) + 's;--h:' + (7 + Math.random() * 3) + 's"><i></i></span>'; }
-  odaH += '<div class="kk-masa" style="top:' + masaY + 'px' + (dar ? ';bottom:auto;height:46px;border-radius:0 0 18px 18px;left:4%;right:4%' : '') + '"></div>';
-  if (dar) {
-    ['📚', '✏️', '🍎', '🌍', '⭐', '📐'].forEach(function (e, i) { odaH += '<span class="kk-uc" style="left:' + (8 + (i % 3) * 32) + '%;top:' + (masaY + 80 + Math.floor(i / 3) * 90 + (i % 2) * 24) + 'px;--u:' + (2.6 + i * .5) + 's;font-size:38px">' + e + '</span>'; });
-    odaH += '<div class="kk-poster" style="left:50%;translate:-50% 0;top:' + (masaY + 270) + 'px;font-size:30px">A+<small>Aferin!</small></div>';
-  }
+  var yan = dar ? W * .04 : Math.max(40, Math.min(bw * .36, bx - W * .02));
+  var dx = Math.max(W * .02, bx - yan), dw = Math.min(W * .96, bw + 2 * (bx - dx));
+  var legH = Math.max(30, Math.min(dar ? 150 : 230, Hh - masaY - 60)), zeminY = masaY + 22 + legH;
+  odaH += '<div class="kk-zemin" style="top:' + zeminY + 'px"></div>';
+  odaH += '<div class="kk-masa2 kk-donus" style="left:' + dx + 'px;top:' + masaY + 'px;width:' + dw + 'px;height:' + (22 + legH) + 'px"><i class="ust"></i><i class="cek"></i><i class="bck s1"></i><i class="bck s2"></i></div>';
+  var DS = dar ? 40 : ES;
+  function esya(e, x, y, d) { odaH += '<span class="kk-esya kk-donus" style="font-size:' + DS + 'px;left:' + (x - DS / 2) + 'px;top:' + (y - DS * .95) + 'px;--d:' + d + 's">' + e + '</span>'; }
+  var pW = Math.round(dar ? Math.min(80, W * .2) : Math.min(110, Math.max(70, bw * .11))), pH = Math.round(pW * 64 / 52), pX, pY;
   if (!dar) {
-    var sol = ['📚', '🪴', '☕'], sag = ['🌍', '✏️', '🍎'];
-    sol.forEach(function (e, i) { odaH += '<span class="kk-esya" style="font-size:' + ES + 'px;left:' + (bx * .08 + i * (bx * .3)) + 'px;top:' + (masaY - ES * .92) + 'px;--d:' + (1.3 + i * .12) + 's">' + e + '</span>'; });
-    sag.forEach(function (e, i) { odaH += '<span class="kk-esya" style="font-size:' + ES + 'px;left:' + (bx + bw + bx * .1 + i * (bx * .3)) + 'px;top:' + (masaY - ES * .92) + 'px;--d:' + (1.4 + i * .12) + 's">' + e + '</span>'; });
-    odaH += '<div class="kk-saat" style="left:' + (bx * .3) + 'px;top:' + (by + bh * .08) + 'px;width:' + ES * 1.5 + 'px;height:' + ES * 1.5 + 'px"><span class="kk-ib1"></span><span class="kk-ib2"></span><span class="kk-ib3"></span></div>';
-    odaH += '<div class="kk-poster" style="left:' + (bx + bw + bx * .22) + 'px;top:' + (by + bh * .06) + 'px;font-size:' + ES * .62 + 'px">A+<small>Aferin!</small></div>';
-    ['⭐', '✨', '📐', '🔢', '⭐'].forEach(function (e, i) { odaH += '<span class="kk-uc" style="left:' + (i % 2 ? bx + bw + bx * (.2 + i * .12) : bx * (.15 + i * .13)) + 'px;top:' + (by + bh * (.42 + i * .1)) + 'px;--u:' + (3 + i * .7) + 's;font-size:' + ES * .55 + 'px">' + e + '</span>'; });
+    var nl = Math.max(1, Math.min(3, Math.floor((bx - dx) / (DS * 1.25))));
+    ['🪴', '📚', '☕'].slice(3 - nl).forEach(function (e, i) { esya(e, dx + (bx - dx) * (i + .5) / nl, masaY + 3, 1.3 + i * .12); });
+    pX = bx + bw + pW * .25; pY = masaY - pH + 6;
+    var z0 = pX + pW * 1.25, nr = Math.max(0, Math.min(2, Math.floor((dx + dw - z0) / (DS * 1.25))));
+    ['🍎', '🌍'].slice(0, nr).forEach(function (e, i) { esya(e, z0 + (dx + dw - z0) * (i + .5) / nr, masaY + 3, 1.5 + i * .12); });
+    odaH += '<div class="kk-saat kk-donus" style="left:' + (bx * .3) + 'px;top:' + (by + bh * .08) + 'px;width:' + ES * 1.5 + 'px;height:' + ES * 1.5 + 'px"><span class="kk-ib1"></span><span class="kk-ib2"></span><span class="kk-ib3"></span></div>';
+    odaH += '<div class="kk-poster kk-donus" style="left:' + (bx + bw + bx * .22) + 'px;top:' + (by + bh * .06) + 'px;font-size:' + ES * .62 + 'px">A+<small>Aferin!</small></div>';
+    ['⭐', '✨', '📐', '🔢', '⭐'].forEach(function (e, i) { odaH += '<span class="kk-uc kk-donus" style="left:' + (i % 2 ? bx + bw + bx * (.2 + i * .12) : bx * (.15 + i * .13)) + 'px;top:' + (by + bh * (.4 + i * .09)) + 'px;--u:' + (3 + i * .7) + 's;font-size:' + ES * .55 + 'px">' + e + '</span>'; });
+  } else {
+    pX = W / 2 - pW / 2; pY = zeminY - pH + 8;
+    esya('📚', W * .2, zeminY + 6, 1.3); esya('🍎', W * .8, zeminY + 6, 1.45);
   }
-  oda.innerHTML = odaH; sahne.insertBefore(oda, sahne.firstChild);
+  odaH += '<div class="kk-dans kk-donus" style="left:' + pX + 'px;top:' + pY + 'px;width:' + pW + 'px"><span class="kk-dbalon">Hoş geldin! 👋</span><i class="kk-nota n1">♪</i><i class="kk-nota n2">♫</i><img src="maskot.svg?v=2" alt=""></div>';
+  oda.innerHTML = odaH; it.insertBefore(oda, sahne);
+  [].forEach.call(oda.querySelectorAll('.kk-bayrak polygon, .kk-balonx'), function (x) { x.classList.add('kk-donus'); });
+  var dbalon = oda.querySelector('.kk-dbalon');
+  var ucs = document.createElement('div'); ucs.className = 'kk-ucs'; it.appendChild(ucs);
+  var donus = null;
+  function donustur(t) {
+    if (!donus) {
+      donus = [].map.call(oda.querySelectorAll('.kk-donus'), function (el, i) {
+        var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        if (!r.width || cy > Hh + 20 || cy < -60) { el.style.visibility = 'hidden'; return null; }
+        var sz = Math.max(26, Math.min(dar ? 70 : 110, Math.sqrt(r.width * r.height) * .55));
+        var sv = document.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', '-55 -35 110 70'); sv.setAttribute('width', sz); sv.setAttribute('height', sz * .64);
+        sv.innerHTML = UCP.map(function (p, k) { return '<polygon points="' + p.map(function (q) { return (q[0] * 100).toFixed(1) + ',' + (q[1] * 100).toFixed(1); }).join(' ') + '" fill="' + ['#fff', '#E0E7FF', HR[i % HR.length]][k] + '" stroke="#1E1B4B" stroke-width="3" stroke-linejoin="round"/>'; }).join('');
+        sv.style.transform = 'scale(0)'; ucs.appendChild(sv);
+        return { el: el, sv: sv, sz: sz, x: cx, y: cy, s: 4330 + (cx / W) * 620 + Math.random() * 110, ex: W + 80 + Math.random() * 160, ey: -90 - Math.random() * Hh * .35 };
+      }).filter(Boolean);
+    }
+    donus.forEach(function (d) {
+      var p = (t - d.s) / 170; if (p <= 0) return;
+      d.el.style.scale = Math.max(0, 1 - eo(p));
+      var pop = eo((t - d.s - 40) / 170), f = cl((t - d.s - 120) / 800), q = Math.pow(f, 1.6), u = 1 - q;
+      var c1x = d.x + (W - d.x) * .3 + 40, c1y = d.y + 50;
+      var x = u * u * d.x + 2 * u * q * c1x + q * q * d.ex, y = u * u * d.y + 2 * u * q * c1y + q * q * d.ey;
+      var vx = 2 * u * (c1x - d.x) + 2 * q * (d.ex - c1x), vy = 2 * u * (c1y - d.y) + 2 * q * (d.ey - c1y);
+      var ang = f > 0 ? Math.atan2(vy, vx) * cl(f * 5) - .2 * (1 - cl(f * 5)) : -.2;
+      d.sv.style.transform = 'translate(' + (x - d.sz / 2).toFixed(1) + 'px,' + (y - d.sz * .32).toFixed(1) + 'px) rotate(' + ang.toFixed(3) + 'rad) scale(' + pop.toFixed(3) + ')';
+    });
+  }
   var selam = null;
   // kâğıt uçak katmanı
   var ucS = Math.min(bw, bh) * .62, ucX = W / 2, ucY = by + bh * .5, cz = 12;
@@ -1594,7 +1652,7 @@ html[data-theme=dark] .tn-oyunlar span{background:#0F172A;border-color:#475569;c
   var ucYol = document.createElementNS(NS, 'path'); ucYol.setAttribute('class', 'kk-ucak-yol'); ucak.appendChild(ucYol);
   var ucPar = [0, 1, 2].map(function () { var p = document.createElementNS(NS, 'polygon'); p.setAttribute('stroke', '#1E1B4B'); p.setAttribute('stroke-linejoin', 'round'); ucak.appendChild(p); return p; });
   var ucIz = []; it.appendChild(ucak);
-  if (W >= 700) { selam = document.createElement('div'); selam.className = 'kk-selam'; selam.style.transform = 'translateY(110%)'; selam.innerHTML = '<span class="kk-balon" style="opacity:0">Hoş geldin! 👋</span><img src="maskot.svg?v=2" alt="" style="width:' + Math.round(bw * .12) + 'px">'; kutu.appendChild(selam); }
+  if (false) { selam = document.createElement('div'); selam.className = 'kk-selam'; selam.style.transform = 'translateY(110%)'; selam.innerHTML = '<span class="kk-balon" style="opacity:0">Hoş geldin! 👋</span><img src="maskot.svg?v=2" alt="" style="width:' + Math.round(bw * .12) + 'px">'; kutu.appendChild(selam); }
   function iz(x, y) { var d = document.createElement('i'); d.className = 'kk-iz'; d.style.background = HR[Math.floor(Math.random() * HR.length)]; d.style.transform = 'translate(' + (x - 4 + (Math.random() - .5) * 14) + 'px,' + (y - 4 + (Math.random() - .5) * 10) + 'px)'; d.style.setProperty('--ix', ((Math.random() - .5) * 30) + 'px'); sahne.appendChild(d); setTimeout(function () { d.remove(); }, 800); }
   function konfeti() { for (var q = 0; q < 54; q++) { var c = document.createElement('i'); c.className = 'kk-konf'; var w = 6 + Math.random() * 6; c.style.cssText = 'left:' + (Math.random() * bw) + 'px;width:' + w + 'px;height:' + (w * 1.6) + 'px;background:' + HR[q % HR.length] + ';--s:' + (1.6 + Math.random() * 1.4) + 's;--dl:' + (Math.random() * .6) + 's;--dx:' + ((Math.random() - .5) * 120) + 'px;--dy:' + (bh + 30) + 'px;--r:' + ((Math.random() - .5) * 900) + 'deg'; kutu.appendChild(c); } }
   function kapat() {
@@ -1663,7 +1721,9 @@ html[data-theme=dark] .tn-oyunlar span{background:#0F172A;border-color:#475569;c
     });
     // 4) Kamera ekranın içine girer, site açılır (4700-5200 ms)
     // 4) Ekran kâğıt uçağa katlanır ve uçar (4300-6100 ms)
+    if (dbalon) dbalon.style.opacity = cl((t - 2800) / 250);
     if (t > 4250) {
+      donustur(t);
       var gz = sg(t, 4300, 4480);
       sahne.style.opacity = 1 - gz; ucak.style.opacity = gz;
       var mf = sg(t, 4450, 5050), uf = cl((t - 5050) / 950), ue = uf * uf * (3 - 2 * uf);
