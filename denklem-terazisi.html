@@ -20,6 +20,7 @@ button{font:inherit;cursor:pointer}
 .ust{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:960px;margin:0 auto;padding:.9rem 1rem}
 .ust a.marka{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--navy);font:800 1rem "Plus Jakarta Sans",sans-serif}
 .ust a.marka img{width:34px;height:34px}
+.ust .sag{display:flex;gap:.5rem;align-items:center}.ses-btn{font-weight:600;font-size:.9rem;background:#fff;border:1.5px solid #CBD5E1;padding:.45rem .7rem;border-radius:999px}.rozet-yeni{display:inline-flex;gap:.4rem;background:#FEF3C7;border:2px dashed #CA8A04;color:#92400E;border-radius:12px;padding:.35rem .7rem;font-weight:700;font-size:.85rem;margin:-.4rem 0 .9rem}
 .ust a.geri{font-weight:600;font-size:.9rem;color:var(--mavi);text-decoration:none;background:#fff;border:1.5px solid #CBD5E1;padding:.45rem .9rem;border-radius:999px}
 main{max-width:960px;margin:0 auto;padding:0 1rem 3rem}
 .baslik{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:.5rem 0 1rem}
@@ -109,7 +110,7 @@ main{max-width:960px;margin:0 auto;padding:0 1rem 3rem}
 <body>
 <header class="ust">
   <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
-  <a class="geri" href="teneffus.html">← Teneffüs</a>
+  <div class="sag"><a class="geri" href="teneffus.html">← Teneffüs</a></div>
 </header>
 <main>
   <div class="baslik">
@@ -183,7 +184,8 @@ var BOLUMLER=[
   {ad:"1. Bölüm · x + a = b",tur:1},
   {ad:"2. Bölüm · ax = b",tur:2},
   {ad:"3. Bölüm · ax + b = c",tur:3},
-  {ad:"4. Bölüm · x iki tarafta",tur:4}
+  {ad:"4. Bölüm · x iki tarafta",tur:4},
+  {ad:"5. Bölüm · Usta işi",tur:5}
 ];
 var SORU_SAYISI=3;
 function r(a,b){return a+Math.floor(Math.random()*(b-a+1))}
@@ -192,6 +194,8 @@ function uret(tur){
   if(tur===1){x=r(2,9);b=r(1,7);return {x:x,s:{x:1,b:b},g:{x:0,b:x+b}}}
   if(tur===2){a=r(2,4);x=r(2,5);return {x:x,s:{x:a,b:0},g:{x:0,b:a*x}}}
   if(tur===3){a=r(2,3);x=r(2,5);b=r(1,5);return {x:x,s:{x:a,b:b},g:{x:0,b:a*x+b}}}
+  if(tur===5){c=r(1,3);a=c+r(2,3);x=r(2,4);b=r(1,5);d=(a-c)*x+b;if(d>18||a>6)return uret(5);
+    if(Math.random()<.5) return {x:x,s:{x:a,b:b},g:{x:c,b:d}};return {x:x,s:{x:c,b:d},g:{x:a,b:b}};}
   // ax + b = cx + d, a>c
   c=r(1,2);a=c+r(1,2);x=r(1,4);b=r(0,4);d=(a-c)*x+b;
   if(d>16){return uret(4)}
@@ -221,6 +225,7 @@ function ilkIpucu(){
   if(t===1)return "Sol kefede bir <b>x</b> kutusu ve birimler var. x'i yalnız bırakmak için <b>iki taraftan da birer birim</b> kaldır!";
   if(t===2)return "Şimdi x'ler gruplu. Sadece x kalınca <b>iki tarafı da aynı sayıya böl</b>.";
   if(t===3)return "İki adımlı! Önce birimleri iki taraftan da kaldır, sonra böl.";
+  if(t===5)return "Usta işi! Çok x, çok birim. Sırayla: <b>önce x'leri</b>, sonra <b>birimleri</b> iki taraftan kaldır, en son <b>böl</b>.";
   return "x'ler iki tarafta da var! Önce <b>iki taraftan birer x</b> kaldırarak x'leri bir tarafa topla.";
 }
 function terim(k){
@@ -249,7 +254,7 @@ function ciz(ilk){
   var ortakB=es.s.b>0&&es.g.b>0,ortakX=es.s.x>0&&es.g.x>0,bol=bolen();
   $("btnBir").disabled=!ortakB||!!bekleyen||bitti;
   $("btnX").disabled=!ortakX||!!bekleyen||bitti;
-  $("btnX").style.display=(BOLUMLER[durum.bolum].tur===4)?"":"none";
+  $("btnX").style.display=(BOLUMLER[durum.bolum].tur>=4)?"":"none";
   $("btnBol").disabled=!bol||!!bekleyen||bitti;
   $("bolEtiket").textContent=bol?("iki tarafı "+bol+({2:"'ye",3:"'e",4:"'e",5:"'e",6:"'ya"}[bol]||"'e")+" böl"):"böl";
   $("btnGeri").disabled=!gecmis.length||bitti;
@@ -295,7 +300,7 @@ function dokun(tip,taraf,el){
     konus("Ups! Terazi bozuldu ⚖️ Sadece "+(taraf==="s"?"sol":"sağ")+" taraftan aldın. Dengelemek için <b>"+(taraf==="s"?"sağ":"sol")+" kefeden de bir "+(tip==="x"?"x":"birim")+"</b> al (parlayana dokun).")},250);
 }
 function ikiTaraf(tip){
-  if(bitti||bekleyen)return;sakla();
+  if(bitti||bekleyen)return;sakla();if(window.TN)TN.ses("dogru");
   var k=tip==="x"?"x":"b";es.s[k]--;es.g[k]--;hamle++;
   defterYaz(metin(es),tip==="x"?"iki taraftan −x":"iki taraftan −1");ciz();kontrol();
   if(!bitti)konus(sonrakiIpucu());
@@ -321,9 +326,10 @@ function kontrol(){
   var enaz=enAz(q),y=hamle<=enaz?3:(hamle<=enaz+2?2:1);
   var anahtar=durum.bolum+"-"+durum.soru;
   var eski=durum.kayit[anahtar]||0;if(y>eski){durum.yildiz+=y-eski;durum.kayit[anahtar]=y;kaydet()}
+  var rz=window.TN?TN.yildizKaydet("denklem",anahtar,y):{yeniRozet:[]};if(window.TN)TN.ses("kazan");
   defterYaz('<span class="x">x</span> = <span class="n">'+q.x+'</span> ✔',"");
   $("yildiz").innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=y?"":"bos")+'">⭐</span>'}).join("");
-  $("tebrikMetin").innerHTML="<b>x = "+q.x+"</b> buldun! "+hamle+" hamlede çözdün"+(y===3?", en kısa yoldan! 🏆":(" (en kısa yol: "+enaz+" hamle)."));
+  $("tebrikMetin").innerHTML=(window.TN?TN.rozetHTML(rz.yeniRozet):"")+"<b>x = "+q.x+"</b> buldun! "+hamle+" hamlede çözdün"+(y===3?", en kısa yoldan! 🏆":(" (en kısa yol: "+enaz+" hamle)."));
   var sonSoru=durum.soru===SORU_SAYISI-1,sonBolum=durum.bolum===BOLUMLER.length-1;
   $("btnDevam").textContent=sonSoru?(sonBolum?"Oyunu bitir 🏁":"Sonraki bölüm →"):"Sonraki soru →";
   $("tebrikBaslik").textContent=["Süper! 🎉","Harika! 🎉","Muhteşem! 🎉"][y-1];
@@ -338,7 +344,7 @@ function devam(){
   yeniSoru();
 }
 function bitir(){
-  $("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Tebrikler, denklem ustası! 🏆</h2><p style="color:#475569;margin:.5rem 0 1rem">4 bölümün hepsini bitirdin. Toplam <b>'+durum.yildiz+' ⭐</b> topladın (en fazla '+(BOLUMLER.length*SORU_SAYISI*3)+').</p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div><canvas id="konfeti"></canvas>';
+  $("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Tebrikler, denklem ustası! 🏆</h2><p style="color:#475569;margin:.5rem 0 1rem">5 bölümün hepsini bitirdin. Toplam <b>'+durum.yildiz+' ⭐</b> topladın (en fazla '+(BOLUMLER.length*SORU_SAYISI*3)+').</p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div><canvas id="konfeti"></canvas>';
   konfeti();
 }
 function geriAl(){
@@ -346,9 +352,9 @@ function geriAl(){
 }
 function defterYaz(m,not){var li=document.createElement("li");li.innerHTML=m+(not?" <small>("+not+")</small>":"");$("defter").appendChild(li);$("defter").scrollTop=1e5}
 function konus(h){$("balon").innerHTML=h}
-function titre(){var d=$("denklem");d.classList.remove("titre");void d.offsetWidth;d.classList.add("titre")}
+function titre(){if(window.TN)TN.ses("yanlis");var d=$("denklem");d.classList.remove("titre");void d.offsetWidth;d.classList.add("titre")}
 function zipla(){var m=$("maskot");m.classList.remove("zipla");void m.offsetWidth;m.classList.add("zipla")}
-function sevin(){zipla()}
+function sevin(){zipla();if(window.TN)TN.ses("dogru")}
 function ilerlemeCiz(){
   var el=$("ilerleme");el.innerHTML="";
   BOLUMLER.forEach(function(b,i){var s=document.createElement("span");s.textContent=i+1;s.title=b.ad;if(i<durum.bolum)s.className="bitti";else if(i===durum.bolum)s.className="aktif";el.appendChild(s)});
@@ -370,5 +376,6 @@ window.__oyun={durum:function(){return {es:es,q:q,hamle:hamle,bitti:bitti,bekley
 yeniSoru();
 })();
 </script>
+<script src="teneffus-ortak.js?v=1"></script>
 </body>
 </html>

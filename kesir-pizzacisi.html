@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Kesir Pizzacısı · Kurşun Kalem Teneffüs</title>
+<meta name="description" content="Siparişteki kesre göre pizzayı hazırla! Kesirler, denk kesirler ve kesirlerle toplama. 5–6. sınıf ücretsiz matematik oyunu."/>
+<meta property="og:title" content="Kesir Pizzacısı · Kurşun Kalem Teneffüs"/>
+<meta property="og:description" content="3/8 mantarlı mı? Siparişleri doğru hazırla, kesirleri lezzetli öğren!"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="teneffus-ortak.css?v=1"/>
+<style>
+.mutfak{display:grid;grid-template-columns:1fr 1.1fr;gap:1.2rem;align-items:center;margin-top:.9rem}
+.fis{background:#FFFBEB;border:2.5px dashed #92400E;border-radius:16px;padding:1rem 1.1rem;font-size:.95rem;line-height:1.5}
+.fis h3{font:800 1.05rem "Plus Jakarta Sans";margin-bottom:.4rem;color:#92400E}
+.fis .siparis{display:flex;flex-direction:column;gap:.5rem;margin:.5rem 0}
+.fis .sat{display:flex;align-items:center;gap:.6rem;font-weight:700}
+.kesir{display:inline-flex;flex-direction:column;align-items:center;font:800 1.35rem/1 "Plus Jakarta Sans";min-width:2.2rem}
+.kesir i{display:block;width:100%;height:3px;background:currentColor;margin:3px 0;border-radius:2px}
+.malz{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.malz button{border:2px solid var(--navy);border-radius:12px;background:#fff;padding:.45rem .7rem;font-weight:700;font-size:.88rem}
+.malz button.on{background:var(--sari);box-shadow:0 3px 0 var(--navy)}
+.pizza{display:block;width:100%;max-width:340px;margin:0 auto;cursor:pointer;touch-action:manipulation}
+.pizza path.dilim{transition:transform .15s}
+.pizza path.dilim:hover{filter:brightness(1.06)}
+.durum{text-align:center;font-weight:700;margin-top:.4rem;color:#475569}
+.kontrol{display:flex;justify-content:center;gap:.6rem;margin-top:.8rem;flex-wrap:wrap}
+.toplam{margin-top:.8rem;display:none}
+.toplam.acik{display:block}
+.toplam .secen{display:flex;gap:.5rem;flex-wrap:wrap}
+.toplam .secen .btn{padding:.45rem .75rem}
+@media(max-width:700px){.mutfak{grid-template-columns:1fr}.pizza{max-width:280px}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <div class="sag"><a class="geri" href="teneffus.html">← Teneffüs</a></div>
+</header>
+<main>
+  <div class="baslik">
+    <div><h1>Kesir <mark>Pizzacısı</mark></h1><p>Siparişe göre pizzayı hazırla. 5–6. sınıf · Matematik · Kesirler</p></div>
+    <div class="ilerleme" id="ilerleme"></div>
+  </div>
+  <section class="sahne" id="sahne">
+    <div class="ust-bar">
+      <span class="etiket" id="bolumAdi"></span>
+      <div class="puan"><span>Sipariş <b id="no"></b></span><span>⭐ <b id="toplamYildiz">0</b></span><span>Hata <b id="hata">0</b></span></div>
+    </div>
+    <div class="mutfak">
+      <div class="fis"><h3>🧾 Sipariş fişi</h3><div id="musteri"></div><div class="siparis" id="siparis"></div>
+        <div class="malz" id="malz"></div>
+        <div class="toplam" id="toplam"><b>Pizzanın ne kadarı malzemeli oldu?</b><div class="secen" id="tsecen" style="margin-top:.4rem"></div></div>
+      </div>
+      <div><svg class="pizza" id="pizza" viewBox="-110 -110 220 220" role="img" aria-label="Pizza"></svg><div class="durum" id="durum"></div></div>
+    </div>
+    <div class="kontrol"><button class="btn hafif" id="temizle">🧹 Temizle</button><button class="btn ana" id="firin">🔥 Fırına ver</button></div>
+    <div class="konusma"><img src="maskot.svg" alt="" id="maskot"/><div class="balon" id="balon" aria-live="polite"></div></div>
+    <div class="perde" id="perde" hidden>
+      <div class="tebrik" role="dialog" aria-labelledby="tb">
+        <h3 id="tb">Afiyet olsun!</h3><div class="yildiz" id="yildiz"></div><div id="rozet"></div><p id="tm"></p>
+        <button class="btn ana" id="devam">Sonraki sipariş →</button>
+      </div>
+    </div>
+  </section>
+  <div class="alt">
+    <div class="kart"><h2>📒 Pizzacının defteri</h2><ul class="ipucu" id="defter"></ul></div>
+    <div class="kart"><h2>💡 Bilgi kutusu</h2>
+      <ul class="ipucu">
+        <li><b>Payda</b> pizzanın kaç eş parçaya bölündüğünü, <b>pay</b> kaç parçanın alındığını söyler.</li>
+        <li><b>Denk kesirler</b> aynı miktarı gösterir: 1/2 = 2/4 = 4/8.</li>
+        <li>Paydaları eşit kesirler toplanırken <b>paylar toplanır</b>: 1/8 + 3/8 = 4/8.</li>
+        <li>Paydalar farklıysa önce <b>denk kesre çevir</b>: 1/4 = 2/8.</li>
+      </ul></div>
+  </div>
+  <div class="cta">
+    <div><b>Kesirlerde takıldığın bir yer mi var?</b><p>Kurşun Kalem öğretmenleri adım adım anlatsın. İlk 2 soru ücretsiz.</p></div>
+    <a href="dene.html">Ücretsiz seviye testi →</a>
+  </div>
+</main>
+<script src="teneffus-ortak.js?v=1"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var MALZ={mantar:{ad:"Mantar",ik:"🍄",renk:"#A16207"},domates:{ad:"Domates",ik:"🍅",renk:"#DC2626"},biber:{ad:"Biber",ik:"🫑",renk:"#16A34A"},zeytin:{ad:"Zeytin",ik:"🫒",renk:"#334155"}};
+var MUS=["Elif","Can","Zeynep","Mert","Defne","Ahmet","Nursel","Kerem","Ece"];
+var BOLUMLER=[
+ {ad:"1. Bölüm · Kesirler",s:[{d:8,o:[["mantar",3,8]]},{d:6,o:[["domates",5,6]]},{d:4,o:[["biber",1,4]]}]},
+ {ad:"2. Bölüm · Denk kesirler",s:[{d:8,o:[["mantar",1,2]]},{d:6,o:[["zeytin",2,3]]},{d:8,o:[["domates",3,4]]}]},
+ {ad:"3. Bölüm · Kesirlerle toplama",s:[{d:8,o:[["mantar",1,8],["domates",3,8]],t:true},{d:8,o:[["biber",1,4],["zeytin",3,8]],t:true},{d:6,o:[["domates",1,3],["mantar",1,6]],t:true}]}
+];
+var b=0,s=0,hata=0,bitti=false,dilimler=[],aktif=null,adim="koy";
+function obeb(a,c){return c?obeb(c,a%c):a}
+function kesirH(p,q){return '<span class="kesir">'+p+'<i></i>'+q+'</span>'}
+function yeni(){
+  var S=BOLUMLER[b].s[s];hata=0;bitti=false;adim="koy";dilimler=new Array(S.d).fill(null);aktif=S.o[0][0];
+  $("bolumAdi").textContent=BOLUMLER[b].ad;$("no").textContent=(s+1)+"/"+BOLUMLER[b].s.length;
+  $("musteri").innerHTML="Müşteri: <b>"+MUS[(b*3+s)%MUS.length]+"</b> · Pizza <b>"+S.d+"</b> eş dilime bölünmüş";
+  $("siparis").innerHTML=S.o.map(function(o){var m=MALZ[o[0]];return '<div class="sat">'+kesirH(o[1],o[2])+'<span>'+m.ik+' '+m.ad+'lı</span></div>'}).join("");
+  $("malz").innerHTML=S.o.length>1?S.o.map(function(o){var m=MALZ[o[0]];return '<button data-m="'+o[0]+'">'+m.ik+' '+m.ad+'</button>'}).join(""):"";
+  [].forEach.call(document.querySelectorAll("#malz button"),function(x){x.addEventListener("click",function(){aktif=x.dataset.m;malzCiz();TN.ses("tik")})});
+  $("toplam").classList.remove("acik");$("firin").disabled=false;$("temizle").disabled=false;
+  malzCiz();ciz();ust();
+  konus(b===0&&s===0?"Hoş geldin şef! 👨‍🍳 Siparişteki kesir kadar dilime dokun ve malzemeyi koy, sonra <b>Fırına ver</b>.":(b===1&&s===0?"Dikkat! Sipariş kesri ile pizzanın dilim sayısı farklı. <b>Denk kesir</b> bul!":(b===2&&s===0?"İki malzemeli siparişler geldi! Önce malzemeyi seç, sonra dilimlere dokun.":"Yeni sipariş geldi!")));
+}
+function malzCiz(){[].forEach.call(document.querySelectorAll("#malz button"),function(x){x.classList.toggle("on",x.dataset.m===aktif)})}
+function ciz(){
+  var S=BOLUMLER[b].s[s],n=S.d,h='<circle r="104" fill="#D97706"/><circle r="94" fill="#FDE68A"/>';
+  for(var i=0;i<n;i++){
+    var a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,R=92;
+    var x0=Math.cos(a0)*R,y0=Math.sin(a0)*R,x1=Math.cos(a1)*R,y1=Math.sin(a1)*R;
+    var m=dilimler[i],fill=m?"#FCA5A5":"#FEF3C7";
+    h+='<path class="dilim" data-i="'+i+'" d="M0 0 L'+x0.toFixed(2)+' '+y0.toFixed(2)+' A'+R+' '+R+' 0 0 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+' Z" fill="'+fill+'" stroke="#92400E" stroke-width="2.5"/>';
+    if(m){var am=(a0+a1)/2,cx=Math.cos(am)*55,cy=Math.sin(am)*55;
+      h+='<text x="'+cx.toFixed(1)+'" y="'+(cy+8).toFixed(1)+'" text-anchor="middle" font-size="24" pointer-events="none">'+MALZ[m].ik+'</text>'}
+  }
+  $("pizza").innerHTML=h;
+  [].forEach.call(document.querySelectorAll(".dilim"),function(p){p.addEventListener("click",function(){dokun(+p.dataset.i)})});
+  var say=dilimler.filter(Boolean).length;$("durum").innerHTML="Malzemeli dilim: <b>"+say+"</b> / "+n;
+}
+function dokun(i){
+  if(bitti||adim!=="koy")return;
+  dilimler[i]=dilimler[i]===aktif?null:aktif;
+  TN.ses("tik");ciz();
+}
+function firin(){
+  if(bitti)return;var S=BOLUMLER[b].s[s],n=S.d,dogru=true,mesaj=[];
+  S.o.forEach(function(o){var gerek=o[1]*n/o[2],var_=dilimler.filter(function(x){return x===o[0]}).length;
+    if(var_!==gerek){dogru=false;mesaj.push(MALZ[o[0]].ad+": "+var_+" dilim koydun")}});
+  if(!dogru){hata++;ust();TN.ses("yanlis");TN.titret($("pizza"));
+    var o=S.o[0],gerek=o[1]*n/o[2];
+    konus("Sipariş tutmadı! "+mesaj.join(", ")+". 🤔 "+(o[2]!==n?"Pizza "+n+" dilim. "+o[1]+"/"+o[2]+" kaç dilim eder? İpucu: "+o[1]+"/"+o[2]+" = ?/"+n:"Payda "+n+", yani "+o[1]+" dilim gerekiyor."));
+    return}
+  TN.ses("dogru");
+  if(S.t){adim="toplam";$("toplam").classList.add("acik");$("firin").disabled=true;$("temizle").disabled=true;
+    var top=dilimler.filter(Boolean).length,se=TN.karistir([top,top+1,Math.max(1,top-1)].filter(function(v,i,a){return a.indexOf(v)===i}));
+    $("tsecen").innerHTML=se.map(function(v){return '<button class="btn" data-v="'+v+'">'+v+'/'+n+'</button>'}).join("");
+    [].forEach.call(document.querySelectorAll("#tsecen .btn"),function(x){x.addEventListener("click",function(){toplamCevap(+x.dataset.v,x)})});
+    konus("Pizza hazır! 🍕 Son soru: malzemeli kısım pizzanın ne kadarı? <b>Kesirleri topla.</b>");return}
+  defterYaz();bitir();
+}
+function toplamCevap(v,x){
+  var S=BOLUMLER[b].s[s],n=S.d,top=dilimler.filter(Boolean).length;
+  if(v===top){TN.ses("dogru");defterYaz();var g=obeb(top,n);konus("Doğru! "+S.o.map(function(o){return o[1]+"/"+o[2]}).join(" + ")+" = "+top+"/"+n+(g>1?" = "+(top/g)+"/"+(n/g):"")+" 🎉");setTimeout(bitir,900)}
+  else{hata++;ust();TN.ses("yanlis");x.disabled=true;TN.titret(x);konus("Malzemeli dilimleri say: kaç tane? Pizza "+n+" dilim.")}
+}
+function defterYaz(){var S=BOLUMLER[b].s[s],n=S.d;var li=document.createElement("li");
+  li.innerHTML=S.o.map(function(o){var g=o[1]*n/o[2];return "<b>"+o[1]+"/"+o[2]+"</b>"+(o[2]!==n?" = "+g+"/"+n:"")+" "+MALZ[o[0]].ad.toLowerCase()}).join(" + ")+(S.t?" → <b>"+dilimler.filter(Boolean).length+"/"+n+"</b>":"");$("defter").appendChild(li)}
+function ust(){$("hata").textContent=hata;$("toplamYildiz").textContent=TN.oyunYildiz("kesir");var el=$("ilerleme");el.innerHTML="";BOLUMLER.forEach(function(x,i){var sp=document.createElement("span");sp.textContent=i+1;sp.title=x.ad;sp.className=i<b?"bitti":(i===b?"aktif":"");el.appendChild(sp)})}
+function bitir(){
+  bitti=true;var y=hata===0?3:(hata===1?2:1),r=TN.yildizKaydet("kesir",b+"-"+s,y);ust();
+  $("yildiz").innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=y?"":"bos")+'">⭐</span>'}).join("");
+  $("rozet").innerHTML=TN.rozetHTML(r.yeniRozet);
+  $("tb").textContent=["Afiyet olsun! 🍕","Nefis! 🍕","Usta şef! 🏆"][y-1];
+  $("tm").innerHTML="Sipariş tam istendiği gibi"+(hata?" ("+hata+" hata).":", hiç hata yapmadan!");
+  var sonS=s===BOLUMLER[b].s.length-1,sonB=b===BOLUMLER.length-1;
+  $("devam").textContent=sonS?(sonB?"Oyunu bitir 🏁":"Sonraki bölüm →"):"Sonraki sipariş →";
+  TN.ses("kazan");TN.zipla($("maskot"));
+  setTimeout(function(){$("perde").hidden=false;TN.konfeti();$("devam").focus()},300);
+}
+$("firin").addEventListener("click",firin);
+$("temizle").addEventListener("click",function(){if(bitti||adim!=="koy")return;dilimler=dilimler.map(function(){return null});ciz()});
+$("devam").addEventListener("click",function(){$("perde").hidden=true;if(s<BOLUMLER[b].s.length-1)s++;else if(b<BOLUMLER.length-1){b++;s=0}else return son();yeni()});
+function son(){$("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Tebrikler, usta şef! 🏆</h2><p style="color:#475569;margin:.5rem 0 1rem">9 siparişin hepsini hazırladın. Bu oyundaki yıldızın: <b>'+TN.oyunYildiz("kesir")+' ⭐</b></p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div>';TN.konfeti()}
+function konus(h){$("balon").innerHTML=h}
+window.__oyun={d:function(){return {b:b,s:s,bitti:bitti,adim:adim,S:BOLUMLER[b].s[s],dil:dilimler}},koy:function(m,i){aktif=m;dilimler[i]=m;ciz()},firin:firin,top:function(v){var x=document.querySelector('#tsecen .btn[data-v="'+v+'"]');toplamCevap(v,x)},devam:function(){$("devam").click()}};
+yeni();
+})();
+</script>
+</body>
+</html>

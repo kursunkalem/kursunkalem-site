@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Devre Kur · Kurşun Kalem Teneffüs</title>
+<meta name="description" content="Pil, ampul ve kabloyla devre kur! İletken ve yalıtkanları, seri ve paralel bağlamayı oynayarak öğren. Ücretsiz fen oyunu."/>
+<meta property="og:title" content="Devre Kur · Kurşun Kalem Teneffüs"/>
+<meta property="og:description" content="İletken mi yalıtkan mı? Seri mi paralel mi? Ampulleri yak, devreyi çöz."/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="teneffus-ortak.css?v=1"/>
+<style>
+.gorev{margin:.9rem 0 .2rem;text-align:center;font:800 clamp(1.1rem,3vw,1.45rem)/1.3 "Plus Jakarta Sans";padding:0 .5rem}
+.gorev small{display:block;font:700 .78rem Inter;color:#64748B;letter-spacing:.04em;margin-bottom:.2rem}
+.devre{display:block;width:100%;max-width:640px;height:auto;margin:.4rem auto 0;background:#0B1430;border-radius:18px;border:2.5px solid var(--navy)}
+.secenekler{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1rem}
+.esya{border:2.5px solid var(--navy);border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--navy);padding:.6rem .9rem;font-weight:700;display:flex;align-items:center;gap:.45rem}
+.esya .ik{font-size:1.4rem}
+.esya.secili{background:#FEF9C3}
+.esya.yanlis{background:#FEE2E2}
+.esya.dogru{background:#DCFCE7}
+.lab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin-top:1rem}
+.lab .kutu{background:#F8FAFC;border:2px solid #E2E8F0;border-radius:14px;padding:.6rem .7rem;text-align:center}
+.lab .kutu b{display:block;font:800 .82rem Inter;color:#475569;margin-bottom:.35rem}
+.adim{display:flex;align-items:center;justify-content:center;gap:.5rem}
+.adim button{width:36px;height:36px;border-radius:10px;border:2px solid var(--navy);background:#fff;font:800 1.1rem "Plus Jakarta Sans"}
+.adim span{font:800 1.4rem "Plus Jakarta Sans";min-width:1.5rem}
+.sec2{display:flex;gap:.3rem;justify-content:center}
+.sec2 button{border:2px solid var(--navy);border-radius:10px;background:#fff;padding:.45rem .7rem;font-weight:700;font-size:.85rem}
+.sec2 button.on{background:var(--sari)}
+.olcer{display:flex;align-items:center;gap:.6rem;justify-content:center;margin-top:.8rem;font-weight:700;font-size:.9rem}
+.olcer .cubuk{position:relative;width:min(320px,60%);height:14px;border-radius:7px;background:#E2E8F0;overflow:visible}
+.olcer .dolu{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,#FDE68A,#F59E0B);transition:width .4s}
+.olcer .hedefc{position:absolute;top:-5px;width:4px;height:24px;background:#DC2626;border-radius:2px}
+.kontrol{display:flex;justify-content:center;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+@media(max-width:700px){.lab{grid-template-columns:1fr}.esya{padding:.5rem .7rem;font-size:.9rem}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <div class="sag"><a class="geri" href="teneffus.html">← Teneffüs</a></div>
+</header>
+<main>
+  <div class="baslik">
+    <div><h1>Devre <mark>Kur</mark></h1><p>Ampulleri yak, devreyi çöz. 6–7. sınıf · Fen Bilimleri · Elektrik</p></div>
+    <div class="ilerleme" id="ilerleme"></div>
+  </div>
+  <section class="sahne" id="sahne">
+    <div class="ust-bar">
+      <span class="etiket" id="bolumAdi"></span>
+      <div class="puan"><span>Görev <b id="no"></b></span><span>⭐ <b id="toplamYildiz">0</b></span><span>Hata <b id="hata">0</b></span></div>
+    </div>
+    <div class="gorev"><small>GÖREV</small><span id="gorev"></span></div>
+    <svg class="devre" id="devre" viewBox="0 0 640 300" role="img" aria-label="Elektrik devresi"></svg>
+    <div id="panel"></div>
+    <div class="konusma"><img src="maskot.svg" alt="" id="maskot"/><div class="balon" id="balon" aria-live="polite"></div></div>
+    <div class="perde" id="perde" hidden>
+      <div class="tebrik" role="dialog" aria-labelledby="tb">
+        <h3 id="tb">Harika!</h3><div class="yildiz" id="yildiz"></div><div id="rozet"></div><p id="tm"></p>
+        <button class="btn ana" id="devam">Sonraki görev →</button>
+      </div>
+    </div>
+  </section>
+  <div class="alt">
+    <div class="kart"><h2>🔬 Laboratuvar defteri</h2><ul class="ipucu" id="defter"></ul></div>
+    <div class="kart"><h2>💡 Bilgi kutusu</h2>
+      <ul class="ipucu">
+        <li><b>İletken</b> maddeler elektriği iletir: bakır, demir, alüminyum gibi metaller.</li>
+        <li><b>Yalıtkan</b> maddeler iletmez: plastik, tahta, lastik, cam.</li>
+        <li><b>Seri bağlamada</b> ampuller tek yoldadır; biri sökülürse hepsi söner, ampul arttıkça parlaklık azalır.</li>
+        <li><b>Paralel bağlamada</b> her ampulün kendi yolu vardır; biri sökülse de diğerleri yanar.</li>
+        <li>Seri bağlı <b>pil sayısı</b> artınca ampuller daha parlak yanar.</li>
+      </ul></div>
+  </div>
+  <div class="cta">
+    <div><b>Fen'de takıldığın bir konu mu var?</b><p>Kurşun Kalem öğretmenleri adım adım anlatsın. İlk 2 soru ücretsiz.</p></div>
+    <a href="dene.html">Ücretsiz seviye testi →</a>
+  </div>
+</main>
+<script src="teneffus-ortak.js?v=1"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var ESYA={
+ bakir:{ad:"Bakır tel",ik:"🧵",il:true},civi:{ad:"Demir çivi",ik:"🔩",il:true},folyo:{ad:"Alüminyum folyo",ik:"🥫",il:true},anahtar:{ad:"Metal anahtar",ik:"🔑",il:true},ataş:{ad:"Ataş",ik:"📎",il:true},
+ cetvel:{ad:"Plastik cetvel",ik:"📏",il:false},silgi:{ad:"Silgi",ik:"🧽",il:false},tahta:{ad:"Tahta kalem",ik:"✏️",il:false},cam:{ad:"Cam bilye",ik:"🔮",il:false},lastik:{ad:"Lastik bant",ik:"⭕",il:false}};
+var BOLUMLER=[
+ {ad:"1. Bölüm · İletken mi, yalıtkan mı?",tur:"esya",g:[
+  {s:"Devredeki boşluğa hangisini koyarsan ampul yanar?",e:["cetvel","bakir","silgi"]},
+  {s:"Ampul yansın! Boşluğa uygun malzemeyi yerleştir.",e:["tahta","cam","civi"]},
+  {s:"Sadece biri elektriği iletir. Hangisi?",e:["lastik","folyo","cetvel"]}]},
+ {ad:"2. Bölüm · Seri mi, paralel mi?",tur:"bag",g:[
+  {s:"Bir ampul bozulsa bile diğeri yanmaya devam etsin.",h:"paralel",n:2,k:1},
+  {s:"İki ampul de tek ampullü devredeki kadar parlak yansın (1 pil).",h:"paralel",n:2,k:1},
+  {s:"Ampuller daha sönük yansın, pil daha uzun dayansın.",h:"seri",n:2,k:1}]},
+ {ad:"3. Bölüm · Devre laboratuvarı",tur:"lab",g:[
+  {s:"2 ampul, tek pilli tek ampullü devre kadar parlak yansın.",ok:function(d){return d.n===2&&parlak(d)===1},ip:"İki yolu var: paralel bağla ya da seri bağlayıp pil ekle!"},
+  {s:"3 ampul seri bağlı olsun ve her biri tek ampullü devre kadar parlak yansın.",ok:function(d){return d.n===3&&d.b==="seri"&&parlak(d)===1},ip:"Seri bağlamada ampul sayısı kadar pil gerekir."},
+  {s:"2 ampul olabildiğince parlak yansın.",ok:function(d){return d.n===2&&parlak(d)===9},ip:"Pil sayısını en üste çıkar ve her ampule kendi yolunu ver."}]}
+];
+function parlak(d){return d.b==="seri"?Math.pow(d.k/d.n,2):d.k*d.k}
+var b=0,g=0,hata=0,bitti=false,d,secili=null,sokuk=false;
+function yeni(){
+  var B=BOLUMLER[b],G=B.g[g];hata=0;bitti=false;secili=null;sokuk=false;
+  $("bolumAdi").textContent=B.ad;$("no").textContent=(g+1)+"/"+B.g.length;$("gorev").textContent=G.s;
+  d={k:G.k||1,n:G.n||1,b:"seri"};
+  if(B.tur==="lab")d={k:1,n:2,b:"seri"};
+  panel();ciz();ust();
+  konus(B.tur==="esya"?"Devrede bir <b>boşluk</b> var. Boşluğa bir malzeme koy, ampul yanacak mı bak!":(B.tur==="bag"?"Önce iki bağlama şeklini de dene, <b>ampul sök</b> düğmesiyle neler olduğuna bak. Sonra cevabını onayla.":"Laboratuvardasın! Pil, ampul ve bağlama şeklini ayarla, <b>Dene</b> düğmesine bas."));
+}
+function ust(){$("hata").textContent=hata;$("toplamYildiz").textContent=TN.oyunYildiz("devre");var el=$("ilerleme");el.innerHTML="";BOLUMLER.forEach(function(x,i){var s=document.createElement("span");s.textContent=i+1;s.title=x.ad;s.className=i<b?"bitti":(i===b?"aktif":"");el.appendChild(s)})}
+function panel(){
+  var B=BOLUMLER[b],G=B.g[g],p=$("panel");
+  if(B.tur==="esya"){
+    p.innerHTML='<div class="secenekler">'+G.e.map(function(k){var e=ESYA[k];return '<button class="esya" data-k="'+k+'"><span class="ik">'+e.ik+'</span>'+e.ad+'</button>'}).join("")+'</div>';
+    [].forEach.call(p.querySelectorAll(".esya"),function(x){x.addEventListener("click",function(){esyaKoy(x.dataset.k,x)})});
+  } else if(B.tur==="bag"){
+    p.innerHTML='<div class="kontrol"><div class="sec2" id="bg"><button data-b="seri">Seri bağla</button><button data-b="paralel">Paralel bağla</button></div><button class="btn hafif" id="sok">🔧 Bir ampulü sök</button></div><div class="kontrol"><button class="btn ana" id="onay">✓ Bu devre görevi sağlıyor</button></div>';
+    [].forEach.call(p.querySelectorAll("#bg button"),function(x){x.addEventListener("click",function(){d.b=x.dataset.b;sokuk=false;ciz();TN.ses("tik")})});
+    $("sok").addEventListener("click",function(){sokuk=!sokuk;ciz();konus(sokuk?(d.b==="seri"?"Seri devrede bir ampulü söktün: <b>yol kesildi, hepsi söndü!</b>":"Paralel devrede bir ampulü söktün: <b>diğeri hâlâ yanıyor!</b> Çünkü her ampulün kendi yolu var."):"Ampulü geri taktın.")});
+    $("onay").addEventListener("click",bagOnay);
+  } else {
+    p.innerHTML='<div class="lab"><div class="kutu"><b>🔋 Pil sayısı</b><div class="adim"><button data-a="k" data-v="-1" aria-label="Pil azalt">−</button><span id="vk"></span><button data-a="k" data-v="1" aria-label="Pil ekle">+</button></div></div>'+
+     '<div class="kutu"><b>💡 Ampul sayısı</b><div class="adim"><button data-a="n" data-v="-1" aria-label="Ampul azalt">−</button><span id="vn"></span><button data-a="n" data-v="1" aria-label="Ampul ekle">+</button></div></div>'+
+     '<div class="kutu"><b>🔌 Bağlama</b><div class="sec2" id="bg"><button data-b="seri">Seri</button><button data-b="paralel">Paralel</button></div></div></div>'+
+     '<div class="olcer"><span>Parlaklık</span><div class="cubuk"><div class="dolu" id="dolu"></div><div class="hedefc" id="hc" title="Tek ampullü devre"></div></div><span id="px"></span></div>'+
+     '<div class="kontrol"><button class="btn hafif" id="ipb">💡 İpucu</button><button class="btn ana" id="dene">⚡ Dene</button></div>';
+    [].forEach.call(p.querySelectorAll(".adim button"),function(x){x.addEventListener("click",function(){var a=x.dataset.a;d[a]=Math.max(1,Math.min(3,d[a]+(+x.dataset.v)));ciz();TN.ses("tik")})});
+    [].forEach.call(p.querySelectorAll("#bg button"),function(x){x.addEventListener("click",function(){d.b=x.dataset.b;ciz();TN.ses("tik")})});
+    $("dene").addEventListener("click",labDene);$("ipb").addEventListener("click",function(){konus("💡 "+G.ip)});
+  }
+}
+/* ----- çizim ----- */
+function ciz(){
+  var B=BOLUMLER[b],s=$("devre"),h="";
+  var yanar,par;
+  if(B.tur==="esya"){yanar=secili&&ESYA[secili].il;par=yanar?1:0}
+  else{par=parlak(d);yanar=true;if(sokuk&&d.b==="seri"){yanar=false}}
+  var tel=yanar?"#FDE047":"#94A3B8",tg=yanar?' filter="url(#isik)"':'';
+  h+='<defs><radialGradient id="pa"><stop offset="0" stop-color="#FEF9C3"/><stop offset=".5" stop-color="#FDE047" stop-opacity=".55"/><stop offset="1" stop-color="#FDE047" stop-opacity="0"/></radialGradient><filter id="isik" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="300"><feGaussianBlur stdDeviation="2.2"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+  // piller (solda)
+  var k=d?d.k:1;if(B.tur==="esya")k=1;
+  var px=70,py0=150-(k*46)/2;
+  for(var i=0;i<k;i++){var y=py0+i*46;h+='<rect x="'+(px-24)+'" y="'+(y+4)+'" width="48" height="38" rx="6" fill="#1E293B" stroke="#FACC15" stroke-width="3"/><rect x="'+(px-10)+'" y="'+y+'" width="20" height="6" rx="2" fill="#FACC15"/><text x="'+px+'" y="'+(y+29)+'" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="16" fill="#FACC15">+ −</text>'}
+  var top=40,alt=260,sag=590;
+  // dış hat: pilin üstünden yukarı, sağa; alttan geri
+  var paralel=B.tur!=="esya"&&d.b==="paralel";
+  if(paralel){var sonX=230+(d.n-1)*(sag-260)/Math.max(1,d.n);h+=yol("M"+px+" "+py0+" V"+top+" H"+sonX,tel,tg)+yol("M"+sonX+" "+alt+" H"+px+" V"+(py0+k*46),tel,tg)}
+  else h+=yol("M"+px+" "+py0+" V"+top+" H"+sag+" V"+alt+" H"+px+" V"+(py0+k*46),tel,tg);
+  if(B.tur==="esya"){
+    // alt telde boşluk + ampul üstte
+    h+='<rect x="280" y="'+(alt-14)+'" width="90" height="28" rx="8" fill="#0B1430" stroke="#F87171" stroke-width="2.5" stroke-dasharray="6 5"/>';
+    if(secili){var e=ESYA[secili];h+='<text x="325" y="'+(alt+9)+'" text-anchor="middle" font-size="24">'+e.ik+'</text>'}
+    else h+='<text x="325" y="'+(alt+6)+'" text-anchor="middle" font-family="Inter" font-weight="700" font-size="13" fill="#F87171">boşluk</text>';
+    h+=ampul(330,top,par,false);
+  } else {
+    var n=d.n;
+    if(d.b==="seri"){
+      for(var j=0;j<n;j++){var x=170+(j+1)*(sag-170)/(n+1);h+=ampul(x,top,yanar?par:0,sokuk&&j===0)}
+    } else {
+      for(var j2=0;j2<n;j2++){var x2=230+j2*(sag-260)/Math.max(1,n);
+        var kol=(sokuk&&j2===0)?"#94A3B8":tel;
+        h+=yol("M"+x2+" "+top+" V"+alt,kol,(sokuk&&j2===0)?"":tg);
+        h+=ampul(x2,150,(sokuk&&j2===0)?0:par,sokuk&&j2===0)}
+      // dış hattın sağ dikeyi paralelde gereksiz: üstte örtülür
+    }
+  }
+  s.innerHTML=h;
+  if(B.tur==="lab"){
+    $("vk").textContent=d.k;$("vn").textContent=d.n;
+    var mx=9;$("dolu").style.width=Math.min(100,par/mx*100)+"%";$("hc").style.left="calc("+(1/mx*100)+"% - 2px)";
+    $("px").textContent=(par===Math.round(par)?par:par.toFixed(2).replace(".",","))+"×";
+  }
+  [].forEach.call(document.querySelectorAll("#bg button"),function(x){x.classList.toggle("on",d&&x.dataset.b===d.b)});
+}
+function yol(dd,renk,f){return '<path d="'+dd+'" fill="none" stroke="'+renk+'" stroke-width="5" stroke-linejoin="round"'+f+'/>'}
+function ampul(x,y,p,sok){
+  var h="";
+  if(p>0){var r=26+Math.min(p,9)*7;h+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#pa)" opacity="'+Math.min(1,.45+p*.18)+'"/>'}
+  if(sok){h+='<circle cx="'+x+'" cy="'+y+'" r="15" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="4 4"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="14" fill="#94A3B8">✕</text>';return h}
+  h+='<circle cx="'+x+'" cy="'+y+'" r="16" fill="'+(p>0?"#FEF9C3":"#CBD5E1")+'" stroke="#0F172A" stroke-width="2.5"/>';
+  h+='<path d="M'+(x-6)+' '+(y+3)+' q3 -9 6 0 q3 -9 6 0" fill="none" stroke="'+(p>0?"#F59E0B":"#64748B")+'" stroke-width="2"/>';
+  h+='<rect x="'+(x-9)+'" y="'+(y+14)+'" width="18" height="10" rx="2" fill="#94A3B8" stroke="#0F172A" stroke-width="2"/>';
+  return h;
+}
+/* ----- oyun ----- */
+function esyaKoy(k,btn){
+  if(bitti)return;secili=k;ciz();
+  if(ESYA[k].il){btn.classList.add("dogru");TN.ses("dogru");defter("✅ <b>"+ESYA[k].ad+"</b>: iletken, ampul yandı.");konus("Ampul yandı! 💡 <b>"+ESYA[k].ad+"</b> metal olduğu için elektriği iletir.");setTimeout(bitir,700)}
+  else{hata++;btn.classList.add("yanlis");btn.disabled=true;TN.ses("yanlis");defter("❌ <b>"+ESYA[k].ad+"</b>: yalıtkan, ampul yanmadı.");konus("Ampul yanmadı. <b>"+ESYA[k].ad+"</b> yalıtkan bir madde, elektriği iletmez. Başka birini dene!");ust()}
+}
+function bagOnay(){
+  if(bitti)return;var G=BOLUMLER[b].g[g];
+  if(d.b===G.h){TN.ses("dogru");defter("✅ "+G.s+" → <b>"+(G.h==="seri"?"seri":"paralel")+" bağlama</b>");
+    konus(G.h==="paralel"?"Doğru! Paralel bağlamada her ampulün <b>kendi yolu</b> vardır; her biri pilin tamamını kullanır.":"Doğru! Seri bağlamada ampuller pili <b>paylaşır</b>; her biri daha sönük yanar ama pil daha az tükenir.");setTimeout(bitir,700)}
+  else{hata++;TN.ses("yanlis");ust();TN.titret($("devre"));konus(d.b==="seri"?"Seri devrede ampuller aynı yolu paylaşır. <b>Ampul sök</b> düğmesiyle dene: biri sökülünce ne oluyor?":"Paralel devrede her ampul ayrı yolda, pilin tamamını kullanır. Görev bunu mu istiyor? Bir daha düşün.")}
+}
+function labDene(){
+  if(bitti)return;var G=BOLUMLER[b].g[g],p=parlak(d);
+  if(G.ok(d)){TN.ses("dogru");defter("✅ "+d.k+" pil, "+d.n+" ampul, "+d.b+" → parlaklık "+(p===Math.round(p)?p:p.toFixed(2))+"×");konus("Tam isabet! ⚡ "+d.k+" pil ve "+d.n+" ampulle <b>"+d.b+"</b> bağlama görevi sağladı.");setTimeout(bitir,700)}
+  else{hata++;TN.ses("yanlis");ust();TN.titret($("devre"));defter("❌ "+d.k+" pil, "+d.n+" ampul, "+d.b+" → parlaklık "+(p===Math.round(p)?p:p.toFixed(2).replace(".",","))+"×");
+    konus(p<1?"Ampuller çok sönük. Pil ekle ya da bağlama şeklini değiştir.":(p>1&&!/olabildiğince/.test(G.s)?"Fazla parlak! Hedef çizgisine (tek ampullü devre) göre ayarla.":"Henüz değil. Görevi bir daha oku ve ayarları değiştir."))}
+}
+function defter(h){var li=document.createElement("li");li.innerHTML=h;$("defter").appendChild(li)}
+function bitir(){
+  bitti=true;var y=hata===0?3:(hata<=1?2:1),s=TN.yildizKaydet("devre",b+"-"+g,y);ust();
+  $("yildiz").innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=y?"":"bos")+'">⭐</span>'}).join("");
+  $("rozet").innerHTML=TN.rozetHTML(s.yeniRozet);
+  $("tb").textContent=["İyi iş! 🎉","Harika! 🎉","Devre ustası! 🏆"][y-1];
+  $("tm").innerHTML="Görev tamam"+(hata?" ("+hata+" hata).":", hiç hata yapmadan!");
+  var sonG=g===BOLUMLER[b].g.length-1,sonB=b===BOLUMLER.length-1;
+  $("devam").textContent=sonG?(sonB?"Oyunu bitir 🏁":"Sonraki bölüm →"):"Sonraki görev →";
+  TN.ses("kazan");TN.zipla($("maskot"));
+  setTimeout(function(){$("perde").hidden=false;TN.konfeti();$("devam").focus()},300);
+}
+$("devam").addEventListener("click",function(){$("perde").hidden=true;if(g<BOLUMLER[b].g.length-1)g++;else if(b<BOLUMLER.length-1){b++;g=0}else return son();yeni()});
+function son(){$("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Tebrikler, devre ustası! 🏆</h2><p style="color:#475569;margin:.5rem 0 1rem">9 görevin hepsini tamamladın. Bu oyundaki yıldızın: <b>'+TN.oyunYildiz("devre")+' ⭐</b></p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div>';TN.konfeti()}
+function konus(h){$("balon").innerHTML=h}
+window.__oyun={d:function(){return {b:b,g:g,bitti:bitti,d:d}},esya:function(k){var x=document.querySelector('.esya[data-k="'+k+'"]');esyaKoy(k,x)},bag:function(v){d.b=v;ciz();bagOnay()},lab:function(k,n,bb){d.k=k;d.n=n;d.b=bb;ciz();labDene()},devam:function(){$("devam").click()},ESYA:ESYA,BOLUMLER:BOLUMLER};
+yeni();
+})();
+</script>
+</body>
+</html>

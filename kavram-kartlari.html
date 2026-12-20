@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Kavram Kartları · Kurşun Kalem Teneffüs</title>
+<meta name="description" content="8. sınıf Din Kültürü ve Ahlak Bilgisi kavramlarını kartlarla öğren: kader, zekât, sadaka, vahiy, sure, ayet. Ücretsiz LGS oyunu."/>
+<meta property="og:title" content="Kavram Kartları · Kurşun Kalem Teneffüs"/>
+<meta property="og:description" content="Tanımı oku, doğru kavramı bul! 8. sınıf Din Kültürü oyunu."/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="teneffus-ortak.css?v=1"/>
+<style>
+.kartalan{perspective:1200px;max-width:560px;margin:1.1rem auto 0}
+.kk{position:relative;height:220px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.kk.don{transform:rotateY(180deg)}
+.yuz{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2.5px solid var(--navy);border-radius:20px;box-shadow:0 7px 0 var(--navy);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1.2rem 1.4rem}
+.on{background:#F0FDFA}
+.on small{font:700 .78rem Inter;color:#0F766E;letter-spacing:.05em}
+.on p{font:700 clamp(1.05rem,2.8vw,1.3rem)/1.45 "Plus Jakarta Sans";margin-top:.5rem}
+.arka{background:#0F766E;color:#fff;transform:rotateY(180deg)}
+.arka b{font:800 2rem "Plus Jakarta Sans";color:#FDE68A}
+.arka p{font-size:.95rem;line-height:1.5;margin-top:.4rem;color:#CCFBF1}
+.secen{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;max-width:560px;margin:1.1rem auto 0}
+.secen .btn{justify-content:center;font-size:1rem;padding:.75rem}
+.secen .btn.yanlis{background:#FEE2E2}
+.secen .btn.dogru{background:#DCFCE7;border-color:#16A34A;box-shadow:0 4px 0 #16A34A}
+.sayac{text-align:center;font:700 .85rem Inter;color:#64748B;margin-top:.7rem}
+.not{max-width:560px;margin:.8rem auto 0;font-size:.82rem;color:#64748B;text-align:center}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <div class="sag"><a class="geri" href="teneffus.html">← Teneffüs</a></div>
+</header>
+<main>
+  <div class="baslik">
+    <div><h1>Kavram <mark>Kartları</mark></h1><p>Tanımı oku, doğru kavramı bul. 8. sınıf · Din Kültürü ve Ahlak Bilgisi · LGS</p></div>
+    <div class="ilerleme" id="ilerleme"></div>
+  </div>
+  <section class="sahne" id="sahne">
+    <div class="ust-bar">
+      <span class="etiket" id="uniteAdi"></span>
+      <div class="puan"><span>Deste <b id="no"></b></span><span>⭐ <b id="toplamYildiz">0</b></span><span>Hata <b id="hata">0</b></span></div>
+    </div>
+    <div class="kartalan"><div class="kk" id="kk">
+      <div class="yuz on"><small>TANIM</small><p id="tanim"></p></div>
+      <div class="yuz arka"><b id="kavram"></b><p id="ek"></p></div>
+    </div></div>
+    <div class="secen" id="secen"></div>
+    <div class="sayac" id="sayac"></div>
+    <div class="konusma"><img src="maskot.svg" alt="" id="maskot"/><div class="balon" id="balon" aria-live="polite"></div></div>
+    <div class="perde" id="perde" hidden>
+      <div class="tebrik" role="dialog" aria-labelledby="tb">
+        <h3 id="tb">Harika!</h3><div class="yildiz" id="yildiz"></div><div id="rozet"></div><p id="tm"></p>
+        <button class="btn ana" id="devam">Sonraki deste →</button>
+      </div>
+    </div>
+  </section>
+  <div class="alt">
+    <div class="kart"><h2>📘 Öğrendiğim kavramlar</h2><ul class="ipucu" id="liste"></ul></div>
+    <div class="kart"><h2>💡 Nasıl oynanır?</h2>
+      <ul class="ipucu">
+        <li>Karttaki <b>tanımı</b> oku, alttan doğru <b>kavramı</b> seç.</li>
+        <li>Doğru cevapta kart döner, arkasında kısa bir bilgi vardır.</li>
+        <li>Her destede 2 kart var; hatasız bitiren 3 yıldız alır.</li>
+      </ul>
+      <p class="not">Tanımlar ders kitabındaki kavramlara göre hazırlanmıştır.</p></div>
+  </div>
+  <div class="cta">
+    <div><b>Din Kültürü'nde takıldığın bir konu mu var?</b><p>Kurşun Kalem öğretmenleri adım adım anlatsın. İlk 2 soru ücretsiz.</p></div>
+    <a href="dene.html">Ücretsiz seviye testi →</a>
+  </div>
+</main>
+<script src="teneffus-ortak.js?v=1"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var UNITE=[
+ {ad:"Ünite · Kader İnancı",k:[
+  {k:"Kader",t:"Allah'ın olacak her şeyi önceden bilmesi, dilemesi ve belirlemesi.",e:"Kader ve kaza birlikte anılır."},
+  {k:"Kaza",t:"Allah'ın ezelde bilip dilediği şeylerin zamanı gelince gerçekleşmesi.",e:"Kaderde belirlenen, kazada gerçekleşir."},
+  {k:"Tevekkül",t:"Üzerine düşen her şeyi yaptıktan sonra sonucu Allah'a bırakmak.",e:"Çalışmadan beklemek tevekkül değildir."},
+  {k:"Ecel",t:"Canlıların hayatının sona ereceği zaman.",e:"Her canlının bir ömrü vardır."},
+  {k:"Rızık",t:"Canlıların yaşamak için ihtiyaç duyduğu her türlü nimet.",e:"Rızık için çalışmak gerekir."},
+  {k:"Sünnetullah",t:"Allah'ın evrende koyduğu değişmeyen yasalar.",e:"Örneğin yer çekimi, gece ile gündüzün art arda gelmesi."}]},
+ {ad:"Ünite · Zekât ve Sadaka",k:[
+  {k:"Zekât",t:"Zengin sayılan Müslümanın malının belirli bir kısmını belirli kişilere vermesi.",e:"İslam'ın beş şartından biridir."},
+  {k:"Sadaka",t:"Karşılık beklemeden yapılan her türlü iyilik ve yardım.",e:"Güler yüz bile sadaka sayılır."},
+  {k:"Fitre",t:"Ramazan ayında verilen ve bayram namazından önce ihtiyaç sahibine ulaştırılması gereken sadaka.",e:"Sadaka-i fıtr olarak da bilinir."},
+  {k:"Nisap",t:"Zekât verebilmek için sahip olunması gereken en az zenginlik ölçüsü.",e:"Nisap miktarına ulaşan kişi zekât verir."},
+  {k:"İnfak",t:"Allah rızası için malın bir kısmını ihtiyaç sahipleri için harcamak.",e:"Zekât ve sadaka infakın çeşitleridir."},
+  {k:"Yardımlaşma",t:"İnsanların birbirinin ihtiyacını karşılamak için el ele vermesi.",e:"Toplumda dayanışmayı güçlendirir."}]},
+ {ad:"Ünite · Kur'an-ı Kerim",k:[
+  {k:"Vahiy",t:"Allah'ın peygamberlerine bildirdiği emir, yasak ve haberler.",e:"Kur'an'ın ilk ayetleri Hira Mağarası'nda indi."},
+  {k:"Ayet",t:"Kur'an-ı Kerim'i oluşturan en küçük bölüm.",e:"Ayetler bir araya gelerek sureleri oluşturur."},
+  {k:"Sure",t:"Ayetlerden oluşan, başı ve sonu belli bölümler.",e:"Kur'an'da 114 sure vardır."},
+  {k:"Mushaf",t:"Kur'an-ı Kerim'in iki kapak arasında kitap hâline getirilmiş şekli.",e:"Hz. Ebubekir döneminde kitap hâline getirildi."},
+  {k:"Hafız",t:"Kur'an-ı Kerim'in tamamını ezbere bilen kişi.",e:"Hafızlık geleneği yüzyıllardır sürer."},
+  {k:"Cüz",t:"Kur'an-ı Kerim'in yaklaşık 20 sayfalık bölümlerinden her biri.",e:"Kur'an 30 cüzden oluşur."}]}
+];
+var DESTE=[];UNITE.forEach(function(u,ui){var s=TN.karistir(u.k.map(function(x,i){return i}));for(var d=0;d<3;d++)DESTE.push({u:ui,i:[s[d*2],s[d*2+1]]})});
+var di=0,ki=0,hata=0,bitti=false,bekle=false;
+function yeni(){var D=DESTE[di];hata=0;ki=0;bitti=false;$("uniteAdi").textContent=UNITE[D.u].ad;$("no").textContent=(di+1)+"/"+DESTE.length;ust();kart();
+  konus(di%3===0?"Yeni ünite: <b>"+UNITE[D.u].ad.replace("Ünite · ","")+"</b>. Tanımı dikkatle oku!":"Yeni deste, 2 kart daha!")}
+function kart(){
+  var D=DESTE[di],U=UNITE[D.u],K=U.k[D.i[ki]];bekle=false;
+  $("kk").classList.remove("don");
+  setTimeout(function(){$("tanim").textContent=K.t;$("kavram").textContent=K.k;$("ek").textContent=K.e},ki?300:0);
+  var diger=TN.karistir(U.k.filter(function(x){return x.k!==K.k})).slice(0,3).map(function(x){return x.k});
+  var sec=TN.karistir(diger.concat([K.k]));
+  $("secen").innerHTML=sec.map(function(s){return '<button class="btn" data-k="'+s+'">'+s+'</button>'}).join("");
+  [].forEach.call(document.querySelectorAll("#secen .btn"),function(b){b.addEventListener("click",function(){cevap(b,K)})});
+  $("sayac").textContent="Kart "+(ki+1)+"/2";
+}
+function cevap(b,K){
+  if(bitti||bekle)return;
+  if(b.dataset.k===K.k){bekle=true;TN.ses("dogru");b.classList.add("dogru");$("kk").classList.add("don");liste(K);konus("Doğru! <b>"+K.k+"</b>. Kartın arkasına bak.");
+    [].forEach.call(document.querySelectorAll("#secen .btn"),function(x){x.disabled=true});
+    setTimeout(function(){if(ki<1){ki++;kart()}else bitir()},1700)}
+  else{hata++;ust();TN.ses("yanlis");b.classList.add("yanlis");b.disabled=true;TN.titret(b);
+    var y=UNITE[DESTE[di].u].k.filter(function(x){return x.k===b.dataset.k})[0];
+    konus("<b>"+b.dataset.k+"</b> başka bir kavram: "+y.t.charAt(0).toLowerCase()+y.t.slice(1)+" Tekrar dene!")}
+}
+function liste(K){var l=$("liste");if([].some.call(l.children,function(x){return x.dataset.k===K.k}))return;var li=document.createElement("li");li.dataset.k=K.k;li.innerHTML="<b>"+K.k+":</b> "+K.t;l.appendChild(li)}
+function ust(){$("hata").textContent=hata;$("toplamYildiz").textContent=TN.oyunYildiz("din");var el=$("ilerleme");el.innerHTML="";var cu=DESTE[di].u;UNITE.forEach(function(u,i){var s=document.createElement("span");s.textContent=i+1;s.title=u.ad;s.className=i<cu?"bitti":(i===cu?"aktif":"");el.appendChild(s)})}
+function bitir(){
+  bitti=true;var y=hata===0?3:(hata===1?2:1),s=TN.yildizKaydet("din","d"+di,y);ust();
+  $("yildiz").innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=y?"":"bos")+'">⭐</span>'}).join("");
+  $("rozet").innerHTML=TN.rozetHTML(s.yeniRozet);
+  $("tb").textContent=["İyi iş! 🎉","Harika! 🎉","Kavram ustası! 🏆"][y-1];
+  $("tm").innerHTML="Destedeki 2 kavramı buldun"+(hata?" ("+hata+" hata).":", hiç hata yapmadan!");
+  $("devam").textContent=di===DESTE.length-1?"Oyunu bitir 🏁":"Sonraki deste →";
+  TN.ses("kazan");TN.zipla($("maskot"));
+  setTimeout(function(){$("perde").hidden=false;TN.konfeti();$("devam").focus()},300);
+}
+$("devam").addEventListener("click",function(){$("perde").hidden=true;if(di<DESTE.length-1){di++;yeni()}else son()});
+function son(){$("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Tebrikler! 🏆</h2><p style="color:#475569;margin:.5rem 0 1rem">3 ünitede 18 kavramı öğrendin. Bu oyundaki yıldızın: <b>'+TN.oyunYildiz("din")+' ⭐</b></p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div>';TN.konfeti()}
+function konus(h){$("balon").innerHTML=h}
+window.__oyun={d:function(){var D=DESTE[di];return {di:di,ki:ki,bitti:bitti,bekle:bekle,k:UNITE[D.u].k[D.i[ki]].k}},devam:function(){$("devam").click()}};
+yeni();
+})();
+</script>
+</body>
+</html>

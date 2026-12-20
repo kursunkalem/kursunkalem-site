@@ -19,6 +19,7 @@ button{font:inherit;cursor:pointer}
 .ust{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:960px;margin:0 auto;padding:.9rem 1rem}
 .ust a.marka{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--navy);font:800 1rem "Plus Jakarta Sans",sans-serif}
 .ust a.marka img{width:34px;height:34px}
+.ust .sag{display:flex;gap:.5rem;align-items:center}.ses-btn{font-weight:600;font-size:.9rem;background:#fff;border:1.5px solid #CBD5E1;padding:.45rem .7rem;border-radius:999px}.rozet-yeni{display:inline-flex;gap:.4rem;background:#FEF3C7;border:2px dashed #CA8A04;color:#92400E;border-radius:12px;padding:.35rem .7rem;font-weight:700;font-size:.85rem;margin:-.4rem 0 .9rem}
 .ust a.geri{font-weight:600;font-size:.9rem;color:var(--mavi);text-decoration:none;background:#fff;border:1.5px solid #CBD5E1;padding:.45rem .9rem;border-radius:999px}
 main{max-width:960px;margin:0 auto;padding:0 1rem 3rem}
 .baslik{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:.5rem 0 1rem}
@@ -106,7 +107,7 @@ main{max-width:960px;margin:0 auto;padding:0 1rem 3rem}
 <body>
 <header class="ust">
   <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
-  <a class="geri" href="teneffus.html">← Teneffüs</a>
+  <div class="sag"><a class="geri" href="teneffus.html">← Teneffüs</a></div>
 </header>
 <main>
   <div class="baslik">
@@ -171,7 +172,8 @@ var E={
  "çü":{t:"y",g:"isimden isim yapım eki (meslek)"},"cü":{t:"y",g:"isimden isim yapım eki"},"çı":{t:"y",g:"isimden isim yapım eki (meslek)"},"cı":{t:"y",g:"isimden isim yapım eki"},cu:{t:"y",g:"isimden isim yapım eki"},ci:{t:"y",g:"isimden isim yapım eki"},
  gi:{t:"y",g:"fiilden isim yapım eki"},"gı":{t:"y",g:"fiilden isim yapım eki"},
  li:{t:"y",g:"isimden sıfat yapım eki"},"lı":{t:"y",g:"isimden sıfat yapım eki"},
- "ı":{t:"y",g:"fiilden isim yapım eki"},i:{t:"y",g:"fiilden isim yapım eki"}
+ "ı":{t:"y",g:"fiilden isim yapım eki"},i:{t:"y",g:"fiilden isim yapım eki"},
+ suz:{t:"y",g:"isimden sıfat yapım eki (yokluk)"},siz:{t:"y",g:"isimden sıfat yapım eki (yokluk)"},"çi":{t:"y",g:"isimden isim yapım eki (meslek)"}
 };
 var BOLUMLER=[
  {ad:"1. Bölüm · Çekim ekleri",ipucu:"Bu bölümde sadece <b>çekim ekleri</b> var. Çoğul eki genellikle ilk gelir!",k:[
@@ -188,7 +190,12 @@ var BOLUMLER=[
   {kok:"göz",ek:["lük","çü","ler"],yan:["lar","luk"],anlam:"gözlük yapan ya da satan kişiler"},
   {kok:"kalem",ek:["lik","ler","imiz"],yan:["lar","ımız"],anlam:"bizim kalemliklerimiz"},
   {kok:"balık",ek:["çı","lar","dan"],yan:["ler","den","cı"],anlam:"balık tutan kişilerden"},
-  {kok:"yaz",ek:["ı","cı","lar"],yan:["i","ci","ler"],anlam:"çıktı alınan makineler"}]}
+  {kok:"yaz",ek:["ı","cı","lar"],yan:["i","ci","ler"],anlam:"çıktı alınan makineler"}]},
+ {ad:"4. Bölüm · Uzun kelimeler",ipucu:"Son bölüm: uzun kelimeler! Yapım eklerinden sonra çekim eklerinin sırasına dikkat.",k:[
+  {kok:"çiçek",ek:["çi","ler","imiz"],yan:["ci","lar","ımız"],anlam:"bizim çiçek satan esnafımız"},
+  {kok:"su",ek:["suz","luk"],yan:["siz","lük","lık"],anlam:"su olmaması durumu"},
+  {kok:"kitap",ek:["lık","lar","dan"],yan:["lik","ler","den"],anlam:"kitap raflarından"},
+  {kok:"yol",ek:["cu","lar","ımız"],yan:["cı","ler","imiz"],anlam:"bizim yolcularımız"}]}
 ];
 var durum={b:0,s:0,yildiz:0,kayit:{}};
 try{var k=JSON.parse(localStorage.getItem("kk-ek")||"null");if(k&&typeof k.yildiz==="number"){durum.yildiz=k.yildiz;durum.kayit=k.kayit||{}}}catch(e){}
@@ -230,13 +237,13 @@ function tak(e,b){
   if(bitti)return;
   var sira=takili.length,dogru=soru.ek[sira];
   if(e===dogru){
-    takili.push(e);b.classList.add("kul");ciz();
+    takili.push(e);b.classList.add("kul");ciz();if(window.TN)TN.ses("dogru");
     var tip=E[e].t==="y"?"yapım eki":"çekim eki";
     if(takili.length===soru.ek.length)return bitir();
     konus("Doğru! <b>-"+e+"</b> bir "+tip+": "+E[e].g+". Kelime şimdi <b>"+kelime()+"</b>.");
     return;
   }
-  hata++;b.classList.remove("yanlis");void b.offsetWidth;b.classList.add("yanlis");setTimeout(function(){b.classList.remove("yanlis")},900);
+  hata++;if(window.TN)TN.ses("yanlis");b.classList.remove("yanlis");void b.offsetWidth;b.classList.add("yanlis");setTimeout(function(){b.classList.remove("yanlis")},900);
   var t=$("tren");t.classList.remove("titre");void t.offsetWidth;t.classList.add("titre");
   $("hata").textContent=hata;
   var kalan=soru.ek.slice(sira);
@@ -260,10 +267,11 @@ function bitir(){
   bitti=true;ciz();zipla();
   var y=hata===0?3:(hata<=2?2:1),anahtar=durum.b+"-"+durum.s,eski=durum.kayit[anahtar]||0;
   if(y>eski){durum.yildiz+=y-eski;durum.kayit[anahtar]=y;kaydet()}$("toplamYildiz").textContent=durum.yildiz;
+  var rz=window.TN?TN.yildizKaydet("ek",anahtar,y):{yeniRozet:[]};if(window.TN)TN.ses("kazan");
   var yapim=takili.filter(function(e){return E[e].t==="y"}).length,cekim=takili.length-yapim;
   $("yildiz").innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=y?"":"bos")+'">⭐</span>'}).join("");
   $("tebrikBaslik").textContent=["İyi iş! 🎉","Harika! 🎉","Ek ustası! 🏆"][y-1];
-  $("tebrikMetin").innerHTML="<b>"+kelime()+"</b> kelimesini kurdun! İçinde "+(yapim?yapim+" yapım eki":"")+(yapim&&cekim?" ve ":"")+(cekim?cekim+" çekim eki":"")+" var."+(hata?" ("+hata+" hata)":" Hiç hata yapmadın!");
+  $("tebrikMetin").innerHTML=(window.TN?TN.rozetHTML(rz.yeniRozet):"")+"<b>"+kelime()+"</b> kelimesini kurdun! İçinde "+(yapim?yapim+" yapım eki":"")+(yapim&&cekim?" ve ":"")+(cekim?cekim+" çekim eki":"")+" var."+(hata?" ("+hata+" hata)":" Hiç hata yapmadın!");
   var sonS=durum.s===BOLUMLER[durum.b].k.length-1,sonB=durum.b===BOLUMLER.length-1;
   $("btnDevam").textContent=sonS?(sonB?"Oyunu bitir 🏁":"Sonraki bölüm →"):"Sonraki kelime →";
   konus("Süper! <b>"+kelime()+"</b> tamam. Aşağıda kelimenin yapısını görebilirsin.");
@@ -278,7 +286,7 @@ function devam(){
 }
 function son(){
   var top=BOLUMLER.reduce(function(a,b){return a+b.k.length},0)*3;
-  $("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Tebrikler, Ek Ustası! 🏆</h2><p style="color:#475569;margin:.5rem 0 1rem">12 kelimenin hepsini kurdun. Toplam <b>'+durum.yildiz+' ⭐</b> topladın (en fazla '+top+').</p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div><canvas id="konfeti"></canvas>';
+  $("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Tebrikler, Ek Ustası! 🏆</h2><p style="color:#475569;margin:.5rem 0 1rem">16 kelimenin hepsini kurdun. Toplam <b>'+durum.yildiz+' ⭐</b> topladın (en fazla '+top+').</p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div><canvas id="konfeti"></canvas>';
   konfeti();
 }
 function geri(){
@@ -304,5 +312,6 @@ window.__oyun={durum:function(){return {soru:soru,takili:takili,bitti:bitti,duru
 yeni();
 })();
 </script>
+<script src="teneffus-ortak.js?v=1"></script>
 </body>
 </html>

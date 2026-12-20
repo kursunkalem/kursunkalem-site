@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Besin Zinciri · Kurşun Kalem Teneffüs</title>
+<meta name="description" content="Canlıları doğru sıraya diz, besin zincirini kur! Üretici, tüketici ve bir halka eksilince ne olur? Ücretsiz fen oyunu."/>
+<meta property="og:title" content="Besin Zinciri · Kurşun Kalem Teneffüs"/>
+<meta property="og:description" content="Kim kimi yer? Zinciri kur, ekosistemi koru!"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="teneffus-ortak.css?v=1"/>
+<style>
+.gorev{margin:.9rem 0 .2rem;text-align:center;font:800 clamp(1.05rem,3vw,1.35rem)/1.3 "Plus Jakarta Sans"}
+.gorev small{display:block;font:700 .78rem Inter;color:#64748B;letter-spacing:.04em;margin-bottom:.2rem}
+.zincir{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.3rem;margin:1rem 0 .4rem;min-height:120px;padding:.6rem;border-radius:18px;background:linear-gradient(#ECFCCB,#D9F99D)}
+.halka{width:96px;height:104px;border:2.5px dashed #65A30D;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 .75rem Inter;color:#4D7C0F;text-align:center;background:rgba(255,255,255,.5)}
+.halka.dolu{border-style:solid;border-color:var(--navy);background:#fff;box-shadow:0 4px 0 var(--navy);color:var(--navy);animation:gel .4s cubic-bezier(.3,1.6,.5,1)}
+.halka .ik{font-size:2.2rem;line-height:1.1}
+.halka .rol{font:700 .62rem Inter;margin-top:.15rem;padding:.1rem .4rem;border-radius:999px;background:#DCFCE7;color:#166534}
+.halka .rol.t{background:#FFEDD5;color:#9A3412}
+.ok{font:800 1.4rem "Plus Jakarta Sans";color:#65A30D}
+.havuz{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-top:1rem}
+.canli{width:104px;border:2.5px solid var(--navy);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--navy);padding:.5rem .4rem;display:flex;flex-direction:column;align-items:center;font:700 .85rem Inter}
+.canli .ik{font-size:2.2rem}
+.canli.yanlis{background:#FEE2E2;animation:titre .4s}
+.canli.gitti{display:none}
+.soru{background:#F8FAFC;border:2px solid #E2E8F0;border-radius:16px;padding:1rem;text-align:center;margin-top:1rem}
+.soru p{font:800 1.1rem/1.4 "Plus Jakarta Sans"}
+.soru .secen{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+@media(max-width:700px){.halka{width:72px;height:88px}.halka .ik{font-size:1.7rem}.canli{width:88px;font-size:.78rem}.ok{font-size:1rem}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <div class="sag"><a class="geri" href="teneffus.html">← Teneffüs</a></div>
+</header>
+<main>
+  <div class="baslik">
+    <div><h1>Besin <mark>Zinciri</mark></h1><p>Kim kimi yer? Zinciri kur, ekosistemi düşün. 6–8. sınıf · Fen Bilimleri</p></div>
+    <div class="ilerleme" id="ilerleme"></div>
+  </div>
+  <section class="sahne" id="sahne">
+    <div class="ust-bar">
+      <span class="etiket" id="ortamAdi"></span>
+      <div class="puan"><span>Görev <b id="no"></b></span><span>⭐ <b id="toplamYildiz">0</b></span><span>Hata <b id="hata">0</b></span></div>
+    </div>
+    <div class="gorev"><small id="gk"></small><span id="gorev"></span></div>
+    <div class="zincir" id="zincir"></div>
+    <div id="alan"></div>
+    <div class="konusma"><img src="maskot.svg" alt="" id="maskot"/><div class="balon" id="balon" aria-live="polite"></div></div>
+    <div class="perde" id="perde" hidden>
+      <div class="tebrik" role="dialog" aria-labelledby="tb">
+        <h3 id="tb">Harika!</h3><div class="yildiz" id="yildiz"></div><div id="rozet"></div><p id="tm"></p>
+        <button class="btn ana" id="devam">Sonraki görev →</button>
+      </div>
+    </div>
+  </section>
+  <div class="alt">
+    <div class="kart"><h2>🌿 Doğa defterim</h2><ul class="ipucu" id="defter"></ul></div>
+    <div class="kart"><h2>💡 Bilgi kutusu</h2>
+      <ul class="ipucu">
+        <li>Zincir her zaman <b>üretici</b> ile başlar: kendi besinini fotosentezle üreten bitkiler.</li>
+        <li>Üreticiyle beslenenler <b>1. tüketici</b>, onları yiyenler <b>2. tüketici</b>dir.</li>
+        <li>Ok, besinin ve enerjinin <b>aktığı yönü</b> gösterir: ot → çekirge.</li>
+        <li>Bir halka azalırsa onu yiyenler <b>azalır</b>, onun yediği canlılar <b>artar</b>.</li>
+      </ul></div>
+  </div>
+  <div class="cta">
+    <div><b>Fen'de takıldığın bir konu mu var?</b><p>Kurşun Kalem öğretmenleri adım adım anlatsın. İlk 2 soru ücretsiz.</p></div>
+    <a href="dene.html">Ücretsiz seviye testi →</a>
+  </div>
+</main>
+<script src="teneffus-ortak.js?v=1"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var ORTAM=[
+ {ad:"Ortam · Çayır",c:[{ad:"Ot",ik:"🌿"},{ad:"Çekirge",ik:"🦗"},{ad:"Kurbağa",ik:"🐸"},{ad:"Yılan",ik:"🐍"},{ad:"Kartal",ik:"🦅"}],
+  q:{s:"Kurbağalar bir hastalık yüzünden azalırsa çekirgelerin sayısı ne olur?",d:"Artar",a:"Çekirgeleri yiyen kurbağalar azaldığı için çekirgeler çoğalır. Yılanlar ise besinsiz kalıp azalır."}},
+ {ad:"Ortam · Deniz",c:[{ad:"Su yosunu",ik:"🌱"},{ad:"Küçük balık",ik:"🐟"},{ad:"Büyük balık",ik:"🐠"},{ad:"Fok",ik:"🦭"}],
+  q:{s:"Aşırı avlanma yüzünden büyük balıklar azalırsa küçük balıkların sayısı ne olur?",d:"Artar",a:"Küçük balıkları yiyen büyük balıklar azalınca küçük balıklar çoğalır. Foklar ise besin bulmakta zorlanır."}},
+ {ad:"Ortam · Tarla",c:[{ad:"Buğday",ik:"🌾"},{ad:"Fare",ik:"🐭"},{ad:"Yılan",ik:"🐍"},{ad:"Şahin",ik:"🦅"}],
+  q:{s:"Tarladaki fareler azalırsa yılanların sayısı ne olur?",d:"Azalır",a:"Yılanların besini olan fareler azalınca yılanlar da azalır. Buğday ise daha az yenir."}}
+];
+var GOREV=[];ORTAM.forEach(function(o,i){GOREV.push({o:i,t:"kur"});GOREV.push({o:i,t:"soru"})});
+var gi=0,sira=0,hata=0,bitti=false;
+function rol(i){return i===0?'<span class="rol">üretici</span>':'<span class="rol t">'+i+'. tüketici</span>'}
+function zincirCiz(n){var O=ORTAM[GOREV[gi].o];$("zincir").innerHTML=O.c.map(function(c,i){return (i?'<span class="ok">→</span>':'')+(i<n?'<div class="halka dolu"><span class="ik">'+c.ik+'</span>'+c.ad+rol(i)+'</div>':'<div class="halka">'+(i+1)+'. halka</div>')}).join("")}
+function yeni(){
+  var G=GOREV[gi],O=ORTAM[G.o];hata=0;bitti=false;sira=0;
+  $("ortamAdi").textContent=O.ad;$("no").textContent=(gi+1)+"/"+GOREV.length;ust();
+  if(G.t==="kur"){
+    $("gk").textContent="ZİNCİRİ KUR";$("gorev").textContent="Canlıları besin zincirindeki sırasına göre diz: üreticiden başla!";
+    zincirCiz(0);
+    $("alan").innerHTML='<div class="havuz">'+TN.karistir(O.c.map(function(c,i){return i})).map(function(i){var c=O.c[i];return '<button class="canli" data-i="'+i+'"><span class="ik">'+c.ik+'</span>'+c.ad+'</button>'}).join("")+'</div>';
+    [].forEach.call(document.querySelectorAll(".canli"),function(b){b.addEventListener("click",function(){sec(+b.dataset.i,b)})});
+    konus(gi===0?"Zincirin ilk halkası her zaman bir <b>üretici</b>dir. Hangisi kendi besinini üretir?":"Yeni ortam: <b>"+O.ad.replace("Ortam · ","")+"</b>! Yine üreticiden başla.");
+  } else {
+    zincirCiz(O.c.length);$("gk").textContent="NE OLUR?";$("gorev").textContent="Zincirde bir halka azalırsa…";
+    $("alan").innerHTML='<div class="soru"><p>'+O.q.s+'</p><div class="secen">'+["Artar","Azalır","Değişmez"].map(function(x){return '<button class="btn" data-v="'+x+'">'+x+'</button>'}).join("")+'</div></div>';
+    [].forEach.call(document.querySelectorAll(".soru .btn"),function(b){b.addEventListener("click",function(){cevap(b)})});
+    konus("Zinciri incele. Oklar kimin kimi yediğini gösteriyor. Bir halka azalırsa ne olur?");
+  }
+}
+function sec(i,b){
+  if(bitti)return;var O=ORTAM[GOREV[gi].o];
+  if(i===sira){TN.ses("dogru");b.classList.add("gitti");sira++;zincirCiz(sira);
+    if(sira===O.c.length){defter("<b>"+O.ad.replace("Ortam · ","")+":</b> "+O.c.map(function(c){return c.ad}).join(" → "));konus("Zincir tamam! 🌱 Enerji üreticiden ("+O.c[0].ad+") son tüketiciye ("+O.c[O.c.length-1].ad+") kadar aktı.");setTimeout(bitir,600);return}
+    konus(sira===1?"Doğru! <b>"+O.c[0].ad+"</b> bir üretici. Peki onu kim yer?":"Evet! <b>"+O.c[sira-1].ad+"</b> bir "+(sira-1)+". tüketici. Sıradaki?");return}
+  hata++;ust();TN.ses("yanlis");b.classList.remove("yanlis");void b.offsetWidth;b.classList.add("yanlis");setTimeout(function(){b.classList.remove("yanlis")},900);
+  konus(sira===0?"<b>"+O.c[i].ad+"</b> kendi besinini üretemez. Fotosentez yapan canlıyı bul!":"<b>"+O.c[i].ad+"</b> zincirde daha "+(i>sira?"ileride":"geride")+". <b>"+O.c[sira-1].ad+"</b> kimin besini olur?")
+}
+function cevap(b){
+  if(bitti)return;var Q=ORTAM[GOREV[gi].o].q;
+  if(b.dataset.v===Q.d){TN.ses("dogru");defter("🔎 "+Q.a);konus("Doğru! "+Q.a);[].forEach.call(document.querySelectorAll(".soru .btn"),function(x){x.disabled=true});setTimeout(bitir,1200)}
+  else{hata++;ust();TN.ses("yanlis");b.disabled=true;TN.titret(b);konus("Oklara bak: azalan canlı <b>kimi yiyor</b>, <b>kim tarafından yeniyor</b>? Tekrar düşün.")}
+}
+function defter(h){var li=document.createElement("li");li.innerHTML=h;$("defter").appendChild(li)}
+function ust(){$("hata").textContent=hata;$("toplamYildiz").textContent=TN.oyunYildiz("besin");var el=$("ilerleme");el.innerHTML="";var cu=GOREV[gi].o;ORTAM.forEach(function(o,i){var s=document.createElement("span");s.textContent=i+1;s.title=o.ad;s.className=i<cu?"bitti":(i===cu?"aktif":"");el.appendChild(s)})}
+function bitir(){
+  bitti=true;var y=hata===0?3:(hata===1?2:1),r=TN.yildizKaydet("besin","g"+gi,y);ust();
+  $("yildiz").innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=y?"":"bos")+'">⭐</span>'}).join("");
+  $("rozet").innerHTML=TN.rozetHTML(r.yeniRozet);
+  $("tb").textContent=["İyi iş! 🎉","Harika! 🎉","Doğa dedektifi! 🏆"][y-1];
+  $("tm").innerHTML=(GOREV[gi].t==="kur"?"Besin zincirini kurdun":"Ekosistemi doğru yorumladın")+(hata?" ("+hata+" hata).":", hiç hata yapmadan!");
+  $("devam").textContent=gi===GOREV.length-1?"Oyunu bitir 🏁":"Sonraki görev →";
+  TN.ses("kazan");TN.zipla($("maskot"));
+  setTimeout(function(){$("perde").hidden=false;TN.konfeti();$("devam").focus()},300);
+}
+$("devam").addEventListener("click",function(){$("perde").hidden=true;if(gi<GOREV.length-1){gi++;yeni()}else son()});
+function son(){$("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Tebrikler, doğa dedektifi! 🏆</h2><p style="color:#475569;margin:.5rem 0 1rem">3 ortamın besin zincirini kurdun. Bu oyundaki yıldızın: <b>'+TN.oyunYildiz("besin")+' ⭐</b></p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div>';TN.konfeti()}
+function konus(h){$("balon").innerHTML=h}
+window.__oyun={d:function(){return {gi:gi,sira:sira,bitti:bitti,t:GOREV[gi].t,d:ORTAM[GOREV[gi].o].q.d}},devam:function(){$("devam").click()}};
+yeni();
+})();
+</script>
+</body>
+</html>

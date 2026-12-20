@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Zaman Şeridi · Kurşun Kalem Teneffüs</title>
+<meta name="description" content="Millî Mücadele'nin olaylarını doğru sıraya diz! 8. sınıf T.C. İnkılap Tarihi ve Atatürkçülük için ücretsiz LGS oyunu."/>
+<meta property="og:title" content="Zaman Şeridi · Kurşun Kalem Teneffüs"/>
+<meta property="og:description" content="Mondros'tan Cumhuriyet'e: olayları doğru sıraya diz. 8. sınıf İnkılap Tarihi oyunu."/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="teneffus-ortak.css?v=1"/>
+<style>
+.serit{position:relative;margin:1.2rem 0 .4rem;padding:1.4rem .2rem .4rem}
+.serit-ic{position:relative;display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:.6rem}
+.serit-ic:before{content:"";position:absolute;left:0;right:0;top:-.85rem;height:6px;border-radius:3px;background:linear-gradient(90deg,#B91C1C,#DC2626 60%,#F59E0B)}
+.yuva{position:relative;min-height:118px;border:2px dashed #CBD5E1;border-radius:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:.5rem;text-align:center;color:#94A3B8;font:700 .8rem Inter}
+.yuva:before{content:"";position:absolute;top:-1.15rem;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;border:3px solid #CBD5E1}
+.yuva.dolu{border:2.5px solid var(--navy);background:#FFF7ED;color:var(--navy);box-shadow:0 4px 0 var(--navy);animation:gel .4s cubic-bezier(.3,1.6,.5,1)}
+.yuva.dolu:before{background:#DC2626;border-color:var(--navy)}
+.yuva .tarih{font:800 .95rem "Plus Jakarta Sans";color:#B91C1C}
+.yuva .olay{font:800 .88rem/1.25 "Plus Jakarta Sans";margin-top:.2rem}
+.yuva .sira{font:800 1.3rem "Plus Jakarta Sans";color:#CBD5E1}
+.desteler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin-top:1.2rem}
+.olay-k{border:2.5px solid var(--navy);border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--navy);padding:.75rem .8rem;text-align:left;display:flex;gap:.6rem;align-items:center;font:700 .95rem/1.3 Inter;color:var(--navy);transition:transform .12s}
+.olay-k:hover{transform:translateY(-3px) rotate(-1deg)}
+.olay-k .ik{font-size:1.5rem;flex:none}
+.olay-k.yanlis{background:#FEE2E2;animation:titre .4s}
+.olay-k.gitti{display:none}
+.bilgi{margin-top:1rem;background:#F8FAFC;border-left:5px solid #DC2626;border-radius:0;padding:.7rem .9rem;font-size:.92rem;line-height:1.5;min-height:3.2rem}
+.bilgi b{color:#B91C1C}
+.yon{display:flex;justify-content:space-between;font:700 .75rem Inter;color:#64748B;margin-top:.3rem}
+@media(max-width:700px){.serit-ic{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:1.6rem}.serit-ic:before{display:none}.yuva{min-height:96px}.yuva .olay{font-size:.78rem}.yuva .tarih{font-size:.8rem}.desteler{grid-template-columns:1fr 1fr}.olay-k{font-size:.85rem;padding:.6rem}.olay-k .ik{font-size:1.2rem}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <div class="sag"><a class="geri" href="teneffus.html">← Teneffüs</a></div>
+</header>
+<main>
+  <div class="baslik">
+    <div><h1>Zaman <mark>Şeridi</mark></h1><p>Olayları en eskiden en yeniye doğru sırala. 8. sınıf · İnkılap Tarihi · LGS</p></div>
+    <div class="ilerleme" id="ilerleme" aria-label="Turlar"></div>
+  </div>
+  <section class="sahne" id="sahne">
+    <div class="ust-bar">
+      <span class="etiket" id="turAdi"></span>
+      <div class="puan"><span>Yerleşen <b id="say"></b></span><span>⭐ <b id="toplamYildiz">0</b></span><span>Hata <b id="hata">0</b></span></div>
+    </div>
+    <div class="serit"><div class="serit-ic" id="serit"></div></div>
+    <div class="yon"><span>← daha eski</span><span>daha yeni →</span></div>
+    <div class="desteler" id="deste"></div>
+    <div class="bilgi" id="bilgi" aria-live="polite">Önce <b>en eski</b> olaya dokun. Her doğru olay şeride yerleşir ve tarihi görünür.</div>
+    <div class="konusma"><img src="maskot.svg" alt="" id="maskot"/><div class="balon" id="balon" aria-live="polite"></div></div>
+    <div class="perde" id="perde" hidden>
+      <div class="tebrik" role="dialog" aria-labelledby="tb">
+        <h3 id="tb">Harika!</h3><div class="yildiz" id="yildiz"></div><div id="rozet"></div><p id="tm"></p>
+        <button class="btn ana" id="devam">Sonraki tur →</button>
+      </div>
+    </div>
+  </section>
+  <div class="alt">
+    <div class="kart"><h2>📜 Bu turun özeti</h2><ol id="ozet" style="margin-left:1.2rem;font-size:.9rem;line-height:1.6;color:#334155"></ol></div>
+    <div class="kart"><h2>💡 Ezber değil, sebep–sonuç</h2>
+      <ul class="ipucu">
+        <li>Tarih ezberlemek yerine <b>hangi olay hangisine yol açtı</b>, onu düşün.</li>
+        <li>Mondros'un 7. maddesi işgallere kapı açtı, işgaller de Kuva-yı Milliye'yi doğurdu.</li>
+        <li>Kongreler önce bölgesel (Erzurum), sonra ulusal (Sivas) toplandı.</li>
+        <li>Yanlış yaparsan üzülme; doğru sıra kartın altında yazar.</li>
+      </ul></div>
+  </div>
+  <div class="cta">
+    <div><b>İnkılap Tarihi'nde takıldığın bir konu mu var?</b><p>Kurşun Kalem öğretmenleri adım adım anlatsın. İlk 2 soru ücretsiz.</p></div>
+    <a href="dene.html">Ücretsiz seviye testi →</a>
+  </div>
+</main>
+<script src="teneffus-ortak.js?v=1"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var TURLAR=[
+ {ad:"1. Tur · Millî Mücadele'ye hazırlık",o:[
+  {ik:"📝",ad:"Mondros Ateşkes Antlaşması",t:"30 Ekim 1918",b:"Osmanlı Devleti I. Dünya Savaşı'ndan yenik çıktı. 7. madde, İtilaf Devletleri'ne istedikleri yeri işgal etme hakkı verdi."},
+  {ik:"⚓",ad:"İzmir'in işgali",t:"15 Mayıs 1919",b:"Yunan askerleri İzmir'e çıktı. Halk direnişe geçti ve Kuva-yı Milliye ruhu güçlendi."},
+  {ik:"🚢",ad:"Mustafa Kemal'in Samsun'a çıkışı",t:"19 Mayıs 1919",b:"Millî Mücadele'nin başladığı gün. 19 Mayıs bugün Atatürk'ü Anma, Gençlik ve Spor Bayramı olarak kutlanır."},
+  {ik:"📣",ad:"Amasya Genelgesi",t:"22 Haziran 1919",b:"“Milletin istiklalini yine milletin azim ve kararı kurtaracaktır.” Millî egemenlik ilk kez dile getirildi."},
+  {ik:"🏔️",ad:"Erzurum Kongresi",t:"23 Temmuz 1919",b:"Bölgesel olarak toplandı ama aldığı kararlar bütün yurdu ilgilendiriyordu."},
+  {ik:"🤝",ad:"Sivas Kongresi",t:"4 Eylül 1919",b:"Ulusal kongre. Bütün cemiyetler Anadolu ve Rumeli Müdafaa-i Hukuk Cemiyeti adıyla birleşti."}]},
+ {ad:"2. Tur · Meclis ve cepheler",o:[
+  {ik:"📜",ad:"Misak-ı Millî'nin kabulü",t:"28 Ocak 1920",b:"Son Osmanlı Mebusan Meclisi'nde kabul edilen ulusal ant: yurdun sınırları ve bağımsızlık kararı."},
+  {ik:"🏛️",ad:"TBMM'nin açılışı",t:"23 Nisan 1920",b:"Ankara'da Büyük Millet Meclisi açıldı. 23 Nisan bugün Ulusal Egemenlik ve Çocuk Bayramı'dır."},
+  {ik:"✂️",ad:"Sevr Antlaşması",t:"10 Ağustos 1920",b:"İmzalandı ama hiç yürürlüğe girmedi. Bu yüzden “ölü doğmuş” bir antlaşma olarak anılır."},
+  {ik:"🛡️",ad:"I. İnönü Muharebesi",t:"Ocak 1921",b:"Düzenli ordunun kazandığı ilk zafer."},
+  {ik:"🎖️",ad:"Sakarya Meydan Muharebesi",t:"23 Ağustos 1921",b:"Kazanılan zaferin ardından TBMM, Mustafa Kemal'e Mareşal rütbesi ve Gazi unvanı verdi."},
+  {ik:"⚔️",ad:"Büyük Taarruz",t:"26 Ağustos 1922",b:"Başkomutanlık Meydan Muharebesi 30 Ağustos'ta kazanıldı; bugün Zafer Bayramı olarak kutlanır."}]},
+ {ad:"3. Tur · Yeni Türk devleti",o:[
+  {ik:"🕊️",ad:"Mudanya Ateşkes Antlaşması",t:"11 Ekim 1922",b:"Kurtuluş Savaşı'nın askerî dönemi sona erdi. İstanbul ve Doğu Trakya savaşmadan kurtarıldı."},
+  {ik:"👑",ad:"Saltanatın kaldırılması",t:"1 Kasım 1922",b:"Osmanlı saltanatı sona erdi; egemenlik kayıtsız şartsız milletindir."},
+  {ik:"🌍",ad:"Lozan Barış Antlaşması",t:"24 Temmuz 1923",b:"Yeni Türk devletinin bağımsızlığı uluslararası alanda kabul edildi."},
+  {ik:"🇹🇷",ad:"Cumhuriyet'in ilanı",t:"29 Ekim 1923",b:"Türkiye Cumhuriyeti ilan edildi; Mustafa Kemal ilk cumhurbaşkanı seçildi."},
+  {ik:"🏛️",ad:"Halifeliğin kaldırılması",t:"3 Mart 1924",b:"Halifelik kaldırıldı; aynı gün eğitim ve öğretim birleştirildi (Tevhid-i Tedrisat)."},
+  {ik:"🔤",ad:"Harf İnkılabı",t:"1 Kasım 1928",b:"Yeni Türk harfleri kabul edildi; okuma yazma seferberliği başladı."}]}
+];
+var tur=0,sira=0,hata=0,deste=[],bitti=false;
+function yeni(){
+  var T=TURLAR[tur];sira=0;hata=0;bitti=false;
+  $("turAdi").textContent=T.ad;$("serit").style.setProperty("--n",T.o.length);
+  $("serit").innerHTML=T.o.map(function(o,i){return '<div class="yuva" id="y'+i+'"><span class="sira">'+(i+1)+'</span></div>'}).join("");
+  deste=TN.karistir(T.o.map(function(o,i){return i}));
+  $("deste").innerHTML="";
+  deste.forEach(function(i){var o=T.o[i],b=document.createElement("button");b.type="button";b.className="olay-k";b.innerHTML='<span class="ik" aria-hidden="true">'+o.ik+'</span><span>'+o.ad+'</span>';
+    b.addEventListener("click",function(){sec(i,b)});$("deste").appendChild(b)});
+  $("ozet").innerHTML="";$("bilgi").innerHTML="Önce <b>en eski</b> olaya dokun. Her doğru olay şeride yerleşir ve tarihi görünür.";
+  konus(tur===0?"Millî Mücadele'nin yolculuğu başlıyor! İlk olay hangisi? İpucu: her şey bir <b>ateşkesle</b> başladı.":(tur===1?"Şimdi meclis ve cepheler! Ankara'da hangi olay önce oldu, düşün.":"Son tur: savaş bitti, yeni devlet kuruluyor!"));
+  ciz();
+}
+function ciz(){var T=TURLAR[tur];$("say").textContent=sira+"/"+T.o.length;$("hata").textContent=hata;$("toplamYildiz").textContent=TN.oyunYildiz("zaman");
+  var el=$("ilerleme");el.innerHTML="";TURLAR.forEach(function(t,i){var s=document.createElement("span");s.textContent=i+1;s.title=t.ad;s.className=i<tur?"bitti":(i===tur?"aktif":"");el.appendChild(s)});}
+function sec(i,b){
+  if(bitti)return;var T=TURLAR[tur],o=T.o[i];
+  if(i===sira){
+    TN.ses("dogru");b.classList.add("gitti");
+    var y=$("y"+i);y.className="yuva dolu";y.innerHTML='<span class="tarih">'+o.t+'</span><span class="olay">'+o.ad+'</span>';
+    $("bilgi").innerHTML="<b>"+o.t+" · "+o.ad+":</b> "+o.b;
+    var li=document.createElement("li");li.innerHTML="<b>"+o.t+"</b> · "+o.ad;$("ozet").appendChild(li);
+    sira++;ciz();
+    if(sira===T.o.length)return bitir();
+    konus(["Doğru! Sıradaki olay hangisi?","Aynen öyle! Devam!","Harika, tarih şeridin uzuyor!"][sira%3]);
+    return;
+  }
+  hata++;TN.ses("yanlis");b.classList.remove("yanlis");void b.offsetWidth;b.classList.add("yanlis");setTimeout(function(){b.classList.remove("yanlis")},900);ciz();
+  konus(i>sira?"<b>"+o.ad+"</b> daha <b>sonra</b> oldu. Ondan önce yaşanan bir olay var, onu bul!":"Bu olay zaten şeritte olmalıydı.");
+}
+function bitir(){
+  bitti=true;var y=hata===0?3:(hata<=2?2:1);var s=TN.yildizKaydet("zaman","t"+tur,y);
+  $("toplamYildiz").textContent=s.oyunYildiz;
+  $("yildiz").innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=y?"":"bos")+'">⭐</span>'}).join("");
+  $("rozet").innerHTML=TN.rozetHTML(s.yeniRozet);
+  $("tb").textContent=["İyi iş! 🎉","Harika! 🎉","Tarih ustası! 🏆"][y-1];
+  $("tm").innerHTML=TURLAR[tur].o.length+" olayı doğru sıraya dizdin"+(hata?" ("+hata+" hata).":", hiç hata yapmadan!");
+  $("devam").textContent=tur===TURLAR.length-1?"Oyunu bitir 🏁":"Sonraki tur →";
+  TN.ses("kazan");TN.zipla($("maskot"));konus("Tur tamam! Aşağıdaki özetten olayların sırasına bir kez daha göz at.");
+  setTimeout(function(){$("perde").hidden=false;TN.konfeti();$("devam").focus()},450);
+}
+$("devam").addEventListener("click",function(){$("perde").hidden=true;if(tur<TURLAR.length-1){tur++;yeni()}else son()});
+function son(){$("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Tebrikler, tarih kaşifi! 🏆</h2><p style="color:#475569;margin:.5rem 0 1rem">Mondros\'tan Harf İnkılabı\'na kadar 18 olayı sıraladın. Bu oyundaki yıldızın: <b>'+TN.oyunYildiz("zaman")+' ⭐</b></p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div>';TN.konfeti()}
+function konus(h){$("balon").innerHTML=h}
+window.__oyun={durum:function(){return {tur:tur,sira:sira,bitti:bitti}},sec:function(i){var b=[].filter.call(document.querySelectorAll(".olay-k:not(.gitti)"),function(x){return x.textContent.indexOf(TURLAR[tur].o[i].ad)>=0})[0];sec(i,b)},devam:function(){$("devam").click()}};
+yeni();
+})();
+</script>
+</body>
+</html>
