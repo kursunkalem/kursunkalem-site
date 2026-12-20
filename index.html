@@ -1398,6 +1398,43 @@ html[data-theme=dark] .gs-ik{background:color-mix(in srgb,var(--gc) 22%,#0F172A)
 
 
 
+<section class="sec tn-sec" id="teneffus"><div class="wrap">
+ <a class="tn-kart" href="teneffus.html">
+  <div class="tn-sol">
+   <span class="tn-zil"><i aria-hidden="true">🔔</i> Zil çaldı!</span>
+   <h2>Kurşun Kalem <mark>Teneffüs</mark></h2>
+   <p>Ders bitti, oyun başladı! Denklemleri terazide çöz, ekleri trene tak. Ücretsiz, kurulum yok, hemen oyna.</p>
+   <div class="tn-oyunlar"><span>⚖️ Denklem Terazisi <small>6–8. sınıf</small></span><span>🚂 Ek Ustası <small>5–6. sınıf</small></span><span class="tn-yakinda">🍕 💡 🐸 Yakında</span></div>
+   <span class="tn-btn">Teneffüse çık →</span>
+  </div>
+  <div class="tn-tahta" aria-hidden="true"><p>2x + 3 = 11<br>x = ?<br>göz + lük + çü</p><img src="maskot.svg" alt=""/></div>
+ </a>
+</div></section>
+<style id="dz-teneffus">
+.tn-sec{padding-top:1rem;padding-bottom:1rem}
+.tn-kart{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;align-items:center;text-decoration:none;color:#0F172A;background:#FEF9C3;border:2.5px solid #0F172A;border-radius:28px;box-shadow:0 8px 0 #0F172A;padding:1.6rem 1.8rem;transition:transform .2s,box-shadow .2s}
+.tn-kart:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 11px 0 #0F172A}
+.tn-zil{display:inline-flex;align-items:center;gap:.4rem;background:#0F172A;color:#FACC15;font:800 .85rem "Plus Jakarta Sans",sans-serif;padding:.4rem .95rem;border-radius:999px}
+.tn-zil i{font-style:normal;display:inline-block;animation:tnZil 1.6s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes tnZil{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(18deg)}20%,40%{transform:rotate(-18deg)}}
+.tn-kart h2{font:800 clamp(1.8rem,4vw,2.6rem)/1.05 "Plus Jakarta Sans",sans-serif;margin:.7rem 0 .5rem;letter-spacing:-.5px}
+.tn-kart h2 mark{background:linear-gradient(transparent 55%,#FACC15 55% 92%,transparent 92%);color:inherit}
+.tn-kart p{color:#475569;line-height:1.55;max-width:520px}
+.tn-oyunlar{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.2rem}
+.tn-oyunlar span{background:#fff;border:2px solid #0F172A;border-radius:12px;padding:.4rem .75rem;font-weight:700;font-size:.88rem}
+.tn-oyunlar small{color:#64748B;font-weight:600;margin-left:.25rem}
+.tn-oyunlar .tn-yakinda{border-style:dashed;color:#64748B;background:transparent}
+.tn-btn{display:inline-block;background:#1D4ED8;color:#fff;font-weight:800;padding:.75rem 1.3rem;border-radius:14px;box-shadow:0 4px 0 #1E3A8A}
+.tn-tahta{position:relative;background:#14532D;border:10px solid #92400E;border-radius:16px;min-height:200px;padding:1.2rem 1.3rem}
+.tn-tahta p{font:700 1.9rem/1.3 Caveat,"Comic Sans MS",cursive;color:#F8FAFC;opacity:.92}
+.tn-tahta img{position:absolute;right:-18px;bottom:-26px;width:110px;animation:tnHop 2.4s ease-in-out infinite}
+@keyframes tnHop{0%,100%{transform:translateY(0) rotate(4deg)}50%{transform:translateY(-12px) rotate(-4deg)}}
+html[data-theme=dark] .tn-kart{background:#1E293B;color:#F1F5F9;border-color:#475569;box-shadow:0 8px 0 #475569}
+html[data-theme=dark] .tn-kart p{color:#CBD5E1}
+html[data-theme=dark] .tn-oyunlar span{background:#0F172A;border-color:#475569;color:#F1F5F9}
+@media(max-width:800px){.tn-kart{grid-template-columns:1fr;padding:1.3rem}.tn-tahta{min-height:150px}.tn-tahta p{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){.tn-zil i,.tn-tahta img{animation:none}.tn-kart{transition:none}}
+</style>
 <section class="sec" id="sss"><div class="wrap faq-wrap-outer">
   <div class="center"><span class="kicker">Sık Sorulanlar</span><h2>Aklınıza Takılanlar</h2></div>
   <div class="faq-wrap">
@@ -1815,7 +1852,7 @@ html[data-theme=dark] .gs-ik{background:color-mix(in srgb,var(--gc) 22%,#0F172A)
   g();setInterval(g,30000);
 })();
 </script>
-<script src="/menu.js?v=20261219c" defer></script>
+<script src="/menu.js?v=20261220a" defer></script>
 <dialog class="kk-film" id="kkFilm" aria-label="Kurşun Kalem Dijital Okul'un hikâyesi">
   <button type="button" class="kk-film-kapat" aria-label="Kapat">&times;</button>
   <video id="kkFilmVideo" src="kursunkalem-hikaye.mp4?v=3" poster="kursunkalem-hikaye-kapak.jpg" preload="none" playsinline controls></video>

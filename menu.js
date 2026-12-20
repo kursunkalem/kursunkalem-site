@@ -46,6 +46,17 @@
   if (k && k.nextSibling) links.insertBefore(a, k.nextSibling); else links.appendChild(a);
 })();
 
+/* Üst menüye "Teneffüs" (eğitici oyunlar) bağlantısı (Diji Kantin'in yanına; bütün sayfalar, telefon menüsü dahil) */
+(function () {
+  var links = document.querySelector(".nav .links");
+  if (!links || links.querySelector('a[href*="teneffus"]')) return;
+  var a = document.createElement("a"); a.href = "teneffus.html"; a.textContent = "Teneffüs"; a.title = "Teneffüs · Eğitici oyunlar";
+  var sayfa = location.pathname.split("/").pop() || "";
+  if (sayfa === "teneffus.html" || sayfa === "denklem-terazisi.html" || sayfa === "ek-ustasi.html") a.setAttribute("aria-current", "page");
+  var k = links.querySelector('a[href*="market"]');
+  if (k && k.nextSibling) links.insertBefore(a, k.nextSibling); else links.appendChild(a);
+})();
+
 /* "Hakkımızda" sekmesi "Günün Sorusu"nun hemen arkasında dursun (bütün sayfalar; telefon menüsüne de geçer) */
 (function () {
   var links = document.querySelector(".nav .links"); if (!links) return;
@@ -245,6 +256,7 @@
     ["ozel-ders", "#7C3AED", "✏️"],
     ["fiyatlar", "#059669", "🏷️"],
     ["market", "#DB2777", "🛍️"],
+    ["teneffus", "#CA8A04", "🔔"],
     ["hakkimizda", "#0284C7", "👋"],
     ["yanlis-muzesi", "#D97706", "🏛️"],
     ["dene.html", "#15803D", "🎯"]
