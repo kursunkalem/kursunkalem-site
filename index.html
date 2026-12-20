@@ -582,6 +582,30 @@ html[data-theme=dark] .yz2-rap{background:#131D33;border-color:#26324D}
 html[data-theme=dark] .yz2-rap b{color:#F1F5F9}
 html[data-theme=dark] .yz2-damga{background:rgba(19,29,51,.9)}
 html[data-theme=dark] .yz2-ilke{background:#0B1222;border:1px solid #26324D}
+</style><style id="dz-intro-oda">
+#intro .kk-oda{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 50% 40%,#FFFFFF 0,rgba(255,255,255,0) 45%),linear-gradient(180deg,#DBEAFE 0%,#EDE9FE 55%,#FCE7F3 100%)}
+#intro .kk-oda:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(124,58,237,.13) 1.6px,transparent 2px);background-size:26px 26px}
+#intro .kk-isin{position:absolute;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.75) 0 7deg,rgba(255,255,255,0) 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);animation:kkIsin 40s linear infinite}
+@keyframes kkIsin{to{transform:rotate(360deg)}}
+#intro .kk-bayrak{position:absolute;left:0;top:0;width:100%;height:clamp(50px,9vh,90px);animation:kkSall 3s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes kkSall{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+#intro .kk-masa{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#D97706 0,#B45309 14px,#92400E 100%);box-shadow:inset 0 6px 0 #F59E0B}
+#intro .kk-masa:after{content:"";position:absolute;left:0;right:0;top:22px;bottom:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 90px)}
+#intro .kk-esya{position:absolute;line-height:1;filter:drop-shadow(0 6px 4px rgba(15,23,42,.25));animation:kkZipla .7s cubic-bezier(.3,1.8,.5,1) both;animation-delay:var(--d)}
+@keyframes kkZipla{from{transform:translateY(-60px) scale(.3);opacity:0}}
+#intro .kk-balonx{position:absolute;bottom:-140px;width:46px;height:120px;animation:kkYuksel var(--h) ease-in var(--g) infinite}
+#intro .kk-balonx i{position:absolute;left:0;top:0;width:46px;height:56px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.7) 0 12%,transparent 14%),var(--c);box-shadow:inset -6px -8px 0 rgba(0,0,0,.08)}
+#intro .kk-balonx i:after{content:"";position:absolute;left:22px;top:56px;width:1.5px;height:60px;background:#64748B}
+@keyframes kkYuksel{0%{transform:translate(0,0)}25%{transform:translate(12px,-30vh)}50%{transform:translate(-10px,-60vh)}100%{transform:translate(8px,-125vh)}}
+#intro .kk-saat{position:absolute;border-radius:50%;background:#fff;border:5px solid #0F172A;box-shadow:0 6px 0 rgba(15,23,42,.15)}
+#intro .kk-saat span{position:absolute;left:50%;bottom:50%;width:5px;margin-left:-2.5px;border-radius:3px;background:#0F172A;transform-origin:50% 100%;display:block}#intro .kk-saat .kk-ib3{width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:#DC2626}
+#intro .kk-saat .kk-ib1{height:38%;animation:kkDon 4s linear infinite}#intro .kk-saat .kk-ib2{height:26%;width:3px;margin-left:-1.5px;background:#DC2626;animation:kkDon 48s linear infinite}
+@keyframes kkDon{to{transform:rotate(360deg)}}
+#intro .kk-poster{position:absolute;background:#fff;border:4px solid #0F172A;border-radius:10px;padding:.35em .55em;font:800 1em/1 "Plus Jakarta Sans",sans-serif;color:#DC2626;text-align:center;rotate:6deg;box-shadow:0 6px 0 rgba(15,23,42,.15)}
+#intro .kk-poster small{display:block;font:700 .38em Inter,sans-serif;color:#0F172A;margin-top:.3em}
+#intro .kk-uc{position:absolute;animation:kkUc var(--u) ease-in-out infinite alternate}
+@keyframes kkUc{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-22px) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){#intro .kk-isin,#intro .kk-balonx,#intro .kk-uc,#intro .kk-bayrak{animation:none}}
 </style><style id="dz-intro-renk">
 #intro .kk-ciz{position:absolute;inset:0;pointer-events:none}
 #intro .kk-ciz svg{position:absolute;width:clamp(42px,7vw,92px);height:clamp(42px,7vw,92px);overflow:visible;animation:kkCizZ .5s cubic-bezier(.3,1.7,.5,1) both;animation-delay:var(--d)}
@@ -1403,8 +1427,8 @@ html[data-theme=dark] .gs-ik{background:color-mix(in srgb,var(--gc) 22%,#0F172A)
   <div class="tn-sol">
    <span class="tn-zil"><i aria-hidden="true">🔔</i> Zil çaldı!</span>
    <h2>Kurşun Kalem <mark>Teneffüs</mark></h2>
-   <p>Ders bitti, oyun başladı! Denklemleri terazide çöz, ekleri trene tak. Ücretsiz, kurulum yok, hemen oyna.</p>
-   <div class="tn-oyunlar"><span>⚖️ Denklem Terazisi <small>6–8. sınıf</small></span><span>🚂 Ek Ustası <small>5–6. sınıf</small></span><span class="tn-yakinda">🍕 💡 🐸 Yakında</span></div>
+   <p>Ders bitti, oyun başladı! LGS'nin 6 dersinde 8 oyun: pizzayı kesirle dilimle, devreyi kur, Millî Mücadele'yi sıraya diz. Ücretsiz, kurulum yok, hemen oyna.</p>
+   <div class="tn-oyunlar"><span>➗ Matematik</span><span>🔬 Fen</span><span>📖 Türkçe</span><span>📜 İnkılap Tarihi</span><span>📘 Din Kültürü</span><span>🔤 İngilizce</span></div>
    <span class="tn-btn">Teneffüse çık →</span>
   </div>
   <div class="tn-tahta" aria-hidden="true"><p>2x + 3 = 11<br>x = ?<br>göz + lük + çü</p><img src="maskot.svg" alt=""/></div>
@@ -1535,6 +1559,30 @@ html[data-theme=dark] .tn-oyunlar span{background:#0F172A;border-color:#475569;c
   var ciz = $('kkCiz'), fos = $('kkFos'), HR = ['#FACC15','#F472B6','#34D399','#60A5FA','#FB923C','#C084FC'], altN = 0, sonIz = 0, konfOldu = false;
   var altImlec = document.createElement('span'); altImlec.className = 'kk-imlec'; altImlec.style.display = 'none'; alt.innerHTML = ''; alt.appendChild(altImlec);
   var kutu = document.createElement('div'); kutu.className = 'kk-kutu'; kutu.style.cssText = 'left:' + bx + 'px;top:' + by + 'px;width:' + bw + 'px;height:' + bh + 'px'; sahne.insertBefore(kutu, yazi);
+  /* sahne: ekranın etrafı canlı bir oda */
+  var oda = document.createElement('div'); oda.className = 'kk-oda'; oda.style.opacity = 0;
+  var masaY = by + bh + 14 + Math.max(16, bw * .03), dar = W < 700, ES = Math.round(Math.max(34, Math.min(72, bw * .085)));
+  var odaH = '<div class="kk-isin" style="left:' + (W / 2) + 'px;top:' + (by + bh * .5) + 'px"></div>';
+  odaH += '<svg class="kk-bayrak" viewBox="0 0 1000 90" preserveAspectRatio="none"><path d="M0 12 Q250 70 500 22 T1000 18" fill="none" stroke="#475569" stroke-width="2"/>';
+  for (var bi = 0; bi < 16; bi++) { var fx0 = bi * 62 + 20, fy0 = 12 + Math.sin(bi / 15 * Math.PI) * 34 - (bi > 8 ? (bi - 8) * 2 : 0); odaH += '<polygon points="' + fx0 + ',' + fy0 + ' ' + (fx0 + 40) + ',' + (fy0 + 2) + ' ' + (fx0 + 20) + ',' + (fy0 + 42) + '" fill="' + HR[bi % HR.length] + '"/>'; }
+  odaH += '</svg>';
+  var BAL = ['#F472B6', '#60A5FA', '#FACC15', '#34D399', '#C084FC', '#FB923C'];
+  for (var bl = 0; bl < (dar ? 4 : 8); bl++) { var bxp = bl % 2 ? (W - bx * .5 - 20 + (Math.random() - .5) * bx * .6) : (bx * .5 - 20 + (Math.random() - .5) * bx * .6); if (dar) bxp = bl % 2 ? W - 46 : 6;
+    odaH += '<span class="kk-balonx" style="left:' + bxp + 'px;--c:' + BAL[bl % BAL.length] + ';--g:' + (1.1 + bl * .22) + 's;--h:' + (7 + Math.random() * 3) + 's"><i></i></span>'; }
+  odaH += '<div class="kk-masa" style="top:' + masaY + 'px' + (dar ? ';bottom:auto;height:46px;border-radius:0 0 18px 18px;left:4%;right:4%' : '') + '"></div>';
+  if (dar) {
+    ['📚', '✏️', '🍎', '🌍', '⭐', '📐'].forEach(function (e, i) { odaH += '<span class="kk-uc" style="left:' + (8 + (i % 3) * 32) + '%;top:' + (masaY + 80 + Math.floor(i / 3) * 90 + (i % 2) * 24) + 'px;--u:' + (2.6 + i * .5) + 's;font-size:38px">' + e + '</span>'; });
+    odaH += '<div class="kk-poster" style="left:50%;translate:-50% 0;top:' + (masaY + 270) + 'px;font-size:30px">A+<small>Aferin!</small></div>';
+  }
+  if (!dar) {
+    var sol = ['📚', '🪴', '☕'], sag = ['🌍', '✏️', '🍎'];
+    sol.forEach(function (e, i) { odaH += '<span class="kk-esya" style="font-size:' + ES + 'px;left:' + (bx * .08 + i * (bx * .3)) + 'px;top:' + (masaY - ES * .92) + 'px;--d:' + (1.3 + i * .12) + 's">' + e + '</span>'; });
+    sag.forEach(function (e, i) { odaH += '<span class="kk-esya" style="font-size:' + ES + 'px;left:' + (bx + bw + bx * .1 + i * (bx * .3)) + 'px;top:' + (masaY - ES * .92) + 'px;--d:' + (1.4 + i * .12) + 's">' + e + '</span>'; });
+    odaH += '<div class="kk-saat" style="left:' + (bx * .3) + 'px;top:' + (by + bh * .08) + 'px;width:' + ES * 1.5 + 'px;height:' + ES * 1.5 + 'px"><span class="kk-ib1"></span><span class="kk-ib2"></span><span class="kk-ib3"></span></div>';
+    odaH += '<div class="kk-poster" style="left:' + (bx + bw + bx * .22) + 'px;top:' + (by + bh * .06) + 'px;font-size:' + ES * .62 + 'px">A+<small>Aferin!</small></div>';
+    ['⭐', '✨', '📐', '🔢', '⭐'].forEach(function (e, i) { odaH += '<span class="kk-uc" style="left:' + (i % 2 ? bx + bw + bx * (.2 + i * .12) : bx * (.15 + i * .13)) + 'px;top:' + (by + bh * (.42 + i * .1)) + 'px;--u:' + (3 + i * .7) + 's;font-size:' + ES * .55 + 'px">' + e + '</span>'; });
+  }
+  oda.innerHTML = odaH; sahne.insertBefore(oda, sahne.firstChild);
   var selam = null;
   // kâğıt uçak katmanı
   var ucS = Math.min(bw, bh) * .62, ucX = W / 2, ucY = by + bh * .5, cz = 12;
@@ -1565,12 +1613,12 @@ html[data-theme=dark] .tn-oyunlar span{background:#0F172A;border-color:#475569;c
     var ix = bx * k, iy = by * k, iyb = (Hh - by - bh) * k, rr = 26 * k;
     var clip = 'inset(' + iy + 'px ' + ix + 'px ' + iyb + 'px ' + ix + 'px round ' + rr + 'px)';
     kagit.style.clipPath = clip; ekran.style.clipPath = clip; isik.style.clipPath = clip; fw.style.clipPath = clip;
-    ekran.style.opacity = k;
+    ekran.style.opacity = k; oda.style.opacity = k;
     var cz = parseFloat(getComputedStyle(cer).borderTopWidth) || 12;
     cer.style.left = (bx - cz) + 'px'; cer.style.top = (by - cz) + 'px'; cer.style.width = (bw + cz * 2) + 'px'; cer.style.height = (bh + cz * 2) + 'px';
     cer.style.opacity = sg(t, 1350, 1650);
     ayak.style.left = (bx + bw * .3) + 'px'; ayak.style.width = (bw * .4) + 'px'; ayak.style.top = (by + bh + cz) + 'px'; ayak.style.opacity = sg(t, 1400, 1650);
-    it.style.setProperty('background', karis([255, 253, 245], [241, 245, 249], k), 'important');
+    it.style.setProperty('background', karis([255, 253, 245], [237, 233, 254], k), 'important');
     yazi.style.color = karis([15, 23, 42], [255, 255, 255], k);
     yazi.style.transform = 'translate(-50%,-50%) scale(' + (1 - .28 * k) + ')';
     // 3) "Dijital Okul" ekrana yazılır (1750-2250 ms)
@@ -1642,8 +1690,8 @@ html[data-theme=dark] .tn-oyunlar span{background:#0F172A;border-color:#475569;c
       }
       if (uf > 0) { ucIz.push(px.toFixed(1) + ',' + py.toFixed(1)); ucYol.setAttribute('d', 'M' + ucIz.join(' L')); }
       // arka plan çözülür, uçak sitenin üzerinden uçar
-      var ac = 1 - sg(t, 5100, 5700);
-      it.style.setProperty('background', 'rgba(241,245,249,' + ac + ')', 'important');
+      var ac = 1 - sg(t, 5100, 5700); oda.style.opacity = Math.min(k, ac);
+      it.style.setProperty('background', 'rgba(237,233,254,' + ac + ')', 'important');
       ucYol.style.opacity = 1 - sg(t, 5600, 6100);
     }
     if (t >= 6100) { kapat(); return; }
