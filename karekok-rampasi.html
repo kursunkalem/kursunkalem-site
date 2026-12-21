@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Karekök Rampası · Kurşun Kalem Teneffüs</title>
+<meta name="description" content="Karekökleri sayı doğrusuna yerleştir, en yakın tam sayıyı bul, kareköklü ifadeleri karşılaştır. Ücretsiz 8. sınıf LGS matematik oyunu."/>
+<meta property="og:title" content="Karekök Rampası · Kurşun Kalem Teneffüs"/>
+<meta property="og:description" content="√50 hangi iki tam sayı arasında? Ücretsiz 8. sınıf LGS matematik oyunu."/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="teneffus-ortak.css?v=2"/>
+<style>
+.soru{text-align:center;margin-top:1rem;font:800 clamp(1.15rem,3vw,1.45rem)/1.4 "Plus Jakarta Sans"}
+.kok{display:inline-block;background:var(--sari);border:2.5px solid var(--navy);border-radius:12px;box-shadow:0 4px 0 var(--navy);padding:.15rem .6rem;margin:0 .2rem;font-size:1.25em}
+.dogru-svg{display:block;width:100%;max-width:760px;margin:1rem auto 0;overflow:visible}
+.dogru-svg .seg{fill:transparent;cursor:pointer}
+.dogru-svg .seg:hover{fill:rgba(250,204,21,.25)}
+.dogru-svg .seg.yanlis{fill:rgba(220,38,38,.18)}
+.dogru-svg .seg.isabet{fill:rgba(22,163,74,.22)}
+.dogru-svg text{font:800 15px "Plus Jakarta Sans";fill:#0F172A}
+.dogru-svg .isaret{transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.secen{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;max-width:520px;margin:1.1rem auto 0}
+.secen .btn{justify-content:center;font:800 1.35rem "Plus Jakarta Sans";padding:.8rem}
+.secen .btn.yanlis{background:#FEE2E2}.secen .btn.dogru{background:#DCFCE7;border-color:#16A34A;box-shadow:0 4px 0 #16A34A}
+.sayac{text-align:center;font:700 .85rem Inter;color:#64748B;margin-top:.8rem}
+.ipucu-satir{text-align:center;color:#475569;font-size:.9rem;margin-top:.4rem}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <div class="sag"><a class="geri" href="teneffus.html">← Teneffüs</a></div>
+</header>
+<main>
+  <div class="baslik">
+    <div><h1>Karekök <mark>Rampası</mark></h1><p>Karekökleri sayı doğrusuna yerleştir, karşılaştır. 8. sınıf · Matematik · LGS</p></div>
+    <div class="ilerleme" id="ilerleme"></div>
+  </div>
+  <section class="sahne" id="sahne">
+    <div class="ust-bar">
+      <span class="etiket" id="bolumAdi"></span>
+      <div class="puan"><span>Soru <b id="no"></b></span><span>⭐ <b id="toplamYildiz">0</b></span><span>Hata <b id="hata">0</b></span></div>
+    </div>
+    <div class="soru" id="soru"></div>
+    <div class="ipucu-satir" id="ipucuSatir"></div>
+    <svg class="dogru-svg" id="cizgi" viewBox="-20 0 640 96" aria-label="Sayı doğrusu"></svg>
+    <div class="secen" id="secen"></div>
+    <div class="sayac" id="sayac"></div>
+    <div class="konusma"><img src="maskot.svg" alt="" id="maskot"/><div class="balon" id="balon" aria-live="polite"></div></div>
+    <div class="perde" id="perde" hidden>
+      <div class="tebrik" role="dialog" aria-labelledby="tb">
+        <h3 id="tb">Harika!</h3><div class="yildiz" id="yildiz"></div><div id="rozet"></div><p id="tm"></p>
+        <button class="btn ana" id="devam">Sonraki bölüm →</button>
+      </div>
+    </div>
+  </section>
+  <div class="alt">
+    <div class="kart"><h2>🧮 Tam kareler</h2><p style="font:700 1rem/1.9 'Plus Jakarta Sans';color:#334155">1² = 1 · 2² = 4 · 3² = 9 · 4² = 16 · 5² = 25<br>6² = 36 · 7² = 49 · 8² = 64 · 9² = 81 · 10² = 100</p>
+      <p style="font-size:.88rem;color:#475569;margin-top:.4rem">Örnek: 36 &lt; 40 &lt; 49 olduğu için √40, 6 ile 7 arasındadır.</p></div>
+    <div class="kart"><h2>💡 Nasıl oynanır?</h2>
+      <ul class="ipucu">
+        <li><b>Bölüm 1:</b> karekökün hangi iki tam sayı arasında olduğunu sayı doğrusunda göster.</li>
+        <li><b>Bölüm 2:</b> hangi tam sayıya daha yakın olduğunu bul.</li>
+        <li><b>Bölüm 3:</b> iki sayıdan hangisinin büyük olduğunu seç.</li>
+        <li>Her bölümde 5 soru var. Hatasız bitiren 3 yıldız alır.</li>
+      </ul></div>
+  </div>
+  <div class="cta">
+    <div><b>Kareköklü ifadelerde takıldın mı?</b><p>Kurşun Kalem öğretmenleri adım adım anlatsın. İlk 2 soru ücretsiz.</p></div>
+    <a href="dene.html">Ücretsiz seviye testi →</a>
+  </div>
+</main>
+<script src="teneffus-ortak.js?v=2"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var NS="http://www.w3.org/2000/svg",X=function(v){return v*60};
+function kare(n){var r=Math.round(Math.sqrt(n));return r*r===n}
+function sorular1(){var s=[],k={};while(s.length<5){var n=2+Math.floor(Math.random()*97);if(kare(n)||k[n])continue;k[n]=1;s.push({n:n})}return s}
+function sorular2(){var s=[],k={};while(s.length<5){var n=2+Math.floor(Math.random()*97);if(kare(n)||k[n])continue;var f=Math.sqrt(n)%1;if(Math.abs(f-.5)<.12)continue;k[n]=1;s.push({n:n})}return s}
+function sorular3(){var s=[],k={};while(s.length<5){var a=2+Math.floor(Math.random()*4),b=[2,3,5,6,7][Math.floor(Math.random()*5)],v=a*Math.sqrt(b),c=Math.random()<.5?Math.floor(v):Math.ceil(v);
+  if(c<1||a*a*b===c*c||k[a+"_"+b])continue;k[a+"_"+b]=1;s.push({a:a,b:b,c:c})}return s}
+var BOLUM=[{ad:"Bölüm 1 · Hangi iki tam sayı arasında?",tur:"aralik",q:sorular1()},{ad:"Bölüm 2 · Hangi tam sayıya daha yakın?",tur:"yakin",q:sorular2()},{ad:"Bölüm 3 · Hangisi daha büyük?",tur:"buyuk",q:sorular3()}];
+var bi=0,qi=0,hata=0,bitti=false,bekle=false;
+function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+function cizgiCiz(tiklanir){var s=$("cizgi");s.innerHTML="";
+  s.appendChild(el("line",{x1:-10,y1:50,x2:610,y2:50,stroke:"#0F172A","stroke-width":3}));
+  for(var i=0;i<10;i++){var r=el("rect",{x:X(i)+2,y:22,width:56,height:56,rx:8,"class":"seg","data-a":i});if(tiklanir)r.addEventListener("click",function(){aralik(this)});else r.style.pointerEvents="none";s.appendChild(r)}
+  for(i=0;i<=10;i++){s.appendChild(el("line",{x1:X(i),y1:40,x2:X(i),y2:60,stroke:"#0F172A","stroke-width":3}));var t=el("text",{x:X(i),y:90,"text-anchor":"middle"});t.textContent=i;s.appendChild(t)}}
+function isaret(v,etiket){var s=$("cizgi"),g=el("g",{"class":"isaret"});g.style.transform="translate("+X(v)+"px,0)";
+  g.appendChild(el("circle",{cx:0,cy:50,r:9,fill:"#16A34A",stroke:"#0F172A","stroke-width":2.5}));
+  var t=el("text",{x:0,y:16,"text-anchor":"middle"});t.textContent=etiket;t.style.fill="#15803D";g.appendChild(t);s.appendChild(g)}
+function yeni(){hata=0;qi=0;bitti=false;$("bolumAdi").textContent=BOLUM[bi].ad;ust();goster();
+  konus(["Sayı doğrusunda karekökün <b>hangi iki tam sayı arasında</b> olduğunu göster. İpucu: tam karelere bak!","Şimdi en yakın tam sayıyı bul. İpucu: hangi tam kareye daha yakın?","Son bölüm: iki sayıyı karşılaştır. İpucu: ikisini de karekök içine al!"][bi])}
+function goster(){bekle=false;var B=BOLUM[bi],Q=B.q[qi];$("no").textContent=(qi+1)+"/5";$("sayac").textContent=B.ad;$("secen").innerHTML="";$("ipucuSatir").textContent="";
+  if(B.tur==="aralik"){$("soru").innerHTML='<span class="kok">√'+Q.n+'</span> sayı doğrusunda nerede? Doğru aralığa dokun.';$("cizgi").style.display="";cizgiCiz(true)}
+  else if(B.tur==="yakin"){var a=Math.floor(Math.sqrt(Q.n));$("soru").innerHTML='<span class="kok">√'+Q.n+'</span> hangi tam sayıya daha yakın?';$("cizgi").style.display="";cizgiCiz(false);
+    $("ipucuSatir").textContent=a+"² = "+(a*a)+"   ·   "+(a+1)+"² = "+((a+1)*(a+1));secenek([a,a+1],function(v){return v===Math.round(Math.sqrt(Q.n))},function(v){return String(v)})}
+  else{$("soru").innerHTML='Hangisi daha büyük?';$("cizgi").style.display="none";
+    secenek(TN.karistir(["k","c"]),function(v){var kb=Q.a*Q.a*Q.b>Q.c*Q.c;return (v==="k")===kb},function(v){return v==="k"?Q.a+"√"+Q.b:String(Q.c)})}}
+function secenek(liste,dogruMu,yazi){$("secen").innerHTML=liste.map(function(v){return '<button class="btn" data-v="'+v+'">'+yazi(v)+'</button>'}).join("");
+  [].forEach.call(document.querySelectorAll("#secen .btn"),function(b){b.addEventListener("click",function(){var v=b.dataset.v;sec(b,dogruMu(isNaN(+v)?v:+v))})})}
+function aralik(r){if(bitti||bekle)return;var Q=BOLUM[bi].q[qi],a=+r.getAttribute("data-a"),d=Math.floor(Math.sqrt(Q.n));
+  if(a===d){bekle=true;TN.ses("dogru");r.classList.add("isabet");isaret(Math.sqrt(Q.n),"√"+Q.n);konus("Doğru! "+(d*d)+" &lt; "+Q.n+" &lt; "+((d+1)*(d+1))+" olduğu için <b>√"+Q.n+"</b>, "+d+" ile "+(d+1)+" arasında.");setTimeout(ileri,1700)}
+  else{hata++;ust();TN.ses("yanlis");r.classList.add("yanlis");konus(a+" ile "+(a+1)+" arası: "+(a*a)+" ile "+((a+1)*(a+1))+" arasındaki sayıların kökleri. "+Q.n+" bu aralıkta değil!")}}
+function sec(b,ok){if(bitti||bekle)return;var B=BOLUM[bi],Q=B.q[qi];
+  if(ok){bekle=true;TN.ses("dogru");b.classList.add("dogru");
+    if(B.tur==="yakin"){var a=Math.floor(Math.sqrt(Q.n)),y=Math.round(Math.sqrt(Q.n));isaret(Math.sqrt(Q.n),"√"+Q.n);konus("Doğru! "+Q.n+", "+(a*a)+" ile "+((a+1)*(a+1))+" arasında ve <b>"+(y*y)+"</b> sayısına daha yakın. Yani √"+Q.n+" ≈ "+Math.sqrt(Q.n).toFixed(2).replace(".",",")+" → <b>"+y+"</b>")}
+    else{var k=Q.a*Q.a*Q.b,c=Q.c*Q.c;konus("Doğru! "+Q.a+"√"+Q.b+" = √"+k+" ve "+Q.c+" = √"+c+". "+(k>c?"√"+k+" daha büyük.":"√"+c+" daha büyük."))}
+    setTimeout(ileri,2000)}
+  else{hata++;ust();TN.ses("yanlis");b.classList.add("yanlis");b.disabled=true;TN.titret(b);
+    konus(B.tur==="yakin"?"Olmadı. "+Q.n+" sayısı hangi tam kareye daha yakın, ona bak.":"Olmadı. İpucu: "+Q.a+"√"+Q.b+" = √("+Q.a+"² · "+Q.b+") ve "+Q.c+" = √"+(Q.c*Q.c)+".")}}
+function ileri(){if(qi<4){qi++;goster()}else bitir()}
+function ust(){$("hata").textContent=hata;$("toplamYildiz").textContent=TN.oyunYildiz("karekok");var e=$("ilerleme");e.innerHTML="";BOLUM.forEach(function(b,i){var s=document.createElement("span");s.textContent=i+1;s.title=b.ad;s.className=i<bi?"bitti":(i===bi?"aktif":"");e.appendChild(s)})}
+function bitir(){bitti=true;var y=hata===0?3:(hata<=2?2:1),s=TN.yildizKaydet("karekok","b"+bi,y);ust();
+  $("yildiz").innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=y?"":"bos")+'">⭐</span>'}).join("");
+  $("rozet").innerHTML=TN.rozetHTML(s.yeniRozet);$("tb").textContent=["İyi iş! 🎉","Harika! 🎉","Kök ustası! 🏆"][y-1];
+  $("tm").innerHTML="5 soruyu bitirdin"+(hata?" ("+hata+" hata).":", hiç hata yapmadan!");
+  $("devam").textContent=bi===BOLUM.length-1?"Oyunu bitir 🏁":"Sonraki bölüm →";
+  TN.ses("kazan");TN.zipla($("maskot"));setTimeout(function(){$("perde").hidden=false;TN.konfeti();$("devam").focus()},300)}
+$("devam").addEventListener("click",function(){$("perde").hidden=true;if(bi<BOLUM.length-1){bi++;yeni()}else son()});
+function son(){$("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Rampayı tırmandın! 🏆</h2><p style="color:#475569;margin:.5rem 0 1rem">15 karekök sorusunu bitirdin. Bu oyundaki yıldızın: <b>'+TN.oyunYildiz("karekok")+' ⭐</b></p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div>';TN.konfeti()}
+function konus(h){$("balon").innerHTML=h}
+window.__oyun={d:function(){var B=BOLUM[bi],Q=B.q[qi],c=null;
+    if(B.tur==="aralik")c=Math.floor(Math.sqrt(Q.n));else if(B.tur==="yakin")c=Math.round(Math.sqrt(Q.n));else c=(Q.a*Q.a*Q.b>Q.c*Q.c)?"k":"c";
+    return {bi:bi,qi:qi,bitti:bitti,bekle:bekle,tur:B.tur,c:c}},
+  aralik:function(a){aralik(document.querySelector('.seg[data-a="'+a+'"]'))},sec:function(v){document.querySelector('#secen .btn[data-v="'+v+'"]').click()},devam:function(){$("devam").click()}};
+yeni();
+})();
+</script>
+</body>
+</html>

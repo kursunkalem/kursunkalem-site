@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Letter Mix · Kurşun Kalem Teneffüs</title>
+<meta name="description" content="Karışık harflerden İngilizce kelimeyi kur: Friendship, In the Kitchen, On the Phone. Ücretsiz 8. sınıf İngilizce oyunu."/>
+<meta property="og:title" content="Letter Mix · Kurşun Kalem Teneffüs"/>
+<meta property="og:description" content="Harfleri sırala, kelimeyi bul! Ücretsiz 8. sınıf İngilizce oyunu."/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="teneffus-ortak.css?v=2"/>
+<style>
+.ipucukart{display:flex;align-items:center;justify-content:center;gap:1rem;margin:1rem auto 0;max-width:520px}
+.ipucukart .em{font-size:clamp(3rem,9vw,4.4rem);line-height:1}
+.ipucukart .tr{font:800 1.2rem "Plus Jakarta Sans"}
+.ipucukart .tr small{display:block;font:600 .8rem Inter;color:#64748B}
+.yuvalar,.harfler{display:flex;justify-content:center;gap:.45rem;flex-wrap:wrap;margin-top:1.1rem}
+.yuva,.harf{width:clamp(42px,9vw,54px);height:clamp(48px,10vw,60px);border-radius:12px;font:800 clamp(1.3rem,4vw,1.7rem) "Plus Jakarta Sans";text-transform:uppercase;display:grid;place-items:center}
+.yuva{border:2.5px dashed #94A3B8;background:#fff;color:var(--navy)}
+.yuva.dolu{border-style:solid;border-color:var(--navy);background:#EFF6FF}
+.yuvalar.tamam .yuva{background:#DCFCE7;border-color:#16A34A;color:#15803D;animation:zipla .5s}
+.yuvalar.hatali .yuva{background:#FEE2E2;border-color:#DC2626}
+.harf{border:2.5px solid var(--navy);background:var(--sari);box-shadow:0 4px 0 var(--navy)}
+.harf:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+.harf[disabled]{visibility:hidden}
+.araclar{display:flex;justify-content:center;gap:.6rem;margin-top:1.1rem;flex-wrap:wrap}
+.sayac{text-align:center;font:700 .85rem Inter;color:#64748B;margin-top:.8rem}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <div class="sag"><a class="geri" href="teneffus.html">← Teneffüs</a></div>
+</header>
+<main>
+  <div class="baslik">
+    <div><h1>Letter <mark>Mix</mark></h1><p>Karışık harflerden İngilizce kelimeyi kur. 8. sınıf · İngilizce · LGS</p></div>
+    <div class="ilerleme" id="ilerleme"></div>
+  </div>
+  <section class="sahne" id="sahne">
+    <div class="ust-bar">
+      <span class="etiket" id="bolumAdi"></span>
+      <div class="puan"><span>Word <b id="no"></b></span><span>⭐ <b id="toplamYildiz">0</b></span><span>Hata <b id="hata">0</b></span></div>
+    </div>
+    <div class="ipucukart"><div class="em" id="em"></div><div class="tr" id="tr"></div></div>
+    <div class="yuvalar" id="yuvalar" lang="en"></div>
+    <div class="harfler" id="harfler" lang="en"></div>
+    <div class="araclar"><button class="btn hafif" id="sil">⌫ Sil</button><button class="btn hafif" id="ilkHarf">💡 İlk harfi göster</button></div>
+    <div class="sayac" id="sayac"></div>
+    <div class="konusma"><img src="maskot.svg" alt="" id="maskot"/><div class="balon" id="balon" aria-live="polite"></div></div>
+    <div class="perde" id="perde" hidden>
+      <div class="tebrik" role="dialog" aria-labelledby="tb">
+        <h3 id="tb">Harika!</h3><div class="yildiz" id="yildiz"></div><div id="rozet"></div><p id="tm"></p>
+        <button class="btn ana" id="devam">Sonraki bölüm →</button>
+      </div>
+    </div>
+  </section>
+  <div class="alt">
+    <div class="kart"><h2>📒 My words</h2><ul class="ipucu" id="liste"></ul></div>
+    <div class="kart"><h2>💡 Nasıl oynanır?</h2>
+      <ul class="ipucu">
+        <li>Resme ve Türkçe anlamına bak, harflere sırayla dokun.</li>
+        <li>Yanlış harfi <b>⌫ Sil</b> ile geri al. Kelime dolunca kontrol edilir.</li>
+        <li>İpucu kullanmak ya da yanlış kelime kurmak hata sayılır.</li>
+        <li>3 ünite, her ünitede 5 kelime. Hatasız bitiren 3 yıldız alır.</li>
+      </ul></div>
+  </div>
+  <div class="cta">
+    <div><b>İngilizcede takıldığın bir konu mu var?</b><p>Kurşun Kalem öğretmenleri adım adım anlatsın. İlk 2 soru ücretsiz.</p></div>
+    <a href="dene.html">Ücretsiz seviye testi →</a>
+  </div>
+</main>
+<script src="teneffus-ortak.js?v=2"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var BOLUM=[
+ {ad:"Unit · Friendship",q:[{w:"gift",e:"🎁",t:"hediye"},{w:"party",e:"🎉",t:"parti"},{w:"invite",e:"💌",t:"davet etmek"},{w:"friend",e:"🤝",t:"arkadaş"},{w:"letter",e:"✉️",t:"mektup"}]},
+ {ad:"Unit · In the Kitchen",q:[{w:"onion",e:"🧅",t:"soğan"},{w:"salt",e:"🧂",t:"tuz"},{w:"honey",e:"🍯",t:"bal"},{w:"butter",e:"🧈",t:"tereyağı"},{w:"bowl",e:"🥣",t:"kase"}]},
+ {ad:"Unit · On the Phone & Teen Life",q:[{w:"phone",e:"📱",t:"telefon"},{w:"message",e:"💬",t:"mesaj"},{w:"battery",e:"🔋",t:"pil, batarya"},{w:"music",e:"🎵",t:"müzik"},{w:"camera",e:"📷",t:"fotoğraf makinesi"}]}
+];
+var bi=0,qi=0,hata=0,bitti=false,bekle=false,giris=[],ipucu=false,SIRA=[];
+function yeni(){hata=0;qi=0;bitti=false;SIRA=TN.karistir(BOLUM[bi].q);$("bolumAdi").textContent=BOLUM[bi].ad;ust();kelime();
+  konus(bi===0?"Let's go! Resme bak, harflere <b>sırayla</b> dokunarak kelimeyi kur.":"New unit: <b>"+BOLUM[bi].ad.replace("Unit · ","")+"</b>!")}
+function kelime(){var Q=SIRA[qi];bekle=false;giris=[];ipucu=false;$("em").textContent=Q.e;$("tr").innerHTML=Q.t+"<small>"+Q.w.length+" harf</small>";
+  var h;do{h=TN.karistir(Q.w.split(""))}while(h.join("")===Q.w);
+  $("harfler").innerHTML=h.map(function(c,i){return '<button type="button" class="harf" data-i="'+i+'">'+c+'</button>'}).join("");
+  [].forEach.call(document.querySelectorAll(".harf"),function(b){b.addEventListener("click",function(){bas(b)})});
+  yuva();$("no").textContent=(qi+1)+"/5";$("sayac").textContent="Kelime "+(qi+1)+" / 5";$("ilkHarf").disabled=false}
+function yuva(){var Q=SIRA[qi],y=$("yuvalar");y.className="yuvalar";
+  y.innerHTML=Q.w.split("").map(function(c,i){var b=giris[i];return '<span class="yuva'+(b?" dolu":"")+'">'+(b?b.textContent:"")+'</span>'}).join("")}
+function bas(b){if(bitti||bekle)return;TN.ses("tik");giris.push(b);b.disabled=true;yuva();if(giris.length===SIRA[qi].w.length)kontrol()}
+function kontrol(){var Q=SIRA[qi],w=giris.map(function(b){return b.textContent}).join("");
+  if(w===Q.w){bekle=true;TN.ses("dogru");$("yuvalar").classList.add("tamam");konus("Correct! <b>"+Q.w+"</b> = "+Q.t+" "+Q.e);liste(Q);setTimeout(function(){if(qi<4){qi++;kelime()}else bitir()},1400)}
+  else{hata++;ust();TN.ses("yanlis");var y=$("yuvalar");y.classList.add("hatali");TN.titret(y);konus("<b>"+w+"</b> olmadı. Harfler geri döndü, bir daha dene!");
+    bekle=true;setTimeout(function(){giris.forEach(function(x){x.disabled=false});giris=[];bekle=false;yuva()},800)}}
+$("sil").addEventListener("click",function(){if(bekle||!giris.length)return;var b=giris.pop();b.disabled=false;yuva()});
+$("ilkHarf").addEventListener("click",function(){if(bekle||ipucu)return;ipucu=true;hata++;ust();var Q=SIRA[qi];konus("İpucu: kelime <b>"+Q.w.charAt(0).toUpperCase()+"</b> harfiyle başlıyor.");$("ilkHarf").disabled=true});
+function liste(Q){var li=document.createElement("li");li.innerHTML=Q.e+" <b>"+Q.w+"</b>: "+Q.t;$("liste").appendChild(li)}
+function ust(){$("hata").textContent=hata;$("toplamYildiz").textContent=TN.oyunYildiz("harf");var el=$("ilerleme");el.innerHTML="";BOLUM.forEach(function(b,i){var s=document.createElement("span");s.textContent=i+1;s.title=b.ad;s.className=i<bi?"bitti":(i===bi?"aktif":"");el.appendChild(s)})}
+function bitir(){bitti=true;var y=hata===0?3:(hata<=2?2:1),s=TN.yildizKaydet("harf","b"+bi,y);ust();
+  $("yildiz").innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=y?"":"bos")+'">⭐</span>'}).join("");
+  $("rozet").innerHTML=TN.rozetHTML(s.yeniRozet);$("tb").textContent=["Good job! 🎉","Great! 🎉","Excellent! 🏆"][y-1];
+  $("tm").innerHTML="5 kelimeyi kurdun"+(hata?" ("+hata+" hata).":", hiç hata yapmadan!");
+  $("devam").textContent=bi===BOLUM.length-1?"Oyunu bitir 🏁":"Sonraki ünite →";
+  TN.ses("kazan");TN.zipla($("maskot"));setTimeout(function(){$("perde").hidden=false;TN.konfeti();$("devam").focus()},300)}
+$("devam").addEventListener("click",function(){$("perde").hidden=true;if(bi<BOLUM.length-1){bi++;yeni()}else son()});
+function son(){$("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Well done! 🏆</h2><p style="color:#475569;margin:.5rem 0 1rem">15 kelimeyi harf harf kurdun. Bu oyundaki yıldızın: <b>'+TN.oyunYildiz("harf")+' ⭐</b></p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div>';TN.konfeti()}
+function konus(h){$("balon").innerHTML=h}
+window.__oyun={d:function(){return {bi:bi,qi:qi,bitti:bitti,bekle:bekle,w:SIRA[qi].w}},
+  yaz:function(w){w.split("").forEach(function(c){var b=[].filter.call(document.querySelectorAll(".harf"),function(x){return !x.disabled&&x.textContent===c})[0];if(b)b.click()})},devam:function(){$("devam").click()}};
+yeni();
+})();
+</script>
+</body>
+</html>

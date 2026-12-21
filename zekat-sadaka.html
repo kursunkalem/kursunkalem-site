@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Zekât mı, Sadaka mı? · Kurşun Kalem Teneffüs</title>
+<meta name="description" content="Zekât ile sadakanın özelliklerini doğru sepete at, kırkta bir hesabını yap. Ücretsiz 8. sınıf Din Kültürü oyunu."/>
+<meta property="og:title" content="Zekât mı, Sadaka mı? · Kurşun Kalem Teneffüs"/>
+<meta property="og:description" content="Özelliği oku, doğru sepete at! Ücretsiz 8. sınıf Din Kültürü oyunu."/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="teneffus-ortak.css?v=2"/>
+<style>
+.ifade{max-width:600px;margin:1.2rem auto 0;min-height:120px;display:grid;place-items:center;text-align:center;background:#F0FDFA;border:2.5px solid var(--navy);border-radius:20px;box-shadow:0 6px 0 var(--navy);padding:1.1rem 1.3rem;font:700 clamp(1.05rem,2.8vw,1.3rem)/1.45 "Plus Jakarta Sans"}
+.ifade.uc{animation:uc .45s ease-in forwards}
+@keyframes uc{to{transform:translateY(90px) scale(.3);opacity:0}}
+.sepetler{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:600px;margin:1.3rem auto 0}
+.sepet{border:2.5px solid var(--navy);border-radius:22px;box-shadow:0 6px 0 var(--navy);padding:.9rem .6rem 1rem;text-align:center;background:var(--r)}
+.sepet b{display:block;font:800 1.25rem "Plus Jakarta Sans"}
+.sepet span{font-size:2.6rem;display:block;line-height:1.1}
+.sepet small{display:block;font:700 .8rem Inter;color:#334155;margin-top:.2rem}
+.sepet:active{transform:translateY(3px);box-shadow:0 3px 0 var(--navy)}
+.sepet.dolu{animation:zipla .5s}
+.hesap{max-width:600px;margin:1.2rem auto 0;text-align:center}
+.hesap .mal{font:800 clamp(1.4rem,4vw,2rem) "Plus Jakarta Sans";margin:.4rem 0}
+.hesap .secen{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:1rem}
+.hesap .btn{justify-content:center;font:800 1.05rem "Plus Jakarta Sans"}
+.hesap .btn.yanlis{background:#FEE2E2}.hesap .btn.dogru{background:#DCFCE7;border-color:#16A34A;box-shadow:0 4px 0 #16A34A}
+.sayac{text-align:center;font:700 .85rem Inter;color:#64748B;margin-top:.9rem}
+@media(max-width:560px){.hesap .secen{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <div class="sag"><a class="geri" href="teneffus.html">← Teneffüs</a></div>
+</header>
+<main>
+  <div class="baslik">
+    <div><h1>Zekât mı, <mark>Sadaka mı?</mark></h1><p>Özelliği oku, doğru sepete at. 8. sınıf · Din Kültürü ve Ahlak Bilgisi · LGS</p></div>
+    <div class="ilerleme" id="ilerleme"></div>
+  </div>
+  <section class="sahne" id="sahne">
+    <div class="ust-bar">
+      <span class="etiket" id="bolumAdi"></span>
+      <div class="puan"><span>Kart <b id="no"></b></span><span>⭐ <b id="toplamYildiz">0</b></span><span>Hata <b id="hata">0</b></span></div>
+    </div>
+    <div id="oyunAlani"></div>
+    <div class="konusma"><img src="maskot.svg" alt="" id="maskot"/><div class="balon" id="balon" aria-live="polite"></div></div>
+    <div class="perde" id="perde" hidden>
+      <div class="tebrik" role="dialog" aria-labelledby="tb">
+        <h3 id="tb">Harika!</h3><div class="yildiz" id="yildiz"></div><div id="rozet"></div><p id="tm"></p>
+        <button class="btn ana" id="devam">Sonraki bölüm →</button>
+      </div>
+    </div>
+  </section>
+  <div class="alt">
+    <div class="kart"><h2>📘 Kısaca</h2><ul class="ipucu">
+      <li><b>Zekât:</b> zengin sayılan Müslümanın, malının belirli bir kısmını belirli kişilere vermesidir. Farzdır.</li>
+      <li><b>Sadaka:</b> karşılık beklemeden yapılan her türlü iyilik ve yardımdır. Herkes gücü yettiğince yapabilir.</li>
+      <li><b>Kırkta bir:</b> para ve altında zekât genellikle malın 1/40'ı, yani yüzde 2,5'i olarak hesaplanır.</li></ul></div>
+    <div class="kart"><h2>💡 Nasıl oynanır?</h2>
+      <ul class="ipucu">
+        <li>1. ve 2. bölüm: kartı oku, <b>Zekât</b> ya da <b>Sadaka</b> sepetine at.</li>
+        <li>3. bölüm: zekât miktarını kırkta bir kuralıyla hesapla.</li>
+        <li>Hatasız biten bölüm 3 yıldız getirir.</li>
+      </ul></div>
+  </div>
+  <div class="cta">
+    <div><b>Din Kültürü'nde takıldığın bir konu mu var?</b><p>Kurşun Kalem öğretmenleri adım adım anlatsın. İlk 2 soru ücretsiz.</p></div>
+    <a href="dene.html">Ücretsiz seviye testi →</a>
+  </div>
+</main>
+<script src="teneffus-ortak.js?v=2"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var Z=[
+ {t:"Farz bir ibadettir; İslam'ın beş şartından biridir.",c:"z"},
+ {t:"Nisap miktarı mala sahip olan Müslüman tarafından verilir.",c:"z"},
+ {t:"Üzerinden bir yıl geçmiş mal için verilir.",c:"z"},
+ {t:"Kimlere verileceği Tevbe suresinin 60. ayetinde bildirilir.",c:"z"},
+ {t:"Para ve altında malın kırkta biri oranında verilir.",c:"z"},
+ {t:"Belirli bir oranı ve belirli şartları vardır.",c:"z"}];
+var S=[
+ {t:"Her zaman ve her miktarda verilebilir.",c:"s"},
+ {t:"Peygamberimize göre güler yüz göstermek bile bu iyiliğe girer.",c:"s"},
+ {t:"Yoldaki bir engeli kaldırmak da bu iyiliğe girer.",c:"s"},
+ {t:"Yapmak için zengin olmak gerekmez; herkes gücü yettiğince yapabilir.",c:"s"},
+ {t:"Okul ya da çeşme yaptırmak gibi, faydası sürdükçe sevabı süren bir çeşidi vardır.",c:"s"},
+ {t:"Güzel bir söz söylemek de bu iyiliğe girer.",c:"s"}];
+var zk=TN.karistir(Z),sk=TN.karistir(S);
+var HESAP=[{m:40000},{m:120000},{m:8000},{m:200000}];
+var BOLUM=[
+ {ad:"Bölüm 1 · Sepete at",tur:"sepet",q:TN.karistir(zk.slice(0,3).concat(sk.slice(0,3)))},
+ {ad:"Bölüm 2 · Sepete at",tur:"sepet",q:TN.karistir(zk.slice(3).concat(sk.slice(3)))},
+ {ad:"Bölüm 3 · Kırkta bir hesabı",tur:"hesap",q:HESAP}
+];
+var bi=0,qi=0,hata=0,bitti=false,bekle=false;
+function tl(n){return n.toLocaleString("tr-TR")+" TL"}
+function yeni(){hata=0;qi=0;bitti=false;$("bolumAdi").textContent=BOLUM[bi].ad;ust();
+  if(BOLUM[bi].tur==="sepet"){
+    $("oyunAlani").innerHTML='<div class="ifade" id="ifade"></div><div class="sepetler"><button type="button" class="sepet" data-c="z" style="--r:#CCFBF1"><span>🧺</span><b>Zekât</b><small>farz, belirli oran</small></button><button type="button" class="sepet" data-c="s" style="--r:#FEF3C7"><span>🧺</span><b>Sadaka</b><small>her türlü iyilik</small></button></div><div class="sayac" id="sayac"></div>';
+    [].forEach.call(document.querySelectorAll(".sepet"),function(b){b.addEventListener("click",function(){at(b)})});
+    konus(bi===0?"Kartta yazan özellik <b>zekâtın</b> mı, <b>sadakanın</b> mı? Doğru sepete dokun!":"Yeni kartlar geldi, aynı oyun!");
+  }else{
+    $("oyunAlani").innerHTML='<div class="hesap"><p style="font-weight:700;color:#475569">Bu kişinin malı nisap miktarına ulaşmış ve üzerinden bir yıl geçmiş. Zekâtı ne kadar?</p><div class="mal" id="mal"></div><div class="secen" id="secen"></div><div class="sayac" id="sayac"></div></div>';
+    konus("Şimdi hesap zamanı! Para ve altında zekât <b>kırkta bir</b>dir: malı 40'a böl.");
+  }
+  goster()}
+function goster(){bekle=false;var B=BOLUM[bi],Q=B.q[qi];$("no").textContent=(qi+1)+"/"+B.q.length;$("sayac").textContent="Kart "+(qi+1)+" / "+B.q.length;
+  if(B.tur==="sepet"){var f=$("ifade");f.classList.remove("uc");f.textContent=Q.t}
+  else{$("mal").textContent="💰 "+tl(Q.m);var d=Q.m/40,s=TN.karistir([d,Q.m/10,Q.m/20,Q.m/100]);
+    $("secen").innerHTML=s.map(function(v){return '<button class="btn" data-v="'+v+'">'+tl(v)+'</button>'}).join("");
+    [].forEach.call(document.querySelectorAll("#secen .btn"),function(b){b.addEventListener("click",function(){hesap(b,Q)})})}}
+function at(b){if(bitti||bekle)return;var Q=BOLUM[bi].q[qi];
+  if(b.dataset.c===Q.c){bekle=true;TN.ses("dogru");$("ifade").classList.add("uc");TN.zipla(b);b.classList.remove("dolu");void b.offsetWidth;b.classList.add("dolu");
+    konus("Doğru! Bu bir <b>"+(Q.c==="z"?"zekât":"sadaka")+"</b> özelliği.");setTimeout(ileri,900)}
+  else{hata++;ust();TN.ses("yanlis");TN.titret(b);konus(Q.c==="z"?"Bu özellik <b>zekât</b> için geçerli. İpucu: belirli şart, oran ya da farz olmak zekâtı anlatır.":"Bu özellik <b>sadaka</b> için geçerli. İpucu: sadakanın miktarı ve zamanı sınırlı değildir.")}}
+function hesap(b,Q){if(bitti||bekle)return;var d=Q.m/40;
+  if(+b.dataset.v===d){bekle=true;TN.ses("dogru");b.classList.add("dogru");konus("Doğru! "+tl(Q.m)+" ÷ 40 = <b>"+tl(d)+"</b>. Bu, malın yüzde 2,5'idir.");setTimeout(ileri,1600)}
+  else{hata++;ust();TN.ses("yanlis");b.classList.add("yanlis");b.disabled=true;TN.titret(b);konus("Olmadı. Zekât malın <b>kırkta biri</b>: "+tl(Q.m)+" sayısını 40'a böl.")}}
+function ileri(){if(qi<BOLUM[bi].q.length-1){qi++;goster()}else bitir()}
+function ust(){$("hata").textContent=hata;$("toplamYildiz").textContent=TN.oyunYildiz("zekat");var el=$("ilerleme");el.innerHTML="";BOLUM.forEach(function(b,i){var s=document.createElement("span");s.textContent=i+1;s.title=b.ad;s.className=i<bi?"bitti":(i===bi?"aktif":"");el.appendChild(s)})}
+function bitir(){bitti=true;var y=hata===0?3:(hata<=2?2:1),s=TN.yildizKaydet("zekat","b"+bi,y);ust();
+  $("yildiz").innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=y?"":"bos")+'">⭐</span>'}).join("");
+  $("rozet").innerHTML=TN.rozetHTML(s.yeniRozet);$("tb").textContent=["İyi iş! 🎉","Harika! 🎉","Tam isabet! 🏆"][y-1];
+  $("tm").innerHTML=(BOLUM[bi].tur==="sepet"?"6 kartı sepetine attın":"4 zekât hesabını yaptın")+(hata?" ("+hata+" hata).":", hiç hata yapmadan!");
+  $("devam").textContent=bi===BOLUM.length-1?"Oyunu bitir 🏁":"Sonraki bölüm →";
+  TN.ses("kazan");TN.zipla($("maskot"));setTimeout(function(){$("perde").hidden=false;TN.konfeti();$("devam").focus()},300)}
+$("devam").addEventListener("click",function(){$("perde").hidden=true;if(bi<BOLUM.length-1){bi++;yeni()}else son()});
+function son(){$("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Tebrikler! 🏆</h2><p style="color:#475569;margin:.5rem 0 1rem">Zekât ile sadakayı ayırt ettin, kırkta bir hesabını da yaptın. Bu oyundaki yıldızın: <b>'+TN.oyunYildiz("zekat")+' ⭐</b></p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div>';TN.konfeti()}
+function konus(h){$("balon").innerHTML=h}
+window.__oyun={d:function(){var B=BOLUM[bi],Q=B.q[qi];return {bi:bi,qi:qi,bitti:bitti,bekle:bekle,tur:B.tur,c:Q.c||null,v:Q.m?Q.m/40:null}},devam:function(){$("devam").click()}};
+yeni();
+})();
+</script>
+</body>
+</html>

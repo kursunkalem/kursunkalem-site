@@ -9,7 +9,13 @@
     "ingilizce": { ad: "Word Hunt", max: 24 },
     "din": { ad: "Kavram Kartları", max: 27 },
     "kesir": { ad: "Kesir Pizzacısı", max: 27 },
-    "besin": { ad: "Besin Zinciri", max: 18 }
+    "besin": { ad: "Besin Zinciri", max: 18 },
+    "yazim": { ad: "Yazım Dedektifi", max: 9 },
+    "raf": { ad: "İnkılap Rafları", max: 9 },
+    "zekat": { ad: "Zekât mı, Sadaka mı?", max: 9 },
+    "harf": { ad: "Letter Mix", max: 9 },
+    "karekok": { ad: "Karekök Rampası", max: 9 },
+    "mevsim": { ad: "Mevsim Yörüngesi", max: 9 }
   };
   var ROZETLER = [
     { id: "ilk", ad: "İlk Teneffüs", ikon: "🔔", sart: function (t) { return t.toplam >= 1; } },
@@ -17,7 +23,8 @@
     { id: "y75", ad: "Dolma Kalem", ikon: "🖋️", sart: function (t) { return t.toplam >= 75; } },
     { id: "y150", ad: "Altın Uçlu", ikon: "🏆", sart: function (t) { return t.toplam >= 150; } },
     { id: "uc", ad: "Üç Ders Kaşifi", ikon: "🧭", sart: function (t) { return t.oynanan >= 3; } },
-    { id: "hepsi", ad: "Teneffüs Ustası", ikon: "🌟", sart: function (t) { return t.oynanan >= 6; } }
+    { id: "hepsi", ad: "Teneffüs Ustası", ikon: "🌟", sart: function (t) { return t.oynanan >= 6; } },
+    { id: "efsane", ad: "Teneffüs Efsanesi", ikon: "👑", sart: function (t) { return t.oynanan >= 14; } }
   ];
   function oku(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }

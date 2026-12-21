@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Yazım Dedektifi · Kurşun Kalem Teneffüs</title>
+<meta name="description" content="Bağlaç olan de ve ki, soru eki mi, birleşik kelimeler, büyük harf ve kesme işareti: yazım kurallarını oyunla öğren. Ücretsiz Türkçe oyunu."/>
+<meta property="og:title" content="Yazım Dedektifi · Kurşun Kalem Teneffüs"/>
+<meta property="og:description" content="Cümledeki doğru yazımı bul, yazım dedektifi ol! Ücretsiz Türkçe oyunu."/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="teneffus-ortak.css?v=2"/>
+<style>
+.dosya{max-width:620px;margin:1.1rem auto 0;background:#FFFBEB;border:2.5px solid var(--navy);border-radius:18px;box-shadow:0 6px 0 var(--navy);padding:1.3rem 1.4rem 1.4rem;position:relative}
+.dosya:before{content:"🔍 DOSYA";position:absolute;top:-13px;left:18px;background:var(--sari);border:2px solid var(--navy);border-radius:8px;font:800 .72rem "Plus Jakarta Sans";padding:.15rem .55rem}
+.cumle{font:700 clamp(1.15rem,3vw,1.5rem)/1.6 "Plus Jakarta Sans";text-align:center}
+.bosluk{display:inline-block;min-width:4.5em;border-bottom:3px dashed #CA8A04;color:#CA8A04;padding:0 .2em}
+.bosluk.dolu{border-bottom-style:solid;color:var(--yesil);border-color:var(--yesil)}
+.secen{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;max-width:620px;margin:1.1rem auto 0}
+.secen .btn{justify-content:center;font:800 clamp(1rem,2.6vw,1.2rem) "Plus Jakarta Sans";padding:.85rem .6rem;text-transform:none}
+.secen .btn.yanlis{background:#FEE2E2}
+.secen .btn.dogru{background:#DCFCE7;border-color:#16A34A;box-shadow:0 4px 0 #16A34A}
+.sayac{text-align:center;font:700 .85rem Inter;color:#64748B;margin-top:.8rem}
+.kural{display:block;margin-top:.35rem;font-size:.86rem;color:#334155}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <div class="sag"><a class="geri" href="teneffus.html">← Teneffüs</a></div>
+</header>
+<main>
+  <div class="baslik">
+    <div><h1>Yazım <mark>Dedektifi</mark></h1><p>Cümledeki boşluğa doğru yazımı yerleştir. 5–8. sınıf · Türkçe · LGS</p></div>
+    <div class="ilerleme" id="ilerleme"></div>
+  </div>
+  <section class="sahne" id="sahne">
+    <div class="ust-bar">
+      <span class="etiket" id="bolumAdi"></span>
+      <div class="puan"><span>Dosya <b id="no"></b></span><span>⭐ <b id="toplamYildiz">0</b></span><span>Hata <b id="hata">0</b></span></div>
+    </div>
+    <div class="dosya"><p class="cumle" id="cumle"></p></div>
+    <div class="secen" id="secen"></div>
+    <div class="sayac" id="sayac"></div>
+    <div class="konusma"><img src="maskot.svg" alt="" id="maskot"/><div class="balon" id="balon" aria-live="polite"></div></div>
+    <div class="perde" id="perde" hidden>
+      <div class="tebrik" role="dialog" aria-labelledby="tb">
+        <h3 id="tb">Harika!</h3><div class="yildiz" id="yildiz"></div><div id="rozet"></div><p id="tm"></p>
+        <button class="btn ana" id="devam">Sonraki bölüm →</button>
+      </div>
+    </div>
+  </section>
+  <div class="alt">
+    <div class="kart"><h2>🗂️ Çözülen dosyalar</h2><ul class="ipucu" id="liste"></ul></div>
+    <div class="kart"><h2>💡 Nasıl oynanır?</h2>
+      <ul class="ipucu">
+        <li>Cümleyi oku, boşluğa gelecek <b>doğru yazımı</b> seç.</li>
+        <li>Her cevaptan sonra kuralı kısaca okursun.</li>
+        <li>3 bölüm, her bölümde 6 dosya. Hatasız bitiren 3 yıldız alır.</li>
+      </ul>
+      <p class="not" style="font-size:.82rem;color:#64748B;margin-top:.6rem">Kurallar TDK Yazım Kılavuzu'na göre hazırlanmıştır.</p></div>
+  </div>
+  <div class="cta">
+    <div><b>Türkçede takıldığın bir konu mu var?</b><p>Kurşun Kalem öğretmenleri adım adım anlatsın. İlk 2 soru ücretsiz.</p></div>
+    <a href="dene.html">Ücretsiz seviye testi →</a>
+  </div>
+</main>
+<script src="teneffus-ortak.js?v=2"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+/* o: boşluktan önce, s: boşluktan sonra, d: doğru yazım, y: yanlış yazım, k: kural */
+var BOLUM=[
+ {ad:"Bölüm 1 · de / da ve ki",q:[
+  {o:"",d:"Ben de",y:"Bende",s:" seninle sinemaya geleceğim.",k:"Bağlaç olan “de” her zaman ayrı yazılır. Çıkarınca cümle bozulmaz: “Ben seninle sinemaya geleceğim.”"},
+  {o:"Kitabın ",d:"çantada",y:"çanta da",s:" duruyor.",k:"“Nerede?” sorusuna cevap veren “-de” hâl ekidir, kelimeye bitişik yazılır."},
+  {o:"",d:"O da",y:"Oda",s:" bu soruyu çözmüş.",k:"Buradaki “da” bağlaçtır, ayrı yazılır. Bitişik yazarsan “oda” (room) olur!"},
+  {o:"Öyle ",d:"çalıştı ki",y:"çalıştıki",s:" herkes şaşırdı.",k:"Bağlaç olan “ki” ayrı yazılır: “öyle çalıştı ki”."},
+  {o:"Benim kalemim kırıldı, ",d:"seninki",y:"senin ki",s:" sağlam mı?",k:"“Seninki” gibi ilgi zamiri olan “-ki” kelimeye bitişik yazılır."},
+  {o:"",d:"Akşamki",y:"Akşam ki",s:" maç çok heyecanlıydı.",k:"“Akşamki, yarınki, dünkü” gibi sıfat yapan “-ki” bitişik yazılır."}]},
+ {ad:"Bölüm 2 · mi ve birleşik kelimeler",q:[
+  {o:"Yarın okula ",d:"gelecek misin",y:"gelecekmisin",s:"?",k:"Soru eki “mi” her zaman ayrı yazılır, kendinden sonraki eklere bitişir: “gelecek misin”."},
+  {o:"Bu çiçekler çok güzel, ",d:"değil mi",y:"değilmi",s:"?",k:"Soru eki “mi” ayrı yazılır: “değil mi”."},
+  {o:"",d:"Hiçbir",y:"Hiç bir",s:" öğrenci derse geç kalmadı.",k:"“Hiçbir” bitişik yazılır."},
+  {o:"",d:"Birçok",y:"Bir çok",s:" arkadaşım bu kitabı okudu.",k:"“Birçok” bitişik yazılır."},
+  {o:"",d:"Her şey",y:"Herşey",s:" yolunda gidiyor.",k:"“Her şey” ayrı yazılır. “Herkes” ise bitişiktir."},
+  {o:"",d:"Herhangi bir",y:"Herhangibir",s:" sorun olursa beni ara.",k:"“Herhangi bir” ayrı yazılır."}]},
+ {ad:"Bölüm 3 · Büyük harf ve kesme işareti",q:[
+  {o:"",d:"İzmir",y:"izmir",s:" Ege'nin en büyük şehridir.",k:"Şehir adları gibi özel adlar büyük harfle başlar."},
+  {o:"Yazın ",d:"Ankara'ya",y:"Ankaraya",s:" gideceğiz.",k:"Özel adlara gelen ekler kesme işaretiyle ayrılır: “Ankara'ya”."},
+  {o:"Dilekçeyi ",d:"Türk Dil Kurumuna",y:"Türk Dil Kurumu'na",s:" gönderdik.",k:"Kurum ve kuruluş adlarına gelen ekler kesme işaretiyle ayrılmaz."},
+  {o:"Cumhuriyet ",d:"29 Ekim 1923'te",y:"29 ekim 1923'te",s:" ilan edildi.",k:"Belirli bir tarih bildirilirken ay adı büyük harfle başlar."},
+  {o:"Kış, Türkiye'nin ",d:"doğusunda",y:"Doğusunda",s:" çok sert geçer.",k:"Yön adları özel adın parçası değilse küçük harfle yazılır. “Doğu Anadolu” ise büyük harfle başlar."},
+  {o:"Bu kitabı ",d:"Ayşe'den",y:"Ayşeden",s:" ödünç aldım.",k:"Kişi adlarına gelen ekler kesme işaretiyle ayrılır: “Ayşe'den”."}]}
+];
+var bi=0,qi=0,hata=0,bitti=false,bekle=false,SIRA=[];
+function yeni(){hata=0;qi=0;bitti=false;SIRA=TN.karistir(BOLUM[bi].q);$("bolumAdi").textContent=BOLUM[bi].ad;ust();soru();
+  konus(bi===0?"Merhaba dedektif! Cümlelerdeki boşluğa <b>doğru yazımı</b> bul.":"Yeni dosyalar geldi: <b>"+BOLUM[bi].ad.split("· ")[1]+"</b>.")}
+function soru(){var Q=SIRA[qi];bekle=false;
+  $("cumle").innerHTML=esc(Q.o)+'<span class="bosluk" id="bosluk">?</span>'+esc(Q.s);
+  var sec=TN.karistir([Q.d,Q.y]);
+  $("secen").innerHTML=sec.map(function(s){return '<button class="btn" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join("");
+  [].forEach.call(document.querySelectorAll("#secen .btn"),function(b){b.addEventListener("click",function(){cevap(b,Q)})});
+  $("no").textContent=(qi+1)+"/6";$("sayac").textContent=BOLUM[bi].ad;}
+function cevap(b,Q){if(bitti||bekle)return;
+  if(b.dataset.s===Q.d){bekle=true;TN.ses("dogru");b.classList.add("dogru");var bo=$("bosluk");bo.textContent=Q.d;bo.classList.add("dolu");
+    [].forEach.call(document.querySelectorAll("#secen .btn"),function(x){x.disabled=true});
+    konus("Doğru! <b>"+esc(Q.d)+"</b><span class='kural'>"+Q.k+"</span>");liste(Q);
+    setTimeout(function(){if(qi<5){qi++;soru()}else bitir()},2300)}
+  else{hata++;ust();TN.ses("yanlis");b.classList.add("yanlis");b.disabled=true;TN.titret(b);konus("Hmm, <b>"+esc(Q.y)+"</b> yazımı yanlış. İpucu: <span class='kural'>"+Q.k+"</span>")}}
+function liste(Q){var li=document.createElement("li");li.innerHTML="<b>"+esc(Q.d)+"</b> ✓ <span style='color:#94A3B8;text-decoration:line-through'>"+esc(Q.y)+"</span>";$("liste").appendChild(li)}
+function ust(){$("hata").textContent=hata;$("toplamYildiz").textContent=TN.oyunYildiz("yazim");var el=$("ilerleme");el.innerHTML="";BOLUM.forEach(function(b,i){var s=document.createElement("span");s.textContent=i+1;s.title=b.ad;s.className=i<bi?"bitti":(i===bi?"aktif":"");el.appendChild(s)})}
+function bitir(){bitti=true;var y=hata===0?3:(hata<=2?2:1),s=TN.yildizKaydet("yazim","b"+bi,y);ust();
+  $("yildiz").innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=y?"":"bos")+'">⭐</span>'}).join("");
+  $("rozet").innerHTML=TN.rozetHTML(s.yeniRozet);$("tb").textContent=["İyi iş! 🎉","Harika! 🎉","Usta dedektif! 🕵️"][y-1];
+  $("tm").innerHTML="6 dosyayı çözdün"+(hata?" ("+hata+" hata).":", hiç hata yapmadan!");
+  $("devam").textContent=bi===BOLUM.length-1?"Oyunu bitir 🏁":"Sonraki bölüm →";
+  TN.ses("kazan");TN.zipla($("maskot"));setTimeout(function(){$("perde").hidden=false;TN.konfeti();$("devam").focus()},300)}
+$("devam").addEventListener("click",function(){$("perde").hidden=true;if(bi<BOLUM.length-1){bi++;yeni()}else son()});
+function son(){$("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Dava kapandı! 🕵️</h2><p style="color:#475569;margin:.5rem 0 1rem">18 yazım dosyasını çözdün. Bu oyundaki yıldızın: <b>'+TN.oyunYildiz("yazim")+' ⭐</b></p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div>';TN.konfeti()}
+function konus(h){$("balon").innerHTML=h}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+window.__oyun={d:function(){return {bi:bi,qi:qi,bitti:bitti,bekle:bekle,d:SIRA[qi].d,y:SIRA[qi].y}},devam:function(){$("devam").click()}};
+yeni();
+})();
+</script>
+</body>
+</html>

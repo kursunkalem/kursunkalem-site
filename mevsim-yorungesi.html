@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Mevsim Yörüngesi · Kurşun Kalem Teneffüs</title>
+<meta name="description" content="Dünya'yı yörüngede doğru konuma getir: 21 Haziran, 21 Aralık, 21 Mart ve 23 Eylül. Mevsimler nasıl oluşur? Ücretsiz 8. sınıf Fen oyunu."/>
+<meta property="og:title" content="Mevsim Yörüngesi · Kurşun Kalem Teneffüs"/>
+<meta property="og:description" content="21 Haziran'da Dünya nerede? Ücretsiz 8. sınıf LGS Fen oyunu."/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="teneffus-ortak.css?v=2"/>
+<style>
+.soru{text-align:center;margin-top:1rem;font:800 clamp(1.05rem,2.8vw,1.3rem)/1.45 "Plus Jakarta Sans";max-width:640px;margin-left:auto;margin-right:auto}
+.uzay{display:block;width:100%;max-width:700px;margin:.8rem auto 0;background:radial-gradient(circle at 50% 50%,#1E293B,#0B1020 75%);border:2.5px solid var(--navy);border-radius:20px}
+.uzay text{font:800 15px "Plus Jakarta Sans";fill:#F8FAFC}
+.konum{cursor:pointer}
+.konum .halka{fill:none;stroke:transparent;stroke-width:4}
+.konum:hover .halka{stroke:rgba(250,204,21,.7)}
+.konum.vurgu .halka{stroke:var(--sari);stroke-dasharray:6 5;animation:don 6s linear infinite;transform-box:fill-box;transform-origin:center}
+.konum.isabet .halka{stroke:#22C55E}
+.konum.yanlis .halka{stroke:#EF4444}
+.konum .tarih{opacity:0;transition:opacity .4s}
+.konum.acik .tarih{opacity:1}
+@keyframes don{to{transform:rotate(360deg)}}
+.secen{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;max-width:640px;margin:1rem auto 0}
+.secen.iki{grid-template-columns:1fr 1fr;max-width:420px}
+.secen .btn{justify-content:center;font:800 1rem "Plus Jakarta Sans";padding:.75rem .4rem}
+.secen .btn.yanlis{background:#FEE2E2}.secen .btn.dogru{background:#DCFCE7;border-color:#16A34A;box-shadow:0 4px 0 #16A34A}
+.sayac{text-align:center;font:700 .85rem Inter;color:#64748B;margin-top:.8rem}
+@media(max-width:560px){.secen{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <div class="sag"><a class="geri" href="teneffus.html">← Teneffüs</a></div>
+</header>
+<main>
+  <div class="baslik">
+    <div><h1>Mevsim <mark>Yörüngesi</mark></h1><p>Dünya yörüngede nerede, hangi mevsim başlıyor? 8. sınıf · Fen Bilimleri · LGS</p></div>
+    <div class="ilerleme" id="ilerleme"></div>
+  </div>
+  <section class="sahne" id="sahne">
+    <div class="ust-bar">
+      <span class="etiket" id="bolumAdi"></span>
+      <div class="puan"><span>Soru <b id="no"></b></span><span>⭐ <b id="toplamYildiz">0</b></span><span>Hata <b id="hata">0</b></span></div>
+    </div>
+    <div class="soru" id="soru"></div>
+    <svg class="uzay" id="uzay" viewBox="0 0 640 360" aria-label="Dünya'nın Güneş etrafındaki yörüngesi"></svg>
+    <div class="secen" id="secen"></div>
+    <div class="sayac" id="sayac"></div>
+    <div class="konusma"><img src="maskot.svg" alt="" id="maskot"/><div class="balon" id="balon" aria-live="polite"></div></div>
+    <div class="perde" id="perde" hidden>
+      <div class="tebrik" role="dialog" aria-labelledby="tb">
+        <h3 id="tb">Harika!</h3><div class="yildiz" id="yildiz"></div><div id="rozet"></div><p id="tm"></p>
+        <button class="btn ana" id="devam">Sonraki bölüm →</button>
+      </div>
+    </div>
+  </section>
+  <div class="alt">
+    <div class="kart"><h2>🌍 Hatırla</h2><ul class="ipucu">
+      <li>Mevsimler, Dünya'nın <b>eksen eğikliği</b> ve Güneş etrafında dolanması sonucu oluşur.</li>
+      <li>Hangi yarım küre Güneş'e doğru eğikse orada <b>yaz</b>, diğerinde <b>kış</b> başlar.</li>
+      <li>21 Mart ve 23 Eylül'de ışınlar Ekvator'a dik gelir; gece ve gündüz her yerde eşittir.</li>
+      <li>Kuzey ve Güney yarım kürede mevsimler <b>terstir</b>.</li></ul></div>
+    <div class="kart"><h2>💡 Nasıl oynanır?</h2>
+      <ul class="ipucu">
+        <li><b>Bölüm 1:</b> soruya göre Dünya'nın doğru konumuna dokun. Kuzey kutbunun (K) Güneş'e eğik mi, ters mi olduğuna bak.</li>
+        <li><b>Bölüm 2:</b> işaretli konumda hangi mevsimin başladığını seç.</li>
+        <li><b>Bölüm 3:</b> bilgi doğru mu yanlış mı?</li>
+        <li>Her bölümde 6 soru var. Hatasız bitiren 3 yıldız alır.</li>
+      </ul></div>
+  </div>
+  <div class="cta">
+    <div><b>Fen Bilimleri'nde takıldığın bir konu mu var?</b><p>Kurşun Kalem öğretmenleri adım adım anlatsın. İlk 2 soru ücretsiz.</p></div>
+    <a href="dene.html">Ücretsiz seviye testi →</a>
+  </div>
+</main>
+<script src="teneffus-ortak.js?v=2"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var NS="http://www.w3.org/2000/svg",GX=320,GY=180;
+/* Kuzey kutbu her konumda sola-yukarı eğik: sağdaki konumda Kuzey Yarım Küre Güneş'e döner (21 Haziran). */
+var KON={haz:{x:560,y:180,t:"21 Haziran"},eyl:{x:320,y:62,t:"23 Eylül"},ara:{x:80,y:180,t:"21 Aralık"},mar:{x:320,y:298,t:"21 Mart"}};
+var MEVSIM={K:{haz:"Yaz",eyl:"Sonbahar",ara:"Kış",mar:"İlkbahar"},G:{haz:"Kış",eyl:"İlkbahar",ara:"Yaz",mar:"Sonbahar"}};
+var Y={K:"Kuzey Yarım Küre",G:"Güney Yarım Küre"};
+var B1=[
+ {s:"Kuzey Yarım Küre'de yaz başlıyor, yılın en uzun gündüzü yaşanıyor.",k:"haz",a:"Kuzey Yarım Küre Güneş'e doğru eğik: 21 Haziran."},
+ {s:"Kuzey Yarım Küre'de kış başlıyor, yılın en uzun gecesi yaşanıyor.",k:"ara",a:"Kuzey Yarım Küre Güneş'ten uzağa eğik: 21 Aralık."},
+ {s:"Kuzey Yarım Küre'de ilkbahar başlıyor, gece ve gündüz eşit.",k:"mar",a:"Işınlar Ekvator'a dik geliyor: 21 Mart."},
+ {s:"Kuzey Yarım Küre'de sonbahar başlıyor, gece ve gündüz eşit.",k:"eyl",a:"Işınlar Ekvator'a dik geliyor: 23 Eylül."},
+ {s:"Güney Yarım Küre'de kış başlıyor.",k:"haz",a:"Güney'de kış, Kuzey'de yaz: 21 Haziran."},
+ {s:"Güney Yarım Küre'de yaz başlıyor.",k:"ara",a:"Güney Yarım Küre Güneş'e eğik: 21 Aralık."}];
+var B3=[
+ {s:"21 Haziran'da Güneş ışınları Yengeç Dönencesi'ne dik gelir.",d:true,a:"Doğru. 21 Haziran'da ışınlar Yengeç Dönencesi'ne dik gelir."},
+ {s:"21 Aralık'ta Güneş ışınları Oğlak Dönencesi'ne dik gelir.",d:true,a:"Doğru. 21 Aralık'ta ışınlar Oğlak Dönencesi'ne dik gelir."},
+ {s:"Mevsimlerin oluşmasının nedeni, Dünya'nın Güneş'e olan uzaklığının değişmesidir.",d:false,a:"Yanlış. Sebep, eksen eğikliği ve Dünya'nın Güneş etrafında dolanmasıdır."},
+ {s:"Dünya'nın dönme ekseni yörünge düzlemine göre yaklaşık 23° 27' eğiktir.",d:true,a:"Doğru. Eksen eğikliği yaklaşık 23° 27'dır."},
+ {s:"21 Haziran'da Güney Yarım Küre'de yılın en uzun gündüzü yaşanır.",d:false,a:"Yanlış. 21 Haziran'da Güney Yarım Küre'de en uzun gece yaşanır."},
+ {s:"21 Mart ve 23 Eylül'de Dünya'nın her yerinde gece ve gündüz süresi eşittir.",d:true,a:"Doğru. Bu tarihlerde ışınlar Ekvator'a dik gelir."},
+ {s:"Kuzey Yarım Küre'de yaz yaşanırken Güney Yarım Küre'de de yaz yaşanır.",d:false,a:"Yanlış. İki yarım kürede mevsimler terstir."}];
+function b2(){var s=[],k={};while(s.length<6){var p=["haz","eyl","ara","mar"][Math.floor(Math.random()*4)],h=Math.random()<.6?"K":"G";if(k[p+h])continue;k[p+h]=1;s.push({p:p,h:h})}return s}
+var BOLUM=[{ad:"Bölüm 1 · Dünya nerede?",tur:"konum",q:TN.karistir(B1)},{ad:"Bölüm 2 · Hangi mevsim?",tur:"mevsim",q:b2()},{ad:"Bölüm 3 · Doğru mu, yanlış mı?",tur:"dy",q:TN.karistir(B3).slice(0,6)}];
+var bi=0,qi=0,hata=0,bitti=false,bekle=false;
+function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+function sahneCiz(){var s=$("uzay");s.innerHTML="";
+  var d=el("defs",{});d.innerHTML='<radialGradient id="gun"><stop offset="0" stop-color="#FEF08A"/><stop offset=".55" stop-color="#FACC15"/><stop offset="1" stop-color="#F97316"/></radialGradient><radialGradient id="dun" cx=".35" cy=".35"><stop offset="0" stop-color="#60A5FA"/><stop offset="1" stop-color="#1D4ED8"/></radialGradient><marker id="ok" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94A3B8"/></marker>';s.appendChild(d);
+  for(var i=0;i<40;i++)s.appendChild(el("circle",{cx:(i*137)%640,cy:(i*89)%360,r:i%3?1:1.6,fill:"#fff",opacity:.5}));
+  s.appendChild(el("ellipse",{cx:GX,cy:GY,rx:240,ry:118,fill:"none",stroke:"#475569","stroke-width":2,"stroke-dasharray":"5 6"}));
+  s.appendChild(el("path",{d:"M 470 272 A 240 118 0 0 0 548 222",fill:"none",stroke:"#94A3B8","stroke-width":2.5,"marker-end":"url(#ok)"}));
+  s.appendChild(el("path",{d:"M 172 88 A 240 118 0 0 0 92 138",fill:"none",stroke:"#94A3B8","stroke-width":2.5,"marker-end":"url(#ok)"}));
+  s.appendChild(el("circle",{cx:GX,cy:GY,r:46,fill:"url(#gun)"}));var gt=el("text",{x:GX,y:GY+5,"text-anchor":"middle"});gt.textContent="Güneş";gt.style.fill="#7C2D12";s.appendChild(gt);
+  Object.keys(KON).forEach(function(k){var K=KON[k],g=el("g",{"class":"konum","data-k":k,tabindex:0,role:"button","aria-label":"Dünya konumu"});
+    g.appendChild(el("circle",{"class":"halka",cx:K.x,cy:K.y,r:38}));
+    g.appendChild(el("circle",{cx:K.x,cy:K.y,r:26,fill:"url(#dun)",stroke:"#0F172A","stroke-width":2}));
+    var a=Math.atan2(GY-K.y,GX-K.x)*180/Math.PI;/* gece tarafı: Güneş'in tersi */
+    g.appendChild(el("path",{d:"M "+K.x+" "+(K.y-26)+" A 26 26 0 0 0 "+K.x+" "+(K.y+26)+" Z",fill:"rgba(2,6,23,.6)",transform:"rotate("+(a)+" "+K.x+" "+K.y+")"}));
+    var ek=el("g",{transform:"rotate(-23.5 "+K.x+" "+K.y+")"});
+    ek.appendChild(el("line",{x1:K.x,y1:K.y-38,x2:K.x,y2:K.y+38,stroke:"#F8FAFC","stroke-width":2.5}));
+    ek.appendChild(el("line",{x1:K.x-26,y1:K.y,x2:K.x+26,y2:K.y,stroke:"#F8FAFC","stroke-width":1.5,"stroke-dasharray":"3 3"}));
+    var kt=el("text",{x:K.x,y:K.y-42,"text-anchor":"middle"});kt.textContent="K";kt.style.fontSize="13px";ek.appendChild(kt);g.appendChild(ek);
+    var t=el("text",{"class":"tarih",x:K.x,y:K.y+(K.y>200?58:K.y<100?-48:58),"text-anchor":"middle"});if(k==="eyl")t.setAttribute("y",K.y+60);t.textContent=K.t;g.appendChild(t);
+    g.addEventListener("click",function(){konumSec(g)});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();konumSec(g)}});
+    s.appendChild(g)})}
+function yeni(){hata=0;qi=0;bitti=false;$("bolumAdi").textContent=BOLUM[bi].ad;ust();sahneCiz();
+  if(bi>0)[].forEach.call(document.querySelectorAll(".konum"),function(g){g.classList.add("acik")});
+  goster();konus(["Dünya'nın ekseni hep aynı yöne eğik. <b>K</b> harfi Kuzey Kutbu'nu gösteriyor. Soruya göre doğru Dünya'ya dokun!","Şimdi tersine: işaretli konumda hangi mevsim başlar? Hangi yarım küre sorulduğuna dikkat!","Son bölüm: bilgi doğru mu, yanlış mı?"][bi])}
+function goster(){bekle=false;var B=BOLUM[bi],Q=B.q[qi];$("no").textContent=(qi+1)+"/6";$("sayac").textContent=B.ad;$("secen").innerHTML="";$("secen").className="secen";
+  [].forEach.call(document.querySelectorAll(".konum"),function(g){g.classList.remove("vurgu","isabet","yanlis")});
+  if(B.tur==="konum"){$("soru").textContent=Q.s}
+  else if(B.tur==="mevsim"){document.querySelector('.konum[data-k="'+Q.p+'"]').classList.add("vurgu");$("soru").innerHTML="Dünya işaretli konumdayken (<b>"+KON[Q.p].t+"</b>) <b>"+Y[Q.h]+"</b>'nde hangi mevsim başlar?";
+    secenek(["İlkbahar","Yaz","Sonbahar","Kış"],function(v){return v===MEVSIM[Q.h][Q.p]})}
+  else{$("soru").textContent=Q.s;$("secen").className="secen iki";secenek(["Doğru","Yanlış"],function(v){return (v==="Doğru")===Q.d})}}
+function secenek(l,f){$("secen").innerHTML=l.map(function(v){return '<button class="btn" data-v="'+v+'">'+v+'</button>'}).join("");
+  [].forEach.call(document.querySelectorAll("#secen .btn"),function(b){b.addEventListener("click",function(){sec(b,f(b.dataset.v))})})}
+function konumSec(g){if(bitti||bekle||BOLUM[bi].tur!=="konum")return;var Q=BOLUM[bi].q[qi];
+  if(g.getAttribute("data-k")===Q.k){bekle=true;TN.ses("dogru");g.classList.add("isabet","acik");konus("Doğru! "+Q.a);setTimeout(ileri,1800)}
+  else{hata++;ust();TN.ses("yanlis");g.classList.add("yanlis");var k=g.getAttribute("data-k");g.classList.add("acik");konus("Burası <b>"+KON[k].t+"</b>: Kuzey Yarım Küre'de "+MEVSIM.K[k].toLowerCase()+", Güney'de "+MEVSIM.G[k].toLowerCase()+" başlar. Tekrar dene!")}}
+function sec(b,ok){if(bitti||bekle)return;var B=BOLUM[bi],Q=B.q[qi];
+  if(ok){bekle=true;TN.ses("dogru");b.classList.add("dogru");
+    konus(B.tur==="mevsim"?"Doğru! "+KON[Q.p].t+"'da "+Y[Q.h]+"'nde <b>"+MEVSIM[Q.h][Q.p].toLowerCase()+"</b> başlar."+(Q.h==="G"?" Güney'de mevsimler Kuzey'in tersidir.":""):Q.a);setTimeout(ileri,1900)}
+  else{hata++;ust();TN.ses("yanlis");b.classList.add("yanlis");b.disabled=true;TN.titret(b);
+    konus(B.tur==="mevsim"?"Olmadı. İpucu: bu konumda "+(Q.h==="K"?"Kuzey":"Güney")+" Yarım Küre Güneş'e doğru mu eğik, ondan uzağa mı?":Q.a)}}
+function ileri(){if(qi<5){qi++;goster()}else bitir()}
+function ust(){$("hata").textContent=hata;$("toplamYildiz").textContent=TN.oyunYildiz("mevsim");var e=$("ilerleme");e.innerHTML="";BOLUM.forEach(function(b,i){var s=document.createElement("span");s.textContent=i+1;s.title=b.ad;s.className=i<bi?"bitti":(i===bi?"aktif":"");e.appendChild(s)})}
+function bitir(){bitti=true;var y=hata===0?3:(hata<=2?2:1),s=TN.yildizKaydet("mevsim","b"+bi,y);ust();
+  $("yildiz").innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=y?"":"bos")+'">⭐</span>'}).join("");
+  $("rozet").innerHTML=TN.rozetHTML(s.yeniRozet);$("tb").textContent=["İyi iş! 🎉","Harika! 🎉","Yörünge ustası! 🏆"][y-1];
+  $("tm").innerHTML="6 soruyu bitirdin"+(hata?" ("+hata+" hata).":", hiç hata yapmadan!");
+  $("devam").textContent=bi===BOLUM.length-1?"Oyunu bitir 🏁":"Sonraki bölüm →";
+  TN.ses("kazan");TN.zipla($("maskot"));setTimeout(function(){$("perde").hidden=false;TN.konfeti();$("devam").focus()},300)}
+$("devam").addEventListener("click",function(){$("perde").hidden=true;if(bi<BOLUM.length-1){bi++;yeni()}else son()});
+function son(){$("sahne").innerHTML='<div class="son"><img src="maskot.svg" alt="" style="width:110px"><h2>Bir tur tamam! 🌍</h2><p style="color:#475569;margin:.5rem 0 1rem">Dünya\'yı Güneş\'in etrafında bir tur döndürdün. Bu oyundaki yıldızın: <b>'+TN.oyunYildiz("mevsim")+' ⭐</b></p><button class="btn ana" onclick="location.reload()">Tekrar oyna ⟳</button></div>';TN.konfeti()}
+function konus(h){$("balon").innerHTML=h}
+window.__oyun={d:function(){var B=BOLUM[bi],Q=B.q[qi],c;if(B.tur==="konum")c=Q.k;else if(B.tur==="mevsim")c=MEVSIM[Q.h][Q.p];else c=Q.d?"Doğru":"Yanlış";return {bi:bi,qi:qi,bitti:bitti,bekle:bekle,tur:B.tur,c:c}},
+  konum:function(k){konumSec(document.querySelector('.konum[data-k="'+k+'"]'))},sec:function(v){document.querySelector('#secen .btn[data-v="'+v+'"]').click()},devam:function(){$("devam").click()}};
+yeni();
+})();
+</script>
+</body>
+</html>
