@@ -1123,6 +1123,13 @@ html[data-theme=dark] .dh-m{background:#0F1830;color:#CBD5E1}html[data-theme=dar
     <p class="lead"><b>Öğrenci çalışır, öğretmen yönlendirir, veli görür.</b> Konu konu seviye, takıldığı soruyu çözen gerçek öğretmenler
     ve her hafta elinize gelen gelişim raporu. 5. sınıftan YKS'ye kadar.</p>
     <div class="cta-row"><a class="btn primary lg" href="dene.html">Ücretsiz Deneyin <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button type="button" class="btn ghost lg kk-film-ac" aria-haspopup="dialog"><span class="kk-film-ikon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg></span>Hikâyemizi izleyin</button></div>
+    <p class="cta-not" id="ctaNot"><span aria-hidden="true">✓</span> <b>Seviye testi şimdi ücretsiz</b>, kart bilgisi gerekmez · <span id="ctaNotT">Dersler 1 Ocak'ta başlıyor</span></p>
+    <script>(function(){if(new Date()>=new Date(2027,0,1)){var t=document.getElementById("ctaNotT");if(t)t.textContent="Dersler başladı, hemen katıl"}})();</script>
+    <style id="dz-cta-not">.cta-not{margin:.7rem 0 0;font-size:.86rem;color:#475569}.cta-not span[aria-hidden]{color:#16A34A;font-weight:800}.cta-not b{color:#0F172A}html[data-theme=dark] .cta-not{color:#94A3B8}html[data-theme=dark] .cta-not b{color:#F1F5F9}
+.hx-c3 .hx-bars i{transform-origin:50% 100%;animation:dzDol 1.1s cubic-bezier(.3,1.35,.5,1) both}.hx-c3 .hx-bars i:nth-child(2){animation-delay:.12s}.hx-c3 .hx-bars i:nth-child(3){animation-delay:.24s}.hx-c3 .hx-bars i:nth-child(4){animation-delay:.36s}.hx-c3 .hx-bars i:nth-child(5){animation-delay:.48s}
+.hx-c3.dz-rapor-yeni .hx-bars i:last-child{animation:dzDol2 .9s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes dzDol{from{transform:scaleY(0)}}@keyframes dzDol2{0%{transform:scaleY(.4)}60%{transform:scaleY(1.12)}100%{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.hx-c3 .hx-bars i{animation:none!important}}</style>
     <div class="dz-not dz-not-cta" aria-hidden="true"><svg viewBox="0 0 70 44" aria-hidden="true"><path d="M64 38C46 40 22 34 12 10"/><path d="M5 17l7-9 9 6"/></svg><span>buradan başla!</span></div>
     
     <div class="hx-meta">
@@ -1444,12 +1451,44 @@ html[data-theme=dark] .gs-ik{background:color-mix(in srgb,var(--gc) 22%,#0F172A)
 
 
 
+<section class="sec ar-sec" id="araclar"><div class="wrap">
+ <div class="ar-bas"><div><span class="ar-etk">🧰 Ücretsiz araçlar</span><h2>Çalışma <mark>Araçları</mark></h2></div><p>Planını kur, yanlışlarını tekrar et, odaklanarak çalış. Üyelik gerekmez; kayıtların yalnızca kendi cihazında durur.</p></div>
+ <div class="ar-izgara">
+  <a class="ar-kart" href="calisma-plani.html"><span class="ar-ik" style="--b:#DBEAFE">🗓️</span><h3>Çalışma Planı</h3><p>Sınıfını ve zorlandığın dersleri seç; 1 dakikada haftalık planın hazır. Yazdır, yaptıklarını işaretle.</p><span class="ar-git">Planımı oluştur →</span></a>
+  <a class="ar-kart" href="hata-defteri.html"><span class="ar-ik" style="--b:#FEE2E2">📒</span><h3>Hata Defteri</h3><p>Yanlış sorunun fotoğrafını çek, nedenini seç. Defter seni 1, 3, 7 ve 14 gün sonra tekrar için çağırır.</p><span class="ar-git">Defterimi aç →</span></a>
+  <a class="ar-kart" href="etut-masasi.html"><span class="ar-ik" style="--b:#DCFCE7">⏱️</span><h3>Etüt Masası</h3><p>25, 40 ya da 50 dakikalık odak blokları, mola zili, günlük hedef ve çalışma serisi.</p><span class="ar-git">Sayacı başlat →</span></a>
+  <a class="ar-kart" href="ders.html"><span class="ar-ik" style="--b:#FEF3C7">🎬</span><h3>Ders Anlatımları</h3><p>Solda öğretmen videosu, sağda PDF ders notu. İzlediğin konular işaretlenir, kaldığın yerden devam edersin.</p><span class="ar-git">Derslere göz at →</span></a>
+ </div>
+</div></section>
+<style id="dz-araclar">
+.ar-sec{padding-top:1rem;padding-bottom:1rem}
+.ar-bas{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.ar-bas h2{font:800 clamp(1.8rem,4vw,2.6rem)/1.05 "Plus Jakarta Sans",sans-serif;letter-spacing:-.5px;margin-top:.6rem}
+.ar-bas h2 mark{background:linear-gradient(transparent 55%,#FACC15 55% 92%,transparent 92%);color:inherit}
+.ar-bas p{color:#475569;max-width:520px;line-height:1.55}
+.ar-etk{display:inline-flex;align-items:center;gap:.4rem;background:#0F172A;color:#FACC15;font:800 .85rem "Plus Jakarta Sans",sans-serif;padding:.4rem .95rem;border-radius:999px}
+.ar-izgara{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.ar-kart{position:relative;display:flex;flex-direction:column;text-decoration:none;color:#0F172A;background:#fff;border:2.5px solid #0F172A;border-radius:22px;box-shadow:0 7px 0 #0F172A;padding:1.1rem 1.1rem 1rem;transition:transform .2s,box-shadow .2s}
+.ar-kart:hover{transform:translateY(-3px) rotate(-.5deg);box-shadow:0 10px 0 #0F172A}
+.ar-ik{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:1.9rem;background:var(--b);border:2px solid #0F172A;margin-bottom:.8rem}
+.ar-kart h3{font:800 1.15rem "Plus Jakarta Sans",sans-serif;margin-bottom:.35rem}
+.ar-kart p{font-size:.9rem;color:#475569;line-height:1.5;flex:1}
+.ar-kart .ar-git{margin-top:.9rem;font:800 .9rem Inter,sans-serif;color:#1D4ED8}
+.ar-kart .ar-not{position:absolute;top:-11px;right:14px;background:#FACC15;border:2px solid #0F172A;border-radius:8px;font:800 .7rem Inter,sans-serif;padding:.15rem .5rem}
+.ar-gizli{margin-top:.9rem;font-size:.85rem;color:#64748B}
+html[data-theme=dark] .ar-kart{background:#1E293B;color:#F1F5F9;border-color:#475569;box-shadow:0 7px 0 #475569}
+html[data-theme=dark] .ar-kart p,html[data-theme=dark] .ar-bas p{color:#CBD5E1}
+html[data-theme=dark] .ar-kart .ar-git{color:#93C5FD}
+@media(max-width:960px){.ar-izgara{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ar-izgara{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ar-kart{transition:none}}
+</style>
 <section class="sec tn-sec" id="teneffus"><div class="wrap">
  <a class="tn-kart" href="teneffus.html">
   <div class="tn-sol">
    <span class="tn-zil"><i aria-hidden="true">🔔</i> Zil çaldı!</span>
    <h2>Kurşun Kalem <mark>Teneffüs</mark></h2>
-   <p>Ders bitti, oyun başladı! LGS'nin 6 dersinde 8 oyun: pizzayı kesirle dilimle, devreyi kur, Millî Mücadele'yi sıraya diz. Ücretsiz, kurulum yok, hemen oyna.</p>
+   <p>Ders bitti, oyun başladı! LGS'nin 6 dersinde 14 oyun: pizzayı kesirle dilimle, devreyi kur, Millî Mücadele'yi sıraya diz. Ücretsiz, kurulum yok, hemen oyna.</p>
    <div class="tn-oyunlar"><span>➗ Matematik</span><span>🔬 Fen</span><span>📖 Türkçe</span><span>📜 İnkılap Tarihi</span><span>📘 Din Kültürü</span><span>🔤 İngilizce</span></div>
    <span class="tn-btn">Teneffüse çık →</span>
   </div>
@@ -1960,7 +1999,7 @@ html[data-theme=dark] .tn-oyunlar span{background:#0F172A;border-color:#475569;c
   g();setInterval(g,30000);
 })();
 </script>
-<script src="/menu.js?v=20261220a" defer></script>
+<script src="/menu.js?v=20261222b" defer></script>
 <dialog class="kk-film" id="kkFilm" aria-label="Kurşun Kalem Dijital Okul'un hikâyesi">
   <button type="button" class="kk-film-kapat" aria-label="Kapat">&times;</button>
   <video id="kkFilmVideo" src="kursunkalem-hikaye.mp4?v=3" poster="kursunkalem-hikaye-kapak.jpg" preload="none" playsinline controls></video>
