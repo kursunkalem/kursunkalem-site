@@ -52,8 +52,19 @@
   if (!links || links.querySelector('a[href*="teneffus"]')) return;
   var a = document.createElement("a"); a.href = "teneffus.html"; a.textContent = "Teneffüs"; a.title = "Teneffüs · Eğitici oyunlar";
   var sayfa = location.pathname.split("/").pop() || "";
-  if (sayfa === "teneffus.html" || sayfa === "denklem-terazisi.html" || sayfa === "ek-ustasi.html") a.setAttribute("aria-current", "page");
+  if (sayfa === "teneffus.html" || /^(denklem-terazisi|ek-ustasi|zaman-seridi|devre-kur|word-hunt|kavram-kartlari|kesir-pizzacisi|besin-zinciri|yazim-dedektifi|inkilap-raflari|zekat-sadaka|letter-mix|karekok-rampasi|mevsim-yorungesi)\.html$/.test(sayfa)) a.setAttribute("aria-current", "page");
   var k = links.querySelector('a[href*="market"]');
+  if (k && k.nextSibling) links.insertBefore(a, k.nextSibling); else links.appendChild(a);
+})();
+
+/* Üst menüye "Araçlar" (çalışma planı, hata defteri, etüt masası, ders anlatımları) bağlantısı (Teneffüs'ün yanına; bütün sayfalar, telefon menüsü dahil) */
+(function () {
+  var links = document.querySelector(".nav .links");
+  if (!links || links.querySelector('a[href*="araclar"]')) return;
+  var a = document.createElement("a"); a.href = "index.html#araclar"; a.textContent = "Araçlar"; a.title = "Araçlar · Çalışma planı, hata defteri, etüt masası, ders anlatımları";
+  var sayfa = location.pathname.split("/").pop() || "";
+  if (/^(calisma-plani|hata-defteri|etut-masasi|ders)\.html$/.test(sayfa)) a.setAttribute("aria-current", "page");
+  var k = links.querySelector('a[href*="teneffus"]');
   if (k && k.nextSibling) links.insertBefore(a, k.nextSibling); else links.appendChild(a);
 })();
 
@@ -257,6 +268,7 @@
     ["fiyatlar", "#059669", "🏷️"],
     ["market", "#DB2777", "🛍️"],
     ["teneffus", "#CA8A04", "🔔"],
+    ["araclar", "#0D9488", "🧰"],
     ["hakkimizda", "#0284C7", "👋"],
     ["yanlis-muzesi", "#D97706", "🏛️"],
     ["dene.html", "#15803D", "🎯"]
@@ -332,4 +344,42 @@
   }
   sigdir(); addEventListener("resize", sigdir);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);
+})();
+
+/* Masaüstü menüsü sade kalsın: ikincil bağlantılar "Daha fazla ▾" açılır menüsünde (telefon menüsü değişmez). Listeyi değiştirmek için DAHA'yı düzenleyin. */
+(function () {
+  var links = document.querySelector(".nav .links"); if (!links || links.querySelector(".nv-daha")) return;
+  var DAHA = [["teneffus", "14 eğitici oyun"], ["araclar", "Plan, hata defteri, odak sayacı"], ["hakkimizda", "Kurucularımız ve hikâyemiz"], ["market", "Kurşun Kalem Yayınları"], ["yanlis-muzesi", "Yanlışlardan öğrenmek"], ["dene.html", "6 soruda eksiklerini gör"]];
+  var st = document.createElement("style");
+  st.textContent = ".nv-daha{position:relative;display:inline-flex}" +
+    ".nv-daha>button{display:inline-flex;align-items:center;gap:.3rem;border:0;background:none;font:inherit;font-weight:700;color:#334155;cursor:pointer;padding:.3rem .45rem;border-radius:10px}" +
+    ".nv-daha>button:hover,.nv-daha>button[aria-expanded=true]{background:#F1F5F9;color:#0F172A}.nv-daha>button.icinde{color:#1D4ED8}" +
+    ".nv-daha>button svg{width:12px;height:12px;transition:transform .2s}.nv-daha>button[aria-expanded=true] svg{transform:rotate(180deg)}" +
+    ".nv-daha-p{position:absolute;top:calc(100% + 10px);right:-10px;z-index:60;min-width:290px;background:#fff;border:1px solid #E2E8F0;border-radius:18px;box-shadow:0 24px 50px -18px rgba(15,23,42,.35);padding:.45rem;display:none}" +
+    ".nv-daha-p.acik{display:grid}" +
+    ".nav .links .nv-daha-p a{display:flex!important;flex-wrap:wrap;align-items:center;gap:.05rem .5rem;font-weight:700!important;padding:.55rem .7rem!important;border-radius:12px;background:none!important;box-shadow:none!important;transform:none!important;color:#0F172A!important;font-size:.92rem!important}" +
+    ".nav .links .nv-daha-p a:hover{background:#F8FAFC!important}.nav .links .nv-daha-p a:after{display:none!important}" +
+    ".nav .links .nv-daha-p a[aria-current=page]{background:#EFF6FF!important;color:#1D4ED8!important}" +
+    ".nv-daha-p small{flex-basis:100%;padding-left:1.75em;font-weight:500;font-size:.78rem;color:#64748B}.nav .links .nv-daha-p a .nv-ik{display:inline-block!important;width:1.25em;text-align:center}" +
+    "html[data-theme=dark] .nv-daha-p{background:#0F172A;border-color:#334155}html[data-theme=dark] .nav .links .nv-daha-p a{color:#F1F5F9!important}html[data-theme=dark] .nav .links .nv-daha-p a:hover{background:#1E293B!important}html[data-theme=dark] .nv-daha>button{color:#CBD5E1}html[data-theme=dark] .nv-daha>button:hover{background:#1E293B}";
+  document.head.appendChild(st);
+  var kutu = document.createElement("div"), b = document.createElement("button"), p = document.createElement("div");
+  kutu.className = "nv-daha"; p.className = "nv-daha-p"; p.id = "nvDaha";
+  b.type = "button"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "nvDaha");
+  b.innerHTML = 'Daha fazla <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var tasindi = 0;
+  DAHA.forEach(function (d) {
+    var a = links.querySelector('a[href*="' + d[0] + '"]'); if (!a) return;
+    var s = document.createElement("small"); s.textContent = d[1]; a.appendChild(s);
+    if (a.getAttribute("aria-current")) b.classList.add("icinde");
+    p.appendChild(a); tasindi++;
+  });
+  if (!tasindi) return;
+  kutu.appendChild(b); kutu.appendChild(p); links.appendChild(kutu);
+  function ac(v) { p.classList.toggle("acik", v); b.setAttribute("aria-expanded", v); }
+  b.addEventListener("click", function (e) { e.stopPropagation(); ac(!p.classList.contains("acik")); });
+  document.addEventListener("click", function (e) { if (!kutu.contains(e.target)) ac(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { ac(false); } });
+  p.addEventListener("click", function (e) { if (e.target.closest("a")) ac(false); });
+  dispatchEvent(new Event("resize"));
 })();

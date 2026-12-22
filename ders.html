@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css?v=20261209l"/>
+<link rel="stylesheet" href="gece.css?v=12"/>
+<script>try{var t=localStorage.getItem("kk-tema");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<title>Ders Anlatımları: Öğretmen Videosu ve PDF Not | Kurşun Kalem</title>
+<meta name="description" content="LGS konularında öğretmen anlatım videoları ve PDF ders notları yan yana: izle, notunu takip et, kaldığın yerden devam et."/>
+<link rel="canonical" href="https://kursunkalemdijitalokul.com.tr/ders.html"/>
+<meta property="og:title" content="Ders Anlatımları | Kurşun Kalem Dijital Okul"/>
+<meta property="og:description" content="Öğretmen anlatım videosu ve PDF ders notu yan yana."/>
+<meta property="og:type" content="website"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#1D4ED8"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta name="apple-mobile-web-app-title" content="Kurşun Kalem"/>
+<style id="dr-stil">
+.dr{--dr-ana:#1D4ED8;--dr-kart:#fff;--dr-cizgi:#E2E8F0;--dr-yazi:#0F172A;--dr-soluk:#64748B;--dr-zemin:#F8FAFC}
+[data-theme=dark] .dr{--dr-kart:#111A2E;--dr-cizgi:#23304A;--dr-yazi:#E2E8F0;--dr-soluk:#94A3B8;--dr-zemin:#0B1222}
+.dr{padding:20px 0 56px;color:var(--dr-yazi)}
+.dr-kap{max-width:1640px;margin:0 auto;padding:0 clamp(12px,2.4vw,32px)}
+.dr-arac-nav{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:14px}
+.dr-arac-nav a{font:700 .85rem Inter,sans-serif;text-decoration:none;color:var(--dr-yazi);background:var(--dr-kart);border:1.5px solid var(--dr-cizgi);border-radius:999px;padding:.4rem .85rem}
+.dr-arac-nav a[aria-current=page]{background:#0F172A;border-color:#0F172A;color:#FACC15}
+.dr-ust{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.dr-ust h1{font:800 clamp(26px,3vw,38px)/1.15 "Plus Jakarta Sans",Inter,sans-serif;margin:4px 0 6px}
+.dr-ust p{margin:0;color:var(--dr-soluk);font-size:16px}
+.dr-ilerleme{min-width:220px}
+.dr-ilerleme b{display:block;font-size:14px;margin-bottom:6px}
+.dr-cubuk{height:10px;border-radius:99px;background:var(--dr-cizgi);overflow:hidden}
+.dr-cubuk i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22C55E,#16A34A);transition:width .4s}
+.dr-dersler{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:8px;scrollbar-width:thin}
+.dr-dersler button{flex:none;border:2px solid var(--dr-cizgi);background:var(--dr-kart);color:var(--dr-yazi);border-radius:99px;padding:9px 16px;font:700 15px Inter,sans-serif;cursor:pointer}
+.dr-dersler button[aria-pressed=true]{border-color:var(--r);background:var(--r);color:#fff}
+.dr-govde{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.dr-govde.kapali{grid-template-columns:minmax(0,1fr)}
+.dr-govde.kapali .dr-liste{display:none}
+.dr-liste{background:var(--dr-kart);border:1px solid var(--dr-cizgi);border-radius:18px;padding:10px;max-height:calc(100vh - 120px);overflow:auto;position:sticky;top:90px}
+.dr-unite{margin:6px 0 10px}
+.dr-unite h3{font:800 13px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--dr-soluk);margin:8px 8px 6px}
+.dr-konu{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;color:var(--dr-yazi);padding:9px 10px;border-radius:12px;font:600 14.5px/1.3 Inter,sans-serif;cursor:pointer}
+.dr-konu:hover{background:var(--dr-zemin)}
+.dr-konu[aria-current=true]{background:color-mix(in srgb,var(--r) 14%,transparent)}
+.dr-konu .im{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--dr-cizgi);font-size:12px;color:var(--dr-soluk)}
+.dr-konu.ok .im{background:#22C55E;border-color:#22C55E;color:#fff}
+.dr-konu[aria-current=true] .im{border-color:var(--r);color:var(--r)}
+.dr-konu.ok[aria-current=true] .im{color:#fff}
+.dr-sahne{min-width:0}
+.dr-bas{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.dr-bas .dr-ac{border:1px solid var(--dr-cizgi);background:var(--dr-kart);color:var(--dr-yazi);border-radius:12px;padding:8px 12px;font:700 14px Inter,sans-serif;cursor:pointer}
+.dr-bas h2{margin:0;font:800 clamp(19px,1.8vw,24px)/1.25 "Plus Jakarta Sans",Inter,sans-serif}
+.dr-bas small{display:block;color:var(--dr-soluk);font:600 13px Inter,sans-serif;margin-bottom:2px}
+.dr-ikili{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.dr-video{position:relative;border-radius:18px;overflow:hidden;background:#0B1020;aspect-ratio:16/9;box-shadow:0 10px 30px rgba(15,23,42,.18)}
+.dr-video video{display:block;width:100%;height:100%;background:#000}
+.dr-bos{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;color:#fff;background:radial-gradient(circle at 50% 35%,#3B5BDB,#1E1B4B)}
+.dr-bos img{width:clamp(54px,7vw,84px);animation:drSall 1.6s ease-in-out infinite alternate}
+.dr-bos b{font:800 clamp(16px,1.6vw,21px) "Plus Jakarta Sans",sans-serif}
+.dr-bos span{opacity:.8;font-size:14px}
+.dr-video.yok .dr-bos{display:flex}
+@keyframes drSall{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.dr-eylem{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.dr-btn{border:0;border-radius:12px;padding:11px 16px;font:700 15px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.dr-btn.ana{background:var(--dr-ana);color:#fff}
+.dr-btn.ikincil{background:var(--dr-kart);color:var(--dr-yazi);border:1px solid var(--dr-cizgi)}
+.dr-btn.tamam{background:#22C55E;color:#fff}
+.dr-btn[disabled]{opacity:.45;cursor:default}
+.dr-pdf{background:var(--dr-kart);border:1px solid var(--dr-cizgi);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;height:clamp(440px,76vh,880px)}
+.dr-arac{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--dr-cizgi);flex-wrap:wrap}
+.dr-arac b{font:700 14px Inter,sans-serif;margin-right:auto}
+.dr-arac button,.dr-arac a{min-width:36px;height:36px;display:inline-grid;place-items:center;border:1px solid var(--dr-cizgi);background:var(--dr-zemin);color:var(--dr-yazi);border-radius:10px;font:700 15px Inter,sans-serif;cursor:pointer;text-decoration:none;padding:0 9px}
+.dr-arac .dr-sn{font:600 13px Inter,sans-serif;color:var(--dr-soluk);min-width:74px;text-align:center}
+.dr-alan{flex:1;overflow:auto;background:#E5E7EB;padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px}
+[data-theme=dark] .dr-alan{background:#060B16}
+.dr-alan canvas{background:#fff;box-shadow:0 3px 12px rgba(15,23,42,.18);border-radius:4px;max-width:none}
+.dr-alan iframe{width:100%;height:100%;border:0;background:#fff}
+.dr-mesaj{margin:auto;text-align:center;color:var(--dr-soluk);font:600 15px Inter,sans-serif;padding:20px}
+.dr-mesaj i{display:block;font-style:normal;font-size:40px;margin-bottom:6px}
+.dr-pdf:fullscreen{height:100vh;border-radius:0}
+.dr-not{margin-top:14px;font-size:14px;color:var(--dr-soluk)}
+@media (max-width:1250px){.dr-govde{grid-template-columns:minmax(0,1fr)}.dr-liste{position:static;max-height:none}}
+@media (max-width:900px){.dr-ikili{grid-template-columns:minmax(0,1fr)}.dr-pdf{height:78vh}.dr-ilerleme{width:100%}}
+</style></head><body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"/><span>Kurşun Kalem Dijital Okul</span></a>
+  <nav class="links" aria-label="Ana menü">
+    <a href="canli-sinif.html">Canlı Sınıf</a><a href="kocluk.html">Koçluk</a><a href="fiyatlar.html">Fiyatlar</a><a href="market.html">Market</a><a href="hakkimizda.html">Hakkımızda</a><a href="dene.html">Ücretsiz Seviye Testi</a>
+  </nav>
+  <div class="nav-cta"><button type="button" class="tema-btn" aria-label="Gece modunu aç/kapat" title="Gece modu"><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="btn ghost" href="/uygulama.html?baslat=giris">Giriş Yap</a><a class="btn primary" href="dene.html">Ücretsiz Deneyin</a></div>
+</div></header>
+<main class="dr"><div class="dr-kap">
+<nav class="dr-arac-nav" aria-label="Araçlar"><a href="calisma-plani.html">🗓️ Çalışma Planı</a><a href="hata-defteri.html">📒 Hata Defteri</a><a href="etut-masasi.html">⏱️ Etüt Masası</a><a href="ders.html" aria-current="page">🎬 Ders Anlatımları</a></nav>
+<div class="dr-ust"><div><span class="kicker">Ders Anlatımları</span><h1>Öğretmenini izle, notun hemen yanında</h1><p>Öğretmen anlatımı ve o dersin PDF notu yan yana. İzlediğin konular ✓ ile işaretlenir, kaldığın yerden devam edersin.</p></div>
+<div class="dr-ilerleme"><b id="drIlerYazi">0 / 0 konu izlendi</b><div class="dr-cubuk"><i id="drIlerCubuk"></i></div></div></div>
+<div class="dr-dersler" id="drDersler" role="group" aria-label="Dersler"></div>
+<div class="dr-govde" id="drGovde">
+<aside class="dr-liste" id="drListe" aria-label="Konu listesi"></aside>
+<section class="dr-sahne">
+<div class="dr-bas"><button type="button" class="dr-ac" id="drListeAc" aria-controls="drListe">☰ Konular</button><div><small id="drYol"></small><h2 id="drBaslik">Konu seçin</h2></div></div>
+<div class="dr-ikili">
+<div>
+<div class="dr-video" id="drVideoKutu"><video id="drVideo" controls playsinline preload="metadata" controlslist="nodownload"></video>
+<div class="dr-bos"><img src="maskot.svg?v=2" alt=""><b>Bu konunun anlatım videosu yakında eklenecek</b><span>Bu arada PDF notuna göz atabilirsin.</span></div></div>
+<div class="dr-eylem"><button type="button" class="dr-btn ikincil" id="drOnceki">← Önceki</button><button type="button" class="dr-btn ikincil" id="drIzledim">✓ İzledim olarak işaretle</button><button type="button" class="dr-btn ana" id="drSonraki">Sonraki konu →</button></div>
+<p class="dr-not">İpucu: Video yüzde 90'ına gelince konu otomatik olarak izlendi sayılır. Takıldığın soruyu <a href="hata-defteri.html">Hata Defteri</a>'ne ekleyebilirsin.</p>
+</div>
+<div class="dr-pdf" id="drPdf"><div class="dr-arac"><b>📄 Ders notu</b><button type="button" id="drSOnce" aria-label="Önceki sayfa">‹</button><span class="dr-sn" id="drSayfa">–</span><button type="button" id="drSSonra" aria-label="Sonraki sayfa">›</button><button type="button" id="drKucult" aria-label="Uzaklaştır">−</button><button type="button" id="drBuyut" aria-label="Yakınlaştır">+</button><button type="button" id="drTam" aria-label="Tam ekran" title="Tam ekran">⤢</button><a id="drIndir" href="#" download aria-label="PDF'yi indir" title="İndir">⬇</a></div>
+<div class="dr-alan" id="drAlan"></div></div>
+</div></section></div></div>
+<script>
+(function(){
+/* ================================================================
+   KONU LİSTESİ: Buradan düzenleyin.
+   Her konunun videosu ve PDF'si "dersler" klasöründe, konunun id'si ile durur:
+     dersler/<id>.mp4   (öğretmen anlatım videosu)
+     dersler/<id>.pdf   (ders notu)
+   Örnek: id 'mat-carpanlar' ise dersler/mat-carpanlar.mp4 ve dersler/mat-carpanlar.pdf
+   Dosya henüz yoksa sayfa "yakında eklenecek" yazar.
+   İsterseniz bir konuya ogretmen:'Ad Soyad' ekleyebilirsiniz.
+   ================================================================ */
+var KLASOR = 'dersler/';
+var DERSLER = [
+ { id:'mat', ad:'Matematik', ikon:'➗', renk:'#2563EB', uniteler:[
+   { ad:'Çarpanlar ve Katlar', konular:[ {id:'mat-carpanlar', ad:'Çarpanlar ve asal çarpanlara ayırma'}, {id:'mat-ebob-ekok', ad:'EBOB ve EKOK'} ]},
+   { ad:'Üslü İfadeler', konular:[ {id:'mat-uslu', ad:'Tam sayıların tam sayı kuvvetleri'}, {id:'mat-bilimsel', ad:'Bilimsel gösterim'} ]},
+   { ad:'Kareköklü İfadeler', konular:[ {id:'mat-karekok', ad:'Kareköklü ifadelerde işlemler'} ]} ]},
+ { id:'fen', ad:'Fen Bilimleri', ikon:'🔬', renk:'#16A34A', uniteler:[
+   { ad:'Mevsimler ve İklim', konular:[ {id:'fen-mevsimler', ad:'Mevsimlerin oluşumu'}, {id:'fen-iklim', ad:'İklim ve hava hareketleri'} ]},
+   { ad:'DNA ve Genetik Kod', konular:[ {id:'fen-dna', ad:'DNA ve genetik kod'}, {id:'fen-kalitim', ad:'Kalıtım'} ]} ]},
+ { id:'tr', ad:'Türkçe', ikon:'📖', renk:'#DC2626', uniteler:[
+   { ad:'Fiilimsiler', konular:[ {id:'tr-fiilimsi', ad:'İsim-fiil, sıfat-fiil, zarf-fiil'} ]},
+   { ad:'Cümlenin Ögeleri', konular:[ {id:'tr-ogeler', ad:'Temel ve yardımcı ögeler'} ]},
+   { ad:'Paragraf', konular:[ {id:'tr-paragraf', ad:'Ana düşünce ve yardımcı düşünce'} ]} ]},
+ { id:'ink', ad:'İnkılap Tarihi', ikon:'📜', renk:'#B45309', uniteler:[
+   { ad:'Bir Kahraman Doğuyor', konular:[ {id:'ink-kahraman', ad:'Mustafa Kemal\'in çocukluğu ve öğrenim hayatı'} ]},
+   { ad:'Millî Uyanış', konular:[ {id:'ink-uyanis', ad:'Mondros\'tan kongrelere'} ]} ]},
+ { id:'din', ad:'Din Kültürü', ikon:'📘', renk:'#0891B2', uniteler:[
+   { ad:'Kader İnancı', konular:[ {id:'din-kader', ad:'Kader ve kaza'} ]},
+   { ad:'Zekât ve Sadaka', konular:[ {id:'din-zekat', ad:'Zekât ve sadaka ibadeti'} ]} ]},
+ { id:'ing', ad:'İngilizce', ikon:'🔤', renk:'#7C3AED', uniteler:[
+   { ad:'Friendship', konular:[ {id:'ing-friendship', ad:'Friendship: accepting and refusing'} ]},
+   { ad:'Teen Life', konular:[ {id:'ing-teen', ad:'Teen Life: likes and dislikes'} ]} ]}
+];
+/* ================================================================ */
+var PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+function $(i){return document.getElementById(i)}
+function oku(k,v){try{return JSON.parse(localStorage.getItem(k))||v}catch(e){return v}}
+function yaz(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var izl=oku('kk-ders-izlendi',{}), konum=oku('kk-ders-konum',{}), tum=[], dersSec=null, aktif=null;
+DERSLER.forEach(function(d){d.uniteler.forEach(function(u){u.konular.forEach(function(k){k.ders=d;k.unite=u;tum.push(k)})})});
+var video=$('drVideo'), vKutu=$('drVideoKutu'), alan=$('drAlan'), govde=$('drGovde');
+function dersKonular(d){return tum.filter(function(k){return k.ders===d})}
+function dersCiz(){$('drDersler').innerHTML=DERSLER.map(function(d){return '<button type="button" data-d="'+d.id+'" style="--r:'+d.renk+'" aria-pressed="'+(d===dersSec)+'">'+d.ikon+' '+d.ad+'</button>'}).join('')}
+function listeCiz(){var d=dersSec;govde.style.setProperty('--r',d.renk);
+  $('drListe').innerHTML=d.uniteler.map(function(u){return '<div class="dr-unite"><h3>'+u.ad+'</h3>'+u.konular.map(function(k){
+    return '<button type="button" class="dr-konu'+(izl[k.id]?' ok':'')+'" data-k="'+k.id+'" aria-current="'+(k===aktif)+'"><span class="im">'+(izl[k.id]?'✓':'▶')+'</span>'+k.ad+'</button>'}).join('')+'</div>'}).join('');
+  var ks=dersKonular(d),n=ks.filter(function(k){return izl[k.id]}).length;
+  $('drIlerYazi').textContent=d.ad+': '+n+' / '+ks.length+' konu izlendi';$('drIlerCubuk').style.width=(ks.length?n/ks.length*100:0)+'%';
+  var ok=aktif&&izl[aktif.id],b=$('drIzledim');b.className='dr-btn '+(ok?'tamam':'ikincil');b.textContent=ok?'✓ İzlendi':'✓ İzledim olarak işaretle'}
+function ac(k,dokunma){aktif=k;if(dersSec!==k.ders){dersSec=k.ders;dersCiz()}
+  $('drYol').textContent=k.ders.ikon+' '+k.ders.ad+' · '+k.unite.ad+(k.ogretmen?' · '+k.ogretmen:'');$('drBaslik').textContent=k.ad;
+  vKutu.classList.remove('yok');video.src=k.video||KLASOR+k.id+'.mp4';
+  var pdf=k.pdf||KLASOR+k.id+'.pdf';$('drIndir').href=pdf;$('drIndir').setAttribute('download',k.id+'.pdf');pdfYukle(pdf);
+  try{history.replaceState(null,'','#'+k.id)}catch(e){}
+  yaz('kk-ders-son',k.id);listeCiz();
+  var ks=dersKonular(k.ders),i=ks.indexOf(k);$('drOnceki').disabled=i<=0;$('drSonraki').disabled=i>=ks.length-1;
+  if(!dokunma&&innerWidth<=1250&&!govde.classList.contains('kapali'))govde.classList.add('kapali')}
+video.addEventListener('error',function(){if(video.getAttribute('src'))vKutu.classList.add('yok')});
+video.addEventListener('loadedmetadata',function(){var s=aktif&&konum[aktif.id];if(s&&s<video.duration-5)video.currentTime=s});
+var sonKayit=0;
+video.addEventListener('timeupdate',function(){if(!aktif||!video.duration)return;
+  if(Date.now()-sonKayit>4000){sonKayit=Date.now();konum[aktif.id]=Math.floor(video.currentTime);yaz('kk-ders-konum',konum)}
+  if(!izl[aktif.id]&&video.currentTime/video.duration>.9){izl[aktif.id]=1;yaz('kk-ders-izlendi',izl);listeCiz()}});
+video.addEventListener('pause',function(){if(aktif){konum[aktif.id]=Math.floor(video.currentTime);yaz('kk-ders-konum',konum)}});
+video.addEventListener('ended',function(){if(aktif){delete konum[aktif.id];yaz('kk-ders-konum',konum)}});
+$('drDersler').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=DERSLER.filter(function(x){return x.id===b.dataset.d})[0];
+  dersSec=d;dersCiz();var ks=dersKonular(d);var s=ks.filter(function(k){return !izl[k.id]})[0]||ks[0];govde.classList.remove('kapali');ac(s,true)});
+$('drListe').addEventListener('click',function(e){var b=e.target.closest('.dr-konu');if(!b)return;ac(tum.filter(function(k){return k.id===b.dataset.k})[0])});
+$('drListeAc').addEventListener('click',function(){govde.classList.toggle('kapali');if(!govde.classList.contains('kapali')&&innerWidth<=1250)$('drListe').scrollIntoView({behavior:'smooth',block:'start'})});
+$('drIzledim').addEventListener('click',function(){if(!aktif)return;if(izl[aktif.id])delete izl[aktif.id];else izl[aktif.id]=1;yaz('kk-ders-izlendi',izl);listeCiz()});
+function komsu(n){var ks=dersKonular(aktif.ders),i=ks.indexOf(aktif)+n;if(ks[i]){ac(ks[i],true);vKutu.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+$('drOnceki').addEventListener('click',function(){komsu(-1)});$('drSonraki').addEventListener('click',function(){komsu(1)});
+var doc=null,olcek=1,isNo=0,libSoz=null,sonW=0;
+function lib(){if(window.pdfjsLib)return Promise.resolve();if(libSoz)return libSoz;
+  libSoz=new Promise(function(ok,no){var s=document.createElement('script');s.src=PDFJS+'pdf.min.js';s.onload=function(){pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok()};s.onerror=function(){libSoz=null;no()};document.head.appendChild(s)});return libSoz}
+function mesaj(i,m){alan.innerHTML='<div class="dr-mesaj"><i>'+i+'</i>'+m+'</div>'}
+function pdfYukle(url){var no=++isNo;doc=null;sayfaYaz();mesaj('⏳','PDF yükleniyor…');
+  lib().then(function(){return pdfjsLib.getDocument(url).promise}).then(function(d){if(no!==isNo)return;doc=d;olcek=1;ciz()},function(){if(no!==isNo)return;
+    if(!window.pdfjsLib){alan.innerHTML='<iframe src="'+url+'#view=FitH" title="Ders notu"></iframe>';return}
+    mesaj('📄','Bu konunun PDF notu yakında eklenecek.')})}
+function ciz(){if(!doc)return;var no=isNo,d=doc,oran=alan.scrollTop/Math.max(1,alan.scrollHeight);
+  var w=alan.clientWidth-24;sonW=alan.clientWidth;var dpr=Math.min(2,window.devicePixelRatio||1);alan.innerHTML='';var zin=Promise.resolve(),ilk=true;
+  for(var n=1;n<=d.numPages;n++){(function(n){var c=document.createElement('canvas');c.dataset.n=n;alan.appendChild(c);
+    zin=zin.then(function(){return d.getPage(n)}).then(function(p){if(no!==isNo||d!==doc)return;var v1=p.getViewport({scale:1}),s=w/v1.width*olcek,v=p.getViewport({scale:s*dpr});
+      c.width=Math.floor(v.width);c.height=Math.floor(v.height);c.style.width=Math.floor(v.width/dpr)+'px';c.style.height=Math.floor(v.height/dpr)+'px';
+      if(ilk){ilk=false;alan.scrollTop=oran*alan.scrollHeight}
+      return p.render({canvasContext:c.getContext('2d'),viewport:v}).promise})})(n)}
+  zin.then(sayfaYaz)}
+function simdiki(){var cs=alan.querySelectorAll('canvas'),top=alan.scrollTop+alan.clientHeight*.35,s=1;for(var i=0;i<cs.length;i++){if(cs[i].offsetTop<=top+alan.offsetTop)s=i+1}return s}
+function sayfaYaz(){$('drSayfa').textContent=doc?('Sayfa '+simdiki()+' / '+doc.numPages):'–'}
+alan.addEventListener('scroll',sayfaYaz,{passive:true});
+function git(n){var c=alan.querySelector('canvas[data-n="'+n+'"]');if(c)alan.scrollTo({top:c.offsetTop-alan.offsetTop-12,behavior:'smooth'})}
+$('drSOnce').addEventListener('click',function(){if(doc)git(Math.max(1,simdiki()-1))});
+$('drSSonra').addEventListener('click',function(){if(doc)git(Math.min(doc.numPages,simdiki()+1))});
+$('drBuyut').addEventListener('click',function(){if(doc&&olcek<3){olcek=Math.min(3,olcek*1.25);ciz()}});
+$('drKucult').addEventListener('click',function(){if(doc&&olcek>.5){olcek=Math.max(.5,olcek/1.25);ciz()}});
+$('drTam').addEventListener('click',function(){var p=$('drPdf');
+  if(document.fullscreenElement){document.exitFullscreen();return}
+  if(p.requestFullscreen)p.requestFullscreen().catch(function(){window.open($('drIndir').href,'_blank')});
+  else if(p.webkitRequestFullscreen)p.webkitRequestFullscreen();else window.open($('drIndir').href,'_blank')});
+document.addEventListener('fullscreenchange',function(){setTimeout(ciz,150)});
+var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(Math.abs(alan.clientWidth-sonW)>30)ciz()},250)});
+if(innerWidth<=1250)govde.classList.add('kapali');
+var h=(location.hash||'').slice(1),son=oku('kk-ders-son',''),bul=function(id){return tum.filter(function(k){return k.id===id})[0]};
+dersSec=(bul(h)||bul(son)||tum[0]).ders;dersCiz();ac(bul(h)||bul(son)||tum[0],true);
+})();
+</script>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-top">
+    <div><a class="brand" href="index.html"><img src="logo.svg" alt="" width="30" height="30"/><span>Kurşun Kalem Dijital Okul</span></a>
+      <p class="muted">Canlı Sınıf ve birebir koçluk; soru bankası, denemeler ve veli raporuyla. 5–12. sınıf, LGS ve YKS.</p></div>
+    <div><b>İletişim</b><p><a href="mailto:destek@kursunkalemdijitalokul.com.tr">destek@kursunkalemdijitalokul.com.tr</a> · <a href="tel:+905339269617">0533 926 96 17</a> · <a href="https://wa.me/905339269617" rel="noopener">WhatsApp</a> · <a class="ig-link" href="https://www.instagram.com/kursunkalemdijitalokul/" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a> · <a href="ogretmen.html#basvuru">Öğretmen Başvurusu</a></p></div>
+  </div>
+  <p class="foot-kesfet"><b>Keşfedin:</b> <a href="yariyil-kampi.html">Yarıyıl LGS Kampı</a> · <a href="hakkimizda.html">Hakkımızda</a> · <a href="ortaokul.html">Ortaokul</a> · <a href="lise.html">Lise</a> · <a href="ogretmen.html">Öğretmenler</a> · <a href="fiyatlar.html">Paketler</a> · <a href="dene.html">Seviye Testi</a> · <a href="lgs-puan-hesaplama.html">LGS Puan Hesaplama</a> · <a href="hediye.html">Hediye Kartı</a> · <a href="blog.html">Blog</a> · <a href="index.html#sss">Sık Sorulanlar</a></p>
+  <p class="legal-links"><a href="kvkk.html">KVKK Aydınlatma Metni</a> · <a href="kullanim-sartlari.html">Kullanım Şartları</a> · <a href="on-bilgilendirme.html">Ön Bilgilendirme Formu</a> · <a href="mesafeli-sozlesme.html">Mesafeli Hizmet Sözleşmesi</a> · <a href="iptal-iade.html">İptal ve İade Koşulları</a> · <a href="cerez-politikasi.html">Çerez Politikası</a> · <a href="hesap-silme.html">Hesap Silme</a></p>
+  <p class="muted small">© 2026 Kurşun Kalem Dijital Okul. Bu site reklam veya takip çerezi kullanmaz.</p>
+</div></footer>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
+<a class="wa-float" href="https://wa.me/905339269617?text=Merhaba%2C%20Kur%C5%9Fun%20Kalem%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener" target="_blank" aria-label="WhatsApp’tan yazın"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp’tan yazın</span></a>
+<script>
+(function(){
+  var g=document.getElementById('lgsGun');
+  if(g){var d=Math.ceil((new Date(2027,5,13)-new Date())/864e5); if(d>0) g.textContent=d; else {var s=g.closest('.duyuru-sayac'); if(s) s.hidden=true;}}
+  var b=document.getElementById('duyuru'); if(!b) return;
+  try{ if(sessionStorage.getItem('duyuruKapali')==='1') b.hidden=true; }catch(e){}
+  var x=b.querySelector('.duyuru-x'); if(x) x.addEventListener('click',function(){b.hidden=true; try{sessionStorage.setItem('duyuruKapali','1');}catch(e){}});
+})();
+</script>
+
+<script>(function(){var b=document.querySelector(".tema-btn"),r=document.documentElement,m=document.querySelector('meta[name="theme-color"]');function s(){var d=r.getAttribute("data-theme")==="dark";b&&b.setAttribute("aria-pressed",d);if(m)m.setAttribute("content",d?"#0B1222":"#1D4ED8")}s();b&&b.addEventListener("click",function(){var d=r.getAttribute("data-theme")!=="dark";d?r.setAttribute("data-theme","dark"):r.removeAttribute("data-theme");try{localStorage.setItem("kk-tema",d?"dark":"light")}catch(e){}s()})})();</script>
+<script src="/menu.js" defer></script>
+</body></html>
