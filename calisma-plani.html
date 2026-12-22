@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Çalışma Planı Oluşturucu · Kurşun Kalem</title>
+<meta name="description" content="Sınıfını, zorlandığın dersleri ve günlük süreni seç; sana özel haftalık çalışma planını hemen oluştur, yazdır. Ücretsiz, üyelik gerektirmez."/>
+<meta property="og:title" content="Çalışma Planı Oluşturucu · Kurşun Kalem"/>
+<meta property="og:description" content="1 dakikada sana özel haftalık çalışma planı. Ücretsiz."/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="teneffus-ortak.css?v=2"/>
+<link rel="stylesheet" href="arac-ortak.css?v=1"/>
+<style>
+.hafta{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:.6rem;margin-top:.4rem}
+.gun{border:2px solid #E2E8F0;border-radius:16px;background:#F8FAFC;padding:.6rem;min-height:120px;display:flex;flex-direction:column;gap:.35rem}
+.gun h3{font:800 .9rem "Plus Jakarta Sans";display:flex;justify-content:space-between;align-items:baseline}
+.gun h3 small{font:600 .72rem Inter;color:#64748B}
+.gun.dinlen{background:repeating-linear-gradient(45deg,#F0FDF4 0 10px,#DCFCE7 10px 20px)}
+.blok{display:flex;gap:.45rem;align-items:flex-start;background:#fff;border-left:5px solid var(--r);border-radius:10px;padding:.45rem .55rem;font-size:.82rem;line-height:1.25;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.blok input{margin-top:.1rem;accent-color:var(--yesil);flex:none}
+.blok b{display:block;font:700 .88rem Inter}
+.blok span{color:#64748B}
+.blok a{margin-left:auto;text-decoration:none;font-size:.85rem;flex:none}
+.blok.ok{opacity:.5}.blok.ok b{text-decoration:line-through}
+.ozet{display:grid;gap:.4rem;margin-top:.4rem}
+.ozet div{display:grid;grid-template-columns:140px 1fr 90px;align-items:center;gap:.5rem;font-size:.85rem;font-weight:600}
+.ozet i{display:block;height:12px;border-radius:99px;background:var(--r)}
+.ozet em{font-style:normal;color:#475569;text-align:right}
+.yazdirma{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.ilerle{height:12px;border-radius:99px;background:#E2E8F0;overflow:hidden;margin:.3rem 0 .2rem}.ilerle i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22C55E,#16A34A);transition:width .3s}
+@media print{.blok a,.blok input{display:none}.hafta{grid-template-columns:repeat(7,1fr)}.gun{min-height:0}#formPanel{display:none}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <div class="sag"><a class="geri" href="index.html#araclar">← Ana sayfa</a></div>
+</header>
+<nav class="arac-nav" aria-label="Araçlar"><a href="calisma-plani.html" aria-current="page">🗓️ Çalışma Planı</a><a href="hata-defteri.html">📒 Hata Defteri</a><a href="etut-masasi.html">⏱️ Etüt Masası</a><a href="ders.html">🎬 Ders Anlatımları</a></nav>
+<main>
+  <div class="baslik"><div><h1>Çalışma Planı <mark>Oluşturucu</mark></h1><p>Sınıfını ve zorlandığın dersleri seç, 1 dakikada sana özel haftalık planın hazır.</p></div></div>
+
+  <section class="panel" id="formPanel">
+    <h2>⚙️ Planını ayarla</h2>
+    <div class="alan"><span class="lbl">Kaçıncı sınıfsın?</span><div class="cipler" id="sinif"></div></div>
+    <div class="alan"><span class="lbl">Hangi derslerde zorlanıyorsun? <small>(Bu derslere haftada daha çok zaman ayrılır)</small></span><div class="cipler" id="zor"></div></div>
+    <div class="iki">
+      <div class="alan"><label for="hici">Hafta içi günde <span class="deger" id="hiciD"></span></label><input type="range" id="hici" min="30" max="240" step="10" value="90"/></div>
+      <div class="alan"><label for="hsonu">Hafta sonu günde <span class="deger" id="hsonuD"></span></label><input type="range" id="hsonu" min="0" max="300" step="10" value="150"/></div>
+    </div>
+    <div class="iki">
+      <div class="alan"><span class="lbl">Bir çalışma bloğu kaç dakika?</span><div class="cipler" id="blokSec"></div></div>
+      <div class="alan"><span class="lbl">Dinlenme günü</span><select id="dinlen"><option value="-1">Yok</option></select></div>
+    </div>
+    <div class="alan" id="denemeAlan"><label><input type="checkbox" id="deneme" checked style="accent-color:var(--mavi)"/> Haftada bir deneme sınavı ekle <small id="denemeNot"></small></label></div>
+    <button class="btn ana" id="olustur">Planımı oluştur →</button>
+  </section>
+
+  <section class="panel" id="planPanel" hidden>
+    <h2>🗓️ Haftalık planın <small id="planOzet" style="font:600 .85rem Inter;color:#64748B;margin-left:auto"></small></h2>
+    <p style="font-size:.88rem;color:#475569">Yaptığın blokları işaretle, ilerlemen kaydedilir. ⏱️ simgesi bloğu <b>Etüt Masası</b>'nda sayaçla başlatır.</p>
+    <div class="ilerle"><i id="ilerleCubuk"></i></div><p style="font:700 .8rem Inter;color:#15803D" id="ilerleYazi"></p>
+    <div class="hafta" id="hafta"></div>
+    <h2 style="margin-top:1.2rem">📊 Derslere göre haftalık süre</h2>
+    <div class="ozet" id="ozet"></div>
+    <div class="yazdirma"><button class="btn" id="yazdir">🖨️ Yazdır</button><button class="btn hafif" id="duzenle">⚙️ Ayarları değiştir</button><button class="btn hafif" id="yenidenKaristir">🔀 Farklı bir dağılım dene</button></div>
+  </section>
+
+  <div class="alt">
+    <div class="kart"><h2>💡 Plan nasıl hazırlanıyor?</h2><ul class="ipucu">
+      <li>Günlük süren, seçtiğin uzunlukta bloklara bölünür; her bloğun arasında kısa bir mola düşünülmüştür.</li>
+      <li>Zorlandığın derslere iki kat ağırlık verilir; aynı ders bir günde art arda gelmez.</li>
+      <li>Bir dersin haftadaki ilk bloğu <b>konu</b>, sonrakiler <b>soru çözümü</b> ve <b>tekrar</b> olarak sıralanır.</li>
+      <li>Her günün sonunda kısa bir <b>günün tekrarı</b> bloğu vardır.</li></ul></div>
+    <div class="kart"><h2>🧭 Daha fazlası lazım mı?</h2><p style="font-size:.9rem;color:#334155;line-height:1.5">Bu plan genel bir başlangıçtır. Kurşun Kalem koçları planı seviye testine ve haftalık sonuçlarına göre her hafta yeniden düzenler.</p></div>
+  </div>
+  <div class="cta"><div><b>Eksiklerini bilerek planla</b><p>Ücretsiz seviye testi hangi konuda zorlandığını gösterir.</p></div><a href="dene.html">Ücretsiz seviye testi →</a></div>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var GUN=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
+var RENK=["#2563EB","#16A34A","#DC2626","#B45309","#7C3AED","#0891B2","#DB2777","#65A30D","#EA580C"];
+var SINIF=[
+ {id:"5",ad:"5. sınıf",d:["Matematik","Fen Bilimleri","Türkçe","Sosyal Bilgiler","İngilizce","Din Kültürü"]},
+ {id:"6",ad:"6. sınıf",d:["Matematik","Fen Bilimleri","Türkçe","Sosyal Bilgiler","İngilizce","Din Kültürü"]},
+ {id:"7",ad:"7. sınıf",d:["Matematik","Fen Bilimleri","Türkçe","Sosyal Bilgiler","İngilizce","Din Kültürü"]},
+ {id:"8",ad:"8. sınıf · LGS",d:["Matematik","Fen Bilimleri","Türkçe","İnkılap Tarihi","İngilizce","Din Kültürü"],den:{ad:"LGS denemesi",dk:155,not:"(LGS süresi: 155 dk)"}},
+ {id:"9",ad:"9. sınıf",d:["Matematik","Fizik","Kimya","Biyoloji","Edebiyat","Tarih","Coğrafya","İngilizce"]},
+ {id:"10",ad:"10. sınıf",d:["Matematik","Fizik","Kimya","Biyoloji","Edebiyat","Tarih","Coğrafya","İngilizce"]},
+ {id:"11",ad:"11. sınıf",d:["Matematik","Fizik","Kimya","Biyoloji","Edebiyat","Tarih","Coğrafya","İngilizce"]},
+ {id:"12",ad:"12 / Mezun · YKS",d:["TYT Türkçe","TYT Matematik","Geometri","TYT Fen","TYT Sosyal","AYT dersleri"],den:{ad:"TYT denemesi",dk:165,not:"(TYT süresi: 165 dk)"}}];
+var BLOKLAR=[25,40,50];
+function oku(){try{return JSON.parse(localStorage.getItem("kk-plan"))||null}catch(e){return null}}
+function yaz(v){try{localStorage.setItem("kk-plan",JSON.stringify(v))}catch(e){}}
+var A=oku()||{sinif:"8",zor:[],hici:90,hsonu:150,blok:40,dinlen:6,deneme:true,tohum:1,yapildi:{}};
+function S(){return SINIF.filter(function(s){return s.id===A.sinif})[0]}
+function cip(el,liste,secili,tek,cls,f){el.innerHTML=liste.map(function(x){var v=x.id||x;return '<button type="button" class="cip '+(cls||"")+'" data-v="'+v+'" aria-pressed="'+(tek?secili==v:secili.indexOf(v)>-1)+'">'+(x.ad||x)+'</button>'}).join("");
+  [].forEach.call(el.children,function(b){b.addEventListener("click",function(){f(b.dataset.v)})})}
+function form(){
+  cip($("sinif"),SINIF,A.sinif,true,"",function(v){A.sinif=v;A.zor=[];form()});
+  cip($("zor"),S().d,A.zor,false,"zor",function(v){var i=A.zor.indexOf(v);if(i>-1)A.zor.splice(i,1);else A.zor.push(v);form()});
+  cip($("blokSec"),BLOKLAR.map(function(b){return {id:String(b),ad:b+" dk"}}),String(A.blok),true,"",function(v){A.blok=+v;form()});
+  $("hici").value=A.hici;$("hsonu").value=A.hsonu;sure();
+  $("dinlen").innerHTML='<option value="-1">Yok</option>'+GUN.map(function(g,i){return '<option value="'+i+'"'+(A.dinlen==i?" selected":"")+'>'+g+'</option>'}).join("");
+  if(A.dinlen==-1)$("dinlen").value="-1";
+  var den=S().den;$("denemeAlan").hidden=!den;if(den){$("deneme").checked=A.deneme;$("denemeNot").textContent=den.not}}
+function dk(n){return n>=60?Math.floor(n/60)+" sa"+(n%60?" "+n%60+" dk":""):n+" dk"}
+function sure(){$("hiciD").textContent=dk(+$("hici").value);$("hsonuD").textContent=+$("hsonu").value?dk(+$("hsonu").value):"çalışma yok"}
+$("hici").addEventListener("input",function(){A.hici=+this.value;sure()});
+$("hsonu").addEventListener("input",function(){A.hsonu=+this.value;sure()});
+$("dinlen").addEventListener("change",function(){A.dinlen=+this.value});
+$("deneme").addEventListener("change",function(){A.deneme=this.checked});
+function rnd(t){return function(){t=(t*9301+49297)%233280;return t/233280}}
+function plan(){
+  var s=S(),r=rnd(A.tohum),dersler=s.d,renk={};dersler.forEach(function(d,i){renk[d]=RENK[i%RENK.length]});
+  var agir=dersler.map(function(d){return {d:d,w:A.zor.indexOf(d)>-1?2:1,kredi:r()*.5}});
+  var sayac={},gunler=[];
+  var denemeGun=s.den&&A.deneme?(A.dinlen==5?6:5):-1;
+  for(var g=0;g<7;g++){
+    var dakika=g<5?A.hici:A.hsonu,bloklar=[];
+    if(g==A.dinlen){gunler.push({g:g,dinlen:true,b:[]});continue}
+    if(g===denemeGun&&dakika>=60){bloklar.push({d:s.den.ad,t:"Deneme",dk:s.den.dk,ozel:1});bloklar.push({d:"Deneme analizi",t:"Yanlışları hata defterine yaz",dk:30,ozel:1});dakika=Math.max(0,dakika-s.den.dk-30)}
+    var n=Math.floor(dakika/A.blok),son=null;
+    for(var k=0;k<n;k++){
+      agir.forEach(function(x){x.kredi+=x.w});
+      var aday=agir.filter(function(x){return x.d!==son}).sort(function(a,b){return b.kredi-a.kredi})[0];
+      aday.kredi-=agir.reduce(function(t,x){return t+x.w},0);son=aday.d;
+      sayac[aday.d]=(sayac[aday.d]||0)+1;var c=sayac[aday.d];
+      bloklar.push({d:aday.d,t:c===1?"Konu çalışması":(c%3===0?"Tekrar + test":"Soru çözümü"),dk:A.blok});
+    }
+    if(dakika>=60)bloklar.push({d:"Günün tekrarı",t:"Bugün çalıştıklarına 15 dk göz at",dk:15,ozel:1});
+    gunler.push({g:g,b:bloklar});
+  }
+  return {gunler:gunler,renk:renk}}
+function ciz(){var P=plan(),top=0,yap=0,ders={};
+  $("hafta").innerHTML=P.gunler.map(function(G){
+    if(G.dinlen)return '<div class="gun dinlen"><h3>'+GUN[G.g]+'</h3><p style="font-size:.82rem;font-weight:600;color:#15803D">🌿 Dinlenme günü. Dinlenmek de planın parçası!</p></div>';
+    var gt=G.b.reduce(function(t,b){return t+b.dk},0);
+    return '<div class="gun"><h3>'+GUN[G.g]+'<small>'+(gt?dk(gt):"")+'</small></h3>'+(G.b.length?G.b.map(function(b,i){var id=G.g+"-"+i,ok=!!A.yapildi[id];top++;if(ok)yap++;
+      if(!b.ozel)ders[b.d]=(ders[b.d]||0)+b.dk;
+      return '<label class="blok'+(ok?" ok":"")+'" style="--r:'+(b.ozel?"#0F172A":P.renk[b.d])+'"><input type="checkbox" data-id="'+id+'"'+(ok?" checked":"")+'/><div><b>'+b.d+'</b><span>'+b.t+' · '+b.dk+' dk</span></div>'+(b.ozel&&b.d==="Günün tekrarı"?"":'<a href="etut-masasi.html?ders='+encodeURIComponent(b.d)+'&dk='+Math.min(b.dk,60)+'" title="Etüt Masası\'nda başlat" aria-label="'+b.d+' bloğunu Etüt Masası\'nda başlat">⏱️</a>')+'</label>'}).join(""):'<p style="font-size:.8rem;color:#94A3B8">Çalışma yok</p>')+'</div>'}).join("");
+  [].forEach.call($("hafta").querySelectorAll("input[type=checkbox]"),function(c){c.addEventListener("change",function(){if(c.checked)A.yapildi[c.dataset.id]=1;else delete A.yapildi[c.dataset.id];yaz(A);ciz()})});
+  var mx=Math.max.apply(null,Object.keys(ders).map(function(k){return ders[k]}).concat([1]));
+  $("ozet").innerHTML=Object.keys(ders).sort(function(a,b){return ders[b]-ders[a]}).map(function(k){return '<div style="--r:'+P.renk[k]+'"><span>'+k+(A.zor.indexOf(k)>-1?" 🔺":"")+'</span><i style="width:'+(ders[k]/mx*100)+'%"></i><em>'+dk(ders[k])+'</em></div>'}).join("");
+  var toplam=Object.keys(ders).reduce(function(t,k){return t+ders[k]},0);
+  $("planOzet").textContent=S().ad+" · haftada "+dk(toplam)+" ders çalışması";
+  $("ilerleCubuk").style.width=(top?yap/top*100:0)+"%";$("ilerleYazi").textContent=yap+" / "+top+" blok tamamlandı"+(yap&&yap===top?" 🎉 Harika bir hafta!":"")}
+$("olustur").addEventListener("click",function(){A.yapildi={};A.olustu=1;yaz(A);$("planPanel").hidden=false;ciz();$("planPanel").scrollIntoView({behavior:"smooth"})});
+$("yenidenKaristir").addEventListener("click",function(){A.tohum=Math.floor(Math.random()*9999)+1;A.yapildi={};yaz(A);ciz()});
+$("duzenle").addEventListener("click",function(){$("formPanel").scrollIntoView({behavior:"smooth"})});
+$("yazdir").addEventListener("click",function(){window.print()});
+form();if(A.olustu){$("planPanel").hidden=false;ciz()}
+window.__plan={A:A,plan:plan};
+})();
+</script>
+</body>
+</html>

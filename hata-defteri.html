@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Dijital Hata Defteri · Kurşun Kalem</title>
+<meta name="description" content="Yanlış yaptığın sorunun fotoğrafını çek, nedenini yaz; hata defteri seni 1, 3, 7 ve 14 gün sonra tekrar için çağırsın. Ücretsiz, üyelik gerektirmez."/>
+<meta property="og:title" content="Dijital Hata Defteri · Kurşun Kalem"/>
+<meta property="og:description" content="Aynı yanlışı ikinci kez yapma! Fotoğraflı, tekrar hatırlatmalı ücretsiz hata defteri."/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="teneffus-ortak.css?v=2"/>
+<link rel="stylesheet" href="arac-ortak.css?v=1"/>
+<style>
+.sekmeler{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1rem}
+.sekmeler button{border:2px solid var(--navy);background:#fff;border-radius:14px;padding:.55rem .95rem;font:800 .92rem "Plus Jakarta Sans";box-shadow:0 3px 0 var(--navy)}
+.sekmeler button[aria-selected=true]{background:var(--sari)}
+.sekmeler b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:#DC2626;color:#fff;font:800 .75rem Inter;margin-left:.3rem;padding:0 .35rem}
+.sekmeler b.sifir{background:#CBD5E1;color:#334155}
+.foto-sec{border:3px dashed #94A3B8;border-radius:18px;min-height:150px;display:grid;place-items:center;text-align:center;cursor:pointer;background:#F8FAFC;overflow:hidden;position:relative}
+.foto-sec img{max-width:100%;max-height:320px;display:block}
+.foto-sec span{font:700 .95rem Inter;color:#475569;padding:1rem}
+.foto-sec input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.tekrar-kart{border:2.5px solid var(--navy);border-radius:20px;overflow:hidden;background:#fff}
+.tekrar-kart .foto{background:#F1F5F9;display:grid;place-items:center;min-height:120px}
+.tekrar-kart .foto img{max-width:100%;max-height:380px;display:block}
+.tekrar-kart .ic{padding:.9rem 1rem}
+.tekrar-kart h3{font:800 1.1rem "Plus Jakarta Sans"}
+.rozet{display:inline-block;font:700 .75rem Inter;padding:.2rem .55rem;border-radius:99px;background:#EFF6FF;color:var(--mavi);margin:.25rem .25rem 0 0}
+.rozet.neden{background:#FEF3C7;color:#92400E}
+.gizli-cevap{margin-top:.7rem;background:#F0FDF4;border:2px solid #86EFAC;border-radius:14px;padding:.7rem .85rem;font-size:.92rem;line-height:1.5;white-space:pre-wrap}
+.eylem{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.btn.yesil{background:#16A34A;color:#fff}.btn.kirmizi{background:#fff;color:#B91C1C;border-color:#B91C1C;box-shadow:0 4px 0 #B91C1C}
+.basamak{display:flex;gap:4px;margin-top:.5rem}.basamak i{flex:1;height:8px;border-radius:99px;background:#E2E8F0}.basamak i.d{background:#22C55E}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.7rem}
+.mini{border:2px solid #E2E8F0;border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.mini .k{height:110px;background:#F1F5F9 center/cover no-repeat;display:grid;place-items:center;font-size:2rem}
+.mini .i{padding:.55rem .65rem;font-size:.82rem;flex:1}
+.mini .i b{display:block;font:800 .9rem "Plus Jakarta Sans"}
+.mini .alt-s{display:flex;justify-content:space-between;align-items:center;padding:.4rem .65rem;border-top:1px solid #F1F5F9;font:600 .75rem Inter;color:#64748B}
+.mini button.sil{border:0;background:none;color:#B91C1C;font-size:.95rem}
+.filtre{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}.filtre select{width:auto}
+.cubuk{display:grid;grid-template-columns:150px 1fr 40px;gap:.5rem;align-items:center;font-size:.85rem;font-weight:600;margin:.3rem 0}
+.cubuk i{display:block;height:12px;border-radius:99px;background:var(--r,#2563EB)}
+.sayilar{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1rem}
+.sayilar div{border:2px solid #E2E8F0;border-radius:16px;padding:.7rem;text-align:center}
+.sayilar b{display:block;font:800 1.7rem "Plus Jakarta Sans"}
+.sayilar span{font:600 .78rem Inter;color:#64748B}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <div class="sag"><a class="geri" href="index.html#araclar">← Ana sayfa</a></div>
+</header>
+<nav class="arac-nav" aria-label="Araçlar"><a href="calisma-plani.html">🗓️ Çalışma Planı</a><a href="hata-defteri.html" aria-current="page">📒 Hata Defteri</a><a href="etut-masasi.html">⏱️ Etüt Masası</a><a href="ders.html">🎬 Ders Anlatımları</a></nav>
+<main>
+  <div class="baslik"><div><h1>Dijital <mark>Hata Defteri</mark></h1><p>Yanlışını kaydet, defter seni 1, 3, 7 ve 14 gün sonra tekrar için çağırsın.</p></div></div>
+  <div class="sekmeler" role="tablist">
+    <button role="tab" id="tTekrar" aria-selected="true">🔁 Bugün tekrar<b id="sTekrar" class="sifir">0</b></button>
+    <button role="tab" id="tYeni" aria-selected="false">➕ Yeni hata</button>
+    <button role="tab" id="tTum" aria-selected="false">📒 Tüm hatalar<b id="sTum" class="sifir">0</b></button>
+    <button role="tab" id="tAnaliz" aria-selected="false">📊 Analiz</button>
+  </div>
+
+  <section class="panel" id="pTekrar"></section>
+
+  <section class="panel" id="pYeni" hidden>
+    <h2>➕ Yeni hata ekle</h2>
+    <div class="iki">
+      <div class="alan"><span class="lbl">Sorunun fotoğrafı <small>(isteğe bağlı)</small></span>
+        <label class="foto-sec" id="fotoKutu"><span>📷 Fotoğraf çek ya da seç</span><input type="file" id="foto" accept="image/*" capture="environment"/></label></div>
+      <div>
+        <div class="alan"><label for="ders">Ders</label><select id="ders"></select></div>
+        <div class="alan"><label for="konu">Konu</label><input type="text" id="konu" maxlength="80" placeholder="Örn. Kareköklü ifadeler"/></div>
+        <div class="alan"><span class="lbl">Neden yanlış yaptım?</span><div class="cipler" id="neden"></div></div>
+      </div>
+    </div>
+    <div class="iki">
+      <div class="alan"><label for="dogru">Doğru cevap / çözüm</label><textarea id="dogru" maxlength="1000" placeholder="Doğru cevabı ve çözüm adımlarını kısaca yaz."></textarea></div>
+      <div class="alan"><label for="not">Kendime not</label><textarea id="not" maxlength="500" placeholder="Örn. Kök içindeki sayıyı tam kare çarpanlarına ayırmayı unuttum."></textarea></div>
+    </div>
+    <button class="btn ana" id="kaydet">Deftere ekle ✓</button>
+    <p class="gizlilik">🔒 Kayıtların yalnızca bu cihazda, bu tarayıcıda saklanır; kimseyle paylaşılmaz. Tarayıcı verilerini silersen defter de silinir.</p>
+  </section>
+
+  <section class="panel" id="pTum" hidden>
+    <h2>📒 Tüm hatalar</h2>
+    <div class="filtre"><select id="fDers"></select><select id="fDurum"><option value="">Hepsi</option><option value="aktif">Tekrarda</option><option value="ogrenildi">Öğrenildi ✓</option></select></div>
+    <div class="liste" id="liste"></div>
+  </section>
+
+  <section class="panel" id="pAnaliz" hidden>
+    <h2>📊 Hatalarım ne anlatıyor?</h2>
+    <div class="sayilar"><div><b id="aTop">0</b><span>kayıtlı hata</span></div><div><b id="aOgr" style="color:#16A34A">0</b><span>öğrenildi</span></div><div><b id="aAkt" style="color:#DC2626">0</b><span>tekrarda</span></div></div>
+    <h3 style="font:800 .95rem 'Plus Jakarta Sans';margin:.6rem 0 .3rem">Neden yanlış yapıyorum?</h3><div id="aNeden"></div>
+    <h3 style="font:800 .95rem 'Plus Jakarta Sans';margin:1rem 0 .3rem">Hangi derste?</h3><div id="aDers"></div>
+    <p class="gizlilik" id="aYorum" style="font-size:.9rem;color:#334155"></p>
+  </section>
+
+  <div class="alt">
+    <div class="kart"><h2>💡 Neden 1, 3, 7, 14 gün?</h2><ul class="ipucu">
+      <li>Öğrendiğimiz şeyi zamanla unuturuz; aralıklı tekrar unutmayı yavaşlatır.</li>
+      <li>Soruyu tekrar çözebildiğinde bir sonraki tekrar daha ileri bir güne atılır.</li>
+      <li>Yine yanlış yaparsan baştan başlar: ertesi gün yeniden sorulur.</li>
+      <li>4 tekrarı da doğru geçen hata <b>öğrenildi</b> sayılır.</li></ul></div>
+    <div class="kart"><h2>✏️ İyi bir kayıt için</h2><ul class="ipucu">
+      <li>Sadece cevabı değil, <b>neden</b> yanlış yaptığını da seç.</li>
+      <li>Denemeden sonraki gün yanlışlarını hemen deftere ekle.</li>
+      <li>Tekrar ederken önce cevaba bakmadan çözmeyi dene.</li></ul></div>
+  </div>
+  <div class="cta"><div><b>Aynı konuda tekrar tekrar mı takılıyorsun?</b><p>Kalemdaş öğretmenin o konuyu birebir, adım adım anlatsın.</p></div><a href="ozel-ders.html">Kalemdaş'ı keşfet →</a></div>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var DERS=["Matematik","Fen Bilimleri","Türkçe","İnkılap Tarihi","Sosyal Bilgiler","Din Kültürü","İngilizce","Fizik","Kimya","Biyoloji","Edebiyat","Tarih","Coğrafya","Geometri","Diğer"];
+var NEDEN=[{id:"bilgi",ad:"Konuyu bilmiyordum"},{id:"dikkat",ad:"Dikkatsizlik"},{id:"okuma",ad:"Soruyu yanlış okudum"},{id:"islem",ad:"İşlem hatası"},{id:"sure",ad:"Süre yetmedi"}];
+var ARALIK=[1,3,7,14];
+var RENK=["#2563EB","#16A34A","#DC2626","#B45309","#7C3AED","#0891B2","#DB2777","#65A30D","#EA580C"];
+function bugun(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function ekle(g,n){var d=new Date(g+"T12:00:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function trTarih(g){var d=new Date(g+"T12:00:00");return d.toLocaleDateString("tr-TR",{day:"numeric",month:"long"})}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+/* ---------- depolama: IndexedDB, yoksa bellek ---------- */
+var db=null,bellek=[],KAYIT=[];
+function ac(){return new Promise(function(ok){try{var r=indexedDB.open("kk-hata-defteri",1);r.onupgradeneeded=function(){r.result.createObjectStore("hatalar",{keyPath:"id"})};r.onsuccess=function(){db=r.result;ok()};r.onerror=function(){ok()}}catch(e){ok()}})}
+function hepsi(){if(!db)return Promise.resolve(bellek.slice());return new Promise(function(ok){var t=db.transaction("hatalar").objectStore("hatalar").getAll();t.onsuccess=function(){ok(t.result)};t.onerror=function(){ok([])}})}
+function koy(h){if(!db){bellek=bellek.filter(function(x){return x.id!==h.id});bellek.push(h);return Promise.resolve()}return new Promise(function(ok,no){var t=db.transaction("hatalar","readwrite");t.objectStore("hatalar").put(h);t.oncomplete=ok;t.onerror=function(){no(t.error)}})}
+function sil(id){if(!db){bellek=bellek.filter(function(x){return x.id!==id});return Promise.resolve()}return new Promise(function(ok){var t=db.transaction("hatalar","readwrite");t.objectStore("hatalar").delete(id);t.oncomplete=ok})}
+var urller=[];function url(b){var u=URL.createObjectURL(b);urller.push(u);return u}
+function yenile(){urller.forEach(function(u){URL.revokeObjectURL(u)});urller=[];return hepsi().then(function(l){KAYIT=l.sort(function(a,b){return b.olusma-a.olusma});ciz()})}
+/* ---------- sekmeler ---------- */
+var SEK={tTekrar:"pTekrar",tYeni:"pYeni",tTum:"pTum",tAnaliz:"pAnaliz"};
+function sekme(id){Object.keys(SEK).forEach(function(k){$(k).setAttribute("aria-selected",k===id);$(SEK[k]).hidden=k!==id})}
+Object.keys(SEK).forEach(function(k){$(k).addEventListener("click",function(){sekme(k)})});
+/* ---------- form ---------- */
+var foto=null,neden="bilgi";
+$("ders").innerHTML=DERS.map(function(d){return "<option>"+d+"</option>"}).join("");
+function nedenCiz(){$("neden").innerHTML=NEDEN.map(function(n){return '<button type="button" class="cip" data-v="'+n.id+'" aria-pressed="'+(n.id===neden)+'">'+n.ad+'</button>'}).join("");
+  [].forEach.call($("neden").children,function(b){b.addEventListener("click",function(){neden=b.dataset.v;nedenCiz()})})}
+nedenCiz();
+try{var sd=localStorage.getItem("kk-hata-son-ders");if(sd)$("ders").value=sd}catch(e){}
+$("foto").addEventListener("change",function(){var f=this.files[0];if(!f)return;kucult(f).then(function(b){foto=b;var k=$("fotoKutu");k.querySelector("span")&&k.querySelector("span").remove();var im=k.querySelector("img")||document.createElement("img");im.src=URL.createObjectURL(b);im.alt="Seçilen soru fotoğrafı";k.insertBefore(im,$("foto"))})});
+function kucult(f){return new Promise(function(ok){var im=new Image();im.onload=function(){var s=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){ok(b||f)},"image/jpeg",.78)};im.onerror=function(){ok(f)};im.src=URL.createObjectURL(f)})}
+$("kaydet").addEventListener("click",function(){var konu=$("konu").value.trim();
+  if(!konu&&!foto){$("konu").focus();$("konu").placeholder="Konu ya da fotoğraf ekle";TN_titret($("konu"));return}
+  var g=bugun(),h={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),olusma:Date.now(),ders:$("ders").value,konu:konu||"Konusuz soru",neden:neden,dogru:$("dogru").value.trim(),not:$("not").value.trim(),foto:foto,asama:0,sonraki:ekle(g,ARALIK[0]),gecmis:[]};
+  try{localStorage.setItem("kk-hata-son-ders",h.ders)}catch(e){}
+  koy(h).then(function(){foto=null;$("konu").value="";$("dogru").value="";$("not").value="";var k=$("fotoKutu");k.querySelector("img")&&k.querySelector("img").remove();if(!k.querySelector("span")){var sp=document.createElement("span");sp.textContent="📷 Fotoğraf çek ya da seç";k.insertBefore(sp,$("foto"))}$("foto").value="";
+    return yenile()}).then(function(){bildir("Deftere eklendi ✓ İlk tekrarı "+trTarih(h.sonraki)+" günü.")}).catch(function(){bildir("Kaydedilemedi. Cihazda yer kalmamış olabilir.")})});
+function TN_titret(el){el.classList.remove("titre");void el.offsetWidth;el.classList.add("titre")}
+function bildir(m){var d=document.createElement("div");d.textContent=m;d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0F172A;color:#fff;padding:.7rem 1.1rem;border-radius:14px;font:700 .9rem Inter;z-index:50;box-shadow:0 8px 24px rgba(15,23,42,.3)";document.body.appendChild(d);setTimeout(function(){d.remove()},2800)}
+/* ---------- tekrar ---------- */
+function bugunkuler(){var g=bugun();return KAYIT.filter(function(h){return h.asama<4&&h.sonraki<=g}).sort(function(a,b){return a.sonraki<b.sonraki?-1:1})}
+function basamak(a){return '<div class="basamak" title="'+a+' / 4 tekrar">'+[0,1,2,3].map(function(i){return '<i class="'+(i<a?"d":"")+'"></i>'}).join("")+'</div>'}
+function nAd(id){var n=NEDEN.filter(function(x){return x.id===id})[0];return n?n.ad:""}
+function tekrarCiz(){var l=bugunkuler(),p=$("pTekrar");
+  if(!KAYIT.length){p.innerHTML='<div class="bos-durum"><img src="maskot.svg" alt=""><b>Defterin henüz boş.</b><p style="margin:.4rem 0 1rem">Denemede ya da ödevde yanlış yaptığın ilk soruyu ekleyerek başla.</p><button class="btn ana" id="ilkEkle">➕ İlk hatamı ekle</button></div>';$("ilkEkle").onclick=function(){sekme("tYeni")};return}
+  if(!l.length){var y=KAYIT.filter(function(h){return h.asama<4}).sort(function(a,b){return a.sonraki<b.sonraki?-1:1})[0];
+    p.innerHTML='<div class="bos-durum"><img src="maskot.svg" alt=""><b>Bugünlük tekrar bitti! 🎉</b><p style="margin:.4rem 0">'+(y?"Sıradaki tekrar: <b>"+trTarih(y.sonraki)+"</b>":"Bütün hataların öğrenildi. Muhteşem!")+'</p></div>';return}
+  var h=l[0];
+  p.innerHTML='<h2>🔁 Bugün tekrar <small style="font:600 .85rem Inter;color:#64748B;margin-left:auto">'+l.length+' soru kaldı</small></h2><div class="tekrar-kart">'+(h.foto?'<div class="foto"><img src="'+url(h.foto)+'" alt="Soru fotoğrafı"></div>':'')+
+   '<div class="ic"><h3>'+esc(h.konu)+'</h3><span class="rozet">'+esc(h.ders)+'</span><span class="rozet neden">'+nAd(h.neden)+'</span>'+basamak(h.asama)+
+   '<p style="margin-top:.6rem;font-size:.92rem;color:#334155">Önce cevaba bakmadan tekrar çöz. Sonra kontrol et.</p>'+
+   '<div id="cevapAlan"></div><div class="eylem"><button class="btn" id="goster">👀 Cevabı ve notumu göster</button></div></div></div>';
+  $("goster").onclick=function(){$("cevapAlan").innerHTML='<div class="gizli-cevap">'+(h.dogru?"<b>Doğru cevap:</b> "+esc(h.dogru):"<i>Doğru cevap yazılmamış.</i>")+(h.not?"<br><br><b>Notum:</b> "+esc(h.not):"")+'</div>';
+    this.parentNode.innerHTML='<button class="btn yesil" id="bildim">✓ Bu sefer doğru çözdüm</button><button class="btn kirmizi" id="bilemedim">✗ Yine yanlış</button>';
+    $("bildim").onclick=function(){h.asama++;h.gecmis.push({g:bugun(),ok:1});h.sonraki=h.asama<4?ekle(bugun(),ARALIK[h.asama]):"9999-12-31";koy(h).then(yenile).then(function(){bildir(h.asama>=4?"Öğrenildi! 🏆 Bu hata artık defterden çıktı.":"Süper! Sıradaki tekrar "+trTarih(h.sonraki)+".")})};
+    $("bilemedim").onclick=function(){h.asama=0;h.gecmis.push({g:bugun(),ok:0});h.sonraki=ekle(bugun(),1);koy(h).then(yenile).then(function(){bildir("Sorun değil, yarın tekrar soracağım.")})}}}
+/* ---------- liste ---------- */
+function listeCiz(){var fd=$("fDers").value,fu=$("fDurum").value;
+  var l=KAYIT.filter(function(h){return (!fd||h.ders===fd)&&(!fu||(fu==="ogrenildi"?h.asama>=4:h.asama<4))});
+  $("liste").innerHTML=l.length?l.map(function(h){return '<div class="mini"><div class="k" style="'+(h.foto?"background-image:url("+url(h.foto)+")":"")+'">'+(h.foto?"":"📝")+'</div><div class="i"><b>'+esc(h.konu)+'</b>'+esc(h.ders)+' · '+nAd(h.neden)+basamak(Math.min(h.asama,4))+'</div><div class="alt-s"><span>'+(h.asama>=4?"✓ Öğrenildi":"Tekrar: "+trTarih(h.sonraki))+'</span><button class="sil" data-id="'+h.id+'" aria-label="Sil" title="Sil">🗑️</button></div></div>'}).join(""):'<p class="bos-durum">Bu filtrede kayıt yok.</p>';
+  [].forEach.call($("liste").querySelectorAll(".sil"),function(b){b.onclick=function(){if(confirm("Bu hata defterden silinsin mi? Bu işlem geri alınamaz."))sil(b.dataset.id).then(yenile)}})}
+$("fDers").addEventListener("change",listeCiz);$("fDurum").addEventListener("change",listeCiz);
+/* ---------- analiz ---------- */
+function analizCiz(){var ogr=KAYIT.filter(function(h){return h.asama>=4}).length;$("aTop").textContent=KAYIT.length;$("aOgr").textContent=ogr;$("aAkt").textContent=KAYIT.length-ogr;
+  function cub(el,say,adf){var k=Object.keys(say).sort(function(a,b){return say[b]-say[a]}),mx=Math.max.apply(null,k.map(function(x){return say[x]}).concat([1]));
+    el.innerHTML=k.length?k.map(function(x,i){return '<div class="cubuk" style="--r:'+RENK[i%RENK.length]+'"><span>'+adf(x)+'</span><i style="width:'+(say[x]/mx*100)+'%"></i><b>'+say[x]+'</b></div>'}).join(""):'<p style="color:#94A3B8;font-size:.85rem">Henüz veri yok.</p>';return k[0]}
+  var sn={},sd={};KAYIT.forEach(function(h){sn[h.neden]=(sn[h.neden]||0)+1;sd[h.ders]=(sd[h.ders]||0)+1});
+  var bn=cub($("aNeden"),sn,nAd),bd=cub($("aDers"),sd,function(x){return esc(x)});
+  var Y={bilgi:"Konu eksiği öne çıkıyor: bu konuların anlatımını tekrar dinlemek işe yarar.",dikkat:"En çok dikkatsizlikten kaybediyorsun: soruyu bitirince bir kez kontrol etme alışkanlığı kazan.",okuma:"Soruyu yanlış okumak öne çıkıyor: soru kökündeki “değildir, olamaz” gibi ifadelerin altını çiz.",islem:"İşlem hataları öne çıkıyor: işlemleri alt alta, düzenli yazmak hatayı azaltır.",sure:"Süre yetmiyor: süreli mini testlerle hızlanabilirsin; Etüt Masası'nda 25 dakikalık bloklar dene."};
+  $("aYorum").innerHTML=KAYIT.length>=5?"💡 "+Y[bn]+(bd?" En çok hata <b>"+esc(bd)+"</b> dersinde.":""):"5 hata kaydedince sana bir yorum yapacağım."}
+function ciz(){var n=bugunkuler().length;$("sTekrar").textContent=n;$("sTekrar").className=n?"":"sifir";$("sTum").textContent=KAYIT.length;$("sTum").className=KAYIT.length?"":"sifir";
+  var ds={};KAYIT.forEach(function(h){ds[h.ders]=1});var fd=$("fDers").value;$("fDers").innerHTML='<option value="">Bütün dersler</option>'+Object.keys(ds).map(function(d){return "<option"+(d===fd?" selected":"")+">"+esc(d)+"</option>"}).join("");
+  tekrarCiz();listeCiz();analizCiz()}
+window.__hd={KAYIT:function(){return KAYIT},bugun:bugun,ekle:ekle};
+ac().then(yenile);
+})();
+</script>
+</body>
+</html>

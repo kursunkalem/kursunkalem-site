@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Etüt Masası · Odak Sayacı · Kurşun Kalem</title>
+<meta name="description" content="25, 40 ya da 50 dakikalık odak bloklarıyla ders çalış, molanı unutma. Günlük hedef, çalışma serisi ve haftalık grafik. Ücretsiz, üyelik gerektirmez."/>
+<meta property="og:title" content="Etüt Masası · Kurşun Kalem"/>
+<meta property="og:description" content="Odaklan, mola ver, serini koru! Ücretsiz ders çalışma sayacı."/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="teneffus-ortak.css?v=2"/>
+<link rel="stylesheet" href="arac-ortak.css?v=1"/>
+<style>
+.masa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.sayac{text-align:center}
+.mod{display:inline-flex;background:#F1F5F9;border-radius:14px;padding:4px;gap:4px;margin-bottom:.8rem}
+.mod button{border:0;background:none;border-radius:11px;padding:.45rem .9rem;font:800 .88rem "Plus Jakarta Sans";color:#475569}
+.mod button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:0 2px 6px rgba(15,23,42,.12)}
+.halka{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:0 auto}
+.halka svg{width:100%;height:100%;transform:rotate(-90deg)}
+.halka circle{fill:none;stroke-width:14}
+.halka .iz{stroke:#E2E8F0}.halka .dolu{stroke:var(--r,#1D4ED8);stroke-linecap:round;transition:stroke-dashoffset .5s linear}
+.halka .orta{position:absolute;inset:0;display:grid;place-content:center;gap:.2rem}
+.halka .zaman{font:800 clamp(3rem,13vw,4.4rem)/1 "Plus Jakarta Sans";letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.halka .durum{font:700 .9rem Inter;color:#64748B}
+.halka .ders-ad{font:800 1rem "Plus Jakarta Sans";color:var(--r,#1D4ED8)}
+.kontrol{display:flex;justify-content:center;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+.kontrol .btn{font-size:1rem;padding:.75rem 1.3rem}
+.kontrol .btn.ana{min-width:150px;justify-content:center}
+.hedef{display:flex;align-items:center;gap:.7rem;margin-top:.3rem}
+.hedef .bar{flex:1;height:14px;background:#E2E8F0;border-radius:99px;overflow:hidden}.hedef .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FACC15,#F59E0B);transition:width .4s}
+.hedef b{font:800 .95rem "Plus Jakarta Sans";white-space:nowrap}
+.kutu3{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin:1rem 0}
+.kutu3 div{border:2px solid #E2E8F0;border-radius:16px;padding:.6rem .4rem;text-align:center}
+.kutu3 b{display:block;font:800 1.5rem "Plus Jakarta Sans"}.kutu3 span{font:600 .74rem Inter;color:#64748B}
+.grafik{display:flex;align-items:flex-end;gap:.45rem;height:140px;padding-top:.5rem}
+.grafik div{flex:1;display:flex;flex-direction:column;align-items:center;gap:.3rem;height:100%;justify-content:flex-end}
+.grafik i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:#BFDBFE;min-height:3px}
+.grafik div.bugun i{background:var(--mavi)}
+.grafik small{font:700 .72rem Inter;color:#64748B}.grafik em{font:700 .7rem Inter;font-style:normal;color:#334155}
+.oturumlar{max-height:180px;overflow:auto;font-size:.85rem}
+.oturumlar li{list-style:none;display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px dashed #E2E8F0}
+.anahtar{display:flex;align-items:center;gap:.5rem;font:600 .88rem Inter;color:#334155;margin:.35rem 0}
+.anahtar input{accent-color:var(--mavi);width:18px;height:18px}
+.soz{font-family:Caveat,cursive;font-size:1.45rem;color:#1D4ED8;text-align:center;margin-top:.9rem;min-height:2rem}
+body.odak-acik{background:#0F172A}
+body.odak-acik .panel.sayac-panel{background:#0F172A;border-color:#334155;box-shadow:none;color:#fff}
+body.odak-acik .halka .iz{stroke:#1E293B}
+body.odak-acik .mod{background:#1E293B}
+@media(max-width:820px){.masa{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html"><img src="logo.svg" alt="" onerror="this.src='maskot.svg'"/>Kurşun Kalem</a>
+  <div class="sag"><a class="geri" href="index.html#araclar">← Ana sayfa</a></div>
+</header>
+<nav class="arac-nav" aria-label="Araçlar"><a href="calisma-plani.html">🗓️ Çalışma Planı</a><a href="hata-defteri.html">📒 Hata Defteri</a><a href="etut-masasi.html" aria-current="page">⏱️ Etüt Masası</a><a href="ders.html">🎬 Ders Anlatımları</a></nav>
+<main>
+  <div class="baslik"><div><h1>Etüt <mark>Masası</mark></h1><p>Odaklan, mola ver, serini koru. Çalıştığın her dakika burada birikir.</p></div></div>
+  <div class="masa">
+    <section class="panel sayac-panel sayac" id="sayacPanel">
+      <div class="mod" role="group" aria-label="Mod"><button type="button" data-m="odak" aria-pressed="true">🎯 Odak</button><button type="button" data-m="mola" aria-pressed="false">☕ Mola</button></div>
+      <div class="halka"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="iz" cx="100" cy="100" r="88"/><circle class="dolu" id="dolu" cx="100" cy="100" r="88"/></svg>
+        <div class="orta"><span class="ders-ad" id="dersAd"></span><span class="zaman" id="zaman" role="timer" aria-live="off">25:00</span><span class="durum" id="durum">Başlamaya hazır</span></div></div>
+      <div class="kontrol"><button class="btn ana" id="basla">▶ Başla</button><button class="btn" id="sifirla" aria-label="Sıfırla">↺</button><button class="btn" id="atla">⏭ Atla</button></div>
+      <p class="soz" id="soz"></p>
+    </section>
+    <div>
+      <section class="panel">
+        <h2>⚙️ Bu blok</h2>
+        <div class="alan"><span class="lbl">Ders</span><div class="cipler" id="dersler"></div></div>
+        <div class="iki">
+          <div class="alan"><span class="lbl">Odak süresi</span><div class="cipler" id="odakSec"></div></div>
+          <div class="alan"><span class="lbl">Mola süresi</span><div class="cipler" id="molaSec"></div></div>
+        </div>
+        <label class="anahtar"><input type="checkbox" id="sesli" checked/> Süre bitince zil çalsın</label>
+        <label class="anahtar"><input type="checkbox" id="otoMola" checked/> Odak bitince mola otomatik başlasın</label>
+        <label class="anahtar"><input type="checkbox" id="karanlik"/> Çalışırken ekranı karart (odak modu)</label>
+      </section>
+      <section class="panel">
+        <h2>🏆 Bugün</h2>
+        <div class="hedef"><div class="bar"><i id="hedefBar"></i></div><b id="hedefYazi"></b></div>
+        <div class="alan" style="margin:.6rem 0 0"><label for="hedef" style="font-size:.82rem">Günlük hedef: <span class="deger" id="hedefD"></span></label><input type="range" id="hedef" min="30" max="360" step="15" value="120"/></div>
+        <div class="kutu3"><div><b id="kBugun">0</b><span>dk bugün</span></div><div><b id="kOturum">0</b><span>odak bloğu</span></div><div><b id="kSeri">0</b><span>gün seri 🔥</span></div></div>
+        <h2 style="font-size:1rem">📈 Son 7 gün</h2>
+        <div class="grafik" id="grafik"></div>
+        <h2 style="font-size:1rem;margin-top:1rem">📋 Bugünkü bloklar</h2>
+        <ul class="oturumlar" id="oturumlar"></ul>
+      </section>
+    </div>
+  </div>
+  <div class="alt">
+    <div class="kart"><h2>💡 Neden bloklarla çalışmalı?</h2><ul class="ipucu">
+      <li>Kısa ve net bir süre belirlemek başlamayı kolaylaştırır.</li>
+      <li>Molada ekrandan uzaklaş: su iç, biraz yürü, gözlerini dinlendir.</li>
+      <li>Her gün en az bir odak bloğu tamamlarsan serin büyür.</li>
+      <li>Telefon bildirimlerini blok bitene kadar kapat.</li></ul></div>
+    <div class="kart"><h2>🗓️ Planın var mı?</h2><p style="font-size:.9rem;color:#334155;line-height:1.5">Çalışma Planı Oluşturucu'da her bloğun yanındaki ⏱️ simgesine bastığında o ders ve süre burada hazır gelir.</p><a class="btn" href="calisma-plani.html" style="margin-top:.7rem;text-decoration:none;color:inherit">🗓️ Planımı oluştur</a></div>
+  </div>
+  <p class="gizlilik">🔒 Çalışma kayıtların yalnızca bu cihazda, bu tarayıcıda saklanır.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var DERS=[["Matematik","#2563EB"],["Fen","#16A34A"],["Türkçe","#DC2626"],["İnkılap / Sosyal","#B45309"],["İngilizce","#7C3AED"],["Din Kültürü","#0891B2"],["Deneme","#0F172A"],["Diğer","#64748B"]];
+var SOZ=["Bir blok, bir adım. ✏️","Telefon uzakta, kalem elde!","Zor soru seni güçlendirir.","Mola hak edildi, keyfini çıkar ☕","Bugün dünden biraz daha iyi.","Yavaş ama düzenli ilerle."];
+function oku(k,v){try{var x=JSON.parse(localStorage.getItem(k));return x==null?v:x}catch(e){return v}}
+function yaz(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var A=oku("kk-etut-ayar",{ders:"Matematik",odak:25,mola:5,sesli:true,otoMola:true,karanlik:false,hedef:120});
+var LOG=oku("kk-etut-log",[]);
+var q=new URLSearchParams(location.search),qd=q.get("ders"),qdk=+q.get("dk");
+if(qd){var es=DERS.map(function(d){return d[0]});A.ders=es.indexOf(qd)>-1?qd:(/fen|fizik|kimya|biyoloji/i.test(qd)?"Fen":/matem|geometri/i.test(qd)?"Matematik":/türkçe|edebiyat/i.test(qd)?"Türkçe":/inkılap|tarih|sosyal|coğrafya/i.test(qd)?"İnkılap / Sosyal":/ingilizce/i.test(qd)?"İngilizce":/din/i.test(qd)?"Din Kültürü":/deneme/i.test(qd)?"Deneme":"Diğer");}
+if(qdk>=5&&qdk<=180)A.odak=qdk;
+var mod="odak",calisiyor=false,bitis=0,kalan=A.odak*60,toplam=A.odak*60,tik=null;
+function g(d){d=d||new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function renk(){var d=DERS.filter(function(x){return x[0]===A.ders})[0];return d?d[1]:"#1D4ED8"}
+function cip(el,l,s,f){el.innerHTML=l.map(function(x){return '<button type="button" class="cip" data-v="'+x.v+'" aria-pressed="'+(String(x.v)===String(s))+'">'+x.a+'</button>'}).join("");[].forEach.call(el.children,function(b){b.onclick=function(){f(b.dataset.v)}})}
+function ayarCiz(){
+  cip($("dersler"),DERS.map(function(d){return {v:d[0],a:d[0]}}),A.ders,function(v){A.ders=v;kaydetA();ayarCiz();goster()});
+  var od=[25,40,50];if(od.indexOf(A.odak)<0)od.push(A.odak);
+  cip($("odakSec"),od.map(function(v){return {v:v,a:v+" dk"}}),A.odak,function(v){A.odak=+v;kaydetA();ayarCiz();if(!calisiyor&&mod==="odak")hazirla()});
+  cip($("molaSec"),[5,10,15].map(function(v){return {v:v,a:v+" dk"}}),A.mola,function(v){A.mola=+v;kaydetA();ayarCiz();if(!calisiyor&&mod==="mola")hazirla()});
+  $("sesli").checked=A.sesli;$("otoMola").checked=A.otoMola;$("karanlik").checked=A.karanlik;$("hedef").value=A.hedef;$("hedefD").textContent=dk(A.hedef);
+  [].forEach.call(document.querySelectorAll(".mod button"),function(b){b.setAttribute("aria-pressed",b.dataset.m===mod)})}
+function kaydetA(){yaz("kk-etut-ayar",A)}
+["sesli","otoMola","karanlik"].forEach(function(k){$(k).onchange=function(){A[k]=this.checked;kaydetA();karart()}});
+$("hedef").oninput=function(){A.hedef=+this.value;$("hedefD").textContent=dk(A.hedef);kaydetA();istat()};
+function dk(n){return n>=60?Math.floor(n/60)+" sa"+(n%60?" "+n%60+" dk":""):n+" dk"}
+function hazirla(){toplam=(mod==="odak"?A.odak:A.mola)*60;kalan=toplam;goster()}
+function mmss(s){s=Math.max(0,Math.ceil(s));return ("0"+Math.floor(s/60)).slice(-2)+":"+("0"+s%60).slice(-2)}
+var C=2*Math.PI*88;$("dolu").style.strokeDasharray=C;
+function goster(){$("zaman").textContent=mmss(kalan);$("dolu").style.strokeDashoffset=C*(1-kalan/toplam);
+  document.documentElement.style.setProperty("--r",mod==="mola"?"#16A34A":renk());$("dersAd").textContent=mod==="mola"?"☕ Mola":A.ders;
+  $("durum").textContent=calisiyor?(mod==="odak"?"Odaklan…":"Dinlen…"):(kalan<toplam?"Duraklatıldı":"Başlamaya hazır");
+  $("basla").textContent=calisiyor?"⏸ Duraklat":(kalan<toplam?"▶ Devam":"▶ Başla");
+  document.title=calisiyor?mmss(kalan)+" · "+(mod==="odak"?A.ders:"Mola")+" · Etüt Masası":"Etüt Masası · Odak Sayacı · Kurşun Kalem"}
+function karart(){document.body.classList.toggle("odak-acik",A.karanlik&&calisiyor&&mod==="odak")}
+function baslat(){if(calisiyor){calisiyor=false;clearInterval(tik);kalan=(bitis-Date.now())/1000;goster();karart();return}
+  sesHazirla();calisiyor=true;bitis=Date.now()+kalan*1000;tik=setInterval(adim,250);goster();karart();$("soz").textContent=SOZ[Math.floor(Math.random()*SOZ.length)]}
+function adim(){kalan=(bitis-Date.now())/1000;if(kalan<=0){kalan=0;bitti()}goster()}
+function bitti(){clearInterval(tik);calisiyor=false;karart();
+  if(mod==="odak"){var dakika=Math.round(toplam/60);LOG.push({g:g(),d:A.ders,dk:dakika,t:Date.now()});LOG=LOG.slice(-2000);yaz("kk-etut-log",LOG);istat();zil(3);bildir("Odak bloğu bitti! 🎉 "+dakika+" dk "+A.ders);
+    mod="mola";ayarCiz();hazirla();if(A.otoMola)baslat()}
+  else{zil(2);bildir("Mola bitti, hazırsan yeni blok seni bekliyor ✏️");mod="odak";ayarCiz();hazirla()}}
+function atla(){clearInterval(tik);calisiyor=false;karart();mod=mod==="odak"?"mola":"odak";ayarCiz();hazirla()}
+$("basla").onclick=baslat;$("sifirla").onclick=function(){clearInterval(tik);calisiyor=false;karart();hazirla()};$("atla").onclick=atla;
+[].forEach.call(document.querySelectorAll(".mod button"),function(b){b.onclick=function(){if(calisiyor&&!confirm("Sayaç çalışıyor. Moda geçilirse bu blok sayılmaz. Emin misin?"))return;clearInterval(tik);calisiyor=false;karart();mod=b.dataset.m;ayarCiz();hazirla()}});
+document.addEventListener("keydown",function(e){if(e.code==="Space"&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();baslat()}});
+/* ses */
+var AC=null;function sesHazirla(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}}
+function zil(n){if(!A.sesli||!AC)return;for(var i=0;i<n;i++){(function(i){var t=AC.currentTime+i*.45,o=AC.createOscillator(),v=AC.createGain();o.type="sine";o.frequency.value=i%2?784:1047;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.35,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(v);v.connect(AC.destination);o.start(t);o.stop(t+.42)})(i)}}
+function bildir(m){var d=document.createElement("div");d.textContent=m;d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0F172A;color:#fff;padding:.75rem 1.1rem;border-radius:14px;font:700 .92rem Inter;z-index:50;box-shadow:0 8px 24px rgba(15,23,42,.3)";document.body.appendChild(d);setTimeout(function(){d.remove()},3500)}
+/* istatistik */
+function istat(){var bg=g(),bugun=LOG.filter(function(x){return x.g===bg}),top=bugun.reduce(function(t,x){return t+x.dk},0);
+  $("kBugun").textContent=top;$("kOturum").textContent=bugun.length;$("hedefBar").style.width=Math.min(100,top/A.hedef*100)+"%";$("hedefYazi").textContent=top>=A.hedef?"Hedef tamam! 🎉":dk(top)+" / "+dk(A.hedef);
+  var gunler={};LOG.forEach(function(x){gunler[x.g]=(gunler[x.g]||0)+x.dk});
+  var s=0,d=new Date();if(!gunler[g(d)])d.setDate(d.getDate()-1);while(gunler[g(d)]){s++;d.setDate(d.getDate()-1)}$("kSeri").textContent=s;
+  var yedi=[],mx=1;for(var i=6;i>=0;i--){var x=new Date();x.setDate(x.getDate()-i);var k=g(x),v=gunler[k]||0;mx=Math.max(mx,v);yedi.push({k:k,v:v,a:x.toLocaleDateString("tr-TR",{weekday:"short"})})}
+  $("grafik").innerHTML=yedi.map(function(y){return '<div class="'+(y.k===bg?"bugun":"")+'"><em>'+(y.v||"")+'</em><i style="height:'+(y.v/mx*100)+'%"></i><small>'+y.a+'</small></div>'}).join("");
+  $("oturumlar").innerHTML=bugun.length?bugun.slice().reverse().map(function(x){return "<li><span>"+new Date(x.t).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})+" · "+x.d+"</span><b>"+x.dk+" dk</b></li>"}).join(""):'<li style="color:#94A3B8">Bugün henüz blok yok. İlkini başlat!</li>'}
+window.addEventListener("beforeunload",function(e){if(calisiyor&&mod==="odak"){e.preventDefault();e.returnValue=""}});
+ayarCiz();hazirla();istat();
+window.__etut={bitir:function(){bitis=Date.now()-1;if(!calisiyor){calisiyor=true;tik=setInterval(adim,250)}},LOG:function(){return LOG},A:A,mod:function(){return mod}};
+})();
+</script>
+</body>
+</html>

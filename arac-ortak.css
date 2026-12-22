@@ -1,0 +1,25 @@
+/* Kurşun Kalem Araçlar · teneffus-ortak.css üzerine ek görünüm */
+.arac-nav{max-width:960px;margin:0 auto .4rem;padding:0 1rem;display:flex;gap:.45rem;flex-wrap:wrap}
+.arac-nav a{font:700 .85rem Inter;text-decoration:none;color:#334155;background:#fff;border:1.5px solid #CBD5E1;border-radius:999px;padding:.4rem .85rem}
+.arac-nav a[aria-current=page]{background:var(--navy);border-color:var(--navy);color:#FACC15}
+.panel{background:#fff;border:2.5px solid var(--navy);border-radius:24px;box-shadow:0 8px 0 var(--navy);padding:1.1rem 1.2rem 1.3rem}
+.panel+.panel{margin-top:1.2rem}
+.panel h2{font:800 1.15rem "Plus Jakarta Sans";margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.alan{margin-bottom:1rem}
+.alan>label,.alan>.lbl{display:block;font:700 .88rem Inter;margin-bottom:.4rem;color:#1E293B}
+.alan small{font-weight:500;color:#64748B}
+.cipler{display:flex;flex-wrap:wrap;gap:.4rem}
+.cip{border:2px solid #CBD5E1;background:#fff;border-radius:999px;padding:.4rem .8rem;font:700 .85rem Inter;color:#334155}
+.cip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#FACC15}
+.cip.zor[aria-pressed=true]{background:#DC2626;border-color:#DC2626;color:#fff}
+input[type=range]{width:100%;accent-color:var(--mavi)}
+input[type=text],input[type=number],select,textarea{width:100%;font:500 .95rem Inter;padding:.6rem .75rem;border:2px solid #CBD5E1;border-radius:12px;background:#fff;color:var(--navy)}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus,.cip:focus-visible,.btn:focus-visible{outline:3px solid #93C5FD;outline-offset:1px}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.deger{font:800 1rem "Plus Jakarta Sans";color:var(--mavi)}
+.gizlilik{font-size:.82rem;color:#64748B;margin-top:.6rem}
+.bos-durum{text-align:center;color:#64748B;padding:1.5rem 1rem}
+.bos-durum img{width:70px;display:block;margin:0 auto .5rem}
+@media(max-width:700px){.iki{grid-template-columns:1fr}}
+@media print{.arac-nav,.ust,.cta,.yazdirma,.alt{display:none!important}body{background:#fff}.panel{box-shadow:none;border-width:1.5px}}
