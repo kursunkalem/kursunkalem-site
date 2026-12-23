@@ -139,6 +139,13 @@
 .dr-mesaj svg{width:34px;height:34px;color:var(--soluk);opacity:.7}
 .dr-yukle{width:28px;height:28px;border:3px solid var(--cizgi);border-top-color:var(--r);border-radius:50%;animation:drDon .8s linear infinite}
 @keyframes drDon{to{transform:rotate(1turn)}}
+.dr-ikili{transition:grid-template-columns .3s}
+.dr-ikili.notgenis{grid-template-columns:minmax(300px,.72fr) minmax(0,1.7fr)}
+.dr-ikili.notgenis .dr-kartlar{grid-template-columns:1fr}
+.dr-ikili.notgenis .dr-hiz{margin-left:0}
+.dr-ikili.notgenis .dr-ipucu{display:none}
+.dr-arac #drGenis[aria-pressed=true]{background:color-mix(in srgb,var(--r) 14%,transparent);color:var(--r)}
+.dr-alan.tasar{cursor:grab}.dr-alan.tasar.surukle{cursor:grabbing;user-select:none}
 /* hazırlanıyor */
 .dr-hazirlik{display:none;grid-column:1/-1;place-items:center;padding:40px 20px;text-align:center;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--r) 10%,transparent),transparent 70%)}
 .dr-ikili.bos{height:auto}
@@ -164,7 +171,7 @@
   .dr-govde.cekmece .dr-liste{transform:none}
   .dr-perde{position:fixed;inset:0;z-index:55;background:rgba(15,23,42,.45)}
   .dr-govde.cekmece .dr-perde{display:block}}
-@media (max-width:980px){.dr-ikili{grid-template-columns:minmax(0,1fr);height:auto}
+@media (max-width:980px){.dr-ikili,.dr-ikili.notgenis{grid-template-columns:minmax(0,1fr);height:auto}#drGenis{display:none!important}
   .dr-sol{border-right:0;border-bottom:1px solid var(--cizgi);overflow:visible}
   .dr-pdf{height:78vh}
   .dr-ozet{display:none}}
@@ -206,7 +213,7 @@
 <div class="dr-pdf" id="drPdf"><div class="dr-arac"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Ders notu</b>
 <button type="button" id="drSOnce" aria-label="Önceki sayfa" title="Önceki sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span class="dr-sn" id="drSayfa">–</span><button type="button" id="drSSonra" aria-label="Sonraki sayfa" title="Sonraki sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><span class="ay"></span>
 <button type="button" id="drKucult" aria-label="Uzaklaştır" title="Uzaklaştır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="drYuzde" title="Genişliğe sığdır">100%</button><button type="button" id="drBuyut" aria-label="Yakınlaştır" title="Yakınlaştır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><span class="ay"></span>
-<button type="button" id="drTam" aria-label="Tam ekran" title="Tam ekran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button><a id="drIndir" href="#" download aria-label="PDF'yi indir" title="PDF'yi indir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></a></div>
+<button type="button" id="drGenis" aria-pressed="false" aria-label="Notu genişlet" title="Notu genişlet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 10l3 2-3 2"/></svg></button><button type="button" id="drTam" aria-label="Tam ekran" title="Tam ekran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button><a id="drIndir" href="#" download aria-label="PDF'yi indir" title="PDF'yi indir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></a></div>
 <div class="dr-alan" id="drAlan"></div></div>
 <div class="dr-hazirlik"><div><img src="maskot.svg?v=2" alt=""><h3>Bu konu hazırlanıyor</h3><p>Öğretmenimiz bu konunun anlatım videosunu ve ders notunu hazırlıyor. O zamana kadar aşağıdakilerle çalışabilirsin.</p>
 <div class="dr-kartlar"><a class="dr-mini" href="ozel-ders.html"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4-1 11-11-3-3L5 16z"/><path d="m14 6 3 3"/></svg></span><span><b>Kalemdaş'a sor</b><span>Takıldığın yeri birebir çözelim</span></span></a><a class="dr-mini" href="teneffus.html"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3M15 12h.01M17.5 13.5h.01"/></svg></span><span><b>Teneffüs oyunları</b><span>Konuyu oynayarak tekrar et</span></span></a><a class="dr-mini" href="hata-defteri.html"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span><span><b>Hata Defteri</b><span>Yanlışlarını kaydet, tekrar et</span></span></a></div></div></div>
@@ -338,7 +345,7 @@ function ciz(){if(!doc)return;var no=++cizNo,d=doc,oran=alan.scrollTop/Math.max(
   cs.forEach(function(c,i){zin=zin.then(function(){return d.getPage(i+1)}).then(function(p){if(no!==cizNo||d!==doc)return;
     var v1=p.getViewport({scale:1}),s=w/v1.width*olcek,v=p.getViewport({scale:s*dpr});
     c.width=Math.floor(v.width);c.height=Math.floor(v.height);c.style.width=Math.floor(v.width/dpr)+'px';c.style.height=Math.floor(v.height/dpr)+'px';
-    if(ilk){ilk=false;alan.innerHTML='';alan.appendChild(frag);alan.scrollTop=oran*alan.scrollHeight}
+    if(ilk){ilk=false;alan.innerHTML='';alan.appendChild(frag);alan.scrollTop=oran*alan.scrollHeight;alan.scrollLeft=(alan.scrollWidth-alan.clientWidth)/2;alan.classList.toggle('tasar',alan.scrollWidth>alan.clientWidth+2)}
     return p.render({canvasContext:c.getContext('2d'),viewport:v}).promise})});
   zin.then(sayfaYaz);$('drYuzde').textContent=Math.round(olcek*100)+'%'}
 var cizNo=0;
@@ -348,8 +355,16 @@ alan.addEventListener('scroll',sayfaYaz,{passive:true});
 function git(n){var c=alan.querySelector('canvas[data-n="'+n+'"]');if(c)alan.scrollTo({top:c.offsetTop-alan.offsetTop-14,behavior:'smooth'})}
 $('drSOnce').addEventListener('click',function(){if(doc)git(Math.max(1,simdiki()-1))});
 $('drSSonra').addEventListener('click',function(){if(doc)git(Math.min(doc.numPages,simdiki()+1))});
-$('drBuyut').addEventListener('click',function(){if(doc&&olcek<3){olcek=Math.min(3,olcek*1.25);ciz()}});
-$('drKucult').addEventListener('click',function(){if(doc&&olcek>.5){olcek=Math.max(.5,olcek/1.25);ciz()}});
+function genisMi(){return ikili.classList.contains('notgenis')}
+var listeOnce=null;function genisYap(v){ikili.classList.toggle('notgenis',v);if(genis()){if(v){listeOnce=govde.classList.contains('kapali');govde.classList.add('kapali')}else if(listeOnce===false)govde.classList.remove('kapali')}$('drGenis').setAttribute('aria-pressed',v);$('drGenis').title=v?'Videoyu büyüt':'Notu genişlet'}
+$('drGenis').addEventListener('click',function(){genisYap(!genisMi())});
+/* + : önce not paneli genişler, sonra sayfa büyür */
+$('drBuyut').addEventListener('click',function(){if(!doc)return;if(!genisMi()&&innerWidth>980&&olcek<=1){genisYap(true);return}if(olcek<3){olcek=Math.min(3,olcek*1.25);ciz()}});
+$('drKucult').addEventListener('click',function(){if(!doc)return;if(olcek>1){olcek=Math.max(1,olcek/1.25);ciz();return}if(genisMi()){genisYap(false);return}if(olcek>.5){olcek=Math.max(.5,olcek/1.25);ciz()}});
+/* büyütülmüş sayfayı fareyle sürükleyerek gez */
+var sur=null;alan.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0||alan.scrollWidth<=alan.clientWidth+2)return;sur={x:e.clientX,y:e.clientY,l:alan.scrollLeft,t:alan.scrollTop};alan.classList.add('surukle');e.preventDefault()});
+addEventListener('pointermove',function(e){if(!sur)return;alan.scrollLeft=sur.l-(e.clientX-sur.x);alan.scrollTop=sur.t-(e.clientY-sur.y)});
+addEventListener('pointerup',function(){if(sur){sur=null;alan.classList.remove('surukle')}});
 $('drYuzde').addEventListener('click',function(){if(doc&&olcek!==1){olcek=1;ciz()}});
 $('drTam').addEventListener('click',function(){var p=$('drPdf');
   if(document.fullscreenElement){document.exitFullscreen();return}
