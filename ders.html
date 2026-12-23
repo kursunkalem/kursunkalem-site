@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css?v=20261209l"/>
 <link rel="stylesheet" href="gece.css?v=12"/>
 <script>try{var t=localStorage.getItem("kk-tema");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<!-- __ders5 -->
 <title>Ders Anlatımları: Öğretmen Videosu ve PDF Not | Kurşun Kalem</title>
 <meta name="description" content="LGS konularında öğretmen anlatım videoları ve PDF ders notları yan yana: izle, notunu takip et, kaldığın yerden devam et."/>
 <link rel="canonical" href="https://kursunkalemdijitalokul.com.tr/ders.html"/>
@@ -20,71 +21,154 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta name="apple-mobile-web-app-title" content="Kurşun Kalem"/>
 <style id="dr-stil">
-.dr{--dr-ana:#1D4ED8;--dr-kart:#fff;--dr-cizgi:#E2E8F0;--dr-yazi:#0F172A;--dr-soluk:#64748B;--dr-zemin:#F8FAFC}
-[data-theme=dark] .dr{--dr-kart:#111A2E;--dr-cizgi:#23304A;--dr-yazi:#E2E8F0;--dr-soluk:#94A3B8;--dr-zemin:#0B1222}
-.dr{padding:20px 0 56px;color:var(--dr-yazi)}
-.dr-kap{max-width:1640px;margin:0 auto;padding:0 clamp(12px,2.4vw,32px)}
-.dr-arac-nav{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:14px}
-.dr-arac-nav a{font:700 .85rem Inter,sans-serif;text-decoration:none;color:var(--dr-yazi);background:var(--dr-kart);border:1.5px solid var(--dr-cizgi);border-radius:999px;padding:.4rem .85rem}
-.dr-arac-nav a[aria-current=page]{background:#0F172A;border-color:#0F172A;color:#FACC15}
-.dr-ust{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
-.dr-ust h1{font:800 clamp(26px,3vw,38px)/1.15 "Plus Jakarta Sans",Inter,sans-serif;margin:4px 0 6px}
-.dr-ust p{margin:0;color:var(--dr-soluk);font-size:16px}
-.dr-ilerleme{min-width:220px}
-.dr-ilerleme b{display:block;font-size:14px;margin-bottom:6px}
-.dr-cubuk{height:10px;border-radius:99px;background:var(--dr-cizgi);overflow:hidden}
-.dr-cubuk i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22C55E,#16A34A);transition:width .4s}
-.dr-dersler{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:8px;scrollbar-width:thin}
-.dr-dersler button{flex:none;border:2px solid var(--dr-cizgi);background:var(--dr-kart);color:var(--dr-yazi);border-radius:99px;padding:9px 16px;font:700 15px Inter,sans-serif;cursor:pointer}
-.dr-dersler button[aria-pressed=true]{border-color:var(--r);background:var(--r);color:#fff}
-.dr-govde{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.dr{--ana:#1D4ED8;--kart:#fff;--cizgi:#E5E9F0;--yazi:#0F172A;--soluk:#64748B;--zemin:#F6F8FB;--yumusak:#EEF2F7;--r:#2563EB;
+  --golge:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06)}
+[data-theme=dark] .dr{--kart:#111A2E;--cizgi:#23304A;--yazi:#E2E8F0;--soluk:#94A3B8;--zemin:#0B1222;--yumusak:#16213A;--golge:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
+.dr{background:var(--zemin);color:var(--yazi);padding:18px 0 64px;font-family:Inter,system-ui,sans-serif}
+.dr *{box-sizing:border-box}
+.dr [hidden]{display:none!important}
+.dr-kap{max-width:1600px;margin:0 auto;padding:0 clamp(12px,2.2vw,32px)}
+.dr svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* üst */
+.dr-yol{display:flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;color:var(--soluk);margin-bottom:10px}
+.dr-yol a{color:var(--soluk);text-decoration:none}.dr-yol a:hover{color:var(--ana)}
+.dr-yol svg{width:14px;height:14px}
+.dr-ust{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:18px}
+.dr-ust h1{font:800 clamp(24px,2.6vw,34px)/1.15 "Plus Jakarta Sans",Inter,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.dr-ust p{margin:0;color:var(--soluk);font-size:15.5px;max-width:640px;line-height:1.5}
+.dr-ozet{display:flex;gap:10px;flex-wrap:wrap}
+.dr-ozet div{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:10px 16px;min-width:118px;box-shadow:var(--golge)}
+.dr-ozet b{display:block;font:800 22px/1.1 "Plus Jakarta Sans",sans-serif}
+.dr-ozet span{font:600 12.5px Inter,sans-serif;color:var(--soluk)}
+.dr-araclar{display:flex;gap:6px;flex-wrap:wrap}
+.dr-araclar a{display:inline-flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;text-decoration:none;color:var(--soluk);padding:6px 10px;border-radius:9px}
+.dr-araclar a:hover{background:var(--kart);color:var(--yazi)}
+.dr-araclar svg{width:15px;height:15px}
+.dr-perde{display:none}
+/* ders sekmeleri */
+.dr-dersler{display:flex;gap:4px;overflow-x:auto;padding:4px;background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;margin-bottom:16px;scrollbar-width:none;box-shadow:var(--golge)}
+.dr-dersler::-webkit-scrollbar{display:none}
+.dr-dersler button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;color:var(--soluk);border-radius:10px;padding:10px 14px;font:700 14.5px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.dr-dersler button:hover{background:var(--yumusak);color:var(--yazi)}
+.dr-dersler button[aria-pressed=true]{background:var(--r);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--r) 35%,transparent)}
+.dr-dersler .nk{width:9px;height:9px;border-radius:50%;background:var(--r)}
+.dr-dersler button[aria-pressed=true] .nk{background:#fff}
+.dr-dersler em{font-style:normal;font:700 11.5px Inter,sans-serif;padding:2px 7px;border-radius:99px;background:var(--yumusak);color:var(--soluk)}
+.dr-dersler button[aria-pressed=true] em{background:rgba(255,255,255,.22);color:#fff}
+/* çalışma alanı */
+.dr-govde{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}
 .dr-govde.kapali{grid-template-columns:minmax(0,1fr)}
 .dr-govde.kapali .dr-liste{display:none}
-.dr-liste{background:var(--dr-kart);border:1px solid var(--dr-cizgi);border-radius:18px;padding:10px;max-height:calc(100vh - 120px);overflow:auto;position:sticky;top:90px}
-.dr-unite{margin:6px 0 10px}
-.dr-unite h3{font:800 13px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--dr-soluk);margin:8px 8px 6px}
-.dr-konu{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;color:var(--dr-yazi);padding:9px 10px;border-radius:12px;font:600 14.5px/1.3 Inter,sans-serif;cursor:pointer}
-.dr-konu:hover{background:var(--dr-zemin)}
-.dr-konu[aria-current=true]{background:color-mix(in srgb,var(--r) 14%,transparent)}
-.dr-konu .im{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--dr-cizgi);font-size:12px;color:var(--dr-soluk)}
-.dr-konu.ok .im{background:#22C55E;border-color:#22C55E;color:#fff}
+.dr-liste{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;box-shadow:var(--golge);position:sticky;top:84px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;overflow:hidden}
+.dr-liste-bas{padding:14px 14px 10px;border-bottom:1px solid var(--cizgi)}
+.dr-liste-bas b{display:flex;justify-content:space-between;font:800 14px Inter,sans-serif;margin-bottom:8px}
+.dr-liste-bas b span{color:var(--soluk);font-weight:600}
+.dr-cubuk{height:6px;border-radius:99px;background:var(--yumusak);overflow:hidden}
+.dr-cubuk i{display:block;height:100%;width:0;border-radius:99px;background:#16A34A;transition:width .4s}
+.dr-ara{margin-top:10px;position:relative}
+.dr-ara svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--soluk)}
+.dr-ara input{width:100%;border:1px solid var(--cizgi);background:var(--zemin);color:var(--yazi);border-radius:10px;padding:8px 10px 8px 32px;font:500 13.5px Inter,sans-serif;outline:none}
+.dr-ara input:focus{border-color:var(--r);box-shadow:0 0 0 3px color-mix(in srgb,var(--r) 18%,transparent)}
+.dr-konular{overflow:auto;padding:6px 8px 10px}
+.dr-unite h3{display:flex;justify-content:space-between;font:700 11.5px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--soluk);margin:12px 8px 6px}
+.dr-konu{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;border:0;background:none;color:var(--yazi);padding:9px 10px;border-radius:10px;font:600 14px/1.35 Inter,sans-serif;cursor:pointer;position:relative}
+.dr-konu:hover{background:var(--yumusak)}
+.dr-konu[aria-current=true]{background:color-mix(in srgb,var(--r) 10%,transparent)}
+.dr-konu[aria-current=true]::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--r)}
+.dr-konu .im{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--cizgi);color:var(--soluk);margin-top:-1px}
+.dr-konu .im svg{width:11px;height:11px}
+.dr-konu.ok .im{background:#16A34A;border-color:#16A34A;color:#fff}
 .dr-konu[aria-current=true] .im{border-color:var(--r);color:var(--r)}
 .dr-konu.ok[aria-current=true] .im{color:#fff}
-.dr-sahne{min-width:0}
-.dr-bas{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.dr-bas .dr-ac{border:1px solid var(--dr-cizgi);background:var(--dr-kart);color:var(--dr-yazi);border-radius:12px;padding:8px 12px;font:700 14px Inter,sans-serif;cursor:pointer}
-.dr-bas h2{margin:0;font:800 clamp(19px,1.8vw,24px)/1.25 "Plus Jakarta Sans",Inter,sans-serif}
-.dr-bas small{display:block;color:var(--dr-soluk);font:600 13px Inter,sans-serif;margin-bottom:2px}
-.dr-ikili{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
-.dr-video{position:relative;border-radius:18px;overflow:hidden;background:#0B1020;aspect-ratio:16/9;box-shadow:0 10px 30px rgba(15,23,42,.18)}
+.dr-konu .ad{flex:1}
+.dr-konu small{display:block;font:500 12px Inter,sans-serif;color:var(--soluk);margin-top:2px}
+.dr-etk{font:700 10.5px Inter,sans-serif;padding:2px 7px;border-radius:99px;background:var(--yumusak);color:var(--soluk);white-space:nowrap;margin-top:2px}
+.dr-etk.hazir{background:#DCFCE7;color:#15803D}
+[data-theme=dark] .dr-etk.hazir{background:#14532D;color:#BBF7D0}
+.dr-bulunamadi{padding:18px 10px;color:var(--soluk);font-size:13.5px;text-align:center}
+/* sahne */
+.dr-sahne{min-width:0;background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;box-shadow:var(--golge);overflow:hidden}
+.dr-bas{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--cizgi)}
+.dr-ikon{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);border-radius:10px;cursor:pointer;flex:none}
+.dr-ikon:hover{background:var(--yumusak)}
+.dr-ikon[disabled]{opacity:.35;cursor:default;background:var(--kart)}
+.dr-bas .bb{flex:1;min-width:0}
+.dr-bas small{display:flex;align-items:center;gap:6px;color:var(--soluk);font:600 12.5px Inter,sans-serif;margin-bottom:2px}
+.dr-bas small i{width:8px;height:8px;border-radius:50%;background:var(--r)}
+.dr-bas h2{margin:0;font:800 clamp(17px,1.5vw,21px)/1.25 "Plus Jakarta Sans",Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-bas .sag{display:flex;gap:6px;align-items:center}
+.dr-sira{font:600 12.5px Inter,sans-serif;color:var(--soluk);padding:0 6px;white-space:nowrap}
+.dr-ikili{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);height:clamp(560px,calc(100vh - 170px),900px)}
+.dr-sol{display:flex;flex-direction:column;min-width:0;min-height:0;border-right:1px solid var(--cizgi);overflow:auto}
+.dr-video{position:relative;background:#0B1020;aspect-ratio:16/9;flex:none}
 .dr-video video{display:block;width:100%;height:100%;background:#000}
-.dr-bos{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;color:#fff;background:radial-gradient(circle at 50% 35%,#3B5BDB,#1E1B4B)}
-.dr-bos img{width:clamp(54px,7vw,84px);animation:drSall 1.6s ease-in-out infinite alternate}
-.dr-bos b{font:800 clamp(16px,1.6vw,21px) "Plus Jakarta Sans",sans-serif}
-.dr-bos span{opacity:.8;font-size:14px}
-.dr-video.yok .dr-bos{display:flex}
-@keyframes drSall{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
-.dr-eylem{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.dr-btn{border:0;border-radius:12px;padding:11px 16px;font:700 15px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.dr-btn.ana{background:var(--dr-ana);color:#fff}
-.dr-btn.ikincil{background:var(--dr-kart);color:var(--dr-yazi);border:1px solid var(--dr-cizgi)}
-.dr-btn.tamam{background:#22C55E;color:#fff}
-.dr-btn[disabled]{opacity:.45;cursor:default}
-.dr-pdf{background:var(--dr-kart);border:1px solid var(--dr-cizgi);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;height:clamp(440px,76vh,880px)}
-.dr-arac{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--dr-cizgi);flex-wrap:wrap}
-.dr-arac b{font:700 14px Inter,sans-serif;margin-right:auto}
-.dr-arac button,.dr-arac a{min-width:36px;height:36px;display:inline-grid;place-items:center;border:1px solid var(--dr-cizgi);background:var(--dr-zemin);color:var(--dr-yazi);border-radius:10px;font:700 15px Inter,sans-serif;cursor:pointer;text-decoration:none;padding:0 9px}
-.dr-arac .dr-sn{font:600 13px Inter,sans-serif;color:var(--dr-soluk);min-width:74px;text-align:center}
-.dr-alan{flex:1;overflow:auto;background:#E5E7EB;padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.dr-alt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:14px}
+.dr-kontrol{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dr-btn{border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);border-radius:10px;padding:9px 14px;font:700 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:background .15s}
+.dr-btn:hover{background:var(--yumusak)}
+.dr-btn.ana{background:var(--ana);border-color:var(--ana);color:#fff}
+.dr-btn.ana:hover{filter:brightness(1.08)}
+.dr-btn.tamam{background:#16A34A;border-color:#16A34A;color:#fff}
+.dr-btn[disabled]{opacity:.4;cursor:default}
+.dr-hiz{display:inline-flex;border:1px solid var(--cizgi);border-radius:10px;overflow:hidden;margin-left:auto}
+.dr-hiz button{border:0;background:var(--kart);color:var(--soluk);font:700 12.5px Inter,sans-serif;padding:8px 9px;cursor:pointer}
+.dr-hiz button+button{border-left:1px solid var(--cizgi)}
+.dr-hiz button[aria-pressed=true]{background:var(--yumusak);color:var(--yazi)}
+.dr-kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.dr-mini{display:flex;gap:12px;align-items:center;border:1px solid var(--cizgi);border-radius:12px;padding:12px;text-decoration:none;color:var(--yazi);background:var(--kart);cursor:pointer;text-align:left;font:inherit}
+.dr-mini:hover{border-color:color-mix(in srgb,var(--r) 45%,var(--cizgi))}
+.dr-mini .ik{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:color-mix(in srgb,var(--r) 12%,transparent);color:var(--r)}
+.dr-mini b{display:block;font:700 13.5px/1.3 Inter,sans-serif}
+.dr-mini span{display:block;font:500 12.5px/1.35 Inter,sans-serif;color:var(--soluk);margin-top:1px}
+/* PDF */
+.dr-pdf{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--kart)}
+.dr-pdf:fullscreen{height:100vh}
+.dr-arac{display:flex;align-items:center;gap:4px;padding:8px 10px;border-bottom:1px solid var(--cizgi)}
+.dr-arac>b{display:flex;align-items:center;gap:7px;font:700 13.5px Inter,sans-serif;margin-right:auto;white-space:nowrap}
+.dr-arac>b svg{color:var(--r)}
+.dr-arac button,.dr-arac a{min-width:32px;height:32px;display:inline-grid;place-items:center;border:0;background:none;color:var(--yazi);border-radius:8px;cursor:pointer;text-decoration:none;padding:0 6px;font:700 12.5px Inter,sans-serif}
+.dr-arac button:hover,.dr-arac a:hover{background:var(--yumusak)}
+.dr-arac svg{width:16px;height:16px}
+.dr-arac .ay{width:1px;height:20px;background:var(--cizgi);margin:0 4px}
+.dr-arac .dr-sn{font:600 12.5px Inter,sans-serif;color:var(--soluk);min-width:56px;text-align:center;white-space:nowrap}
+.dr-alan{flex:1;min-height:0;overflow:auto;background:var(--yumusak);padding:14px}
 [data-theme=dark] .dr-alan{background:#060B16}
-.dr-alan canvas{background:#fff;box-shadow:0 3px 12px rgba(15,23,42,.18);border-radius:4px;max-width:none}
+.dr-alan canvas{display:block;margin:0 auto 14px;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.12),0 6px 18px rgba(15,23,42,.08);border-radius:3px}
 .dr-alan iframe{width:100%;height:100%;border:0;background:#fff}
-.dr-mesaj{margin:auto;text-align:center;color:var(--dr-soluk);font:600 15px Inter,sans-serif;padding:20px}
-.dr-mesaj i{display:block;font-style:normal;font-size:40px;margin-bottom:6px}
-.dr-pdf:fullscreen{height:100vh;border-radius:0}
-.dr-not{margin-top:14px;font-size:14px;color:var(--dr-soluk)}
-@media (max-width:1250px){.dr-govde{grid-template-columns:minmax(0,1fr)}.dr-liste{position:static;max-height:none}}
-@media (max-width:900px){.dr-ikili{grid-template-columns:minmax(0,1fr)}.dr-pdf{height:78vh}.dr-ilerleme{width:100%}}
+.dr-mesaj{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--soluk);font:600 14px Inter,sans-serif;padding:20px}
+.dr-mesaj svg{width:34px;height:34px;color:var(--soluk);opacity:.7}
+.dr-yukle{width:28px;height:28px;border:3px solid var(--cizgi);border-top-color:var(--r);border-radius:50%;animation:drDon .8s linear infinite}
+@keyframes drDon{to{transform:rotate(1turn)}}
+/* hazırlanıyor */
+.dr-hazirlik{display:none;grid-column:1/-1;place-items:center;padding:40px 20px;text-align:center;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--r) 10%,transparent),transparent 70%)}
+.dr-ikili.bos{height:auto}
+.dr-ikili.bos>.dr-sol,.dr-ikili.bos>.dr-pdf{display:none}
+.dr-ikili.bos .dr-hazirlik{display:grid}
+.dr-hazirlik>div{max-width:560px}
+.dr-hazirlik img{width:92px;animation:drSall 1.8s ease-in-out infinite alternate}
+.dr-hazirlik h3{font:800 24px/1.25 "Plus Jakarta Sans",sans-serif;margin:12px 0 6px}
+.dr-hazirlik p{color:var(--soluk);margin:0 0 20px;line-height:1.55}
+.dr-hazirlik .dr-kartlar{text-align:left}
+@keyframes drSall{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.dr-video-yok{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;padding:20px;background:radial-gradient(circle at 50% 35%,#334FB4,#141A3A)}
+.dr-video.yok .dr-video-yok{display:flex}
+.dr-video-yok img{width:64px}
+.dr-video-yok b{font:800 18px "Plus Jakarta Sans",sans-serif}
+.dr-video-yok span{opacity:.8;font-size:13.5px}
+.dr-ipucu{font:500 12.5px/1.5 Inter,sans-serif;color:var(--soluk);margin:0}
+.dr-ipucu kbd{font:700 11px Inter,sans-serif;border:1px solid var(--cizgi);border-bottom-width:2px;border-radius:5px;padding:1px 5px;background:var(--kart);color:var(--yazi)}
+/* duyarlı */
+@media (max-width:1280px){.dr-govde{grid-template-columns:minmax(0,1fr)}
+  .dr-liste{position:fixed;z-index:60;left:0;top:0;bottom:0;width:min(330px,88vw);max-height:none;border-radius:0 16px 16px 0;transform:translateX(-105%);transition:transform .25s}
+  .dr-govde:not(.kapali) .dr-liste{display:flex}
+  .dr-govde.cekmece .dr-liste{transform:none}
+  .dr-perde{position:fixed;inset:0;z-index:55;background:rgba(15,23,42,.45)}
+  .dr-govde.cekmece .dr-perde{display:block}}
+@media (max-width:980px){.dr-ikili{grid-template-columns:minmax(0,1fr);height:auto}
+  .dr-sol{border-right:0;border-bottom:1px solid var(--cizgi);overflow:visible}
+  .dr-pdf{height:78vh}
+  .dr-ozet{display:none}}
+@media (max-width:600px){.dr-bas h2{white-space:normal}.dr-sira{display:none}.dr-hiz{margin-left:0}.dr-ipucu{display:none}.dr-arac .ay,#drYuzde{display:none}.dr-arac{gap:0;padding:6px}.dr-arac .dr-sn{min-width:40px}}
 </style></head><body>
 <header class="nav"><div class="wrap nav-in">
   <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"/><span>Kurşun Kalem Dijital Okul</span></a>
@@ -94,23 +178,38 @@
   <div class="nav-cta"><button type="button" class="tema-btn" aria-label="Gece modunu aç/kapat" title="Gece modu"><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="btn ghost" href="/uygulama.html?baslat=giris">Giriş Yap</a><a class="btn primary" href="dene.html">Ücretsiz Deneyin</a></div>
 </div></header>
 <main class="dr"><div class="dr-kap">
-<nav class="dr-arac-nav" aria-label="Araçlar"><a href="calisma-plani.html">🗓️ Çalışma Planı</a><a href="hata-defteri.html">📒 Hata Defteri</a><a href="etut-masasi.html">⏱️ Etüt Masası</a><a href="ders.html" aria-current="page">🎬 Ders Anlatımları</a></nav>
-<div class="dr-ust"><div><span class="kicker">Ders Anlatımları</span><h1>Öğretmenini izle, notun hemen yanında</h1><p>Öğretmen anlatımı ve o dersin PDF notu yan yana. İzlediğin konular ✓ ile işaretlenir, kaldığın yerden devam edersin.</p></div>
-<div class="dr-ilerleme"><b id="drIlerYazi">0 / 0 konu izlendi</b><div class="dr-cubuk"><i id="drIlerCubuk"></i></div></div></div>
+<nav class="dr-yol" aria-label="Sayfa yolu"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Ana sayfa</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Ders Anlatımları</span></nav>
+<div class="dr-ust"><div><h1>Ders Anlatımları</h1><p>Öğretmen anlatımını izlerken ders notunu yanında takip et. İzlediğin konular işaretlenir, kaldığın saniyeden devam edersin.</p>
+<div class="dr-araclar" style="margin-top:10px"><a href="calisma-plani.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Çalışma Planı</a><a href="hata-defteri.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Hata Defteri</a><a href="etut-masasi.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg>Etüt Masası</a></div></div>
+<div class="dr-ozet"><div><b id="drOzDers">6</b><span>ders</span></div><div><b id="drOzHazir">–</b><span>hazır konu</span></div><div><b id="drOzIzl">0</b><span>izlediğin konu</span></div></div></div>
 <div class="dr-dersler" id="drDersler" role="group" aria-label="Dersler"></div>
 <div class="dr-govde" id="drGovde">
-<aside class="dr-liste" id="drListe" aria-label="Konu listesi"></aside>
-<section class="dr-sahne">
-<div class="dr-bas"><button type="button" class="dr-ac" id="drListeAc" aria-controls="drListe">☰ Konular</button><div><small id="drYol"></small><h2 id="drBaslik">Konu seçin</h2></div></div>
-<div class="dr-ikili">
-<div>
+<div class="dr-perde" id="drPerde"></div>
+<aside class="dr-liste" id="drListe" aria-label="Konu listesi">
+<div class="dr-liste-bas"><b id="drListeBas">Konular <span></span></b><div class="dr-cubuk"><i id="drCubuk"></i></div>
+<label class="dr-ara"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="drAra" type="search" placeholder="Konu ara…" autocomplete="off"></label></div>
+<div class="dr-konular" id="drKonular"></div></aside>
+<section class="dr-sahne" aria-live="polite">
+<div class="dr-bas"><button type="button" class="dr-ikon" id="drListeAc" aria-controls="drListe" title="Konu listesi" aria-label="Konu listesini aç/kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+<div class="bb"><small><i></i><span id="drYol"></span></small><h2 id="drBaslik">Konu seçin</h2></div>
+<div class="sag"><span class="dr-sira" id="drSira"></span><button type="button" class="dr-ikon" id="drOnceki" aria-label="Önceki konu" title="Önceki konu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="dr-ikon" id="drSonraki" aria-label="Sonraki konu" title="Sonraki konu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+<div class="dr-ikili" id="drIkili">
+<div class="dr-sol">
 <div class="dr-video" id="drVideoKutu"><video id="drVideo" controls playsinline preload="metadata" controlslist="nodownload"></video>
-<div class="dr-bos"><img src="maskot.svg?v=2" alt=""><b>Bu konunun anlatım videosu yakında eklenecek</b><span>Bu arada PDF notuna göz atabilirsin.</span></div></div>
-<div class="dr-eylem"><button type="button" class="dr-btn ikincil" id="drOnceki">← Önceki</button><button type="button" class="dr-btn ikincil" id="drIzledim">✓ İzledim olarak işaretle</button><button type="button" class="dr-btn ana" id="drSonraki">Sonraki konu →</button></div>
-<p class="dr-not">İpucu: Video yüzde 90'ına gelince konu otomatik olarak izlendi sayılır. Takıldığın soruyu <a href="hata-defteri.html">Hata Defteri</a>'ne ekleyebilirsin.</p>
-</div>
-<div class="dr-pdf" id="drPdf"><div class="dr-arac"><b>📄 Ders notu</b><button type="button" id="drSOnce" aria-label="Önceki sayfa">‹</button><span class="dr-sn" id="drSayfa">–</span><button type="button" id="drSSonra" aria-label="Sonraki sayfa">›</button><button type="button" id="drKucult" aria-label="Uzaklaştır">−</button><button type="button" id="drBuyut" aria-label="Yakınlaştır">+</button><button type="button" id="drTam" aria-label="Tam ekran" title="Tam ekran">⤢</button><a id="drIndir" href="#" download aria-label="PDF'yi indir" title="İndir">⬇</a></div>
+<div class="dr-video-yok"><img src="maskot.svg?v=2" alt=""><b>Anlatım videosu hazırlanıyor</b><span>Bu arada yandaki ders notunu inceleyebilirsin.</span></div></div>
+<div class="dr-alt">
+<div class="dr-kontrol"><button type="button" class="dr-btn" id="drIzledim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>İzledim olarak işaretle</span></button>
+<div class="dr-hiz" id="drHiz" role="group" aria-label="Oynatma hızı"><button type="button" data-h="0.75">0.75×</button><button type="button" data-h="1" aria-pressed="true">1×</button><button type="button" data-h="1.25">1.25×</button><button type="button" data-h="1.5">1.5×</button><button type="button" data-h="2">2×</button></div></div>
+<div class="dr-kartlar" id="drKartlar"></div>
+<p class="dr-ipucu">Video %90'a ulaşınca konu otomatik olarak izlendi sayılır. Kısayollar: <kbd>Boşluk</kbd> oynat/durdur · <kbd>←</kbd><kbd>→</kbd> 5 sn · <kbd>N</kbd> sonraki konu</p>
+</div></div>
+<div class="dr-pdf" id="drPdf"><div class="dr-arac"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Ders notu</b>
+<button type="button" id="drSOnce" aria-label="Önceki sayfa" title="Önceki sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span class="dr-sn" id="drSayfa">–</span><button type="button" id="drSSonra" aria-label="Sonraki sayfa" title="Sonraki sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><span class="ay"></span>
+<button type="button" id="drKucult" aria-label="Uzaklaştır" title="Uzaklaştır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="drYuzde" title="Genişliğe sığdır">100%</button><button type="button" id="drBuyut" aria-label="Yakınlaştır" title="Yakınlaştır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><span class="ay"></span>
+<button type="button" id="drTam" aria-label="Tam ekran" title="Tam ekran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button><a id="drIndir" href="#" download aria-label="PDF'yi indir" title="PDF'yi indir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></a></div>
 <div class="dr-alan" id="drAlan"></div></div>
+<div class="dr-hazirlik"><div><img src="maskot.svg?v=2" alt=""><h3>Bu konu hazırlanıyor</h3><p>Öğretmenimiz bu konunun anlatım videosunu ve ders notunu hazırlıyor. O zamana kadar aşağıdakilerle çalışabilirsin.</p>
+<div class="dr-kartlar"><a class="dr-mini" href="ozel-ders.html"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4-1 11-11-3-3L5 16z"/><path d="m14 6 3 3"/></svg></span><span><b>Kalemdaş'a sor</b><span>Takıldığın yeri birebir çözelim</span></span></a><a class="dr-mini" href="teneffus.html"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3M15 12h.01M17.5 13.5h.01"/></svg></span><span><b>Teneffüs oyunları</b><span>Konuyu oynayarak tekrar et</span></span></a><a class="dr-mini" href="hata-defteri.html"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span><span><b>Hata Defteri</b><span>Yanlışlarını kaydet, tekrar et</span></span></a></div></div></div>
 </div></section></div></div>
 <script>
 (function(){
@@ -119,8 +218,8 @@
    Her konunun videosu ve PDF'si "dersler" klasöründe, konunun id'si ile durur:
      dersler/<id>.mp4   (öğretmen anlatım videosu)
      dersler/<id>.pdf   (ders notu)
-   Örnek: id 'mat-carpanlar' ise dersler/mat-carpanlar.mp4 ve dersler/mat-carpanlar.pdf
-   Dosya henüz yoksa sayfa "yakında eklenecek" yazar.
+   Örnek: id 'mat-karekok' ise dersler/mat-karekok.mp4 ve dersler/mat-karekok.pdf
+   Dosya yoksa konu listede "Yakında" görünür.
    İsterseniz bir konuya ogretmen:'Ad Soyad' ekleyebilirsiniz.
    ================================================================ */
 var KLASOR = 'dersler/';
@@ -151,73 +250,118 @@ var PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 function $(i){return document.getElementById(i)}
 function oku(k,v){try{return JSON.parse(localStorage.getItem(k))||v}catch(e){return v}}
 function yaz(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var izl=oku('kk-ders-izlendi',{}), konum=oku('kk-ders-konum',{}), tum=[], dersSec=null, aktif=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var SVG={tik:'<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>',oyn:'<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="m9 6 10 6-10 6z"/></svg>',
+ ileri:'<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',doc:'<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+ defter:'<svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>'};
+var izl=oku('kk-ders-izlendi',{}),konum=oku('kk-ders-konum',{}),hizK=oku('kk-ders-hiz',1),tum=[],dersSec=null,aktif=null,durum={},arama='';
 DERSLER.forEach(function(d){d.uniteler.forEach(function(u){u.konular.forEach(function(k){k.ders=d;k.unite=u;tum.push(k)})})});
-var video=$('drVideo'), vKutu=$('drVideoKutu'), alan=$('drAlan'), govde=$('drGovde');
+var video=$('drVideo'),vKutu=$('drVideoKutu'),alan=$('drAlan'),govde=$('drGovde'),ikili=$('drIkili');
+function vUrl(k){return k.video||KLASOR+k.id+'.mp4'}function pUrl(k){return k.pdf||KLASOR+k.id+'.pdf'}
 function dersKonular(d){return tum.filter(function(k){return k.ders===d})}
-function dersCiz(){$('drDersler').innerHTML=DERSLER.map(function(d){return '<button type="button" data-d="'+d.id+'" style="--r:'+d.renk+'" aria-pressed="'+(d===dersSec)+'">'+d.ikon+' '+d.ad+'</button>'}).join('')}
-function listeCiz(){var d=dersSec;govde.style.setProperty('--r',d.renk);
-  $('drListe').innerHTML=d.uniteler.map(function(u){return '<div class="dr-unite"><h3>'+u.ad+'</h3>'+u.konular.map(function(k){
-    return '<button type="button" class="dr-konu'+(izl[k.id]?' ok':'')+'" data-k="'+k.id+'" aria-current="'+(k===aktif)+'"><span class="im">'+(izl[k.id]?'✓':'▶')+'</span>'+k.ad+'</button>'}).join('')+'</div>'}).join('');
+function bul(id){return tum.filter(function(k){return k.id===id})[0]}
+function genis(){return innerWidth>1280}
+/* hangi konular hazır? */
+function kontrol(u){return fetch(u,{method:'HEAD',cache:'no-cache'}).then(function(r){return r.ok},function(){return false})}
+var kontrolSoz=Promise.all(tum.map(function(k){return Promise.all([kontrol(vUrl(k)),kontrol(pUrl(k))]).then(function(r){durum[k.id]={v:r[0],p:r[1]}})})).then(function(){ozet();dersCiz();listeCiz()});
+function hazir(k){var s=durum[k.id];return s&&(s.v||s.p)}
+function ozet(){$('drOzDers').textContent=DERSLER.length;$('drOzHazir').textContent=tum.filter(hazir).length+' / '+tum.length;$('drOzIzl').textContent=tum.filter(function(k){return izl[k.id]}).length}
+function dersCiz(){$('drDersler').innerHTML=DERSLER.map(function(d){var ks=dersKonular(d),h=ks.filter(hazir).length;
+  return '<button type="button" data-d="'+d.id+'" style="--r:'+d.renk+'" aria-pressed="'+(d===dersSec)+'"><span class="nk"></span>'+esc(d.ad)+(Object.keys(durum).length?'<em>'+h+'/'+ks.length+'</em>':'')+'</button>'}).join('')}
+function listeCiz(){var d=dersSec;document.querySelector('.dr').style.setProperty('--r',d.renk);
+  var q=arama.toLocaleLowerCase('tr'),toplam=0;
+  var html=d.uniteler.map(function(u){var ks=u.konular.filter(function(k){return !q||(k.ad+' '+u.ad).toLocaleLowerCase('tr').indexOf(q)>=0});toplam+=ks.length;if(!ks.length)return '';
+    return '<div class="dr-unite"><h3>'+esc(u.ad)+'</h3>'+ks.map(function(k){var s=durum[k.id],etk='';
+      if(s)etk=hazir(k)?'<span class="dr-etk hazir">'+(s.v?'Video':'Not')+'</span>':'<span class="dr-etk">Yakında</span>';
+      return '<button type="button" class="dr-konu'+(izl[k.id]?' ok':'')+'" data-k="'+k.id+'" aria-current="'+(k===aktif)+'"><span class="im">'+(izl[k.id]?SVG.tik:SVG.oyn)+'</span><span class="ad">'+esc(k.ad)+(k.ogretmen?'<small>'+esc(k.ogretmen)+'</small>':'')+'</span>'+etk+'</button>'}).join('')+'</div>'}).join('');
+  $('drKonular').innerHTML=toplam?html:'<div class="dr-bulunamadi">“'+esc(arama)+'” için konu bulunamadı.</div>';
   var ks=dersKonular(d),n=ks.filter(function(k){return izl[k.id]}).length;
-  $('drIlerYazi').textContent=d.ad+': '+n+' / '+ks.length+' konu izlendi';$('drIlerCubuk').style.width=(ks.length?n/ks.length*100:0)+'%';
-  var ok=aktif&&izl[aktif.id],b=$('drIzledim');b.className='dr-btn '+(ok?'tamam':'ikincil');b.textContent=ok?'✓ İzlendi':'✓ İzledim olarak işaretle'}
-function ac(k,dokunma){aktif=k;if(dersSec!==k.ders){dersSec=k.ders;dersCiz()}
-  $('drYol').textContent=k.ders.ikon+' '+k.ders.ad+' · '+k.unite.ad+(k.ogretmen?' · '+k.ogretmen:'');$('drBaslik').textContent=k.ad;
-  vKutu.classList.remove('yok');video.src=k.video||KLASOR+k.id+'.mp4';
-  var pdf=k.pdf||KLASOR+k.id+'.pdf';$('drIndir').href=pdf;$('drIndir').setAttribute('download',k.id+'.pdf');pdfYukle(pdf);
+  $('drListeBas').innerHTML=esc(d.ad)+' <span>'+n+' / '+ks.length+' izlendi</span>';$('drCubuk').style.width=(ks.length?n/ks.length*100:0)+'%';
+  var ok=aktif&&izl[aktif.id],b=$('drIzledim');b.className='dr-btn'+(ok?' tamam':'');b.querySelector('span').textContent=ok?'İzlendi':'İzledim olarak işaretle';ozet()}
+function kartlarCiz(){var ks=dersKonular(aktif.ders),i=ks.indexOf(aktif),s=ks[i+1],h='';
+  if(s)h+='<button type="button" class="dr-mini" data-git="'+s.id+'"><span class="ik">'+SVG.ileri+'</span><span><b>Sıradaki: '+esc(s.ad)+'</b><span>'+esc(s.unite.ad)+'</span></span></button>';
+  h+='<a class="dr-mini" href="hata-defteri.html"><span class="ik">'+SVG.defter+'</span><span><b>Takıldığın soruyu kaydet</b><span>Hata Defteri ile tekrar et</span></span></a>';
+  $('drKartlar').innerHTML=h}
+function cekmeceKapat(){govde.classList.remove('cekmece')}
+function ac(k){aktif=k;if(dersSec!==k.ders){dersSec=k.ders;dersCiz()}
+  $('drYol').textContent=k.ders.ad+' · '+k.unite.ad+(k.ogretmen?' · '+k.ogretmen:'');$('drBaslik').textContent=k.ad;document.title=k.ad+' · Ders Anlatımları | Kurşun Kalem';
+  var ks=dersKonular(k.ders),i=ks.indexOf(k);$('drSira').textContent=(i+1)+' / '+ks.length;$('drOnceki').disabled=i<=0;$('drSonraki').disabled=i>=ks.length-1;
   try{history.replaceState(null,'','#'+k.id)}catch(e){}
-  yaz('kk-ders-son',k.id);listeCiz();
-  var ks=dersKonular(k.ders),i=ks.indexOf(k);$('drOnceki').disabled=i<=0;$('drSonraki').disabled=i>=ks.length-1;
-  if(!dokunma&&innerWidth<=1250&&!govde.classList.contains('kapali'))govde.classList.add('kapali')}
+  yaz('kk-ders-son',k.id);listeCiz();kartlarCiz();cekmeceKapat();
+  kontrolSoz.then(function(){if(aktif!==k)return;var s=durum[k.id]||{v:true,p:true};
+    ikili.classList.toggle('bos',!s.v&&!s.p);
+    if(s.v){vKutu.classList.remove('yok');video.src=vUrl(k);video.playbackRate=hizK}else{video.removeAttribute('src');video.load();vKutu.classList.add('yok')}
+    var p=pUrl(k);$('drIndir').href=p;$('drIndir').setAttribute('download',k.id+'.pdf');$('drIndir').hidden=!s.p;
+    if(s.p)pdfYukle(p);else{doc=null;isNo++;sayfaYaz();mesaj('doc','Bu konunun ders notu hazırlanıyor.')}})}
 video.addEventListener('error',function(){if(video.getAttribute('src'))vKutu.classList.add('yok')});
-video.addEventListener('loadedmetadata',function(){var s=aktif&&konum[aktif.id];if(s&&s<video.duration-5)video.currentTime=s});
+video.addEventListener('loadedmetadata',function(){video.playbackRate=hizK;var s=aktif&&konum[aktif.id];if(s&&s<video.duration-5)video.currentTime=s});
 var sonKayit=0;
 video.addEventListener('timeupdate',function(){if(!aktif||!video.duration)return;
   if(Date.now()-sonKayit>4000){sonKayit=Date.now();konum[aktif.id]=Math.floor(video.currentTime);yaz('kk-ders-konum',konum)}
   if(!izl[aktif.id]&&video.currentTime/video.duration>.9){izl[aktif.id]=1;yaz('kk-ders-izlendi',izl);listeCiz()}});
 video.addEventListener('pause',function(){if(aktif){konum[aktif.id]=Math.floor(video.currentTime);yaz('kk-ders-konum',konum)}});
 video.addEventListener('ended',function(){if(aktif){delete konum[aktif.id];yaz('kk-ders-konum',konum)}});
+function hizCiz(){[].forEach.call($('drHiz').children,function(b){b.setAttribute('aria-pressed',+b.dataset.h===hizK)})}hizCiz();
+$('drHiz').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;hizK=+b.dataset.h;video.playbackRate=hizK;yaz('kk-ders-hiz',hizK);hizCiz()});
 $('drDersler').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=DERSLER.filter(function(x){return x.id===b.dataset.d})[0];
-  dersSec=d;dersCiz();var ks=dersKonular(d);var s=ks.filter(function(k){return !izl[k.id]})[0]||ks[0];govde.classList.remove('kapali');ac(s,true)});
-$('drListe').addEventListener('click',function(e){var b=e.target.closest('.dr-konu');if(!b)return;ac(tum.filter(function(k){return k.id===b.dataset.k})[0])});
-$('drListeAc').addEventListener('click',function(){govde.classList.toggle('kapali');if(!govde.classList.contains('kapali')&&innerWidth<=1250)$('drListe').scrollIntoView({behavior:'smooth',block:'start'})});
+  dersSec=d;arama='';$('drAra').value='';dersCiz();var ks=dersKonular(d);
+  var s=ks.filter(function(k){return hazir(k)&&!izl[k.id]})[0]||ks.filter(hazir)[0]||ks[0];ac(s);if(!genis())govde.classList.add('cekmece')});
+$('drKonular').addEventListener('click',function(e){var b=e.target.closest('.dr-konu');if(b)ac(bul(b.dataset.k))});
+$('drKartlar').addEventListener('click',function(e){var b=e.target.closest('[data-git]');if(b){ac(bul(b.dataset.git));$('drBaslik').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+$('drAra').addEventListener('input',function(){arama=this.value.trim();listeCiz()});
+$('drListeAc').addEventListener('click',function(){if(genis())govde.classList.toggle('kapali');else govde.classList.toggle('cekmece')});
+$('drPerde').addEventListener('click',cekmeceKapat);
+addEventListener('keydown',function(e){if(e.key==='Escape')cekmeceKapat();
+  var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(vKutu.classList.contains('yok')||!video.getAttribute('src')){if((e.key==='n'||e.key==='N'))komsu(1);return}
+  if(e.key===' '&&t===document.body){e.preventDefault();video.paused?video.play():video.pause()}
+  else if(e.key==='ArrowRight'&&t!==video){video.currentTime=Math.min(video.duration||0,video.currentTime+5)}
+  else if(e.key==='ArrowLeft'&&t!==video){video.currentTime=Math.max(0,video.currentTime-5)}
+  else if(e.key==='n'||e.key==='N')komsu(1)});
 $('drIzledim').addEventListener('click',function(){if(!aktif)return;if(izl[aktif.id])delete izl[aktif.id];else izl[aktif.id]=1;yaz('kk-ders-izlendi',izl);listeCiz()});
-function komsu(n){var ks=dersKonular(aktif.ders),i=ks.indexOf(aktif)+n;if(ks[i]){ac(ks[i],true);vKutu.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+function komsu(n){if(!aktif)return;var ks=dersKonular(aktif.ders),k=ks[ks.indexOf(aktif)+n];if(k)ac(k)}
 $('drOnceki').addEventListener('click',function(){komsu(-1)});$('drSonraki').addEventListener('click',function(){komsu(1)});
+/* PDF görüntüleyici */
 var doc=null,olcek=1,isNo=0,libSoz=null,sonW=0;
 function lib(){if(window.pdfjsLib)return Promise.resolve();if(libSoz)return libSoz;
   libSoz=new Promise(function(ok,no){var s=document.createElement('script');s.src=PDFJS+'pdf.min.js';s.onload=function(){pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok()};s.onerror=function(){libSoz=null;no()};document.head.appendChild(s)});return libSoz}
-function mesaj(i,m){alan.innerHTML='<div class="dr-mesaj"><i>'+i+'</i>'+m+'</div>'}
-function pdfYukle(url){var no=++isNo;doc=null;sayfaYaz();mesaj('⏳','PDF yükleniyor…');
+function mesaj(t,m){alan.innerHTML='<div class="dr-mesaj">'+(t==='yukle'?'<div class="dr-yukle"></div>':SVG.doc)+'<span>'+m+'</span></div>'}
+function pdfYukle(url){var no=++isNo;doc=null;sayfaYaz();mesaj('yukle','Ders notu yükleniyor…');
   lib().then(function(){return pdfjsLib.getDocument(url).promise}).then(function(d){if(no!==isNo)return;doc=d;olcek=1;ciz()},function(){if(no!==isNo)return;
     if(!window.pdfjsLib){alan.innerHTML='<iframe src="'+url+'#view=FitH" title="Ders notu"></iframe>';return}
-    mesaj('📄','Bu konunun PDF notu yakında eklenecek.')})}
-function ciz(){if(!doc)return;var no=isNo,d=doc,oran=alan.scrollTop/Math.max(1,alan.scrollHeight);
-  var w=alan.clientWidth-24;sonW=alan.clientWidth;var dpr=Math.min(2,window.devicePixelRatio||1);alan.innerHTML='';var zin=Promise.resolve(),ilk=true;
-  for(var n=1;n<=d.numPages;n++){(function(n){var c=document.createElement('canvas');c.dataset.n=n;alan.appendChild(c);
-    zin=zin.then(function(){return d.getPage(n)}).then(function(p){if(no!==isNo||d!==doc)return;var v1=p.getViewport({scale:1}),s=w/v1.width*olcek,v=p.getViewport({scale:s*dpr});
-      c.width=Math.floor(v.width);c.height=Math.floor(v.height);c.style.width=Math.floor(v.width/dpr)+'px';c.style.height=Math.floor(v.height/dpr)+'px';
-      if(ilk){ilk=false;alan.scrollTop=oran*alan.scrollHeight}
-      return p.render({canvasContext:c.getContext('2d'),viewport:v}).promise})})(n)}
-  zin.then(sayfaYaz)}
-function simdiki(){var cs=alan.querySelectorAll('canvas'),top=alan.scrollTop+alan.clientHeight*.35,s=1;for(var i=0;i<cs.length;i++){if(cs[i].offsetTop<=top+alan.offsetTop)s=i+1}return s}
-function sayfaYaz(){$('drSayfa').textContent=doc?('Sayfa '+simdiki()+' / '+doc.numPages):'–'}
+    mesaj('doc','Ders notu açılamadı. İndirme düğmesiyle açmayı deneyebilirsin.')})}
+function ciz(){if(!doc)return;var no=++cizNo,d=doc,oran=alan.scrollTop/Math.max(1,alan.scrollHeight);
+  var w=alan.clientWidth-28;if(w<50)return;sonW=alan.clientWidth;var dpr=Math.min(2,window.devicePixelRatio||1);
+  var cs=[],frag=document.createDocumentFragment();
+  for(var n=1;n<=d.numPages;n++){var c=document.createElement('canvas');c.dataset.n=n;cs.push(c);frag.appendChild(c)}
+  var zin=Promise.resolve(),ilk=true;
+  cs.forEach(function(c,i){zin=zin.then(function(){return d.getPage(i+1)}).then(function(p){if(no!==cizNo||d!==doc)return;
+    var v1=p.getViewport({scale:1}),s=w/v1.width*olcek,v=p.getViewport({scale:s*dpr});
+    c.width=Math.floor(v.width);c.height=Math.floor(v.height);c.style.width=Math.floor(v.width/dpr)+'px';c.style.height=Math.floor(v.height/dpr)+'px';
+    if(ilk){ilk=false;alan.innerHTML='';alan.appendChild(frag);alan.scrollTop=oran*alan.scrollHeight}
+    return p.render({canvasContext:c.getContext('2d'),viewport:v}).promise})});
+  zin.then(sayfaYaz);$('drYuzde').textContent=Math.round(olcek*100)+'%'}
+var cizNo=0;
+function simdiki(){var cs=alan.querySelectorAll('canvas'),top=alan.scrollTop+alan.clientHeight*.35,s=1;for(var i=0;i<cs.length;i++){if(cs[i].offsetTop-alan.offsetTop<=top)s=i+1}return s}
+function sayfaYaz(){$('drSayfa').textContent=doc?(simdiki()+' / '+doc.numPages):'–';if(!doc)$('drYuzde').textContent='100%'}
 alan.addEventListener('scroll',sayfaYaz,{passive:true});
-function git(n){var c=alan.querySelector('canvas[data-n="'+n+'"]');if(c)alan.scrollTo({top:c.offsetTop-alan.offsetTop-12,behavior:'smooth'})}
+function git(n){var c=alan.querySelector('canvas[data-n="'+n+'"]');if(c)alan.scrollTo({top:c.offsetTop-alan.offsetTop-14,behavior:'smooth'})}
 $('drSOnce').addEventListener('click',function(){if(doc)git(Math.max(1,simdiki()-1))});
 $('drSSonra').addEventListener('click',function(){if(doc)git(Math.min(doc.numPages,simdiki()+1))});
 $('drBuyut').addEventListener('click',function(){if(doc&&olcek<3){olcek=Math.min(3,olcek*1.25);ciz()}});
 $('drKucult').addEventListener('click',function(){if(doc&&olcek>.5){olcek=Math.max(.5,olcek/1.25);ciz()}});
+$('drYuzde').addEventListener('click',function(){if(doc&&olcek!==1){olcek=1;ciz()}});
 $('drTam').addEventListener('click',function(){var p=$('drPdf');
   if(document.fullscreenElement){document.exitFullscreen();return}
   if(p.requestFullscreen)p.requestFullscreen().catch(function(){window.open($('drIndir').href,'_blank')});
   else if(p.webkitRequestFullscreen)p.webkitRequestFullscreen();else window.open($('drIndir').href,'_blank')});
-document.addEventListener('fullscreenchange',function(){setTimeout(ciz,150)});
-var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(Math.abs(alan.clientWidth-sonW)>30)ciz()},250)});
-if(innerWidth<=1250)govde.classList.add('kapali');
-var h=(location.hash||'').slice(1),son=oku('kk-ders-son',''),bul=function(id){return tum.filter(function(k){return k.id===id})[0]};
-dersSec=(bul(h)||bul(son)||tum[0]).ders;dersCiz();ac(bul(h)||bul(son)||tum[0],true);
+/* alan genişliği değişince (liste açılıp kapanınca, pencere boyutu, tam ekran) yeniden sığdır */
+var rz;function boyut(){clearTimeout(rz);rz=setTimeout(function(){if(doc&&Math.abs(alan.clientWidth-sonW)>8)ciz()},120)}
+if(window.ResizeObserver)new ResizeObserver(boyut).observe(alan);else addEventListener('resize',boyut);
+document.addEventListener('fullscreenchange',boyut);
+var h=(location.hash||'').slice(1),son=oku('kk-ders-son','');
+var ilk=bul(h)||bul(son)||tum[0];dersSec=ilk.ders;dersCiz();ac(ilk);
+kontrolSoz.then(function(){if(!bul(h)&&!bul(son)&&!hazir(aktif)){var k=tum.filter(hazir)[0];if(k)ac(k)}});
 })();
 </script>
 </main>
