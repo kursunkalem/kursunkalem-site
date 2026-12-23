@@ -209,15 +209,20 @@ html[data-theme=dark] .kg-sira span.oldu{background:#1E40AF}
   <div class="nav-cta"><button type="button" class="tema-btn" aria-label="Gece modunu aç/kapat" title="Gece modu"><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="btn ghost" href="/uygulama.html?baslat=giris">Giriş Yap</a><a class="btn primary" href="dene.html">Ücretsiz Deneyin</a></div>
 </div></header>
 <main>
-<section class="sec cs-hero"><div class="wrap cs-hero-in">
+<section class="sec cs-hero cs-hero2"><div class="cs-h-arka" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap cs-hero-in">
   <div>
     <span class="cs-yakinda">YAKINDA · ÖN KAYIT AÇIK</span>
-    <h1>Canlı Sınıf<br/><em>Haftalık Program, Canlı Ders, Rehber Öğretmen.</em></h1>
+    <h1>Canlı Sınıf<br/><em>Haftalık program, <span class="cs-vurgu">canlı ders</span>, rehber öğretmen.</em></h1>
     <p class="lead">8–12. sınıflar için küçük gruplarla canlı dersler. Her hafta aynı saatte, gerçek öğretmenle, evden. Ders notları ve katılım raporu velinin elinde.</p>
-    <div class="cta-row"><a class="btn primary" href="#on-kayit">Ön Kayıt Bırak</a><a class="btn ghost" href="#program">Programı İnceleyin</a></div>
+    <div class="cta-row cs-h-cta"><a class="cs-h-btn ana" href="#on-kayit">Ön kayıt bırak<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button type="button" class="cs-h-btn oynat" id="csVidAc"><span class="cs-oy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>Örnek dersi izle</button></div>
     <ul class="dn-tik"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ön kayıt ücretsiz</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bağlayıcı değil</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Telefon, tablet ya da bilgisayar</li></ul>
+    <a class="cs-kamp-say" id="csKampSay" href="yariyil-kampi.html" hidden>
+      <span class="cs-ks-etk">8. sınıf · Yarıyıl LGS Kampı</span>
+      <span class="cs-ks-ana"><b id="csKsBas">25 Ocak’ta başlıyor</b><span class="cs-ks-kutu"><span><b id="csKsG">–</b><small>gün</small></span><span><b id="csKsS">–</b><small>saat</small></span><span><b id="csKsD">–</b><small>dakika</small></span></span></span>
+      <span class="cs-ks-alt" id="csKsAlt"></span>
+    </a>
   </div>
-  <div class="cs-ekran-k"><div class="cs-ekran" aria-label="Canlı sınıf ekranı örneği">
+  <div class="cs-ekran-k"><div class="cs-rozetler" aria-hidden="true"><span class="cs-rz r1"><i class="nk"></i>Ders 19.00’da başlıyor</span><span class="cs-rz r2"><b>✓</b>Yoklama kendiliğinden alındı</span><span class="cs-rz r3"><b>✎</b>Ders notu ve ödev veli panelinde</span><span class="cs-rz r4"><b>?</b>Anlamadım: öğretmen yeniden anlatır</span></div><div class="cs-ekran" aria-label="Canlı sınıf ekranı örneği">
     <div class="cs-ekran-ust"><span class="cs-canli"><i></i>CANLI</span><b id="csDers">8. Sınıf · Matematik</b><small>Örnek</small></div>
     <div class="cs-tahta"><span id="csKonu">Üslü İfadeler</span><b id="csFormul" class="cs-yaz">2<sup>3</sup> · 2<sup>4</sup> = 2<sup>7</sup></b><small id="csNot" class="cs-not">Tabanlar aynıysa üsler toplanır.</small></div>
     <div class="cs-kisiler" id="csKisiler"><span>E</span><span>A</span><span>Z</span><span>M</span><span>K</span><span class="cs-arti">+12</span></div>
@@ -818,6 +823,139 @@ html[data-theme=dark] .cs-sss details{background:#111A2E;border-color:#23304A}ht
     gez.classList.toggle('yapisik',gez.getBoundingClientRect().top<=ust()+1&&scrollY>200);
   }
   addEventListener('scroll',isaretle,{passive:true}); addEventListener('resize',isaretle); isaretle();
+})();
+</script>
+
+<div class="csvp" id="csVid" role="dialog" aria-modal="true" aria-labelledby="csVidBas" hidden>
+  <div class="csvp-k">
+    <div class="csvp-ust"><div><small>Ders Anlatımları kütüphanemizden</small><b id="csVidBas">Örnek ders</b></div><button type="button" class="csvp-kapat" id="csVidKapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+    <div class="csvp-sek" role="tablist">
+      <button type="button" role="tab" data-v="dersler/mat-karekok.mp4" data-ad="8. sınıf Matematik · Kareköklü İfadeler" aria-selected="true">Matematik<small>Kareköklü ifadeler</small></button>
+      <button type="button" role="tab" data-v="dersler/tr-fiilimsi.mp4" data-ad="8. sınıf Türkçe · Fiilimsiler" aria-selected="false">Türkçe<small>Fiilimsiler</small></button>
+      <button type="button" role="tab" data-v="dersler/fen-mevsimler.mp4" data-ad="8. sınıf Fen Bilimleri · Mevsimlerin Oluşumu" aria-selected="false">Fen Bilimleri<small>Mevsimlerin oluşumu</small></button>
+    </div>
+    <video id="csVidOyn" controls playsinline preload="none"></video>
+    <div class="csvp-alt"><span>Seslendirme yapay zekâ ile yapılmıştır. Ders notunun PDF’i ve diğer konular <a href="ders.html">Ders Anlatımları</a> sayfasında.</span><a class="cs-h-btn ana kucuk" href="#on-kayit" data-kapat>Ön kayıt bırak</a></div>
+  </div>
+</div>
+<style id="cs-pro2">
+/* Canlı Sınıf · dikkat çekici hero, hareket ve geri sayım (__cs-pro2) */
+.cs-hero2{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 85% -10%,#1E3A8A 0%,transparent 60%),radial-gradient(700px 460px at -10% 110%,#3B2F0B 0%,transparent 60%),#0B1222!important;color:#E2E8F0}
+.cs-h-arka{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%)}
+.cs-h-arka i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:csBulut 14s ease-in-out infinite alternate}
+.cs-h-arka i:nth-child(1){width:360px;height:360px;background:#2563EB;right:6%;top:-80px}
+.cs-h-arka i:nth-child(2){width:260px;height:260px;background:#FACC15;left:-60px;bottom:-60px;opacity:.28;animation-delay:-5s}
+.cs-h-arka i:nth-child(3){width:220px;height:220px;background:#22C55E;right:30%;bottom:-120px;opacity:.18;animation-delay:-9s}
+@keyframes csBulut{to{transform:translate(40px,30px) scale(1.12)}}
+.cs-hero2 .cs-hero-in{position:relative;z-index:1}
+.cs-hero2 .cs-yakinda{background:rgba(250,204,21,.12);border-color:rgba(250,204,21,.4);color:#FDE047}
+.cs-hero2 h1{color:#fff!important;font-size:clamp(2.8rem,6.2vw,4.6rem)!important}
+.cs-hero2 h1 em{color:#CBD5E1!important;font-size:.42em!important}
+.cs-vurgu{position:relative;color:#0F172A;white-space:nowrap;padding:0 .18em;z-index:0}
+.cs-vurgu::before{content:"";position:absolute;inset:.06em -.02em -.02em;background:#FACC15;border-radius:.22em;z-index:-1;transform-origin:left;animation:csVurgu .9s .5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes csVurgu{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cs-hero2 .lead{color:#CBD5E1!important}
+.cs-hero2 .dn-tik li{color:#CBD5E1}.cs-hero2 .dn-tik svg{color:#4ADE80}
+.cs-h-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cs-h-btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;text-decoration:none;font:800 16px Inter,sans-serif;border-radius:14px;padding:15px 22px;transition:transform .15s,box-shadow .2s,background .2s}
+.cs-h-btn svg{width:18px;height:18px}
+.cs-h-btn.ana{background:#FACC15;color:#0F172A;box-shadow:0 10px 30px -10px rgba(250,204,21,.7)}
+.cs-h-btn.ana:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(250,204,21,.85)}
+.cs-h-btn.ana.kucuk{font-size:14px;padding:10px 16px;border-radius:11px}
+.cs-h-btn.oynat{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);padding:9px 18px 9px 9px}
+.cs-h-btn.oynat:hover{background:rgba(255,255,255,.14)}
+.cs-oy{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#1D4ED8;position:relative}
+.cs-oy svg{width:18px;height:18px;margin-left:2px}
+.cs-oy::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:csHalka 1.8s ease-out infinite}
+@keyframes csHalka{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+/* geri sayım kartı */
+.cs-kamp-say{display:grid;gap:8px;margin-top:22px;max-width:520px;text-decoration:none;color:#fff;background:linear-gradient(135deg,rgba(250,204,21,.16),rgba(250,204,21,.04));border:1px solid rgba(250,204,21,.45);border-radius:18px;padding:14px 16px;transition:transform .2s,border-color .2s}
+.cs-kamp-say:hover{transform:translateY(-2px);border-color:#FACC15}
+.cs-ks-etk{font:800 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#FDE047}
+.cs-ks-ana{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cs-ks-ana>b{font:800 18px "Plus Jakarta Sans",Inter,sans-serif}
+.cs-ks-kutu{display:flex;gap:6px}
+.cs-ks-kutu>span{display:grid;place-items:center;min-width:58px;background:#0F172A;border:1px solid #334155;border-radius:11px;padding:6px 6px 4px}
+.cs-ks-kutu b{font:800 22px/1 "Plus Jakarta Sans",sans-serif;color:#FACC15;font-variant-numeric:tabular-nums}
+.cs-ks-kutu small{font:600 10.5px Inter,sans-serif;color:#94A3B8;margin-top:3px}
+.cs-ks-alt{font:600 13px Inter,sans-serif;color:#CBD5E1}.cs-ks-alt b{color:#FDE047}
+/* yüzen rozetler */
+.cs-ekran-k{position:relative}
+.cs-rozetler{position:absolute;inset:0;pointer-events:none;z-index:4}
+.cs-rz{position:absolute;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font:700 13px Inter,sans-serif;color:#0F172A;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 14px 30px -12px rgba(0,0,0,.55);animation:csYuz 5s ease-in-out infinite,csRzGel .6s cubic-bezier(.2,.9,.3,1.2) both}
+.cs-rz b{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:13px;background:#DCFCE7;color:#15803D}
+.cs-rz .nk{width:9px;height:9px;border-radius:50%;background:#DC2626;box-shadow:0 0 0 4px rgba(220,38,38,.2)}
+.cs-rz.r1{top:-18px;left:-26px;animation-delay:0s,.7s}
+.cs-rz.r2{top:-18px;right:-30px;animation-delay:-1.4s,.95s}
+.cs-rz.r3{bottom:-66px;left:-30px;animation-delay:-2.6s,1.2s}.cs-rz.r3 b{background:#DBEAFE;color:#1D4ED8}
+.cs-rz.r4{bottom:-20px;right:18px;animation-delay:-3.6s,1.45s}.cs-rz.r4 b{background:#FEF3C7;color:#B45309}
+@keyframes csYuz{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes csRzGel{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+.cs-hero2 .cs-ekran{box-shadow:0 0 0 1px rgba(148,163,184,.18),0 50px 90px -40px rgba(37,99,235,.65)!important}
+/* sayılar ve kaydırınca beliren öğeler */
+.cs-say{font-variant-numeric:tabular-nums}
+.cs-gel{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--g,0s)}
+.cs-gel.gordu{opacity:1;transform:none}
+.kicker.cs-gel.gordu{animation:csKicker 1.2s .3s ease-out both}
+@keyframes csKicker{0%{box-shadow:0 0 0 0 rgba(37,99,235,.35)}100%{box-shadow:0 0 0 14px rgba(37,99,235,0)}}
+/* video penceresi */
+.csvp{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(2,6,23,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:csVidGel .25s ease-out}
+.csvp[hidden]{display:none}
+@keyframes csVidGel{from{opacity:0}}
+.csvp-k{width:min(980px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#0F172A;border:1px solid #23304A;border-radius:22px;padding:16px;color:#E2E8F0;box-shadow:0 40px 80px -30px #000;animation:csVidK .35s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes csVidK{from{transform:translateY(20px) scale(.97);opacity:0}}
+.csvp-ust{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.csvp-ust small{display:block;font:600 12.5px Inter,sans-serif;color:#94A3B8}.csvp-ust b{font:800 19px "Plus Jakarta Sans",sans-serif;color:#fff}
+.csvp-kapat{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;border:1px solid #334155;background:#111C33;color:#fff;cursor:pointer}.csvp-kapat svg{width:20px;height:20px}
+.csvp-sek{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.csvp-sek button{border:1px solid #23304A;background:#111C33;color:#CBD5E1;border-radius:12px;padding:9px 10px;font:700 14px Inter,sans-serif;cursor:pointer;text-align:left}
+.csvp-sek button small{display:block;font-weight:500;font-size:12px;color:#94A3B8}
+.csvp-sek button[aria-selected=true]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}.csvp-sek button[aria-selected=true] small{color:#DBEAFE}
+.csvp video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px}
+.csvp-alt{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font:500 13px Inter,sans-serif;color:#94A3B8}
+.csvp-alt a:not(.cs-h-btn){color:#93C5FD}
+@media(max-width:980px){.cs-rz.r2{right:0}.cs-rz.r3{left:-6px}.cs-rz.r1{left:0}}
+@media(max-width:600px){.cs-rz.r2,.cs-rz.r3{display:none}.csvp-sek{grid-template-columns:1fr}.cs-h-btn{width:100%;justify-content:center}.cs-ks-kutu>span{min-width:50px}}
+@media(prefers-reduced-motion:reduce){.cs-h-arka i,.cs-rz,.cs-oy::after,.cs-vurgu::before{animation:none!important}.cs-gel{opacity:1;transform:none;transition:none}}
+</style>
+<script>
+(function(){
+  var az=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 1) Yarıyıl kampı geri sayımı */
+  var kart=document.getElementById('csKampSay');
+  var BAS=Date.parse('2027-01-25T00:00:00+03:00'), ERKEN=Date.parse('2027-01-01T00:00:00+03:00');
+  function iki(n){return (n<10?'0':'')+n}
+  function say(){ if(!kart) return; var t=Date.now(), k=BAS-t;
+    if(k<=0){kart.hidden=true;return} kart.hidden=false;
+    var g=Math.floor(k/864e5), s=Math.floor(k%864e5/36e5), d=Math.floor(k%36e5/6e4);
+    document.getElementById('csKsG').textContent=g; document.getElementById('csKsS').textContent=iki(s); document.getElementById('csKsD').textContent=iki(d);
+    var alt=document.getElementById('csKsAlt'), e=ERKEN-t;
+    if(e>0){var eg=Math.ceil(e/864e5); alt.innerHTML='Erken kayıt fiyatı (<b>2.490 ₺</b>) 31 Aralık’ta bitiyor · '+(eg<=1?'<b>son gün</b>':'<b>'+eg+' gün</b> kaldı')+' →'}
+    else alt.innerHTML='20 canlı ders ve 2 LGS denemesi · kampı inceleyin →';
+  }
+  say(); setInterval(say,30000);
+  /* 2) Örnek ders videosu */
+  var vid=document.getElementById('csVid'), oyn=document.getElementById('csVidOyn'), ac=document.getElementById('csVidAc'), onceki=null;
+  if(vid&&ac){
+    var sek=[].slice.call(vid.querySelectorAll('.csvp-sek button'));
+    function sec(b,oynat){sek.forEach(function(x){x.setAttribute('aria-selected',x===b)});document.getElementById('csVidBas').textContent=b.getAttribute('data-ad');oyn.src=b.getAttribute('data-v');if(oynat){var p=oyn.play();if(p&&p.catch)p.catch(function(){})}}
+    function kapat(){vid.hidden=true;oyn.pause();document.body.style.overflow='';if(onceki)onceki.focus()}
+    ac.addEventListener('click',function(){onceki=document.activeElement;vid.hidden=false;document.body.style.overflow='hidden';var s=vid.querySelector('[aria-selected=true]');sec(s,true);document.getElementById('csVidKapat').focus()});
+    sek.forEach(function(b){b.addEventListener('click',function(){sec(b,true)})});
+    document.getElementById('csVidKapat').addEventListener('click',kapat);
+    vid.addEventListener('click',function(e){if(e.target===vid||e.target.hasAttribute('data-kapat'))kapat()});
+    addEventListener('keydown',function(e){if(e.key==='Escape'&&!vid.hidden)kapat()});
+  }
+  if(az) return;
+  /* 3) Şeritteki sayıların sayılarak gelmesi */
+  [].forEach.call(document.querySelectorAll('.cs-serit-in b'),function(b){var m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;var hedef=+m[1],ek=m[2];b.classList.add('cs-say');b.textContent='0'+ek;
+    var o=new IntersectionObserver(function(x){if(!x[0].isIntersecting)return;o.disconnect();var t0=performance.now();(function ad(t){var p=Math.min(1,(t-t0)/1100),v=Math.round(hedef*(1-Math.pow(1-p,3)));b.textContent=v+ek;if(p<1)requestAnimationFrame(ad)})(t0)},{threshold:.6});o.observe(b)});
+  /* 4) Kaydırınca beliren başlıklar ve kartlar */
+  var hedefler=[];
+  [].forEach.call(document.querySelectorAll('main .sec:not(.cs-hero) .center'),function(c){[].forEach.call(c.children,function(x,i){x.style.setProperty('--g',(i*0.08)+'s');hedefler.push(x)})});
+  [].forEach.call(document.querySelectorAll('.an-kart, .cs-plan-in > *, .dn-rapor-in > *, .cs-sss details'),function(x,i){x.style.setProperty('--g',((i%4)*0.08)+'s');hedefler.push(x)});
+  var io=new IntersectionObserver(function(x){x.forEach(function(en){if(en.isIntersecting){en.target.classList.add('gordu');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  hedefler.forEach(function(x){if(x.getBoundingClientRect().top<innerHeight){x.classList.add('cs-gel','gordu')}else{x.classList.add('cs-gel');io.observe(x)}});
 })();
 </script>
 </main>
