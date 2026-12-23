@@ -422,6 +422,26 @@
     var nk = a.querySelector(".nv-nokta"); if (nk) nk.remove();
     a.insertBefore(s, a.firstChild);
   }
+  /* "Ders Anlatımları" üst menüde, Canlı Sınıf'ın önünde (telefon menüsünde de) */
+  var links = nav.querySelector(".links"), burasi = location.pathname.split("/").pop() || "";
+  if (links && !links.querySelector(':scope > a[href="ders.html"]')) {
+    var da = document.createElement("a"); da.href = "ders.html"; da.textContent = "Ders Anlatımları"; da.className = "nv sm-ders";
+    if (burasi === "ders.html") {
+      da.setAttribute("aria-current", "page");
+      [].forEach.call(nav.querySelectorAll('a[href*="araclar"]'), function (x) { x.removeAttribute("aria-current"); });
+      var db = nav.querySelector(".nv-daha>button"); if (db) db.classList.remove("icinde");
+    }
+    var cs = links.querySelector(':scope > a[href*="canli-sinif"]');
+    links.insertBefore(da, cs || links.firstChild);
+    var mul = nav.querySelector(".mn-p ul");
+    if (mul) {
+      var li = document.createElement("li"), ma = document.createElement("a"); ma.href = "ders.html"; ma.textContent = "Ders Anlatımları";
+      if (burasi === "ders.html") ma.setAttribute("aria-current", "page");
+      li.appendChild(ma);
+      var mcs = mul.querySelector('a[href*="canli-sinif"]');
+      mul.insertBefore(li, mcs ? mcs.parentNode : mul.firstChild);
+    }
+  }
   [].forEach.call(nav.querySelectorAll(".links a, .mn-p li a"), function (a) { if (a.classList.contains("btn")) return; temizle(a); });
   [].forEach.call(nav.querySelectorAll(".nv-daha-p a, .mn-p li a"), function (a) { if (!a.classList.contains("btn")) ikon(a); });
   var st = document.createElement("style");
