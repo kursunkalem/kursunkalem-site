@@ -491,6 +491,15 @@
     ".mn-p li a[aria-current]{color:#1D4ED8!important;font-weight:700!important}" +
     "html[data-theme=dark] .mn-p li a.mn-nv,html[data-theme=dark] .mn-p li a{color:#F1F5F9!important}html[data-theme=dark] .mn-p li a[aria-current]{color:#93C5FD!important}" +
     ".mn-p li.mn-alt a{justify-content:center}";
+  /* Logonun yanındaki ad: dar masaüstünde de görünsün, iki satırlık kompakt yazı */
+  var ad = nav.querySelector(".brand span");
+  if (ad && !ad.querySelector("br")) {
+    var t = ad.textContent.trim(), i = t.indexOf(" Dijital");
+    if (i > 0) ad.innerHTML = t.slice(0, i) + "<br>" + t.slice(i + 1);
+  }
+  st.textContent += "@media(min-width:961px){.nav .brand span{display:inline-block}}" +
+    ".nav .brand span{font-size:.86rem;line-height:1.08;letter-spacing:-.01em;white-space:nowrap}@media(min-width:961px){.nav .links{gap:.75rem!important}.nav .brand{gap:8px}.nav .nav-in{column-gap:16px!important}}@media(min-width:1261px){.nav .links{font-size:.86rem}}" +
+    ".nav .brand span br+*,.nav .brand span{font-weight:800}";
   document.head.appendChild(st);
   dispatchEvent(new Event("resize"));
 })();
