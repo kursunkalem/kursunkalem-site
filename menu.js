@@ -404,6 +404,7 @@
     ["yariyil-kampi", y('<path d="M3 20 12 4l9 16z"/><path d="M12 20v-6"/>')],
     ["ogretmen", y('<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>')],
     ["lgs-yol-haritasi", y('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')],
+    ["ortak-sinav", y('<path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="m9 14 2 2 4-4"/>')],
     ["ders.html", y('<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/>')],
     ["blog", y('<path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/>')]
   ];
@@ -415,10 +416,10 @@
     a.classList.remove("nv-one");
   }
   function ikon(a) {
-    if (a.querySelector(".sm-ik")) return;
+    if (a.querySelector(".nv-sik")) return;
     var h = a.getAttribute("href") || "", d = VARS, k = "";
     IK.forEach(function (x) { if (h.indexOf(x[0]) > -1 && d === VARS) { d = x[1]; k = x[0]; } });
-    var s = document.createElement("span"); s.className = "sm-ik" + (k === "canli-sinif" ? " sm-canli" : ""); s.innerHTML = d;
+    var s = document.createElement("span"); s.className = "nv-sik" + (k === "canli-sinif" ? " nv-scanli" : ""); s.innerHTML = d;
     var nk = a.querySelector(".nv-nokta"); if (nk) nk.remove();
     a.insertBefore(s, a.firstChild);
   }
@@ -442,6 +443,22 @@
       mul.insertBefore(li, mcs ? mcs.parentNode : mul.firstChild);
     }
   }
+  /* Ortak yazılı hazırlık sayfası: sınavlar bitene kadar (7 Ocak 2027) menülerde */
+  if (Date.now() < Date.parse("2027-01-07T00:00:00+03:00")) {
+    var dp = nav.querySelector(".nv-daha-p");
+    if (dp && !dp.querySelector('a[href="ortak-sinav.html"]')) {
+      var oa = document.createElement("a"); oa.href = "ortak-sinav.html"; oa.textContent = "Ortak Yazılı Hazırlık";
+      var os_ = document.createElement("small"); os_.textContent = "5–6 Ocak · örnek sorular ve cevaplar"; oa.appendChild(os_);
+      if (burasi === "ortak-sinav.html") { oa.setAttribute("aria-current", "page"); var db2 = nav.querySelector(".nv-daha>button"); if (db2) db2.classList.add("icinde"); }
+      dp.insertBefore(oa, dp.firstChild);
+    }
+    var mul2 = nav.querySelector(".mn-p ul");
+    if (mul2 && !mul2.querySelector('a[href="ortak-sinav.html"]')) {
+      var li2 = document.createElement("li"), ma2 = document.createElement("a"); ma2.href = "ortak-sinav.html"; ma2.textContent = "Ortak Yazılı Hazırlık (5–6 Ocak)";
+      if (burasi === "ortak-sinav.html") ma2.setAttribute("aria-current", "page");
+      li2.appendChild(ma2); var md = mul2.querySelector('a[href="ders.html"]'); mul2.insertBefore(li2, md ? md.parentNode.nextSibling : mul2.firstChild);
+    }
+  }
   [].forEach.call(nav.querySelectorAll(".links a, .mn-p li a"), function (a) { if (a.classList.contains("btn")) return; temizle(a); });
   [].forEach.call(nav.querySelectorAll(".nv-daha-p a, .mn-p li a"), function (a) { if (!a.classList.contains("btn")) ikon(a); });
   var st = document.createElement("style");
@@ -462,13 +479,13 @@
     ".nv-daha>button{white-space:nowrap;font-weight:600!important;color:#334155;padding:.4rem .5rem}" +
     ".nv-daha-p{min-width:310px;border-radius:14px;padding:.4rem}" +
     ".nav .links .nv-daha-p a{display:grid!important;grid-template-columns:34px 1fr;column-gap:.75rem;align-items:center;padding:.55rem .6rem!important;font-weight:600!important;font-size:.9rem!important;border-radius:10px}" +
-    ".nav .links .nv-daha-p a .sm-ik{grid-row:span 2}" +
+    ".nav .links .nv-daha-p a .nv-sik{grid-row:span 2}" +
     ".nv-daha-p small{grid-column:2;padding-left:0!important;margin-top:1px}" +
     /* ikon kutucukları (açılır menü + telefon menüsü) */
-    ".sm-ik{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#F1F5F9;color:#334155;flex:none}" +
-    ".sm-ik svg{width:18px;height:18px}.sm-ik.sm-canli{color:#DC2626;background:#FEF2F2}" +
-    "a[aria-current] .sm-ik,.nv-daha-p a:hover .sm-ik{background:#EFF6FF;color:#1D4ED8}" +
-    "html[data-theme=dark] .sm-ik{background:#1E293B;color:#CBD5E1}html[data-theme=dark] a[aria-current] .sm-ik{background:#1E3A8A;color:#DBEAFE}" +
+    ".nv-sik{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#F1F5F9;color:#334155;flex:none}" +
+    ".nv-sik svg{width:18px;height:18px}.nv-sik.nv-scanli{color:#DC2626;background:#FEF2F2}" +
+    "a[aria-current] .nv-sik,.nv-daha-p a:hover .nv-sik{background:#EFF6FF;color:#1D4ED8}" +
+    "html[data-theme=dark] .nv-sik{background:#1E293B;color:#CBD5E1}html[data-theme=dark] a[aria-current] .nv-sik{background:#1E3A8A;color:#DBEAFE}" +
     /* telefon menüsü */
     ".mn-p li a.mn-nv,.mn-p li a:not(.btn){color:#0F172A!important;font-weight:600!important;gap:12px!important;background:none!important;margin:0!important;padding:0!important}" +
     ".mn-p li a[aria-current]{color:#1D4ED8!important;font-weight:700!important}" +
