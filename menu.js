@@ -80,7 +80,6 @@
   var nav = document.querySelector(".nav"), cta = nav && nav.querySelector(".nav-cta"), links = nav && nav.querySelector(".links");
   if (!cta || !links) return;
   var EK = [["kesfet.html", "Keşfet: neler var?"], ["yariyil-kampi.html", "Yarıyıl LGS Kampı"], ["ogretmen.html", "Öğretmenler için"]];
-  if (new Date() < new Date(2026, 11, 27)) EK.unshift(["lgs-yol-haritasi.html", "26 Aralık LGS buluşması"]);
 
   var st = document.createElement("style");
   st.textContent =
@@ -155,6 +154,9 @@
   for (var i = 0; i < DONEM.length; i++) if (simdi < T(DONEM[i].bitis) && (!DONEM[i].bas || simdi >= T(DONEM[i].bas))) { d = DONEM[i]; break; }
 
   var eski = document.getElementById("duyuru");
+  // Duyuru bandı kapatıldı (25 Aralık 2026). Yeniden açmak için bu iki satırı silin.
+  if (eski) eski.hidden = true;
+  if (true) return;
   if (!d) { // Kamp başladıysa sayfalardaki eski kamp duyurusu kaldırılır
     var ba = eski && eski.querySelector('a[href*="yariyil-kampi"]');
     if (ba) eski.hidden = true;
@@ -398,7 +400,6 @@
     ["kesfet", y('<path d="m3 7 6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/>')],
     ["yariyil-kampi", y('<path d="M3 20 12 4l9 16z"/><path d="M12 20v-6"/>')],
     ["ogretmen", y('<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>')],
-    ["lgs-yol-haritasi", y('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')],
     ["ortak-sinav", y('<path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="m9 14 2 2 4-4"/>')],
     ["ders.html", y('<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/>')],
     ["blog", y('<path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/>')]
@@ -439,17 +440,17 @@
     }
   }
   /* Ortak yazılı hazırlık sayfası: sınavlar bitene kadar (7 Ocak 2027) menülerde */
-  if (Date.now() < Date.parse("2027-01-07T00:00:00+03:00")) {
+  if (Date.now() < Date.parse("2027-01-16T00:00:00+03:00")) {
     var dp = nav.querySelector(".nv-daha-p");
     if (dp && !dp.querySelector('a[href="ortak-sinav.html"]')) {
-      var oa = document.createElement("a"); oa.href = "ortak-sinav.html"; oa.textContent = "Ortak Yazılı Hazırlık";
-      var os_ = document.createElement("small"); os_.textContent = "5–6 Ocak · örnek sorular ve cevaplar"; oa.appendChild(os_);
+      var oa = document.createElement("a"); oa.href = "ortak-sinav.html"; oa.textContent = "Yazılıya Hazırlık";
+      var os_ = document.createElement("small"); os_.textContent = "7, 8 ve 9. sınıf · örnek sorular ve cevaplar"; oa.appendChild(os_);
       if (burasi === "ortak-sinav.html") { oa.setAttribute("aria-current", "page"); var db2 = nav.querySelector(".nv-daha>button"); if (db2) db2.classList.add("icinde"); }
       dp.insertBefore(oa, dp.firstChild);
     }
     var mul2 = nav.querySelector(".mn-p ul");
     if (mul2 && !mul2.querySelector('a[href="ortak-sinav.html"]')) {
-      var li2 = document.createElement("li"), ma2 = document.createElement("a"); ma2.href = "ortak-sinav.html"; ma2.textContent = "Ortak Yazılı Hazırlık (5–6 Ocak)";
+      var li2 = document.createElement("li"), ma2 = document.createElement("a"); ma2.href = "ortak-sinav.html"; ma2.textContent = "Yazılıya Hazırlık (7, 8, 9. sınıf)";
       if (burasi === "ortak-sinav.html") ma2.setAttribute("aria-current", "page");
       li2.appendChild(ma2); var md = mul2.querySelector('a[href="ders.html"]'); mul2.insertBefore(li2, md ? md.parentNode.nextSibling : mul2.firstChild);
     }

@@ -1148,6 +1148,22 @@ html[data-theme=dark] .dh-m{background:#0F1830;color:#CBD5E1}html[data-theme=dar
  </div>
 </div>
 </section>
+<a class="hk-yazili" id="hkYazili" href="ortak-sinav.html" hidden>
+ <span class="hk-yz-et">Yazılı haftası</span>
+ <span class="hk-yz-m"><b>Yazılıya hazırlık:</b> 7. sınıf Türkçe, 9. sınıf Matematik ve 8. sınıf Türkçe, Matematik, Fen, İnkılap için açık uçlu örnek sorular ve cevapları</span>
+ <span class="hk-yz-o" aria-hidden="true">→</span>
+</a>
+<style>
+.hk-yazili{display:flex;align-items:center;gap:14px;width:min(1320px,92vw);margin:22px auto 0;padding:14px 18px;border-radius:16px;background:#0F172A;color:#F8FAFC!important;text-decoration:none!important;box-shadow:0 14px 30px -18px rgba(15,23,42,.6);transition:transform .15s}
+.hk-yazili[hidden]{display:none}
+.hk-yazili:hover{transform:translateY(-2px)}
+.hk-yz-et{flex:none;background:#FDE047;color:#0F172A;border-radius:999px;padding:.4rem .8rem;font:800 .78rem/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.hk-yz-m{flex:1;font:500 .98rem/1.45 Inter,sans-serif;color:#CBD5E1}.hk-yz-m b{color:#fff}
+.hk-yz-o{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#1D4ED8;color:#fff;font-weight:800}
+html[data-theme=dark] .hk-yazili{background:#111A2E;border:1px solid #24324D}
+@media(max-width:600px){.hk-yazili{flex-wrap:wrap;gap:10px}.hk-yz-m{flex-basis:100%;order:2;font-size:.92rem}.hk-yz-o{display:none}}
+</style>
+<script>(function(){var e=document.getElementById('hkYazili');if(Date.now()<Date.parse('2027-01-16T00:00:00+03:00'))e.hidden=false;else e.remove()})();</script>
 <style id="hk-css">
 .hero.hx .hero-in{display:none!important}
 .hero.hx.hx-defter{padding:28px 0 36px!important;min-height:0!important}
