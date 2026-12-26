@@ -21,7 +21,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "Kurşun Kalem Dijital Okul", "url": "https://kursunkalemdijitalokul.com.tr/", "logo": "https://kursunkalemdijitalokul.com.tr/logo.svg", "email": "destek@kursunkalemdijitalokul.com.tr", "telephone": "+905339269617", "description": "Öğretmen onaylı sorular, ödev takibi, haftalık veli raporu ve gerçek öğretmenden soru çözümü.", "founder": {"@type": "Person", "name": "Kürşat Kurşun"}, "sameAs": ["https://www.instagram.com/kursunkalemdijitalokul/"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ücretli mi?", "acceptedAnswer": {"@type": "Answer", "text": "Pilot döneminde öğretmen hesabı ücretsizdir; kart bilgisi istenmez. Veli hesabı da ücretsizdir. Bireysel öğrenci paketlerinin fiyatları uygulama içinde ve Ön Bilgilendirme Formu’nda yazar; satın alımdan sonraki 14 gün içinde kullanılmayan soru haklarının bedeli iade edilir."}}, {"@type": "Question", "name": "Sorular yapay zekâyla mı hazırlanıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Öğrenciye giden her soru, açıklama ve ödev bir öğretmenin eseridir. Yapay zekâ yalnızca süreci hızlandırır: kaynak taramayı, yazım ve adım kontrolünü, raporları özetlemeyi kolaylaştırır. Bireysel paketlerde de testler, ekibimizdeki bir öğretmen onaylamadan açılmaz. Seviye testi ve ders sonundaki mini soru anında gelir; bunlar uygulamada ayrıca işaretlenir."}}, {"@type": "Question", "name": "Animasyonlu ders nasıl çalışıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Sınıfı, dersi ve kazanımı seçersiniz; öğretmen konuyu 6–8 sahnelik bir derse dönüştürür. Her sahnede satırlar kalemle yazılır, önemli yer vurgulanır, anlatım tarayıcının Türkçe sesiyle okunur ve ders mini bir soruyla biter. Yapay zekâ bu hazırlığı yalnızca hızlandırır; içeriği öğretmen kurar, düzeltir ve onaylar. Video dosyası indirilmez, ders sayfada oynar. Öğretmen onayladığı dersi sınıfıyla paylaşır; kendi video bağlantılarını da aynı yere ekleyebilir."}}, {"@type": "Question", "name": "Seviye nasıl belirleniyor?", "acceptedAnswer": {"@type": "Answer", "text": "Öğrenci bir kazanımda kolaydan zora 6 soruluk kısa bir test çözer; zor soruları bilmek daha çok sayılır. Sonuca göre o konudaki seviyesi Temel, Orta ya da İleri olur ve öğretmenin ödevleri çözüldükçe güncellenir. Seviye çocuğa değil konuya verilir; veli ekranında çocuğunuz 'zayıf' diye etiketlenmez."}}, {"@type": "Question", "name": "Veli olarak ne görürüm?", "acceptedAnswer": {"@type": "Answer", "text": "Ücretsiz veli hesabı açıp çocuğunuzun Profil sayfasındaki 6 haneli bağlantı koduyla hesapları eşleştirirsiniz. Çalışma günlerini, çözülen soru sayısını, doğru-yanlış dağılımını ve zorlandığı kazanımları görürsünüz; yalnızca kendi çocuğunuzu."}}, {"@type": "Question", "name": "Çocuğumun öğretmeni bu sistemi kullanmıyor; yine de kullanabilir miyiz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Bireysel paketlerle çocuğunuz fotoğrafla soru çözümü, mini deneme, hata defteri ve haftalık çalışma planını kullanabilir."}}, {"@type": "Question", "name": "Çocuğumun verileri güvende mi?", "acceptedAnswer": {"@type": "Answer", "text": "Veriler bulut veritabanında, şifreli bağlantıyla saklanır; şifreler tek yönlü şifrelenir. 18 yaşından küçük öğrenciler platformu velilerinin bilgisi ve izniyle kullanır. Çocuğunuz adına verilere erişme, düzeltme ve silinmesini isteme haklarınızı KVKK Aydınlatma Metni'ndeki başvuru yoluyla kullanabilirsiniz."}}, {"@type": "Question", "name": "Kurum olarak nasıl kullanırız?", "acceptedAnswer": {"@type": "Answer", "text": "Öğretmenleriniz tek tek ücretsiz başlayabilir. Kurum genelinde kullanım, ortak soru hakkı ve kurum logolu çıktılar için bize yazın; birlikte bir pilot planlayalım."}}]}</script>
 <script>try{var hh=location.hash.slice(1);if(hh=="nasil"){location.replace("fiyatlar.html#nasil");}if(hh=="kademe"){location.hash="iki-yol";}if(hh=="kazan"||hh=="neden"){location.hash="fark";}if(["fiyatlar","ortaokul-paketleri","yks-paketleri","ogretmenim-bilir"].indexOf(hh)>-1){location.replace("fiyatlar.html"+(hh=="fiyatlar"?"":"#"+hh));}}catch(e){}</script>
-<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on');}}catch(e){}</script>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&sessionStorage.getItem('kkGiris')!=='1'){document.documentElement.classList.add('intro-on');sessionStorage.setItem('kkGiris','1');}}catch(e){}</script>
 <style>
 html.intro-on .intro{background:#FFFDF5!important;overflow:hidden}
 html.intro-on .intro-m{opacity:0}
@@ -1102,7 +1102,8 @@ html[data-theme=dark] .dh-p{background:#131D33;border-color:#26324D}html[data-th
 html[data-theme=dark] .dh-m{background:#0F1830;color:#CBD5E1}html[data-theme=dark] .dh-hata div{background:#131D33}html[data-theme=dark] .dh-soru p{color:#F1F5F9}
 </style><style id="dz-fiyat-yer">#iyOO .iy2-k .iy-cta{padding-right:58px}</style><style id="dz-hero-sade">.hero .dz-not-cta,.hero #dzIpucu,.hero .dz-not-soru,.hero .hx-ogr{display:none!important}@media(max-width:900px){.hero .hx-visual{padding-top:30px!important}}</style><style>#duyuru,.duyuru{display:none!important}</style>
 </head><body>
-<div class="intro" id="intro" aria-hidden="true"><div class="kk-sahne" id="kkSahne"><div class="kk-ayak" id="kkAyak"></div><div class="kk-kagit" id="kkKagit"></div><div class="kk-ciz" id="kkCiz" aria-hidden="true"><svg viewBox="0 0 100 100" style="left:9%;top:12%;--d:0.1s"><path pathLength="400" d="M50 8 L61 38 L93 38 L67 57 L77 88 L50 69 L23 88 L33 57 L7 38 L39 38 Z" stroke="#EC4899"/></svg><svg viewBox="0 0 100 100" style="left:82%;top:14%;--d:0.3s"><path pathLength="400" d="M50 85 C20 62 6 45 8 30 C10 15 30 8 50 28 C70 8 90 15 92 30 C94 45 80 62 50 85 Z" stroke="#EF4444"/></svg><svg viewBox="0 0 100 100" style="left:6%;top:60%;--d:0.45s"><path pathLength="400" d="M50 50 a5 5 0 1 1 10 0 a10 10 0 1 1 -20 0 a15 15 0 1 1 30 0 a20 20 0 1 1 -40 0 a25 25 0 1 1 50 0" stroke="#3B82F6"/></svg><svg viewBox="0 0 100 100" style="left:20%;top:78%;--d:0.6s"><path pathLength="400" d="M50 10 a40 40 0 1 1 -0.1 0 Z M36 38 v8 M64 38 v8 M30 60 q20 20 40 0" stroke="#F97316"/></svg><svg viewBox="0 0 100 100" style="left:76%;top:78%;--d:0.75s"><path pathLength="400" d="M58 6 L28 54 L50 54 L40 94 L74 40 L52 40 Z" stroke="#8B5CF6"/></svg><svg viewBox="0 0 100 100" style="left:70%;top:5%;--d:0.25s"><path pathLength="400" d="M50 32 a18 18 0 1 1 -0.1 0 Z M50 4 v12 M50 84 v12 M4 50 h12 M84 50 h12 M17 17 l9 9 M74 74 l9 9 M83 17 l-9 9 M26 74 l-9 9" stroke="#EAB308"/></svg><b style="left:24%;top:7%;color:#2563EB;--d:.35s">ABC</b><b style="right:5%;top:58%;color:#16A34A;--d:.85s">2+2=4 ✓</b><b style="left:34%;top:85%;color:#DB2777;--d:.95s">★ ★</b></div><div class="kk-ekran" id="kkEkran"></div><canvas class="kk-ifw" id="kkIntroFw"></canvas><div class="kk-cerceve" id="kkCerceve"></div><div class="kk-yazi" id="kkYazi"><i class="kk-fos" id="kkFos"></i>Kurşun Kalem</div><div class="kk-alt" id="kkAlt"></div><div class="kk-mesaj" id="kkMesaj"></div><div class="kk-isik" id="kkIsik"></div></div><img class="intro-m" id="introM" src="maskot.svg?v=2" alt="" width="62" height="72"/><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
+<div class="intro" id="intro" aria-hidden="true"><svg class="on2" id="on2" preserveAspectRatio="xMidYMid meet"></svg><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
+<style id="on2-css">html.intro-on .intro{background:#FFFCF2!important;overflow:hidden}#intro::before,#intro::after{display:none!important}.on2{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.on2 .el{font-family:Caveat,"Segoe Print",cursive;font-weight:700}.on2 .ad{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800}</style>
 <div class="duyuru" id="duyuru" role="region" aria-label="Duyuru"><div class="wrap duyuru-in">
   <span class="duyuru-rozet">YENİ</span>
   <span class="duyuru-txt"><b class="uz">Yarıyıl LGS Kampı: 25 Ocak – 5 Şubat, erken kayıt 31 Aralık’a kadar.</b><b class="kisa">Yarıyıl LGS Kampı ·</b> <span class="duyuru-sayac">LGS’ye <b id="lgsGun">191</b> · YKS’ye <b id="yksGun">197</b> gün</span></span>
@@ -1676,7 +1677,7 @@ html[data-theme=dark] .dzd-pencere i{background:#26324D}
     </article>
    </div>
   </div>
-  <p class="ih-alt"><button type="button" id="ihHepsi">Üç yolu yan yana göster</button><a href="ozel-ders.html#koc-kalemdas">Koç ile Kalemdaş’ın farkını izleyin</a></p>
+  <p class="ih-alt"><button type="button" id="ihHepsi">Üç yolu yan yana göster</button><button type="button" id="hyAc" aria-haspopup="dialog">▶ Farkı 41 saniyede izleyin</button></p><dialog class="hy" id="hyD" aria-label="Hangi yol size uygun? Tanıtım videosu"><button type="button" class="hy-x" id="hyX">Kapat ✕</button><video id="hyV" src="hangi-yol.mp4?v=1" poster="hangi-yol-kapak.jpg" preload="none" playsinline muted controls aria-label="Nursel aynı soruda takılır; platform paketi, koçluk, Kalemdaş ve Canlı Sınıf ona farklı biçimlerde yardım eder. Sessiz, yazılı video."></video><a class="hy-t" href="dene.html">Ücretsiz seviye testi →</a></dialog>
   <div class="iy-dahil dh-kutu" id="dhKutu"><b>Üç yolda da dahil</b><ul aria-label="Üç yolda da dahil olanlar"><li><button type="button" class="dh-btn" aria-expanded="false" aria-controls="dhPanel" data-i="0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Soru bankası<span class="dh-ok" aria-hidden="true">▾</span></button></li><li><button type="button" class="dh-btn" aria-expanded="false" aria-controls="dhPanel" data-i="1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Haftalık deneme<span class="dh-ok" aria-hidden="true">▾</span></button></li><li><button type="button" class="dh-btn" aria-expanded="false" aria-controls="dhPanel" data-i="2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Hata defteri<span class="dh-ok" aria-hidden="true">▾</span></button></li><li><button type="button" class="dh-btn" aria-expanded="false" aria-controls="dhPanel" data-i="3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Veli raporu<span class="dh-ok" aria-hidden="true">▾</span></button></li><li><button type="button" class="dh-btn" aria-expanded="false" aria-controls="dhPanel" data-i="4"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H8l-4 4zM9 10h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Öğretmen desteği<span class="dh-ok" aria-hidden="true">▾</span></button></li></ul><div class="dh-panel" id="dhPanel" role="region" aria-label="Ayrıntı" aria-live="polite"><div class="dh-p" data-i="0" hidden><div class="dh-yazi"><span class="dh-k">Soru bankası</span><h4>Maarif Modeli formatında sorular</h4><p>Bağlam temelli, yeni nesil sorular konu konu ayrılır. Her sorunun yanında ölçtüğü beceri yazar; öğrenci seviyesine göre kolaydan zora ilerler.</p></div><div class="dh-m dh-soru"><span class="dh-et">Matematik · 8. sınıf</span><p>Kantinde kuyruk neden uzuyor? Tabloya göre…</p><div><em>Beceri: Problem çözme</em><em>Seviye: Orta</em></div></div></div><div class="dh-p" data-i="1" hidden><div class="dh-yazi"><span class="dh-k">Haftalık deneme</span><h4>Her hafta nerede olduğunu gör</h4><p>Her hafta bir deneme çözülür. Sonuç net olarak değil, konu konu ayrılır; hangi konuda puan kaybettiği tek bakışta görülür.</p></div><div class="dh-m dh-den"><div><span>Üslü İfadeler</span><b><i style="--v:86%"></i></b><small>%86</small></div><div><span>Kareköklü İfadeler</span><b><i style="--v:64%"></i></b><small>%64</small></div><div><span>Oran–Orantı</span><b><i style="--v:38%"></i></b><small>%38</small></div><div><span>Olasılık</span><b><i style="--v:72%"></i></b><small>%72</small></div></div></div><div class="dh-p" data-i="2" hidden><div class="dh-yazi"><span class="dh-k">Hata defteri</span><h4>Yanlışlar kaybolmaz</h4><p>Yanlış yapılan her soru kendiliğinden hata defterine düşer. Birkaç gün sonra aynı konudan tekrar soruları gelir; doğru çözülünce defterden çıkar.</p></div><div class="dh-m dh-hata"><div class=""><span>Oran–orantı · soru 7</span><em>Tekrar: yarın</em></div><div class=""><span>Üslü ifadeler · soru 3</span><em>Tekrar: 2 gün sonra</em></div><div class="ok"><span>Paragraf · soru 12</span><em>Çözüldü ✓</em></div></div></div><div class="dh-p" data-i="3" hidden><div class="dh-yazi"><span class="dh-k">Veli raporu</span><h4>Not ve net değil, gerçek tablo</h4><p>Her hafta veliye kısa bir özet gider: kaç gün çalıştı, kaç soru çözdü, nerede zorlandı. Seviye konuya verilir, çocuğa “zayıf” denmez. Veli hesabı ücretsizdir.</p></div><div class="dh-m dh-veli"><span class="dh-et">📱 Bu haftanın özeti</span><div class="dh-g"><i style="--v:40%"><small>P</small></i><i style="--v:70%"><small>S</small></i><i style="--v:55%"><small>Ç</small></i><i style="--v:85%"><small>P</small></i><i style="--v:100%"><small>C</small></i><i style="--v:0%"><small>C</small></i><i style="--v:60%"><small>P</small></i></div><p><b>5 gün</b> çalıştı · <b>64 soru</b> · zorlandığı yer: <b>oran–orantı</b></p></div></div><div class="dh-p" data-i="4" hidden><div class="dh-yazi"><span class="dh-k">Öğretmen desteği</span><h4>Takıldığı soruda yalnız kalmaz</h4><p>Öğrenci takıldığı sorunun fotoğrafını gönderir; gerçek bir öğretmen soruyu adım adım çözer. Cevabı ezberletmez, nasıl çözüleceğini gösterir.</p></div><div class="dh-m dh-ogt"><div class="dh-b o">📷 Bu soruyu anlamadım hocam</div><div class="dh-b t">Önce verilenleri yazalım: 3 işçi 12 günde bitiriyor…<br>İşçi artarsa gün azalır, yani ters orantı ✏️</div><span class="dh-et">Öğretmen · adım adım çözüm</span></div></div><button type="button" class="dh-kapat" aria-label="Kapat">×</button></div><p class="dh-ipucu">Ayrıntı için birine dokunun 👆</p></div>
 
 </div></section>
@@ -1820,247 +1821,70 @@ html[data-theme=dark] .tn-oyunlar span{background:#0F172A;border-color:#475569;c
   var h = (location.hash || '').replace('#', '');
   var pre = document.getElementById('t-' + h); if (pre) { show(pre); }
 })();
+/* Açılış: kız ve erkek öğrenci kalemlerini atar, ikisi de tam 12'den vurur; site hedefin ortasından açılır (yaklaşık 3 sn, oturumda bir kez) */
 (function () {
   var it = document.getElementById('intro'), H = document.documentElement;
-  var hv = document.querySelector('.hero-phone video');
-  function videoBas() { if (hv) { try { hv.currentTime = 0; hv.play(); } catch (e) {} } }
   if (!it || !H.classList.contains('intro-on')) { if (it) it.remove(); return; }
-  var $ = function (id) { return document.getElementById(id); };
-  var sahne = $('kkSahne'), kagit = $('kkKagit'), ekran = $('kkEkran'), cer = $('kkCerceve'), ayak = $('kkAyak'),
-      yazi = $('kkYazi'), alt = $('kkAlt'), isik = $('kkIsik'), m = $('introM'),
-      mesaj = $('kkMesaj'), fw = $('kkIntroFw'), fx = fw.getContext('2d');
-  var W = innerWidth, Hh = innerHeight, ALT = 'Dijital Okul';
-  var mw = Math.max(70, Math.min(130, W * .11)), mh = mw * 64 / 52; m.style.width = mw + 'px';
-  // ekran kutusu
-  var bw = Math.min(W * (W < 700 ? .9 : .7), 980), bh = Math.min(bw * .62, Hh * .62), bx = (W - bw) / 2, by = Hh * .44 - bh / 2;
-  // mesaj: önce kalın kısım, sonra devamı
-  var MSG1 = "1 Ocak'ta", MSG2 = ' eğitim hayatımıza başlıyoruz!', MSGN = MSG1.length + MSG2.length;
-  // havai fişek tuvali (ekranın içinde patlar)
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  fw.width = W * dpr; fw.height = Hh * dpr; fx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  var fwRenk = ['#FACC15', '#F472B6', '#34D399', '#60A5FA', '#ffffff', '#FB923C'], roket = [], kivilcim = [], sonAtis = 0, onceki = 0;
-  function at() {
-    var tx = bx + bw * (.12 + Math.random() * .76), ty = by + bh * (.12 + Math.random() * .3);
-    roket.push({ x: tx + (Math.random() - .5) * bw * .15, y: by + bh, tx: tx, ty: ty, c: fwRenk[Math.floor(Math.random() * fwRenk.length)] });
+  var S = document.getElementById('on2'), dik = innerHeight > innerWidth, K = '#0F172A', bitti = false, T0 = 0;
+  var Y = dik ? { vb: '0 0 700 1100', cx: 150, cy: 930, cs: .78, tx: 350, ty: 300, tr: 160, ks: .85, p: [[-10, -95, -60], [-30, -150, -62], [-68, -98, -84]] }
+    : { vb: '0 0 1500 840', cx: 190, cy: 620, cs: 1, tx: 750, ty: 265, tr: 165, ks: 1, p: [[35, -40, -6], [-20, -118, -22], [-40, -42, -44]] };
+  S.setAttribute('viewBox', Y.vb);
+  var st = 'stroke="' + K + '" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"';
+  function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; } function sg(t, a, b) { return cl((t - a) / (b - a)); }
+  function io(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; } function eo(x) { return 1 - Math.pow(1 - x, 3); }
+  function bk(x) { return x <= 0 ? 0 : x >= 1 ? 1 : 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2); }
+  function mix(a, b, p) { return a + (b - a) * p; }
+  var R = Math.PI / 180;
+  function kol(sx, sy, a1, a2, ten, renk) { var ex = sx + 100 * Math.cos(a1 * R), ey = sy + 100 * Math.sin(a1 * R), hx = ex + 98 * Math.cos(a2 * R), hy = ey + 98 * Math.sin(a2 * R), d = 'M' + sx + ' ' + sy + 'L' + ex + ' ' + ey, f = 'M' + ex + ' ' + ey + 'L' + hx + ' ' + hy;
+    return { hx: hx, hy: hy, s: '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="' + f + '" stroke="' + K + '" stroke-width="54"/><path d="' + d + '" stroke="' + K + '" stroke-width="66"/><path d="' + f + '" stroke="' + ten + '" stroke-width="38"/><path d="' + d + '" stroke="' + renk + '" stroke-width="50"/></g>' }; }
+  // ucu (0,0) noktasında, sağa bakan kurşun kalem
+  function KAL(g, a) { return '<g ' + st + '><path d="M-44 -19L0 0L-44 19Z" fill="#FDE7B0"/><path d="M-15 -6.5L0 0L-15 6.5Z" fill="' + K + '"/><rect x="-172" y="-19" width="128" height="38" fill="' + g + '"/><rect x="-190" y="-19" width="18" height="38" fill="#CBD5E1"/><rect x="-216" y="-19" width="27" height="38" rx="9" fill="#F472B6"/></g><rect x="-168" y="-6" width="120" height="11" fill="' + a + '"/>'; }
+  var KIZ = { ten: '#F6C9A0', sac: '#3B2417', ust: '#F472B6', k: KAL('#FACC15', '#FDE047') }, ERK = { ten: '#E9B384', sac: '#1F2937', ust: '#22A06B', k: KAL('#60A5FA', '#93C5FD'), erkek: 1 };
+  function bas(m, o) {
+    var goz = m === 'nisan' ? '<path d="M-58 -86q14 -10 28 0" ' + st + ' fill="none"/><ellipse cx="50" cy="-88" rx="10" ry="13" fill="' + K + '"/>' : m === 'sevinc' ? '<path d="M-56 -82q14 -18 28 0M28 -82q14 -18 28 0" ' + st + ' fill="none"/>' : '<g fill="' + K + '"><ellipse cx="-34" cy="-88" rx="10" ry="13"/><ellipse cx="50" cy="-88" rx="10" ry="13"/></g>';
+    var agiz = m === 'sevinc' ? '<path d="M-26 -48Q8 -42 40 -48Q34 -4 8 -4Q-20 -4 -26 -48Z" fill="#7F1D1D" ' + st + '/>' : '<path d="M-12 -38Q10 -22 30 -40" fill="none" ' + st + '/>';
+    var yuz = '<ellipse cx="0" cy="-92" rx="104" ry="112" fill="' + o.ten + '" ' + st + '/><g fill="#FB7185" opacity=".5"><ellipse cx="-60" cy="-52" rx="17" ry="11"/><ellipse cx="72" cy="-52" rx="17" ry="11"/></g>';
+    if (o.erkek) return '<ellipse cx="-102" cy="-80" rx="20" ry="26" fill="' + o.ten + '" ' + st + '/>' + yuz + '<path d="M-108 -92C-128 -190 -66 -240 2 -238C40 -262 74 -246 70 -226C112 -206 122 -160 106 -106C92 -128 84 -142 80 -160C44 -140 -22 -140 -62 -168C-74 -136 -86 -118 -108 -92Z" fill="' + o.sac + '" ' + st + '/>' + goz + agiz;
+    return '<path d="M-96 -96C-175 -76 -190 34 -140 89C-105 74 -88 24 -88 -26ZM96 -96C175 -76 190 34 140 89C105 74 88 24 88 -26Z" fill="' + o.sac + '" ' + st + '/>' + yuz + '<path d="M-112 -86C-125 -186 -60 -238 0 -238C62 -238 125 -186 112 -86C88 -108 70 -136 62 -164C20 -136 -50 -130 -78 -138C-88 -118 -98 -100 -112 -86Z" fill="' + o.sac + '" ' + st + '/><g fill="#FACC15" ' + st + '><circle cx="-118" cy="-46" r="15"/><circle cx="118" cy="-46" r="15"/></g>' + goz + agiz;
   }
-  function patlat(p) {
-    var n = 55 + Math.floor(Math.random() * 30), buyuk = Math.min(bw, bh) / 260 * (.8 + Math.random() * .6);
-    for (var i = 0; i < n; i++) {
-      var a = Math.PI * 2 * i / n + Math.random() * .1, h = (1.2 + Math.random() * 2.2) * buyuk;
-      kivilcim.push({ x: p.x, y: p.y, vx: Math.cos(a) * h, vy: Math.sin(a) * h, l: 1, c: Math.random() < .2 ? '#fff' : p.c, d: .012 + Math.random() * .01 });
-    }
+  // kalemin elden çıktığı nokta ve uçuş yolu (yön, bırakıldığı andaki açıyla başlar)
+  var EG = 6, bir = kol(92, 62, Y.p[2][0], Y.p[2][1], '', ''), ra = Y.p[2][2], ux = bir.hx + 96 * Math.cos(ra * R), uy = bir.hy + 96 * Math.sin(ra * R) - 300;
+  var X0 = Y.cx + Y.cs * (ux * Math.cos(EG * R) - uy * Math.sin(EG * R)), Y0 = Y.cy + Y.cs * (300 + ux * Math.sin(EG * R) + uy * Math.cos(EG * R)), X1 = Y.tx - 17, Y1 = Y.ty + 4;
+  var L = .5 * Math.hypot(X1 - X0, Y1 - Y0), MX = X0 + L * Math.cos((ra + EG) * R), MY = Y0 + L * Math.sin((ra + EG) * R), SON = Math.atan2(Y1 - MY, X1 - MX) / R;
+  function cocuk(t, o) {
+    var gir = eo(sg(t, 0, 380)), ger = io(sg(t, 380, 820)), at = io(sg(t, 960, 1110)), sev = bk(sg(t, 1520, 1800)), vur = t >= 1470, P = Y.p;
+    var a1 = mix(mix(P[0][0], P[1][0], ger), P[2][0], at), a2 = mix(mix(P[0][1], P[1][1], ger), P[2][1], at), ar = mix(mix(P[0][2], P[1][2], ger), P[2][2], at);
+    if (vur) { a1 = mix(P[2][0], -48, sev); a2 = mix(P[2][1], -82, sev); }
+    var zip = vur ? Math.abs(Math.sin((t - 1470) / 130)) * 26 * (1 - sg(t, 1900, 2400)) : 0, egil = mix(0, -5, ger) + 11 * at * (vur ? 1 - sev : 1);
+    var sag = kol(92, 62, a1, a2, o.ten, o.ust), sol = vur ? kol(-92, 62, mix(100, -132, sev), mix(80, -98, sev), o.ten, o.ust) : kol(-92, 62, 108, 70, o.ten, o.ust);
+    var h = '<g transform="translate(' + (Y.cx - (1 - gir) * 620) + ' ' + (Y.cy - zip) + ') scale(' + Y.cs + ') rotate(' + egil + ' 0 300)">' + sol.s + '<path d="M-128 1200V120C-128 40 -90 20 -48 12H48C90 20 128 40 128 120V1200Z" fill="' + o.ust + '" ' + st + '/><path d="M-32 -20V22Q0 54 32 22V-20Z" fill="' + o.ten + '" ' + st + '/>' + bas(vur ? 'sevinc' : ger > .5 ? 'nisan' : '', o) + (t < 1110 ? '<g transform="translate(' + sag.hx + ' ' + sag.hy + ') rotate(' + ar + ') translate(96 0)">' + o.k + '</g>' : '') + sag.s + '</g>', u = sg(t, 1110, 1470), v = 1 - u;
+    if (t >= 1110 && !vur) h += '<g transform="translate(' + (v * v * X0 + 2 * v * u * MX + u * u * X1) + ' ' + (v * v * Y0 + 2 * v * u * MY + u * u * Y1) + ') rotate(' + Math.atan2(v * (MY - Y0) + u * (Y1 - MY), v * (MX - X0) + u * (X1 - MX)) / R + ') scale(' + mix(Y.cs, Y.ks, u) + ')"><g stroke="#1D4ED8" stroke-width="7" stroke-linecap="round" opacity=".55"><path d="M-245 -16h-' + 90 * u + 'M-255 14h-' + 130 * u + '"/></g>' + o.k + '</g>';
+    return h;
   }
-  function fisek(t) {
-    var adim = onceki ? Math.min(3, (t - onceki) / 16.7) : 1; onceki = t;
-    fx.globalCompositeOperation = 'destination-out'; fx.fillStyle = 'rgba(0,0,0,' + Math.min(1, .22 * adim) + ')'; fx.fillRect(0, 0, W, Hh);
-    fx.globalCompositeOperation = 'lighter';
-    if (t > 2250 && t < 4300 && t - sonAtis > 330) { at(); if (Math.random() < .4) at(); sonAtis = t + Math.random() * 250; }
-    roket = roket.filter(function (r) {
-      var dy = r.ty - r.y; r.x += (r.tx - r.x) * .07 * adim; r.y += dy * .07 * adim;
-      fx.globalAlpha = 1; fx.fillStyle = r.c; fx.beginPath(); fx.arc(r.x, r.y, 2.2, 0, 7); fx.fill();
-      if (Math.abs(dy) < 5) { patlat(r); return false; } return true;
-    });
-    kivilcim = kivilcim.filter(function (p) {
-      p.vx *= Math.pow(.985, adim); p.vy = p.vy * Math.pow(.985, adim) + .04 * adim; p.x += p.vx * adim; p.y += p.vy * adim; p.l -= p.d * adim;
-      if (p.l <= 0) return false;
-      fx.globalAlpha = p.l; fx.fillStyle = p.c; fx.beginPath(); fx.arc(p.x, p.y, 1.8, 0, 7); fx.fill(); return true;
-    });
-    fx.globalAlpha = 1; fx.globalCompositeOperation = 'source-over';
+  function saplanan(t, o) { return t < 1470 ? '' : '<g transform="translate(' + X1 + ' ' + Y1 + ') rotate(' + (SON + 5 * Math.exp(-(t - 1470) / 160) * Math.sin((t - 1470) / 22)) + ') scale(' + Y.ks + ')">' + o.k + '</g>'; }
+  function ayna(x) { return '<g transform="translate(' + 2 * Y.tx + ' 0) scale(-1 1)">' + x + '</g>'; }
+  function ciz(t) {
+    var r = Y.tr, te = t - 70, sal = t >= 1470 ? 2.4 * Math.exp(-(t - 1470) / 420) * Math.sin((t - 1470) / 60) : 0, ek = '';
+    var h = '<g transform="translate(0 ' + (-(1 - bk(sg(t, 60, 480))) * 760) + ')"><g transform="rotate(' + sal + ' ' + Y.tx + ' ' + (Y.ty - 700) + ')"><path d="M' + Y.tx + ' ' + (Y.ty - 1500) + 'V' + (Y.ty - r) + '" stroke="' + K + '" stroke-width="8"/>';
+    [[1, '#1D4ED8'], [.76, '#fff'], [.53, '#FACC15'], [.3, '#DC2626']].forEach(function (x) { h += '<circle cx="' + Y.tx + '" cy="' + Y.ty + '" r="' + r * x[0] + '" fill="' + x[1] + '" ' + st + '/>'; });
+    h += '<text class="ad" x="' + Y.tx + '" y="' + (Y.ty - 8) + '" font-size="40" fill="#fff" text-anchor="middle">12</text>' + saplanan(t, KIZ) + ayna(saplanan(te, ERK)) + '</g></g>';
+    var p = sg(t, 1470, 1900); if (p > 0 && p < 1) for (var i = 0; i < 14; i++) { var q = i / 14 * 6.283, r0 = r * (1.08 + .35 * eo(p)), r1 = r0 + 58 * (1 - p); ek += '<path d="M' + (Y.tx + Math.cos(q) * r0) + ' ' + (Y.ty + Math.sin(q) * r0) + 'L' + (Y.tx + Math.cos(q) * r1) + ' ' + (Y.ty + Math.sin(q) * r1) + '" stroke="' + ['#DC2626', '#FACC15', '#1D4ED8'][i % 3] + '" stroke-width="13" stroke-linecap="round" opacity="' + (1 - p) + '"/>'; }
+    var yz = bk(sg(t, 1600, 1870)), ad = eo(sg(t, 1760, 2040)), ty = dik ? 572 : 590;
+    if (yz > 0) ek += '<g transform="translate(' + Y.tx + ' ' + ty + ') rotate(-3) scale(' + yz + ')"><text class="el" font-size="' + (dik ? 112 : 136) + '" fill="#DC2626" text-anchor="middle">Tam 12’den!</text></g><text class="ad" opacity="' + ad + '" x="' + Y.tx + '" y="' + (ty + (dik ? 62 : 76)) + '" font-size="' + (dik ? 36 : 42) + '" fill="' + K + '" text-anchor="middle">Kurşun Kalem Dijital Okul</text>';
+    S.innerHTML = h + ek + cocuk(t, KIZ) + ayna(cocuk(te, ERK));
   }
-  // parıltı pikselleri
-  var renk = ['#FACC15', '#60A5FA', '#F472B6', '#34D399', '#fff'], pix = [];
-  for (var i = 0; i < 26; i++) { var d = document.createElement('i'); d.className = 'kk-pix'; d.style.background = renk[i % 5]; sahne.appendChild(d);
-    pix.push({ el: d, a: Math.random() * 6.283, r: .35 + Math.random() * .75, v: .6 + Math.random() * .8 }); }
-  function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function e3(x) { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-  function eo(x) { x = cl(x); return 1 - Math.pow(1 - x, 3); }
-  function eb(x) { x = cl(x); var c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
-  function sg(t, a, b, f) { return (f || e3)((t - a) / (b - a)); }
-  function karis(a, b, k) { return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * k); }).join(',') + ')'; }
-  var T0 = performance.now(), bitti = false, son = { x: 0, y: 0 };
-  var ciz = $('kkCiz'), fos = $('kkFos'), HR = ['#FACC15','#F472B6','#34D399','#60A5FA','#FB923C','#C084FC'], altN = 0, sonIz = 0, konfOldu = false;
-  var altImlec = document.createElement('span'); altImlec.className = 'kk-imlec'; altImlec.style.display = 'none'; alt.innerHTML = ''; alt.appendChild(altImlec);
-  var kutu = document.createElement('div'); kutu.className = 'kk-kutu'; kutu.style.cssText = 'left:' + bx + 'px;top:' + by + 'px;width:' + bw + 'px;height:' + bh + 'px'; sahne.insertBefore(kutu, yazi);
-  /* sahne: ekranın etrafı canlı bir oda */
-  var oda = document.createElement('div'); oda.className = 'kk-oda'; oda.style.opacity = 0;
-  var masaY = by + bh + (parseFloat(getComputedStyle(cer).borderTopWidth) || 12) + (parseFloat(getComputedStyle(ayak).height) || 14) - 2, dar = W < 700, ES = Math.round(Math.max(34, Math.min(72, bw * .085)));
-  var odaH = '<div class="kk-isin" style="left:' + (W / 2) + 'px;top:' + (by + bh * .5) + 'px"></div>';
-  odaH += '<svg class="kk-bayrak" viewBox="0 0 1000 90" preserveAspectRatio="none"><path d="M0 12 Q250 70 500 22 T1000 18" fill="none" stroke="#475569" stroke-width="2"/>';
-  for (var bi = 0; bi < 16; bi++) { var fx0 = bi * 62 + 20, fy0 = 12 + Math.sin(bi / 15 * Math.PI) * 34 - (bi > 8 ? (bi - 8) * 2 : 0); odaH += '<polygon points="' + fx0 + ',' + fy0 + ' ' + (fx0 + 40) + ',' + (fy0 + 2) + ' ' + (fx0 + 20) + ',' + (fy0 + 42) + '" fill="' + HR[bi % HR.length] + '"/>'; }
-  odaH += '</svg>';
-  var BAL = ['#F472B6', '#60A5FA', '#FACC15', '#34D399', '#C084FC', '#FB923C'];
-  for (var bl = 0; bl < (dar ? 4 : 8); bl++) { var bxp = bl % 2 ? (W - bx * .5 - 20 + (Math.random() - .5) * bx * .6) : (bx * .5 - 20 + (Math.random() - .5) * bx * .6); if (dar) bxp = bl % 2 ? W - 46 : 6;
-    odaH += '<span class="kk-balonx" style="left:' + bxp + 'px;--c:' + BAL[bl % BAL.length] + ';--g:' + (1.1 + bl * .22) + 's;--h:' + (7 + Math.random() * 3) + 's"><i></i></span>'; }
-  var yan = dar ? W * .04 : Math.max(40, Math.min(bw * .36, bx - W * .02));
-  var dx = Math.max(W * .02, bx - yan), dw = Math.min(W * .96, bw + 2 * (bx - dx));
-  var legH = Math.max(30, Math.min(dar ? 150 : 230, Hh - masaY - 60)), zeminY = masaY + 22 + legH;
-  odaH += '<div class="kk-zemin" style="top:' + zeminY + 'px"></div>';
-  odaH += '<div class="kk-masa2 kk-donus" style="left:' + dx + 'px;top:' + masaY + 'px;width:' + dw + 'px;height:' + (22 + legH) + 'px"><i class="ust"></i><i class="cek"></i><i class="bck s1"></i><i class="bck s2"></i></div>';
-  var DS = dar ? 40 : ES;
-  function esya(e, x, y, d) { odaH += '<span class="kk-esya kk-donus" style="font-size:' + DS + 'px;left:' + (x - DS / 2) + 'px;top:' + (y - DS * .95) + 'px;--d:' + d + 's">' + e + '</span>'; }
-  var pW = Math.round(dar ? Math.min(80, W * .2) : Math.min(110, Math.max(70, bw * .11))), pH = Math.round(pW * 64 / 52), pX, pY;
-  if (!dar) {
-    var nl = Math.max(1, Math.min(3, Math.floor((bx - dx) / (DS * 1.25))));
-    ['🪴', '📚', '☕'].slice(3 - nl).forEach(function (e, i) { esya(e, dx + (bx - dx) * (i + .5) / nl, masaY + 3, 1.3 + i * .12); });
-    pX = bx + bw + pW * .25; pY = masaY - pH + 6;
-    var z0 = pX + pW * 1.25, nr = Math.max(0, Math.min(2, Math.floor((dx + dw - z0) / (DS * 1.25))));
-    ['🍎', '🌍'].slice(0, nr).forEach(function (e, i) { esya(e, z0 + (dx + dw - z0) * (i + .5) / nr, masaY + 3, 1.5 + i * .12); });
-    odaH += '<div class="kk-saat kk-donus" style="left:' + (bx * .3) + 'px;top:' + (by + bh * .08) + 'px;width:' + ES * 1.5 + 'px;height:' + ES * 1.5 + 'px"><span class="kk-ib1"></span><span class="kk-ib2"></span><span class="kk-ib3"></span></div>';
-    odaH += '<div class="kk-poster kk-donus" style="left:' + (bx + bw + bx * .22) + 'px;top:' + (by + bh * .06) + 'px;font-size:' + ES * .62 + 'px">A+<small>Aferin!</small></div>';
-    ['⭐', '✨', '📐', '🔢', '⭐'].forEach(function (e, i) { odaH += '<span class="kk-uc kk-donus" style="left:' + (i % 2 ? bx + bw + bx * (.2 + i * .12) : bx * (.15 + i * .13)) + 'px;top:' + (by + bh * (.4 + i * .09)) + 'px;--u:' + (3 + i * .7) + 's;font-size:' + ES * .55 + 'px">' + e + '</span>'; });
-  } else {
-    pX = W / 2 - pW / 2; pY = zeminY - pH + 8;
-    esya('📚', W * .2, zeminY + 6, 1.3); esya('🍎', W * .8, zeminY + 6, 1.45);
-  }
-  odaH += '<div class="kk-dans kk-donus" style="left:' + pX + 'px;top:' + pY + 'px;width:' + pW + 'px"><span class="kk-dbalon">Hoş geldin! 👋</span><i class="kk-nota n1">♪</i><i class="kk-nota n2">♫</i><img src="maskot.svg?v=2" alt=""></div>';
-  oda.innerHTML = odaH; it.insertBefore(oda, sahne);
-  [].forEach.call(oda.querySelectorAll('.kk-bayrak polygon, .kk-balonx'), function (x) { x.classList.add('kk-donus'); });
-  var dbalon = oda.querySelector('.kk-dbalon');
-  var ucs = document.createElement('div'); ucs.className = 'kk-ucs'; it.appendChild(ucs);
-  var donus = null;
-  function donustur(t) {
-    if (!donus) {
-      donus = [].map.call(oda.querySelectorAll('.kk-donus'), function (el, i) {
-        var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        if (!r.width || cy > Hh + 20 || cy < -60) { el.style.visibility = 'hidden'; return null; }
-        var sz = Math.max(26, Math.min(dar ? 70 : 110, Math.sqrt(r.width * r.height) * .55));
-        var sv = document.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', '-55 -35 110 70'); sv.setAttribute('width', sz); sv.setAttribute('height', sz * .64);
-        sv.innerHTML = UCP.map(function (p, k) { return '<polygon points="' + p.map(function (q) { return (q[0] * 100).toFixed(1) + ',' + (q[1] * 100).toFixed(1); }).join(' ') + '" fill="' + ['#fff', '#E0E7FF', HR[i % HR.length]][k] + '" stroke="#1E1B4B" stroke-width="3" stroke-linejoin="round"/>'; }).join('');
-        sv.style.transform = 'scale(0)'; ucs.appendChild(sv);
-        return { el: el, sv: sv, sz: sz, x: cx, y: cy, s: 4330 + (cx / W) * 620 + Math.random() * 110, ex: W + 80 + Math.random() * 160, ey: -90 - Math.random() * Hh * .35 };
-      }).filter(Boolean);
-    }
-    donus.forEach(function (d) {
-      var p = (t - d.s) / 170; if (p <= 0) return;
-      d.el.style.scale = Math.max(0, 1 - eo(p));
-      var pop = eo((t - d.s - 40) / 170), f = cl((t - d.s - 120) / 800), q = Math.pow(f, 1.6), u = 1 - q;
-      var c1x = d.x + (W - d.x) * .3 + 40, c1y = d.y + 50;
-      var x = u * u * d.x + 2 * u * q * c1x + q * q * d.ex, y = u * u * d.y + 2 * u * q * c1y + q * q * d.ey;
-      var vx = 2 * u * (c1x - d.x) + 2 * q * (d.ex - c1x), vy = 2 * u * (c1y - d.y) + 2 * q * (d.ey - c1y);
-      var ang = f > 0 ? Math.atan2(vy, vx) * cl(f * 5) - .2 * (1 - cl(f * 5)) : -.2;
-      d.sv.style.transform = 'translate(' + (x - d.sz / 2).toFixed(1) + 'px,' + (y - d.sz * .32).toFixed(1) + 'px) rotate(' + ang.toFixed(3) + 'rad) scale(' + pop.toFixed(3) + ')';
-    });
-  }
-  var selam = null;
-  // kâğıt uçak katmanı
-  var ucS = Math.min(bw, bh) * .62, ucX = W / 2, ucY = by + bh * .5, cz = 12;
-  var UCP = [[[-.5, -.3], [.62, 0], [-.28, .02], [-.28, .02]], [[-.28, .02], [.62, 0], [-.5, .14], [-.5, .14]], [[-.5, .14], [.62, 0], [-.22, .32], [-.22, .32]]];
-  var UCR = [[255, 255, 255], [224, 231, 255], [165, 180, 252]];
-  var ucR = [0, 1, 2].map(function (i) { var x0 = bx + bw * i / 3, x1 = bx + bw * (i + 1) / 3; return [[x0, by], [x1, by], [x1, by + bh], [x0, by + bh]]; });
-  var NS = 'http://www.w3.org/2000/svg', ucak = document.createElementNS(NS, 'svg');
-  ucak.setAttribute('class', 'kk-ucak'); ucak.setAttribute('width', W); ucak.setAttribute('height', Hh); ucak.style.opacity = 0;
-  var ucYol = document.createElementNS(NS, 'path'); ucYol.setAttribute('class', 'kk-ucak-yol'); ucak.appendChild(ucYol);
-  var ucPar = [0, 1, 2].map(function () { var p = document.createElementNS(NS, 'polygon'); p.setAttribute('stroke', '#1E1B4B'); p.setAttribute('stroke-linejoin', 'round'); ucak.appendChild(p); return p; });
-  var ucIz = []; it.appendChild(ucak);
-  if (false) { selam = document.createElement('div'); selam.className = 'kk-selam'; selam.style.transform = 'translateY(110%)'; selam.innerHTML = '<span class="kk-balon" style="opacity:0">Hoş geldin! 👋</span><img src="maskot.svg?v=2" alt="" style="width:' + Math.round(bw * .12) + 'px">'; kutu.appendChild(selam); }
-  function iz(x, y) { var d = document.createElement('i'); d.className = 'kk-iz'; d.style.background = HR[Math.floor(Math.random() * HR.length)]; d.style.transform = 'translate(' + (x - 4 + (Math.random() - .5) * 14) + 'px,' + (y - 4 + (Math.random() - .5) * 10) + 'px)'; d.style.setProperty('--ix', ((Math.random() - .5) * 30) + 'px'); sahne.appendChild(d); setTimeout(function () { d.remove(); }, 800); }
-  function konfeti() { for (var q = 0; q < 54; q++) { var c = document.createElement('i'); c.className = 'kk-konf'; var w = 6 + Math.random() * 6; c.style.cssText = 'left:' + (Math.random() * bw) + 'px;width:' + w + 'px;height:' + (w * 1.6) + 'px;background:' + HR[q % HR.length] + ';--s:' + (1.6 + Math.random() * 1.4) + 's;--dl:' + (Math.random() * .6) + 's;--dx:' + ((Math.random() - .5) * 120) + 'px;--dy:' + (bh + 30) + 'px;--r:' + ((Math.random() - .5) * 900) + 'deg'; kutu.appendChild(c); } }
-  function kapat() {
-    if (bitti) return; bitti = true; it.classList.add('intro-bitti'); H.classList.add('intro-oldu');
-    setTimeout(function () { it.remove(); }, 420); videoBas();
-  }
+  function kapat() { if (bitti) return; bitti = true; it.classList.add('intro-bitti'); H.classList.add('intro-oldu'); setTimeout(function () { it.remove(); }, 420); }
   function kare(now) {
-    if (bitti) return;
-    var t = now - T0;
-    // 1) Kalem kağıda yazar (150-1100 ms)
-    var yaz = sg(t, 150, 1100, function (x) { return cl(x); });
-    var r = yazi.getBoundingClientRect();
-    yazi.style.clipPath = 'inset(-20% ' + ((1 - yaz) * 100) + '% -20% 0)';
-    // 2) Kağıt ekrana dönüşür (1100-1650 ms)
-    var k = sg(t, 1100, 1650);
-    var ix = bx * k, iy = by * k, iyb = (Hh - by - bh) * k, rr = 26 * k;
-    var clip = 'inset(' + iy + 'px ' + ix + 'px ' + iyb + 'px ' + ix + 'px round ' + rr + 'px)';
-    kagit.style.clipPath = clip; ekran.style.clipPath = clip; isik.style.clipPath = clip; fw.style.clipPath = clip;
-    ekran.style.opacity = k; oda.style.opacity = k;
-    var cz = parseFloat(getComputedStyle(cer).borderTopWidth) || 12;
-    cer.style.left = (bx - cz) + 'px'; cer.style.top = (by - cz) + 'px'; cer.style.width = (bw + cz * 2) + 'px'; cer.style.height = (bh + cz * 2) + 'px';
-    cer.style.opacity = sg(t, 1350, 1650);
-    ayak.style.left = (bx + bw * .3) + 'px'; ayak.style.width = (bw * .4) + 'px'; ayak.style.top = (by + bh + cz) + 'px'; ayak.style.opacity = sg(t, 1400, 1650);
-    it.style.setProperty('background', karis([255, 253, 245], [237, 233, 254], k), 'important');
-    yazi.style.color = karis([15, 23, 42], [255, 255, 255], k);
-    yazi.style.transform = 'translate(-50%,-50%) scale(' + (1 - .28 * k) + ')';
-    // 3) "Dijital Okul" ekrana yazılır (1750-2250 ms)
-    var n = Math.floor(ALT.length * sg(t, 1750, 2250, function (x) { return cl(x); }));
-    var imlec = Math.floor(t / 260) % 2 === 0;
-    for (; altN < n; altN++) { var hs = document.createElement('span'); hs.textContent = ALT[altN] === ' ' ? '\u00a0' : ALT[altN]; hs.style.color = HR[altN % HR.length]; alt.insertBefore(hs, altImlec); }
-    altImlec.style.display = (t > 1700 && t < 2350) ? '' : 'none'; altImlec.style.visibility = imlec ? 'visible' : 'hidden';
-    // 3b) Mesaj ekrana yazılır (2350-3900 ms) ve havai fişekler patlar (2250-4300 ms)
-    var mn = Math.floor(MSGN * sg(t, 2350, 3900, function (x) { return cl(x); }));
-    mesaj.innerHTML = t < 2350 ? '' : '<b>' + MSG1.slice(0, mn) + '</b>' + MSG2.slice(0, Math.max(0, mn - MSG1.length)) +
-      '<span class="kk-imlec" style="opacity:' + (imlec ? 1 : 0) + '"></span>';
-    mesaj.style.transform = 'translate(-50%,0) scale(' + (1 - .28 * k) + ')';
-    fisek(t);
-    if (t > 2250 && !konfOldu) { konfOldu = true; konfeti(); }
-    if (selam) { var sp = cl((t - 2700) / 520); selam.style.transform = 'translateY(' + ((1 - eb(sp)) * 110) + '%)'; selam.firstChild.style.opacity = cl((t - 3150) / 200); }
-    ciz.style.opacity = 1 - sg(t, 1050, 1350); fos.style.opacity = .9 * (1 - k);
-    alt.style.transform = 'translate(-50%,0) scale(' + (1 - .28 * k) + ')';
-    // Maskot: yazarken ucu yazının kenarında, sonra ekrana dalış
-    var uX = r.left + r.width * (.02 + .96 * yaz), uY = r.top + r.height * .78 + Math.sin(t / 38) * 4;
-    if (t < 1100) {
-      var gir = sg(t, 0, 200, eo);
-      son = { x: uX, y: uY };
-      if (t > 150 && t - sonIz > 32) { sonIz = t; iz(uX, uY); }
-      m.style.opacity = gir;
-      m.style.transform = 'translate(' + (uX - mw * .5) + 'px,' + (uY - mh * .92 - (1 - gir) * 60) + 'px) rotate(' + (8 + Math.sin(t / 55) * 6) + 'deg)';
-    } else {
-      var j = sg(t, 1100, 1600, function (x) { return cl(x); });
-      var hx = W / 2, hy = by + bh * .5;
-      var x = son.x + (hx - son.x) * e3(j), y = son.y + (hy - son.y) * e3(j) - Math.sin(j * Math.PI) * Math.min(220, Hh * .28);
-      var sc = 1 - .85 * eo((j - .55) / .45);
-      m.style.opacity = j < .92 ? 1 : (1 - j) / .08;
-      m.style.transform = 'translate(' + (x - mw * .5) + 'px,' + (y - mh * .5) + 'px) rotate(' + (8 + 352 * e3(j)) + 'deg) scale(' + sc + ')';
-    }
-    // Işık patlaması ve pikseller (1550-2300 ms)
-    isik.style.opacity = sg(t, 1520, 1620) * (1 - sg(t, 1650, 2100)) * .9;
-    var pk = cl((t - 1600) / 900);
-    pix.forEach(function (q) {
-      if (pk <= 0 || pk >= 1) { q.el.style.opacity = 0; return; }
-      var rr2 = eo(pk) * q.r * q.v * Math.min(bw, bh) * .7;
-      q.el.style.opacity = (1 - pk) * .95;
-      q.el.style.transform = 'translate(' + (W / 2 + Math.cos(q.a) * rr2 * 1.4 - 4) + 'px,' + (by + bh * .5 + Math.sin(q.a) * rr2 - 4) + 'px) rotate(' + (pk * 180) + 'deg)';
-    });
-    // 4) Kamera ekranın içine girer, site açılır (4700-5200 ms)
-    // 4) Ekran kâğıt uçağa katlanır ve uçar (4300-6100 ms)
-    if (dbalon) dbalon.style.opacity = cl((t - 2800) / 250);
-    if (t > 4250) {
-      donustur(t);
-      var gz = sg(t, 4300, 4480);
-      sahne.style.opacity = 1 - gz; ucak.style.opacity = gz;
-      var mf = sg(t, 4450, 5050), uf = cl((t - 5050) / 950), ue = uf * uf * (3 - 2 * uf);
-      // uçuş yolu (kübik bezier)
-      function bz(a, b, c, d, q) { var u = 1 - q; return u * u * u * a + 3 * u * u * q * b + 3 * u * q * q * c + q * q * q * d; }
-      var P0x = ucX, P0y = ucY, P1x = ucX + W * .14, P1y = ucY + Hh * .07, P2x = W * .86, P2y = Hh * .32, P3x = W + ucS * 1.6, P3y = -ucS * 1.3;
-      var px = bz(P0x, P1x, P2x, P3x, ue), py = bz(P0y, P1y, P2y, P3y, ue);
-      var qx = bz(P0x, P1x, P2x, P3x, Math.min(1, ue + .01)) - px, qy = bz(P0y, P1y, P2y, P3y, Math.min(1, ue + .01)) - py;
-      var ang = uf > 0 ? Math.atan2(qy, qx) * (cl(uf * 6)) + (-0.14) * (1 - cl(uf * 6)) : -0.14 * mf;
-      var sc2 = (1 - .45 * ue) * (1 + Math.sin(mf * Math.PI) * .06);
-      var ca = Math.cos(ang), sa = Math.sin(ang);
-      for (var pi = 0; pi < 3; pi++) {
-        var pts = [];
-        for (var qi = 0; qi < 4; qi++) {
-          var R = ucR[pi][qi], L = UCP[pi][qi];
-          var lx = L[0] * ucS * sc2, ly = L[1] * ucS * sc2;
-          var tx2 = px + lx * ca - ly * sa, ty2 = py + lx * sa + ly * ca;
-          var em = e3(mf);
-          pts.push((R[0] + (tx2 - R[0]) * em).toFixed(1) + ',' + (R[1] + (ty2 - R[1]) * em).toFixed(1));
-        }
-        ucPar[pi].setAttribute('points', pts.join(' '));
-        ucPar[pi].setAttribute('fill', karis([109, 40, 217], UCR[pi], e3(mf)));
-        ucPar[pi].setAttribute('stroke-width', (cz * (1 - e3(mf)) + 2.5).toFixed(1));
-      }
-      if (uf > 0) { ucIz.push(px.toFixed(1) + ',' + py.toFixed(1)); ucYol.setAttribute('d', 'M' + ucIz.join(' L')); }
-      // arka plan çözülür, uçak sitenin üzerinden uçar
-      var ac = 1 - sg(t, 5100, 5700); oda.style.opacity = Math.min(k, ac);
-      it.style.setProperty('background', 'rgba(237,233,254,' + ac + ')', 'important');
-      ucYol.style.opacity = 1 - sg(t, 5600, 6100);
-    }
-    if (t >= 6100) { kapat(); return; }
+    if (bitti) return; if (!T0) T0 = now; var t = now - T0; ciz(Math.min(t, 2500));
+    if (t > 2500) { // site hedefin tam ortasından açılır
+      var m = S.getScreenCTM(), x = m.a * Y.tx + m.e, y = m.d * Y.ty + m.f, r = Math.pow(sg(t, 2500, 3050), 2.2) * Math.hypot(innerWidth, innerHeight) * 1.05, g = 'radial-gradient(circle at ' + x + 'px ' + y + 'px,transparent ' + r + 'px,#000 ' + (r + 1.5) + 'px)';
+      it.style.webkitMaskImage = g; it.style.maskImage = g; }
+    if (t >= 3050) { kapat(); return; }
     requestAnimationFrame(kare);
   }
-  requestAnimationFrame(kare);
-  $('introGec').addEventListener('click', function (ev) { ev.stopPropagation(); kapat(); });
-  it.addEventListener('click', kapat);
-  setTimeout(kapat, 7500);
+  window.__on2 = ciz; ciz(0); requestAnimationFrame(kare);
+  document.getElementById('introGec').addEventListener('click', function (e) { e.stopPropagation(); kapat(); });
+  it.addEventListener('click', kapat); setTimeout(kapat, 4500);
 })();
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -3222,6 +3046,7 @@ new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){
 .ih-b[aria-pressed=true]{border-color:#1D4ED8;background:#EFF6FF}
 .ih-b:focus-visible,.ih-alt button:focus-visible,.ih-neden button:focus-visible{outline:3px solid #FB7185;outline-offset:3px}
 .ih-emin{background:#FEFCE8;border-color:#FDE047}
+.hy{border:0;padding:0;background:none;color:#fff;max-width:none;max-height:none;margin:auto;text-align:center}.hy::backdrop{background:rgba(8,11,28,.85)}.hy video{display:block;height:min(76vh,860px);max-width:92vw;aspect-ratio:9/16;border-radius:20px;background:#1D4ED8}.hy-x{display:block;margin:0 0 10px auto;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#0F172A;font:700 1rem/1 Inter,sans-serif;cursor:pointer}.hy-t{display:inline-block;margin-top:12px;padding:.85rem 1.5rem;border-radius:999px;background:#FACC15;color:#0F172A!important;font:700 1rem/1 Inter,sans-serif;text-decoration:none!important}.hy :focus-visible{outline:3px solid #FB7185;outline-offset:3px}
 .ih-neden:empty{display:none}.iy2 :is(.oo-canli,.li-canli) .iy-fiyat,.iy2 :is(.oo-canli,.li-canli) .iy-fiyat b{color:#fff!important}
 .ih-neden{max-width:560px;margin:1.8rem auto 0;text-align:center;font:500 1.05rem/1.55 Inter,sans-serif;color:#334155;scroll-margin-top:90px}
 .ih-neden b{color:#0F172A}
@@ -3250,6 +3075,10 @@ function sec(k,kay){ak=k;s.setAttribute('data-ihtiyac',k);B.forEach(function(b){
 B.forEach(function(b){b.addEventListener('click',function(){sec(b.getAttribute('data-i'),true)})});
 N.addEventListener('click',function(e){var b=e.target.closest('[data-git]');if(b){sec(b.getAttribute('data-git'),true);s.querySelector('.ih-b[data-i='+ak+']').focus({preventScroll:true})}});
 H.addEventListener('click',function(){sec(ak==='hepsi'?'yok':'hepsi')});
+var D=document.getElementById('hyD'),V=document.getElementById('hyV');
+document.getElementById('hyAc').addEventListener('click',function(){D.showModal();V.currentTime=0;var p=V.play();if(p&&p.catch)p.catch(function(){})});
+document.getElementById('hyX').addEventListener('click',function(){D.close()});
+D.addEventListener('click',function(e){if(e.target===D)D.close()});D.addEventListener('close',function(){V.pause()});
 new MutationObserver(yaz).observe(s,{attributes:true,attributeFilter:['data-kademe']});
 sec('yok');
 })();</script><script id="dz-iki-yol-js">(function(){var s=document.getElementById('iki-yol');if(!s||!s.classList.contains('iy2'))return;
