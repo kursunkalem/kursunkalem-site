@@ -1121,39 +1121,60 @@ html[data-theme=dark] .dh-m{background:#0F1830;color:#CBD5E1}html[data-theme=dar
 <section class="hk" id="hk" aria-labelledby="hkBaslik">
 <div class="hk-in">
  <div class="hk-sol">
+  <p class="hk-kim">5. sınıftan YKS’ye canlı ders, birebir destek ve koçluk</p>
   <h1 id="hkBaslik"><span class="hk-s1">Çocuğunuz çalışıyor.</span><span class="hk-s2">Peki öğreniyor mu?<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C90 6 210 4 396 12"/></svg></span></h1>
   <p class="hk-lead">Çalışmak yetmez; <b>nerede takıldığını</b> bilmek gerekir. Kurşun Kalem’de öğrenci çalışır, öğretmen yanlışın nedenini bulur, veli her adımı görür.</p>
   <div class="hk-cta">
    <a class="hk-b1" href="dene.html">Ücretsiz seviye testi <span aria-hidden="true">→</span></a>
    <button type="button" class="hk-b2" id="hkFilm"><span class="hk-oy" aria-hidden="true"></span>Hikâyemizi izleyin</button>
   </div>
+  <p class="hk-test">Bir konu seçin, 6 soruda seviyesini görün. Birkaç dakika sürer.</p>
   <p class="hk-not"><span>Kart bilgisi gerekmez</span><span>14 gün cayma hakkı</span><span>Maarif Modeli’ne uygun</span></p>
  </div>
  <div class="hk-sag">
-  <div class="hk-sahne" id="hkSahne" aria-hidden="true"><div class="hk-sahne-in" id="hkIn">
+  <div class="hk-sahne" id="hkSahne"><div class="hk-sahne-in" id="hkIn">
    <div class="hk-sayfa">
-    <div class="hk-ust">Ödev · Kesirlerde toplama</div>
-    <div class="hk-y hk-r1"><span class="yz w1"><b class="hk-no">1)</b><span class="fr"><i>1</i><i>2</i></span><span class="op">+</span><span class="fr"><i>1</i><i>3</i></span><span class="op">=</span></span><span class="yz w2 hk-yanlis"><span class="fr"><i>2</i><i>5</i></span><svg class="hk-ciz c-strike" viewBox="0 0 80 90"><path d="M6 78 L74 10"/><path d="M8 14 L72 80"/></svg></span></div>
-    <svg class="hk-ok" viewBox="0 0 90 70"><path d="M84 62 C60 60 30 46 14 12"/><path d="M6 22 L14 10 L26 18"/></svg><div class="hk-kirmizi yz w3">Paydaları eşitlemeden<br>toplanmaz!</div>
-    <div class="hk-y hk-r2"><span class="yz w4"><span class="op">=</span><span class="fr"><i>3</i><i>6</i></span><span class="op">+</span><span class="fr"><i>2</i><i>6</i></span><span class="op">=</span><span class="fr hk-dogru"><i>5</i><i>6</i></span></span><svg class="hk-ciz c-halka" viewBox="0 0 110 120"><path d="M70 8 C104 14 108 96 56 112 C12 120 2 60 20 30 C34 8 62 4 84 14"/></svg></div>
-    <div class="hk-aferin yz w5"><svg viewBox="0 0 60 50"><path d="M6 26 L22 42 L54 6"/></svg>Aferin!</div>
+    <div class="hk-ust" aria-hidden="true">Ödev · Kesirlerde toplama</div>
+    <div class="hk-y hk-r1" aria-hidden="true"><span class="yz w1"><b class="hk-no">1)</b><span class="fr"><i>1</i><i>2</i></span><span class="op">+</span><span class="fr"><i>1</i><i>3</i></span><span class="op">=</span></span><span class="yz w2 hk-yanlis"><span class="fr" id="hkSecim"><i>2</i><i>5</i></span><svg class="hk-ciz c-strike" viewBox="0 0 80 90"><path d="M6 78 L74 10"/><path d="M8 14 L72 80"/></svg></span></div>
+    <svg class="hk-ok" aria-hidden="true" viewBox="0 0 90 70"><path d="M84 62 C60 60 30 46 14 12"/><path d="M6 22 L14 10 L26 18"/></svg><div class="hk-siklar" id="hkSiklar" role="group" aria-label="1 bölü 2 artı 1 bölü 3 kaç eder?">
+      <p>Sizce kaç eder?</p>
+      <div><button type="button" data-c="2/5" aria-label="2 bölü 5"><span class="fr"><i>2</i><i>5</i></span></button><button type="button" data-c="5/6" aria-label="5 bölü 6"><span class="fr"><i>5</i><i>6</i></span></button><button type="button" data-c="1/6" aria-label="1 bölü 6"><span class="fr"><i>1</i><i>6</i></span></button></div>
+    </div>
+    <div class="hk-kirmizi yz w3" id="hkNot" aria-hidden="true">Paydaları eşitlemeden<br>toplanmaz!</div>
+    <div class="hk-y hk-r2" aria-hidden="true"><span class="yz w4"><span class="op">=</span><span class="fr"><i>3</i><i>6</i></span><span class="op">+</span><span class="fr"><i>2</i><i>6</i></span><span class="op">=</span><span class="fr hk-dogru"><i>5</i><i>6</i></span></span><svg class="hk-ciz c-halka" viewBox="0 0 110 120"><path d="M70 8 C104 14 108 96 56 112 C12 120 2 60 20 30 C34 8 62 4 84 14"/></svg></div>
+    <div class="hk-aferin yz w5" aria-hidden="true"><svg viewBox="0 0 60 50"><path d="M6 26 L22 42 L54 6"/></svg><span id="hkAferin">Aferin!</span></div>
    </div>
-   <div class="hk-rapor"><span class="hk-zil"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span><small>Veli raporu</small><b>Kesirlerde toplama</b><em>Hatasını buldu, düzeltti ✓</em></span></div>
+   <div class="hk-rapor" aria-hidden="true"><span class="hk-zil"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span><small>Veli raporu</small><b>Kesirlerde toplama</b><em id="hkRaporY">Hatasını buldu, düzeltti ✓</em></span></div>
   </div></div>
   <ol class="hk-adim" id="hkAdim">
    <li data-a="1"><b>1</b>Öğrenci çalışır</li>
    <li data-a="2"><b>2</b>Öğretmen yönlendirir</li>
    <li data-a="3"><b>3</b>Veli görür</li>
   </ol>
+  <div class="hk-son"><p id="hkDurum" aria-live="polite">Bir şık seçin, öğretmenin kalemi devreye girsin.</p><div id="hkSon" hidden><a href="dene.html">Bir de kendi konusunda deneyin →</a><button type="button" id="hkTekrar">Yeniden çöz</button></div></div>
  </div>
 </div>
 </section>
+<div class="hk-serit" id="hkSerit">
+<a class="hk-yazili" id="hkKamp" href="#kamplar" hidden>
+ <span class="hk-yz-et">Yarıyıl kampı</span>
+ <span class="hk-yz-m"><b>Erken kayıt 31 Aralık’ta bitiyor:</b> LGS ve TYT kampları 2.490 ₺, 1 Ocak’tan itibaren 2.990 ₺</span>
+ <span class="hk-yz-o" aria-hidden="true">→</span>
+</a>
 <a class="hk-yazili" id="hkYazili" href="ortak-sinav.html" hidden>
  <span class="hk-yz-et">Yazılı haftası</span>
  <span class="hk-yz-m"><b>Yazılıya hazırlık:</b> 7. sınıf Türkçe, 9. sınıf Matematik ve 8. sınıf Türkçe, Matematik, Fen, İnkılap için açık uçlu örnek sorular ve cevapları</span>
  <span class="hk-yz-o" aria-hidden="true">→</span>
 </a>
+</div>
 <style>
+.hk-kim{margin:0 0 18px;font:700 clamp(.95rem,1.1vw,1.1rem)/1.4 Inter,sans-serif;color:#1D4ED8}
+.hk-test{margin:16px 0 0;font:500 1rem/1.5 Inter,sans-serif;color:#334155}
+.hk .hk-test+.hk-not{margin-top:12px}
+html[data-theme=dark] .hk-kim{color:#93C5FD}html[data-theme=dark] .hk-test{color:#CBD5E1}
+.hk-serit{display:grid}.hk-serit>.hk-yazili{grid-area:1/1;box-sizing:border-box}
+.hk-serit>.hk-yazili.gizli{opacity:0;visibility:hidden}
+@media(prefers-reduced-motion:no-preference){.hk-serit>.hk-yazili{transition:opacity .4s,visibility .4s,transform .15s}}
 .hk-yazili{display:flex;align-items:center;gap:14px;width:min(1320px,92vw);margin:22px auto 0;padding:14px 18px;border-radius:16px;background:#0F172A;color:#F8FAFC!important;text-decoration:none!important;box-shadow:0 14px 30px -18px rgba(15,23,42,.6);transition:transform .15s}
 .hk-yazili[hidden]{display:none}
 .hk-yazili:hover{transform:translateY(-2px)}
@@ -1163,7 +1184,18 @@ html[data-theme=dark] .dh-m{background:#0F1830;color:#CBD5E1}html[data-theme=dar
 html[data-theme=dark] .hk-yazili{background:#111A2E;border:1px solid #24324D}
 @media(max-width:600px){.hk-yazili{flex-wrap:wrap;gap:10px}.hk-yz-m{flex-basis:100%;order:2;font-size:.92rem}.hk-yz-o{display:none}}
 </style>
-<script>(function(){var e=document.getElementById('hkYazili');if(Date.now()<Date.parse('2027-01-16T00:00:00+03:00'))e.hidden=false;else e.remove()})();</script>
+<script>(function(){
+ var k=document.getElementById('hkSerit'),n=Date.now(),l=[['hkKamp','2027-01-01'],['hkYazili','2027-01-16']].filter(function(x){
+  var e=document.getElementById(x[0]);if(n<Date.parse(x[1]+'T00:00:00+03:00')){e.hidden=false;return true}e.remove();return false
+ }).map(function(x){return document.getElementById(x[0])});
+ if(!l.length){k.remove();return}
+ var a=0,dur=false;
+ function g(){l.forEach(function(e,i){e.classList.toggle('gizli',i!==a)})}
+ g();if(l.length<2)return;
+ ['mouseenter','focusin'].forEach(function(o){k.addEventListener(o,function(){dur=true})});
+ ['mouseleave','focusout'].forEach(function(o){k.addEventListener(o,function(){dur=false})});
+ setInterval(function(){if(!dur){a=(a+1)%l.length;g()}},8000);
+})();</script>
 <style id="hk-css">
 .hero.hx .hero-in{display:none!important}
 .hero.hx.hx-defter{padding:28px 0 36px!important;min-height:0!important}
@@ -1191,6 +1223,25 @@ html[data-theme=dark] .hk-yazili{background:#111A2E;border:1px solid #24324D}
 .hk-not{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:20px 0 0;font:500 .9rem/1.4 Inter,sans-serif;color:#64748B}
 .hk-not span::before{content:"✓ ";color:#16A34A;font-weight:800}
 /* sahne */
+.hk-siklar{position:absolute;left:84px;top:172px;z-index:3;transition:opacity .25s,visibility .25s}
+.hk-siklar.gizli{opacity:0;visibility:hidden}
+.hk-siklar p{margin:0 0 16px;font:700 2rem/1 Caveat,cursive;color:#1E3A8A}
+.hk-siklar>div{display:flex;gap:18px}
+.hk-siklar button{width:118px;height:122px;display:grid;place-items:center;border:2.5px solid #1D4ED8;border-radius:20px;background:#fff;color:#1E3A8A;cursor:pointer;box-shadow:0 6px 0 #1D4ED8;transition:transform .12s,box-shadow .12s,background .12s}
+.hk-siklar button:hover{background:#FEF9C3;transform:translateY(-3px);box-shadow:0 9px 0 #1D4ED8}
+.hk-siklar button:active{transform:translateY(5px);box-shadow:0 1px 0 #1D4ED8}
+.hk-siklar button:focus-visible,.hk-son a:focus-visible,.hk-son button:focus-visible{outline:3px solid #FB7185;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.hk-siklar button{animation:hkDavet 5s 2.5s ease-in-out infinite}.hk-siklar button:nth-child(2){animation-delay:2.65s}.hk-siklar button:nth-child(3){animation-delay:2.8s}.hk-siklar:hover button{animation:none}}
+@keyframes hkDavet{0%,12%,100%{translate:0 0}6%{translate:0 -9px}}
+.hk-son{min-height:84px;margin-top:14px;display:grid;justify-items:center;align-content:start;text-align:center;font:500 .98rem/1.45 Inter,sans-serif;color:#475569}
+.hk-son p{margin:0}
+.hk-son>div{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:center;margin-top:6px}.hk-son>div[hidden]{display:none}
+.hk .hk-son a{color:#1D4ED8;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+.hk-son button{border:0;background:none;color:inherit;font:600 .95rem/1 Inter,sans-serif;cursor:pointer;padding:12px 4px}
+.hk-knf{position:absolute;left:350px;top:110px;width:10px;height:14px;border-radius:2px;pointer-events:none;animation:hkKnf 1.3s cubic-bezier(.15,.7,.4,1) forwards}
+@keyframes hkKnf{70%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--a));opacity:0}}
+html[data-theme=dark] .hk-son{color:#94A3B8}html[data-theme=dark] .hk .hk-son a{color:#93C5FD}
+@media(prefers-reduced-motion:reduce){.hk .yz,.hk .hk-ciz path,.hk .hk-ok path,.hk .hk-aferin path,.hk .hk-rapor,.hk .hk-siklar{transition:none!important}}
 .hk-sag{display:flex;flex-direction:column;align-items:center;min-width:0}
 .hk-sahne{width:100%;max-width:600px;position:relative;height:470px}
 .hk-sahne-in{width:600px;height:470px;position:absolute;left:0;top:0;transform-origin:0 0}
@@ -1257,28 +1308,48 @@ function A(n){adim.forEach(function(l){l.classList.toggle('on',+l.getAttribute('
 function go(sel,t){var e=hk.querySelector(sel);if(t)e.style.setProperty('--t',t+'s');e.classList.add(e.tagName.toLowerCase()==='svg'?'ciz':'go')}
 var T=[];function at(ms,f){T.push(setTimeout(f,ms))}
 var az=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function hepsi(){['.w1','.w2','.w3','.w4','.w5','.hk-rapor'].forEach(function(s){hk.querySelector(s).classList.add('go')});['.c-strike','.hk-ok','.c-halka','.hk-aferin svg'].forEach(function(s){hk.querySelector(s).classList.add('ciz')})}
-function dongu(){
- T.forEach(clearTimeout);T=[];hk.classList.remove('sil');
+var sik=document.getElementById('hkSiklar'),durum=document.getElementById('hkDurum'),son=document.getElementById('hkSon'),sayfa=hk.querySelector('.hk-sayfa');
+var DAVET=durum.textContent,deneme=0;
+var C={
+ '2/5':{not:'Paydaları eşitlemeden<br>toplanmaz!',d:'2/5 olmadı: paydaları eşitlemeden toplanmaz. Doğrusu 3/6 + 2/6 = 5/6.'},
+ '1/6':{not:'Bu çarpma oldu,<br>burada toplama var!',d:'1/6 olmadı: bu çarpmanın sonucu. Doğrusu 3/6 + 2/6 = 5/6.'},
+ '5/6':{ok:1,d:'Doğru! 3/6 + 2/6 = 5/6.'}
+};
+function bekle(ms,f){at(az?0:ms,f)}
+function konfeti(){if(az)return;var R=['#FACC15','#F472B6','#60A5FA','#34D399','#FB923C'];
+ for(var i=0;i<36;i++){var e=document.createElement('i'),a=Math.random()*6.28,u=90+Math.random()*190;e.className='hk-knf';e.setAttribute('aria-hidden','true');e.style.background=R[i%5];
+  e.style.setProperty('--x',Math.cos(a)*u+'px');e.style.setProperty('--y',Math.sin(a)*u+60+'px');e.style.setProperty('--a',Math.random()*720+'deg');e.addEventListener('animationend',function(){this.remove()});sayfa.appendChild(e)}}
+function sor(){
+ T.forEach(clearTimeout);T=[];
  hk.querySelectorAll('.go,.ciz').forEach(function(e){e.classList.remove('go','ciz')});
- void hk.offsetWidth;halka();
- at(300,function(){A(1);go('.w1',1)});
- at(1500,function(){go('.w2',.4)});
- at(2400,function(){A(2);go('.c-strike')});
- at(3000,function(){go('.w3',1);});
- at(3500,function(){go('.hk-ok')});
- at(4600,function(){A(1);go('.w4',1.4)});
- at(6200,function(){A(2);go('.c-halka')});
- at(6600,function(){go('.w5',.5);go('.hk-aferin svg')});
- at(7500,function(){A(3);go('.hk-rapor')});
- at(11500,function(){hk.classList.add('sil')});
- at(12300,dongu);
+ void hk.offsetWidth;sik.classList.remove('gizli');son.hidden=true;durum.textContent=DAVET;A(1);
+ bekle(200,function(){go('.w1',1)});
+}
+function coz(k){
+ var c=C[k],n=k.split('/'),f=document.getElementById('hkSecim').children;
+ T.forEach(clearTimeout);T=[];go('.w1',.2);sik.classList.add('gizli');halka();
+ f[0].textContent=n[0];f[1].textContent=n[1];
+ if(!c.ok)deneme++;
+ if(c.not)document.getElementById('hkNot').innerHTML=c.not;
+ document.getElementById('hkAferin').textContent=c.ok?'Aferin!':'Şimdi oldu!';
+ document.getElementById('hkRaporY').textContent=c.ok?(deneme++?'Bu kez doğru çözdü ✓':'İlk denemede çözdü ✓'):'Hatasını buldu, düzeltti ✓';
+ durum.textContent=c.d;
+ bekle(150,function(){go('.w2',.3)});
+ var t=0;
+ if(c.ok)bekle(500,konfeti);
+ else{t=1700;
+  bekle(700,function(){A(2);go('.c-strike')});
+  bekle(1100,function(){go('.w3',.9)});
+  bekle(1500,function(){go('.hk-ok')});}
+ bekle(t+900,function(){go('.w4',1.2)});
+ bekle(t+2200,function(){A(2);go('.c-halka')});
+ bekle(t+2500,function(){go('.w5',.5);go('.hk-aferin svg')});
+ bekle(t+3300,function(){A(3);go('.hk-rapor');son.hidden=false});
 }
 hk.classList.add('on');
-if(az){halka();hepsi();A(3);return}
-var basla=function(){dongu()};
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(basla,200)});else setTimeout(basla,400);
-document.addEventListener('visibilitychange',function(){if(document.hidden){T.forEach(clearTimeout);T=[]}else dongu()});
+sik.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!sik.classList.contains('gizli'))coz(b.getAttribute('data-c'))});
+document.getElementById('hkTekrar').addEventListener('click',function(){sor();var b=sik.querySelector('button');b.focus({preventScroll:true})});
+sor();
 })();
 </script>
 
@@ -2285,7 +2356,7 @@ function fw(t){requestAnimationFrame(fw);if(!gorunur)return;
  par=par.filter(function(q){q.x+=q.vx;q.y+=q.vy;q.vy+=.025;q.vx*=.985;q.vy*=.985;q.o-=.012;if(q.o<=0)return false;cx.globalAlpha=Math.min(1,q.o*1.1);cx.fillStyle=q.c;cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.3);cx.fill();return true});
  cx.globalAlpha=1;cx.globalCompositeOperation='source-over'}
 requestAnimationFrame(fw);
-/* Girişte bir kez konfeti */
+/* Girişte konfeti: yalnızca açılış haftasında (1 Ocak'tan itibaren) */
 function konfeti(cok){var k=document.createElement('canvas');k.className='kk-konfeti';document.body.appendChild(k);
  var c=k.getContext('2d'),w=innerWidth,h=innerHeight;k.width=w*dpr;k.height=h*dpr;c.setTransform(dpr,0,0,dpr,0,0);
  var r=a.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2,P=[],N=cok?260:140;
@@ -2298,7 +2369,7 @@ function konfeti(cok){var k=document.createElement('canvas');k.className='kk-kon
     if(q.yuv){c.beginPath();c.arc(0,0,q.hh*.8,0,6.3);c.fill()}else c.fillRect(-q.w/2,-q.hh/2,q.w,q.hh*Math.abs(Math.cos(q.a*2)));c.restore()}});
   if(canli&&s<5)requestAnimationFrame(ad);else k.remove()})(T0)}
 var H2=document.documentElement;
-function bekle(){if(H2.classList.contains('intro-on')&&!H2.classList.contains('intro-oldu')){setTimeout(bekle,150);return}setTimeout(function(){boy();konfeti(acildi)},350)}
+function bekle(){if(H2.classList.contains('intro-on')&&!H2.classList.contains('intro-oldu')){setTimeout(bekle,150);return}setTimeout(function(){boy();if(acildi)konfeti(true)},350)}
 bekle();
 })();
 </script>
@@ -2904,10 +2975,7 @@ sesCiz(false);
 function ac(oto){acik=true;md.hidden=false;if(!oto){try{sesAcik=localStorage.getItem('kdSes')!=='0'}catch(e){sesAcik=true}}$('kd-kapat').textContent=oto?'Geç ✕':'✕';$('kd-kapat').setAttribute('aria-label',oto?'Geç':'Kapat');try{localStorage.setItem('kdHikayeIzlendi','1')}catch(e){}document.documentElement.style.overflow='hidden';sonOdak=document.activeElement;play();muzikBasla();requestAnimationFrame(frame);$('kd-kapat').focus()}
 function kapa(){acik=false;md.hidden=true;muz.pause();document.documentElement.style.overflow='';if(sonOdak)try{sonOdak.focus()}catch(e){}}
 if(kart)kart.addEventListener('click',e=>{if(Date.now()<HEDEF){e.preventDefault();ac(false)}});
-// İlk girişte bir kez: sitenin kısa açılışı bitince hikâye kendiliğinden başlar (1 Ocak'a kadar)
-let izlendi=false;try{izlendi=localStorage.getItem('kdHikayeIzlendi')==='1'}catch(e){}
-function otoBak(){const H=document.documentElement;if(H.classList.contains('intro-on')&&!H.classList.contains('intro-oldu')){setTimeout(otoBak,150);return}setTimeout(()=>{if(!acik)ac(true)},500)}
-if(!izlendi&&Date.now()<HEDEF)otoBak();
+// Hikâye kendiliğinden açılmaz; düğmeyle ya da sayaç kutusuyla açılır
 $('kd-kapat').addEventListener('click',kapa);
 md.addEventListener('click',e=>{if(e.target===md)kapa()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&acik)kapa()});
