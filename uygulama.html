@@ -20,19 +20,31 @@ html,body{margin:0;height:100%;background:#F8FAFC;font-family:Inter,"Segoe UI",A
 <meta name="apple-mobile-web-app-title" content="Kurşun Kalem"/>
 </head><body>
 <div id="yuk"><img src="/maskot.svg?v=2" alt=""/><b>Uygulama açılıyor…</b>
-<small>İlk açılış birkaç saniye sürebilir.</small><a id="yedek" href="#" target="_blank" rel="noopener">Açılmadı mı? Yeni sekmede açın</a></div>
-<iframe id="app" title="Kurşun Kalem Dijital Okul uygulaması" allow="camera; microphone; clipboard-write; fullscreen"></iframe>
+<small>İlk açılış birkaç saniye sürebilir.</small><a id="yedek" href="https://kursunkalemdijitalegitim-xvbbdzhujuvczy7ux9afh2.streamlit.app/">Açılmadı mı? Buraya dokunun</a></div>
 <script>
 (function(){
   var APP = "https://kursunkalemdijitalegitim-xvbbdzhujuvczy7ux9afh2.streamlit.app/";
   var q = new URLSearchParams(location.search);
-  var direkt = new URLSearchParams(q); var dq = direkt.toString();
+  var magaza = q.get("kaynak") === "uygulama"; // Google Play / ana ekran sürümü
   q.set("embed","true"); q.set("embed_options","light_theme");
-  var f = document.getElementById("app"), y = document.getElementById("yuk"), a = document.getElementById("yedek");
-  a.href = APP + (dq ? "?" + dq : "");
-  f.src = APP + "?" + q.toString();
-  f.addEventListener("load", function(){ setTimeout(function(){ y.style.opacity = 0; setTimeout(function(){ y.remove(); }, 400); }, 1200); });
-  setTimeout(function(){ if (a) a.style.display = "inline-block"; }, 9000);
+  var adres = APP + "?" + q.toString();
+  var y = document.getElementById("yuk"), a = document.getElementById("yedek");
+  a.href = adres;
+  setTimeout(function(){ a.style.display = "inline-block"; }, 3000);
+  if (!magaza) {
+    // Tarayıcıda uygulamayı gömmeden açarız: gömülü sayfada telefonlar çerezleri engelleyebiliyor.
+    location.replace(adres);
+    return;
+  }
+  var f = document.createElement("iframe");
+  f.id = "app"; f.title = "Kurşun Kalem Dijital Okul uygulaması";
+  f.allow = "camera; microphone; clipboard-write; fullscreen";
+  var kalkti = false;
+  function perdeyiKaldir(){ if (kalkti) return; kalkti = true; y.style.opacity = 0; setTimeout(function(){ y.remove(); }, 400); }
+  f.addEventListener("load", function(){ setTimeout(perdeyiKaldir, 1200); });
+  setTimeout(perdeyiKaldir, 6000); // yükleme olayı gecikse de perde uygulamanın önünde kalmaz
+  f.src = adres;
+  document.body.appendChild(f);
 })();
 // Uygulamadaki "Siteye dön" bağlantısı buraya mesaj gönderir; aynı sekmede siteye döneriz.
 window.addEventListener("message", function (e) {
