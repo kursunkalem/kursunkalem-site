@@ -119,7 +119,7 @@ function gor(x){v=x;if(x&&ilk&&!az){ilk=false;s[0].classList.remove('on');void K
 <section class="sec alt" id="karekok"><div class="wrap kf-iki"><div><h2 style="margin-top:0">Karekökü ezberlemeyin, görün</h2><p>Bir sayının karekökü, o kadar birim kareden oluşan karenin kenarıdır. Sayı tam kare değilse ne olur? Kaydırıp bakın.</p><p>“√50 hangi iki tam sayı arasındadır?” gibi soruların mantığı budur.</p></div>
   <div class="kf-kart"><label for="kfN">Kare sayısı<input type="range" id="kfN" min="1" max="100" value="20"/></label><div class="kf-kok"><svg id="kfK" viewBox="0 0 220 220" role="img" aria-label="Birim karelerle karekök gösterimi"></svg><div><b id="kfKb"></b><p id="kfKa" aria-live="polite"></p></div></div><div class="kf-gor" id="kfKg">Görev: 5’ten büyük bir tam kare bulun.</div></div></div></section>
 
-<section class="sec"><div class="wrap"><div class="band"><div><h2>Beğendiyseniz bir de canlısını görün.</h2><p id="kfCp">26 Aralık Cumartesi 20.00’de kurucumuz Kürşat Kurşun’la canlı buluşma: LGS’de nasıl bir yol izlemeliyiz?</p></div><div class="band-cta"><a class="btn white lg" id="kfC1" href="lgs-yol-haritasi.html">Ücretsiz Yerini Ayırt</a><a class="btn outline lg" href="dene.html">Seviye Testine Başla</a></div></div></div></section>
+<section class="sec"><div class="wrap"><div class="band"><div><h2>Beğendiyseniz sıra sizde.</h2><p>Bir konu seçin, 6 soruda nerede olduğunuzu görün. Birkaç dakika sürer, kart bilgisi istenmez.</p></div><div class="band-cta"><a class="btn white lg" href="dene.html">Seviye Testine Başla</a><a class="btn outline lg" href="teneffus.html">Bir Oyun Oyna</a></div></div></div></section>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="foot-top">
@@ -174,8 +174,6 @@ function gor(x){v=x;if(x&&ilk&&!az){ilk=false;s[0].classList.remove('on');void K
   $('kfN').addEventListener('input',kok);kok();
   // Özellik süzgeci
   var b=[].slice.call(document.querySelectorAll('.kf-sek button'));b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});var f=x.getAttribute('data-f');[].forEach.call($('kfL').children,function(l){l.hidden=!!f&&l.getAttribute('data-k')!==f})})});
-  // Deneme dersi geçince kampa yönlendir
-  if(new Date()>=new Date(2026,11,27)){$('kfCp').textContent='Canlı Sınıf’ta ön kayıtlar açık. Ücretsiz, bağlayıcı değil.';$('kfC1').textContent='Ön Kayıt Bırak';$('kfC1').href='canli-sinif.html'}
 })();
 </script>
 <script src="/menu.js" defer></script>
