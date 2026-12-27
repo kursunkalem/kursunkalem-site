@@ -499,3 +499,14 @@
   document.head.appendChild(st);
   dispatchEvent(new Event("resize"));
 })();
+
+/* Başlık yazı boyutları (geniş ekranda başlık da genişler, yazılar okunaklı boya çıkar) */
+(function () {
+  var st = document.createElement("style");
+  st.textContent =
+    "@media(min-width:1280px){html body .nav .nav-in{max-width:1340px;height:74px}html body .nav .links{font-size:16px;gap:.75rem}html body .nav .brand span{font-size:16.5px}html body .nav .nav-cta .btn{font-size:16px}}" +
+    "@media(min-width:1400px){html body .nav .nav-in{max-width:1400px}html body .nav .links{font-size:16.5px;gap:1.15rem}html body .nav .brand span{font-size:17.5px}}" +
+    "@media(min-width:1181px) and (max-width:1279px){html body .nav .links{font-size:14.5px;gap:.6rem}html body .nav .nav-cta .btn{padding-left:.8rem;padding-right:.8rem}}" +
+    "@media(min-width:1100px) and (max-width:1180px){html body .nav .links{font-size:14.5px;gap:.65rem}}";
+  document.head.appendChild(st);
+})();
