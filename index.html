@@ -1161,19 +1161,22 @@ html[data-theme=dark] .dh-m{background:#0F1830;color:#CBD5E1}html[data-theme=dar
   <i class="sg-kab k1"></i><i class="sg-kab k2"></i><i class="sg-kab k3"></i>
   <svg class="sg-ogr" viewBox="0 0 200 170" aria-hidden="true">
     <path class="g-govde" d="M30 170C30 128 62 112 100 112S170 128 170 170Z"/>
-    <path class="g-yaka" d="M78 114L100 134L122 114"/>
+    <path class="g-yaka" d="M80 114L100 132L120 114"/>
     <path class="g-ask" d="M58 124L66 170M142 124L134 170"/>
+    <rect class="g-cep" x="108" y="140" width="20" height="16" rx="2"/>
+    <rect class="g-kalem" x="113" y="124" width="8" height="18" rx="1"/><path class="g-uc" d="M113 124L117 115L121 124Z"/>
     <rect class="g-boyun" x="88" y="96" width="24" height="22" rx="8"/>
     <circle class="g-bas" cx="100" cy="62" r="46"/>
     <ellipse class="g-kulak" cx="54" cy="66" rx="8" ry="11"/><ellipse class="g-kulak" cx="146" cy="66" rx="8" ry="11"/>
-    <path class="g-sac" d="M56 52C54 22 80 10 104 14C128 14 150 30 146 54C138 40 124 34 110 38C112 30 106 26 100 30C92 24 80 30 80 40C72 36 62 42 56 52Z"/>
-    <path class="g-kas" d="M74 46L88 50M112 44L126 40"/>
-    <g class="g-goz"><circle cx="82" cy="60" r="5"/><circle cx="120" cy="58" r="5"/></g>
-    <g class="g-goz2"><path d="M75 62Q82 54 89 62M113 60Q120 52 127 60"/></g>
-    <circle class="g-yanak" cx="70" cy="78" r="8"/><circle class="g-yanak" cx="132" cy="76" r="8"/>
-    <path class="g-agiz" d="M74 80Q102 112 132 78Q104 92 74 80Z"/>
-    <path class="g-dis" d="M98 86L98 94L108 94L108 86"/>
-    <path class="g-ter" d="M63 40C63 40 57 48 57 52A6 6 0 0 0 69 52C69 48 63 40 63 40Z"/>
+    <path class="g-sac" d="M54 60C50 30 74 14 102 14C130 14 152 32 148 60C144 46 134 38 120 34C106 42 82 40 66 32C60 40 56 50 54 60Z"/>
+    <path class="g-kas" d="M70 46L88 41M112 41L130 46"/>
+    <g class="g-goz"><circle cx="82" cy="64" r="4.5"/><circle cx="120" cy="64" r="4.5"/></g>
+    <g class="g-goz2"><path d="M76 66Q82 58 88 66M114 66Q120 58 126 66"/></g>
+    <g class="g-gozluk"><circle cx="82" cy="63" r="14"/><circle cx="120" cy="63" r="14"/><path d="M96 62Q101 58 106 62M68 61L56 58M134 61L146 58"/></g>
+    <circle class="g-yanak" cx="70" cy="84" r="7"/><circle class="g-yanak" cx="132" cy="84" r="7"/>
+    <path class="g-agiz" d="M88 88Q99 92 112 84"/>
+    <path class="g-agiz2" d="M82 84Q100 104 120 84Z"/>
+    <path class="g-ter" d="M62 40C62 40 57 47 57 50.5A5 5 0 0 0 67 50.5C67 47 62 40 62 40Z"/>
    </svg>
   <div class="sg-ipucu" id="sgIpucu"><span class="sg-silgi" aria-hidden="true"></span>Kaygıları silin</div>
   <p class="sg-etiket">Dışarıdan her şey yolunda görünüyor…</p>
@@ -1217,14 +1220,16 @@ html[data-theme=dark] .dh-m{background:#0F1830;color:#CBD5E1}html[data-theme=dar
 .sg-ogr{position:absolute;left:46%;bottom:0;width:44%;overflow:visible;animation:sgSalla 3.2s ease-in-out infinite alternate;transform-origin:50% 100%}
 @keyframes sgSalla{from{rotate:-2deg}to{rotate:2deg}}
 .sg-ogr *{stroke:#10172A;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
-.g-govde{fill:#2563EB}.g-yaka{fill:none;stroke:#FDE047!important;stroke-width:6!important}.g-ask{fill:none;stroke:#F97316!important;stroke-width:7!important}
-.g-boyun,.g-bas,.g-kulak{fill:#FCD9B8}.g-sac{fill:#5B3A1E}.g-kas{fill:none}
+.g-govde{fill:#2563EB}.g-yaka{fill:none;stroke:#fff!important;stroke-width:6!important}.g-ask{fill:none;stroke:#F97316!important;stroke-width:7!important}
+.g-cep{fill:#1D4ED8;stroke-width:2.5!important}.g-kalem{fill:#FACC15;stroke-width:2.5!important}.g-uc{fill:#F5D0A9;stroke-width:2.5!important}
+.g-boyun,.g-bas,.g-kulak{fill:#FCD9B8}.g-sac{fill:#3B2A1A}.g-kas{fill:none;transition:transform .5s}
 .g-goz circle{fill:#10172A;stroke:none}.g-goz2 path{fill:none;opacity:0}
-.g-yanak{fill:#F9A8B8;stroke:none!important;opacity:.8}
-.g-agiz{fill:#7F1D1D}.g-dis{fill:#fff;stroke-width:2.5!important}
-.g-ter{fill:#7DD3FC;stroke-width:2.5!important;animation:sgTer 2.4s ease-in infinite}
+.g-gozluk circle{fill:rgba(255,255,255,.28)}.g-gozluk path{fill:none}
+.g-yanak{fill:#F9A8B8;stroke:none!important;opacity:.55}
+.g-agiz{fill:none}.g-agiz2{fill:#9F1239;opacity:0}
+.g-ter{fill:#7DD3FC;stroke-width:2.2!important;animation:sgTer 2.4s ease-in infinite}
 @keyframes sgTer{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(22px);opacity:0}}
-.sg-kafa.rahat .g-ter{display:none}.sg-kafa.rahat .g-goz{opacity:0}.sg-kafa.rahat .g-goz2 path{opacity:1}
+.sg-kafa.rahat .g-ter{display:none}.sg-kafa.rahat .g-goz{opacity:0}.sg-kafa.rahat .g-goz2 path{opacity:1}.sg-kafa.rahat .g-agiz{opacity:0}.sg-kafa.rahat .g-agiz2{opacity:1}.sg-kafa.rahat .g-yanak{opacity:.9}.sg-kafa.rahat .g-kas{transform:translateY(-3px)}
 .sg-kafa.rahat .sg-ogr{animation:sgZip .5s ease-out 3}
 @keyframes sgZip{50%{translate:0 -14px}}
 .sg-kat{position:absolute;inset:0;width:100%;height:100%;z-index:2;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-35 24 24)'%3E%3Crect x='8' y='14' width='32' height='20' rx='4' fill='%23F48BA3' stroke='%2310172A' stroke-width='2.5'/%3E%3Crect x='28' y='14' width='12' height='20' rx='3' fill='%231D4ED8' stroke='%2310172A' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E") 24 24,crosshair;transition:opacity .7s}
