@@ -1150,7 +1150,7 @@ html[data-theme=dark] .dh-m{background:#0F1830;color:#CBD5E1}html[data-theme=dar
     <div class="sg-isik" aria-hidden="true"></div>
     <img class="sg-logo" src="logo.svg" alt="Kurşun Kalem" width="96" height="96">
     <p class="sg-k1">Yalnız değilsin.</p>
-    <p class="sg-k2">Takıldığın yeri birlikte buluruz,<br>adım adım birlikte çözeriz.</p>
+    <p class="sg-k2">Kalem sende, çözüm bizde.</p>
     <p class="sg-imza">Kurşun Kalem</p>
    </div>
    <canvas class="sg-kat" id="sgKat" aria-hidden="true"></canvas>
@@ -1415,6 +1415,8 @@ html[data-theme=dark] .sg-yap.y3{background:#0F172A;color:#93C5FD;border-color:#
 @media(max-width:900px){.sg-sag{margin:20px 18px 0}.sg-yap{font-size:.8rem;padding:.5rem .75rem}.sg-yap.y1{left:-12px}.sg-yap.y3{left:-14px}.sg-yap.y2{right:-10px}.sg-yap.y4{right:-6px}.sg-ik{width:44px;height:44px;font-size:1rem}.sg-ik.i2{right:-10px;top:-40px}.sg-ik,.sg-dood{display:none}.sg-yap.y3{left:-12px;top:auto;bottom:-16px}.sg-yap.y4{right:-6px;top:auto;bottom:-16px}.sg-son{margin-top:10px}.sg-etiket{font-size:.95rem;width:44%}.sg-yap.y3,.sg-yap.y4{display:none}.sg-ogr{width:44%;left:48%}.sg-kiz{width:38%;left:2%}.sg-konus{font-size:.95rem;padding:.5em .7em;max-width:52%}.sg-akis{max-width:100%}}
 @media(prefers-reduced-motion:reduce){.sg *,.sg-renk i{animation:none!important}.sg-cizgi path,.sg-dood{stroke-dashoffset:0}}
 
+
+@media(max-width:600px){.sg-yap.y1{top:-14px;left:-6px}.sg-yap.y2{top:auto;bottom:22%;right:-6px}.sg-yap.y4{bottom:4%}}
 </style>
 <script>
 (function(){
@@ -1431,6 +1433,8 @@ function ciz(){var r=sayfa.getBoundingClientRect();W=r.width;H=r.height;c.width=
  for(var k=0;k<34;k++){x.strokeStyle='rgba(148,163,184,'+(.12+R()*.22)+')';x.lineWidth=(1+R()*2.6)*f;x.beginPath();var sx=W*R(),sy=H*R();x.moveTo(sx,sy);
   for(var j=0;j<6;j++){x.quadraticCurveTo(sx+(R()-.5)*W*.3,sy+(R()-.5)*H*.3,sx+(R()-.5)*W*.35,sy+(R()-.5)*H*.35)}x.stroke()}
  var d=[['Yetişemeyeceğim…',.22,.27,-.05,32],['Matematik bana göre değil',.13,.43,.03,30],['Herkes benden iyi',.2,.58,-.03,31],['Ya sınavda takılırsam?',.15,.73,.04,30],['Çok geç mi kaldım?',.33,.87,-.02,27],['?',.78,.28,.2,56],['?!',.72,.6,-.2,40]];
+var k=[['Annem ne der?',.58,.165,.06,18],['Paragraf soruları çok uzuuuun',.08,.35,-.04,17],['Ya puanım yetmezse?',.54,.355,.05,18],['Deneme netim düştü…',.09,.505,.04,17],['Hocaya sormaya utanıyorum',.46,.5,-.03,17],['Yine mi yanlış?',.08,.655,-.05,18],['Aklımda kalmıyor',.57,.665,.04,18],['Kimseye soramıyorum',.14,.81,.03,17],['Bu konuyu hiç anlamadım',.5,.8,-.03,17],['Ya hedefimi tutturamazsam?',.24,.15,-.03,16]];
+ for(var i=0;i<k.length;i++){var q=k[i];x.save();x.translate(W*q[1],H*q[2]);x.rotate(q[3]);x.font='700 '+Math.round(q[4]*f)+'px Caveat, "Segoe Print", cursive';x.fillStyle='rgba(203,213,225,'+(i%2?.42:.55)+')';x.fillText(q[0],0,0);x.restore()}
  for(var i=0;i<d.length;i++){var q=d[i];x.save();x.translate(W*q[1],H*q[2]);x.rotate(q[3]);x.font='700 '+Math.round(q[4]*f)+'px Caveat, "Segoe Print", cursive';
   x.fillStyle='rgba(0,0,0,.35)';x.fillText(q[0],2,3);x.fillStyle=i%2?'#E2E8F0':'#CBD5E1';x.fillText(q[0],0,0);x.restore()}
  x.fillStyle='rgba(255,255,255,.05)';for(var t=0;t<1100;t++){x.fillRect(R()*W,R()*H,1.4,1.4)}
