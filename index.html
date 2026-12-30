@@ -1130,7 +1130,9 @@ html[data-theme=dark] .bir-ik,html[data-theme=dark] .bir-adim{background:rgba(25
 .arx .arx-bas h2{font:800 clamp(1.5rem,2.6vw,2.1rem)/1.15 "Plus Jakarta Sans",Inter,sans-serif!important;letter-spacing:-.02em;margin:0}
 .arx-bas h2 span{background:linear-gradient(transparent 58%,#FDE68A 58% 92%,transparent 92%)}
 .arx-bas p{margin:0;color:#475569;font-size:1rem}
-.arx .arx-k{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px!important}
+.arx .arx-k{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px!important}
+.arx .arx-k .ak-yeni{position:absolute;top:16px;right:16px;font:800 .68rem/1 Inter,sans-serif;letter-spacing:.04em;color:#0F172A;background:#FACC15;border-radius:6px;padding:.3rem .45rem}
+.arx .arx-k a:hover .ak-yeni{opacity:0}
 .arx .arx-k a{position:relative;display:flex!important;flex-direction:column;gap:6px;height:100%;box-sizing:border-box;padding:20px 18px 20px!important;border:1px solid #E2E8F0!important;border-radius:20px!important;background:#fff!important;color:#0F172A!important;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
 .arx .arx-k a:hover{transform:translateY(-4px);border-color:var(--k)!important;box-shadow:0 18px 32px -20px rgba(15,23,42,.35)}
 .ak-ik{width:48px;height:48px;border-radius:14px;background:var(--c);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:6px}
@@ -1138,7 +1140,7 @@ html[data-theme=dark] .bir-ik,html[data-theme=dark] .bir-adim{background:rgba(25
 .arx .arx-k small{font:500 .86rem/1.45 Inter,sans-serif;color:#64748B}
 .arx .arx-k i{position:absolute;right:16px;top:20px;font-style:normal;font-weight:800;color:var(--k);opacity:0;transform:translateX(-4px);transition:.2s}
 .arx .arx-k a:hover i{opacity:1;transform:none}
-@media(max-width:1000px){.arx .arx-k{grid-template-columns:repeat(2,minmax(0,1fr))}.arx .arx-k li:last-child{grid-column:span 2}}
+@media(max-width:1000px){.arx .arx-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html[data-theme=dark] .arx{background:#0B1222!important}
 html[data-theme=dark] .arx .arx-k a{background:#111A2E!important;border-color:#26324D!important;color:#E2E8F0!important}
 html[data-theme=dark] .arx-bas p,html[data-theme=dark] .arx .arx-k small{color:#94A3B8}
@@ -2116,6 +2118,7 @@ html[data-theme=dark] .dzd-pencere i{background:#26324D}
 <li><a href="hata-defteri.html" style="--c:#FFE4E6;--k:#E11D48"><span class="ak-ik" aria-hidden="true">📕</span><b>Hata defteri</b><small>Yanlışını kaydet, 1-3-7-14 gün sonra tekrar et</small><i aria-hidden="true">→</i></a></li>
 <li><a href="etut-masasi.html" style="--c:#DCFCE7;--k:#16A34A"><span class="ak-ik" aria-hidden="true">⏱️</span><b>Etüt masası</b><small>Odak sayacı, çalışma serisi ve haftalık grafik</small><i aria-hidden="true">→</i></a></li>
 <li><a href="ders.html" style="--c:#EDE9FE;--k:#7C3AED"><span class="ak-ik" aria-hidden="true">🎬</span><b>Ders anlatımları</b><small>Öğretmen videosu ve PDF not yan yana</small><i aria-hidden="true">→</i></a></li>
+<li><a href="okuma.html" style="--c:#E0F2FE;--k:#0284C7"><span class="ak-ik" aria-hidden="true">📖</span><span class="ak-yeni">YENİ</span><b>Günlük okuma</b><small>Okuma hızını ölç, 3 soruyla anlamanı test et</small><i aria-hidden="true">→</i></a></li>
 <li id="teneffus"><a href="teneffus.html" style="--c:#FEF3C7;--k:#D97706"><span class="ak-ik" aria-hidden="true">🎮</span><b>Teneffüs</b><small>6 ders için 14 eğitici oyun</small><i aria-hidden="true">→</i></a></li>
 </ul></div></section>
 <style id="dz-araclar">
@@ -2177,7 +2180,7 @@ html[data-theme=dark] .tn-oyunlar span{background:#0F172A;border-color:#475569;c
 <footer class="alt"><div class="wrap"><div class="alt-ust">
  <div class="alt-marka"><a href="index.html" class="alt-logo"><img src="logo.svg" alt="" width="40" height="40"/><span>Kurşun Kalem<br>Dijital Okul</span></a><p>5–12. sınıf, LGS ve YKS için canlı ders, birebir destek ve koçluk.</p><p class="alt-ilet"><a href="tel:+905339269617">0533 926 96 17</a><a href="mailto:destek@kursunkalemdijitalokul.com.tr">destek@kursunkalemdijitalokul.com.tr</a></p></div>
  <nav aria-label="Programlar"><b>Programlar</b><ul><li><a href="canli-sinif.html">Canlı Sınıf</a></li><li><a href="kocluk.html">Koçluk</a></li><li><a href="ozel-ders.html">Kalemdaş</a></li><li><a href="yariyil-kampi.html">Yarıyıl LGS Kampı</a></li><li><a href="yariyil-tyt-kampi.html">Yarıyıl TYT Kampı</a></li><li><a href="fiyatlar.html">Fiyatlar</a></li><li><a href="hediye.html">Hediye Kartı</a></li></ul></nav>
- <nav aria-label="Ücretsiz"><b>Ücretsiz</b><ul><li><a href="dene.html">Seviye Testi</a></li><li><a href="gunun-sorusu.html">Günün LGS Sorusu</a></li><li><a href="ders.html">Ders Anlatımları</a></li><li><a href="lgs-puan-hesaplama.html">LGS Puan Hesaplama</a></li><li><a href="yanlis-muzesi.html">Yanlış Müzesi</a></li><li><a href="blog.html">Blog</a></li></ul></nav>
+ <nav aria-label="Ücretsiz"><b>Ücretsiz</b><ul><li><a href="dene.html">Seviye Testi</a></li><li><a href="gunun-sorusu.html">Günün LGS Sorusu</a></li><li><a href="ders.html">Ders Anlatımları</a></li><li><a href="lgs-puan-hesaplama.html">LGS Puan Hesaplama</a></li><li><a href="okuma.html">Okuma Hızı Testi</a></li><li><a href="yanlis-muzesi.html">Yanlış Müzesi</a></li><li><a href="blog.html">Blog</a></li></ul></nav>
  <nav aria-label="Kurşun Kalem"><b>Kurşun Kalem</b><ul><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="kesfet.html">Neler Var?</a></li><li><a href="ortaokul.html">Ortaokul</a></li><li><a href="lise.html">Lise</a></li><li><a href="ogretmen.html">Öğretmenler</a></li><li><a href="ogretmen.html#basvuru">Öğretmen Başvurusu</a></li></ul></nav>
  <nav aria-label="Sosyal medya"><b>Bizi takip edin</b><ul><li><a href="https://www.instagram.com/kursunkalemdijitalokul/" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.youtube.com/@kursunkalemdijitalokul" rel="noopener" target="_blank">YouTube</a></li><li><a href="https://www.tiktok.com/@kursunkalemdijitalokul" rel="noopener" target="_blank">TikTok</a></li><li><a href="https://wa.me/905339269617" rel="noopener" target="_blank">WhatsApp</a></li></ul></nav>
  </div><div class="alt-dip"><p><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="kullanim-sartlari.html">Kullanım Şartları</a><a href="on-bilgilendirme.html">Ön Bilgilendirme Formu</a><a href="mesafeli-sozlesme.html">Mesafeli Hizmet Sözleşmesi</a><a href="iptal-iade.html">İptal ve İade Koşulları</a><a href="cerez-politikasi.html">Çerez Politikası</a><a href="hesap-silme.html">Hesap Silme</a></p><small>© 2026 Kurşun Kalem Dijital Okul. Bu site reklam veya takip çerezi kullanmaz.</small></div></div></footer>
