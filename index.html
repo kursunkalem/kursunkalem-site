@@ -1101,6 +1101,49 @@ html[data-theme=dark] .dh-btn{background:#131D33;border-color:#26324D;color:#E2E
 html[data-theme=dark] .dh-p{background:#131D33;border-color:#26324D}html[data-theme=dark] .dh-yazi h4{color:#F1F5F9}html[data-theme=dark] .dh-yazi p{color:#CBD5E1}
 html[data-theme=dark] .dh-m{background:#0F1830;color:#CBD5E1}html[data-theme=dark] .dh-hata div{background:#131D33}html[data-theme=dark] .dh-soru p{color:#F1F5F9}
 </style><style id="dz-fiyat-yer">#iyOO .iy2-k .iy-cta{padding-right:58px}</style><style id="dz-hero-sade">.hero .dz-not-cta,.hero #dzIpucu,.hero .dz-not-soru,.hero .hx-ogr{display:none!important}@media(max-width:900px){.hero .hx-visual{padding-top:30px!important}}</style><style>#duyuru,.duyuru{display:none!important}</style>
+<style id="kk-yeni-bolumler">
+/* Öğretmen-öğrenci-veli kartları */
+.bir .bir-uc{border:0!important;border-radius:0;overflow:visible;gap:26px;background:none}
+.bir .bir-uc article{position:relative;background:#fff;border:1px solid #E2E8F0!important;border-radius:26px;padding:26px clamp(22px,2.2vw,30px) 26px;box-shadow:0 24px 48px -30px rgba(15,23,42,.35);transition:transform .25s,box-shadow .25s}
+.bir .bir-uc article::before{content:"";position:absolute;left:24px;right:24px;top:0;height:5px;border-radius:0 0 6px 6px;background:var(--r)}
+.bir .bir-uc article:hover{transform:translateY(-5px);box-shadow:0 30px 56px -28px rgba(15,23,42,.4)}
+.bir .bir-uc article:not(:last-child)::after{content:"→";position:absolute;right:-24px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:#fff;border:1px solid #E2E8F0;box-shadow:0 6px 14px -6px rgba(15,23,42,.3);display:flex;align-items:center;justify-content:center;font:800 16px/1 Inter,sans-serif;color:#0F172A;z-index:2}
+.bir .r-ogt{--r:#F59E0B;--rb:#FEF3C7}.bir .r-ogr{--r:#2563EB;--rb:#DBEAFE}.bir .r-veli{--r:#7C3AED;--rb:#EDE9FE}
+.bir-ust{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.bir-ik{width:54px;height:54px;border-radius:16px;background:var(--rb);display:flex;align-items:center;justify-content:center;font-size:28px}
+.bir-adim{font:800 .78rem/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--r);background:var(--rb);padding:.45rem .7rem;border-radius:999px}
+.bir .bir-uc small{display:flex;gap:6px;align-items:flex-start}
+.bir .bir-uc small::before{content:"✓";color:var(--r);font-weight:800}
+.bir .bir-not{gap:16px;margin-top:26px}
+.bir .bir-not li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start;padding:18px 20px!important;background:#F8FAFC;border:1px solid #EEF2F7;border-radius:18px}
+.bir .bir-not .bn-ik{grid-row:span 2;width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:0 4px 10px -4px rgba(15,23,42,.2);display:flex;align-items:center;justify-content:center;font-size:22px}
+@media(max-width:900px){.bir .bir-uc article:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-23px;margin:0 -17px 0 0}.bir .bir-uc article+article{border-top:1px solid #E2E8F0!important}}
+html[data-theme=dark] .bir .bir-uc article{background:#111A2E;border-color:#26324D!important;box-shadow:none}
+html[data-theme=dark] .bir .bir-uc article:not(:last-child)::after{background:#111A2E;border-color:#26324D;color:#E2E8F0}
+html[data-theme=dark] .bir .bir-not li{background:#111A2E;border-color:#26324D}
+html[data-theme=dark] .bir .bir-not .bn-ik{background:#0B1222}
+html[data-theme=dark] .bir-ik,html[data-theme=dark] .bir-adim{background:rgba(255,255,255,.08)}
+/* Ücretsiz araçlar */
+.arx{padding:clamp(40px,5vw,64px) 0!important;background:linear-gradient(180deg,#fff,#F8FAFC)!important}
+.arx .wrap{display:block!important}
+.arx-bas{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-bottom:22px}
+.arx .arx-bas h2{font:800 clamp(1.5rem,2.6vw,2.1rem)/1.15 "Plus Jakarta Sans",Inter,sans-serif!important;letter-spacing:-.02em;margin:0}
+.arx-bas h2 span{background:linear-gradient(transparent 58%,#FDE68A 58% 92%,transparent 92%)}
+.arx-bas p{margin:0;color:#475569;font-size:1rem}
+.arx .arx-k{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px!important}
+.arx .arx-k a{position:relative;display:flex!important;flex-direction:column;gap:6px;height:100%;box-sizing:border-box;padding:20px 18px 20px!important;border:1px solid #E2E8F0!important;border-radius:20px!important;background:#fff!important;color:#0F172A!important;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.arx .arx-k a:hover{transform:translateY(-4px);border-color:var(--k)!important;box-shadow:0 18px 32px -20px rgba(15,23,42,.35)}
+.ak-ik{width:48px;height:48px;border-radius:14px;background:var(--c);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:6px}
+.arx .arx-k b{font:800 1.02rem/1.25 "Plus Jakarta Sans",Inter,sans-serif}
+.arx .arx-k small{font:500 .86rem/1.45 Inter,sans-serif;color:#64748B}
+.arx .arx-k i{position:absolute;right:16px;top:20px;font-style:normal;font-weight:800;color:var(--k);opacity:0;transform:translateX(-4px);transition:.2s}
+.arx .arx-k a:hover i{opacity:1;transform:none}
+@media(max-width:1000px){.arx .arx-k{grid-template-columns:repeat(2,minmax(0,1fr))}.arx .arx-k li:last-child{grid-column:span 2}}
+html[data-theme=dark] .arx{background:#0B1222!important}
+html[data-theme=dark] .arx .arx-k a{background:#111A2E!important;border-color:#26324D!important;color:#E2E8F0!important}
+html[data-theme=dark] .arx-bas p,html[data-theme=dark] .arx .arx-k small{color:#94A3B8}
+html[data-theme=dark] .arx-bas h2 span{background:linear-gradient(transparent 58%,rgba(250,204,21,.35) 58% 92%,transparent 92%)}
+</style>
 </head><body>
 <div class="intro" id="intro" aria-hidden="true"><svg class="on2" id="on2" preserveAspectRatio="xMidYMid meet"></svg><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
 <style id="on2-css">html.intro-on .intro{background:#FDEBC4!important;overflow:hidden}#intro::before,#intro::after{display:none!important}.on2{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.on2 .el{font-family:Caveat,"Segoe Print",cursive;font-weight:700}.on2 .ad{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800}</style>
@@ -2019,17 +2062,17 @@ html[data-theme=dark] .dzd-pencere i{background:#26324D}
 <section class="bir" id="fark" aria-labelledby="farkBaslik"><div class="wrap">
  <div class="bir-bas"><h2 id="farkBaslik">Öğretmen, veli ve öğrenci aynı sayfada</h2><p>Kurşun Kalem okulun yerine geçmez. Çocuğunuzun haftasını üçünüzün de gördüğü tek bir yerde toplar.</p></div>
  <div class="bir-uc">
-  <article><h3>Öğretmen</h3><p>Ödevi verir, soruyu hazırlar, yanlışın nedenini yazar.</p>
+  <article class="r-ogt"><div class="bir-ust"><span class="bir-ik" aria-hidden="true">👩‍🏫</span><span class="bir-adim">1 · Hazırlar</span></div><h3>Öğretmen</h3><p>Ödevi verir, soruyu hazırlar, yanlışın nedenini yazar.</p>
    <div class="bir-ek ek-ogt" aria-hidden="true"><span>7. soru · Kesirlerde toplama</span><b>Paydaları eşitlemeden toplanmaz!</b></div>
    <small>Okuldaki öğretmeni de ücretsiz katılabilir.</small></article>
-  <article><h3>Öğrenci</h3><p>Okulda işlenen konuyu çalışır, takıldığı soruyu gönderir.</p>
+  <article class="r-ogr"><div class="bir-ust"><span class="bir-ik" aria-hidden="true">🎒</span><span class="bir-adim">2 · Çalışır</span></div><h3>Öğrenci</h3><p>Okulda işlenen konuyu çalışır, takıldığı soruyu gönderir.</p>
    <div class="bir-ek ek-ogr" aria-hidden="true"><div><span>Çarpanlar ve Katlar</span><i style="--d:80%"></i></div><div><span>Kareköklü İfadeler</span><i style="--d:45%"></i></div></div>
    <small>Seviye konuya verilir, çocuğa “zayıf” denmez.</small></article>
-  <article><h3>Veli</h3><p>Seviyenin nasıl değiştiğini ve sıradaki adımı görür.</p>
+  <article class="r-veli"><div class="bir-ust"><span class="bir-ik" aria-hidden="true">👨‍👩‍👧</span><span class="bir-adim">3 · Görür</span></div><h3>Veli</h3><p>Seviyenin nasıl değiştiğini ve sıradaki adımı görür.</p>
    <dl class="bir-ek ek-veli" aria-hidden="true"><div><dt>Kareköklü İfadeler</dt><dd>Temel → Orta</dd></div><div><dt>Öğretmen notu</dt><dd>1 yeni not</dd></div><div><dt>Sıradaki adım</dt><dd>Tekrar testi</dd></div></dl>
    <small>Veli hesabı ücretsizdir. Örnek görünümdür.</small></article>
  </div>
- <ul class="bir-not"><li><b>Maarif Modeli’ne uygun</b>Her sorunun yanında ölçtüğü beceri yazar.</li><li><b>İçerik öğretmenin eseri</b>Yapay zekâ yalnızca hazırlığı hızlandırır.</li><li><b>Her cihazda aynı hesap</b>Telefon, tablet ya da bilgisayar; kurulum yok.</li></ul>
+ <ul class="bir-not"><li><span class="bn-ik" aria-hidden="true">🎯</span><b>Maarif Modeli’ne uygun</b>Her sorunun yanında ölçtüğü beceri yazar.</li><li><span class="bn-ik" aria-hidden="true">✍️</span><b>İçerik öğretmenin eseri</b>Yapay zekâ yalnızca hazırlığı hızlandırır.</li><li><span class="bn-ik" aria-hidden="true">📱</span><b>Her cihazda aynı hesap</b>Telefon, tablet ya da bilgisayar; kurulum yok.</li></ul>
  <details class="yzd"><summary>“Yapay zekâya ben de sorarım” mı diyorsunuz? Farkı görün</summary><div class="fark-vs yz2" id="yzKarsi">
 <div class="yz2-bas"><span class="kicker">Yapay Zekâ mı, Öğretmen mi?</span><h3>“Yapay Zekâya <mark>Ben de Sorarım</mark>” mı Diyorsunuz?</h3><p>Sorabilirsiniz. Ama bir cevap almak ile çocuğunuzun gerçekten öğrenip öğrenmediğini bilmek aynı şey değil. Farkı izleyin:</p></div>
 <div class="yz2-sahne" aria-hidden="true">
@@ -2068,7 +2111,13 @@ html[data-theme=dark] .dzd-pencere i{background:#26324D}
 
 
 
-<section class="arx" id="araclar" aria-labelledby="arxBaslik"><div class="wrap"><h2 id="arxBaslik">Öğrenciye ücretsiz araçlar</h2><ul><li><a href="calisma-plani.html">Çalışma planı</a></li><li><a href="hata-defteri.html">Hata defteri</a></li><li><a href="etut-masasi.html">Etüt masası</a></li><li><a href="ders.html">Ders anlatımları</a></li><li id="teneffus"><a href="teneffus.html">Teneffüs: 14 eğitici oyun</a></li></ul></div></section>
+<section class="arx" id="araclar" aria-labelledby="arxBaslik"><div class="wrap"><div class="arx-bas"><h2 id="arxBaslik">Öğrenciye <span>ücretsiz</span> araçlar</h2><p>Paket almadan, hemen kullanmaya başlayın.</p></div><ul class="arx-k">
+<li><a href="calisma-plani.html" style="--c:#DBEAFE;--k:#1D4ED8"><span class="ak-ik" aria-hidden="true">🗓️</span><b>Çalışma planı</b><small>Sana özel haftalık planı 1 dakikada oluştur</small><i aria-hidden="true">→</i></a></li>
+<li><a href="hata-defteri.html" style="--c:#FFE4E6;--k:#E11D48"><span class="ak-ik" aria-hidden="true">📕</span><b>Hata defteri</b><small>Yanlışını kaydet, 1-3-7-14 gün sonra tekrar et</small><i aria-hidden="true">→</i></a></li>
+<li><a href="etut-masasi.html" style="--c:#DCFCE7;--k:#16A34A"><span class="ak-ik" aria-hidden="true">⏱️</span><b>Etüt masası</b><small>Odak sayacı, çalışma serisi ve haftalık grafik</small><i aria-hidden="true">→</i></a></li>
+<li><a href="ders.html" style="--c:#EDE9FE;--k:#7C3AED"><span class="ak-ik" aria-hidden="true">🎬</span><b>Ders anlatımları</b><small>Öğretmen videosu ve PDF not yan yana</small><i aria-hidden="true">→</i></a></li>
+<li id="teneffus"><a href="teneffus.html" style="--c:#FEF3C7;--k:#D97706"><span class="ak-ik" aria-hidden="true">🎮</span><b>Teneffüs</b><small>6 ders için 14 eğitici oyun</small><i aria-hidden="true">→</i></a></li>
+</ul></div></section>
 <style id="dz-araclar">
 .ar-sec{padding-top:1rem;padding-bottom:1rem}
 .ar-bas{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}
