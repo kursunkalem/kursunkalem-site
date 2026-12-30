@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css?v=20261209l"/>
+<link rel="stylesheet" href="gece.css?v=12"/>
+<script>try{var t=localStorage.getItem("kk-tema");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<title>Günlük Okuma · Okuma Hızı Testi ve Paragraf Anlama | Kurşun Kalem Dijital Okul</title>
+<meta name="description" content="Ücretsiz okuma hızı testi: Ortaokul, LGS ve YKS seviyesinde metinler. Dakikada kaç kelime okuduğunu ölç, 3 soruyla anlamanı test et, etkili okuma puanını gör. Üyelik gerekmez."/>
+<link rel="canonical" href="https://kursunkalemdijitalokul.com.tr/okuma.html"/>
+<meta property="og:title" content="Günlük Okuma · Okuma hızın kaç?"/>
+<meta property="og:description" content="Bir metin oku, hızını ölç, 3 soruyla anlamanı test et. Ortaokul, LGS ve YKS seviyesi. Ücretsiz."/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="https://kursunkalemdijitalokul.com.tr/og.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#1D4ED8"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta name="apple-mobile-web-app-title" content="Kurşun Kalem"/>
+<style>
+.ok-sayfa [hidden]{display:none!important}
+:root{--ok-y:#fff;--ok-c:#E2E8F0;--ok-b:#0F172A;--ok-m:#475569;--ok-z:#F4F7FB;--ok-mv:#1D4ED8;--ok-mvz:#EFF4FF;--ok-ok:#16A34A;--ok-okz:#DCFCE7;--ok-no:#DC2626;--ok-noz:#FEE2E2;--ok-sari:#FEF9C3}
+html[data-theme=dark]{--ok-y:#131D33;--ok-c:#26324D;--ok-b:#F1F5F9;--ok-m:#A8B4C7;--ok-z:#0B1222;--ok-mv:#93C5FD;--ok-mvz:#17233F;--ok-okz:#12341F;--ok-noz:#3B1518;--ok-sari:#2f2b12}
+.ok-sayfa{background:var(--ok-z)}
+.ok-ust{background:radial-gradient(120% 140% at 85% 0%,#3B6CF0 0%,#1D4ED8 45%,#1E3A8A 100%);color:#fff;padding:2.4rem 0 6rem;text-align:center;position:relative;overflow:hidden}
+.ok-ust::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,255,255,.06) 31px 32px);pointer-events:none}
+.ok-ust .wrap{position:relative}
+.ok-ust h1{margin:.6rem 0 .4rem;color:#fff;font-size:clamp(2rem,4.8vw,3rem);letter-spacing:-.025em}
+.ok-ust p{margin:0 auto;color:#DCE6FF;max-width:560px;font-size:1.05rem}
+.ok-rozet{display:inline-flex;gap:.45rem;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:700;border-radius:999px;padding:.35rem .9rem;font-size:.85rem}
+.ok-kademe{display:inline-flex;gap:4px;margin:1.3rem auto 0;padding:4px;background:rgba(15,23,42,.28);border-radius:14px}
+.ok-kademe button{display:flex;flex-direction:column;align-items:center;min-width:112px;padding:.5rem .9rem;border:0;border-radius:10px;background:none;color:#fff;font:800 .95rem "Plus Jakarta Sans",Inter,sans-serif;line-height:1.2;cursor:pointer}
+.ok-kademe button small{font:600 .72rem Inter,sans-serif;opacity:.8}
+.ok-kademe button:hover{background:rgba(255,255,255,.1)}
+.ok-kademe button[aria-pressed=true]{background:#fff;color:#1D4ED8}
+.ok-izgara{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1.4rem;align-items:start;margin-top:-4.2rem;position:relative;z-index:2}
+.ok-kutu{background:var(--ok-y);border:1px solid var(--ok-c);border-radius:24px;box-shadow:0 24px 50px -24px rgba(15,23,42,.35);padding:1.4rem 2rem 2rem;color:var(--ok-b);min-width:0}
+.ok-adimlar{display:flex;gap:.4rem;list-style:none;margin:0 0 .9rem;padding:0;counter-reset:a}
+.ok-adimlar li{flex:1;display:flex;align-items:center;gap:.5rem;font:700 .85rem Inter,sans-serif;color:var(--ok-m);padding:.45rem .6rem;border-radius:10px;background:var(--ok-z)}
+.ok-adimlar li span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ok-c);color:var(--ok-m);font-size:.75rem;flex:none}
+.ok-adimlar li.aktif{background:var(--ok-mvz);color:var(--ok-mv)}
+.ok-adimlar li.aktif span{background:#1D4ED8;color:#fff}
+.ok-adimlar li.bitti span{background:var(--ok-ok);color:#fff}
+.ok-ilerleme{height:4px;border-radius:4px;background:var(--ok-c);overflow:hidden;margin-bottom:1.3rem}
+.ok-ilerleme i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1D4ED8,#FACC15);transition:width .2s}
+.ok-meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.85rem;font-weight:600;color:var(--ok-m)}
+.ok-kat{font-weight:800;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ok-mv);background:var(--ok-mvz);padding:.25rem .6rem;border-radius:6px}
+.ok-baslik{margin:.7rem 0 1.1rem;font-size:clamp(1.5rem,3vw,1.9rem);letter-spacing:-.015em;color:var(--ok-b)}
+.ok-metin{max-width:64ch;font:400 1.13rem/1.9 Inter,system-ui,sans-serif;color:var(--ok-b);transition:filter .6s,opacity .6s}
+.ok-metin p{margin:0 0 1.05em}
+.ok-metin p:first-child::first-letter{float:left;font:800 3.1rem/.9 "Plus Jakarta Sans",sans-serif;color:#1D4ED8;margin:.32rem .5rem 0 0}
+html[data-theme=dark] .ok-metin p:first-child::first-letter{color:#93C5FD}
+.ok-metin.bulanik{filter:blur(6px);opacity:.5;user-select:none;max-height:11rem;overflow:hidden;-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
+.ok-baslat{margin-top:-1.5rem;position:relative;background:var(--ok-y);border:1px solid var(--ok-c);border-radius:18px;padding:1.2rem 1.3rem 1.3rem;box-shadow:0 10px 30px -18px rgba(15,23,42,.35)}
+.ok-kural{list-style:none;margin:0 0 1.1rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.ok-kural li{display:flex;gap:.6rem;align-items:flex-start;font-size:.88rem;color:var(--ok-m);line-height:1.45}
+.ok-kural b{display:block;color:var(--ok-b)}
+.ok-kural svg{flex:none;width:34px;height:34px;padding:7px;border-radius:10px;background:var(--ok-mvz);color:var(--ok-mv)}
+.ok-baslat .ok-buyuk{display:block;width:100%}
+.ok-buyuk{font-size:1.05rem;padding:.9rem 1.8rem}
+.ok-alt-bar{position:sticky;bottom:14px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.2rem;background:#0F172A;color:#fff;border-radius:18px;padding:.6rem .7rem .6rem 1.2rem;box-shadow:0 14px 34px -12px rgba(15,23,42,.6)}
+.ok-sure{display:flex;align-items:center;gap:.5rem;color:#FACC15}
+.ok-sure b{font:800 1.35rem "Plus Jakarta Sans",sans-serif;font-variant-numeric:tabular-nums}
+.ok-hiz{text-align:center;padding:0 0 1.4rem;border-bottom:1px solid var(--ok-c)}
+.ok-gosterge{display:block;width:min(300px,80%);margin:0 auto -1rem;color:var(--ok-b)}
+.ok-ibre{transform-origin:120px 120px;transform-box:view-box;transform:rotate(-90deg);transition:transform 1.2s cubic-bezier(.2,.9,.25,1.15)}
+.ok-hiz-sayi b{display:block;font:800 3.4rem/1 "Plus Jakarta Sans",sans-serif;color:var(--ok-b);font-variant-numeric:tabular-nums}
+.ok-hiz-sayi span{font-weight:700;font-size:.9rem;color:var(--ok-m)}
+.ok-bant{display:inline-block;margin-top:.7rem;font-weight:800;font-size:.85rem;padding:.3rem .8rem;border-radius:99px}
+.ok-yorum{margin:.8rem auto 0;max-width:500px;color:var(--ok-m)}
+.ok-soru-ust{display:flex;justify-content:space-between;align-items:center;margin:1.5rem 0 .9rem}
+.ok-soru-ust h3{margin:0;font-size:1.1rem;color:var(--ok-b)}
+.ok-noktalar{display:flex;gap:6px}
+.ok-noktalar i{width:28px;height:6px;border-radius:6px;background:var(--ok-c)}
+.ok-noktalar i.d{background:var(--ok-ok)}.ok-noktalar i.y{background:var(--ok-no)}.ok-noktalar i.a{background:#1D4ED8}
+.ok-soru{border:1px solid var(--ok-c);border-radius:18px;padding:1.1rem 1.2rem;margin-bottom:.9rem;animation:okGir .35s ease-out}
+@keyframes okGir{from{opacity:0;transform:translateY(8px)}}
+.ok-soru>b{display:block;margin-bottom:.8rem;line-height:1.5;font-size:1.02rem}
+.ok-soru>b small{display:block;font-size:.72rem;color:var(--ok-mv);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.25rem}
+.ok-sec{display:grid;gap:.5rem}
+.ok-sec button{display:flex;gap:.7rem;align-items:center;text-align:left;font:500 .97rem Inter,sans-serif;color:var(--ok-b);background:var(--ok-y);border:1.5px solid var(--ok-c);border-radius:12px;padding:.65rem .8rem;cursor:pointer;transition:border-color .15s,background .15s}
+.ok-sec button i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--ok-z);font:800 .85rem Inter,sans-serif;font-style:normal;color:var(--ok-m)}
+.ok-sec button:hover:not(:disabled){border-color:#1D4ED8;background:var(--ok-mvz)}
+.ok-sec button:disabled{cursor:default}
+.ok-sec button.dogru{border-color:var(--ok-ok);background:var(--ok-okz);font-weight:700}
+.ok-sec button.dogru i{background:var(--ok-ok);color:#fff}
+.ok-sec button.yanlis{border-color:var(--ok-no);background:var(--ok-noz)}
+.ok-sec button.yanlis i{background:var(--ok-no);color:#fff}
+.ok-aciklama{margin:.8rem 0 0;font-size:.93rem;color:var(--ok-m);border-left:3px solid var(--ok-c);padding-left:.8rem}
+.ok-aciklama b{color:var(--ok-b)}
+.ok-ileri{margin-top:.8rem;text-align:right}
+.ok-karne{display:flex;gap:1rem;align-items:center;background:var(--ok-sari);border-radius:18px;padding:1rem 1.3rem}
+.ok-karne img{flex:none}
+.ok-karne h3{margin:0 0 .2rem;color:var(--ok-b);font-size:1.2rem}
+.ok-karne p{margin:0;color:var(--ok-m)}
+.ok-uc{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1rem 0}
+.ok-uc div{border:1px solid var(--ok-c);border-radius:16px;padding:1rem .5rem;text-align:center}
+.ok-uc b{display:block;font:800 2rem/1.1 "Plus Jakarta Sans",sans-serif;color:var(--ok-b)}
+.ok-uc span{font-size:.82rem;font-weight:700;color:var(--ok-m);line-height:1.3}
+.ok-uc small{font-weight:500;font-size:.72rem}
+.ok-uc .vurgu{background:#1D4ED8;border-color:#1D4ED8}
+.ok-uc .vurgu b,.ok-uc .vurgu span{color:#fff}
+.ok-ipucu{display:flex;gap:.8rem;align-items:flex-start;background:var(--ok-mvz);border-radius:14px;padding:.85rem 1rem}
+.ok-ipucu svg{flex:none;width:24px;height:24px;color:var(--ok-mv)}
+.ok-ipucu p{margin:0;font-size:.93rem;color:var(--ok-b)}
+.ok-ara{margin:1.6rem 0 .8rem;font-size:1.08rem;color:var(--ok-b)}
+.ok-ara small{font-weight:500;color:var(--ok-m);font-size:.82rem}
+.ok-kelimeler{display:grid;gap:.5rem}
+.ok-kel{display:flex;align-items:center;justify-content:space-between;gap:.8rem;border:1px solid var(--ok-c);border-radius:14px;padding:.65rem .7rem .65rem 1rem}
+.ok-kel b{color:var(--ok-b)}
+.ok-kel span{display:block;font-size:.88rem;color:var(--ok-m)}
+.ok-kel button{flex:none;font:700 .8rem Inter,sans-serif;border:1.5px solid var(--ok-mv);color:var(--ok-mv);background:transparent;border-radius:99px;padding:.35rem .8rem;cursor:pointer}
+.ok-kel button[aria-pressed=true]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.ok-grafik{position:relative;display:flex;align-items:flex-end;gap:.5rem;height:150px;padding:1.2rem .2rem 0;border-bottom:1.5px solid var(--ok-c);background:repeating-linear-gradient(0deg,var(--ok-c) 0 1px,transparent 1px 37px)}
+.ok-grafik div{flex:1;max-width:60px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.72rem;font-weight:700;color:var(--ok-m)}
+.ok-grafik i{display:block;width:100%;border-radius:8px 8px 0 0;background:#BFDBFE;margin-top:.2rem;transition:height .8s}
+html[data-theme=dark] .ok-grafik i{background:#2B4475}
+.ok-grafik div.son i{background:#1D4ED8}
+.ok-grafik div.son span{color:var(--ok-mv)}
+.ok-grafik-alt{display:flex;gap:.5rem;padding:0 .2rem}
+.ok-grafik-alt span{flex:1;max-width:60px;text-align:center;font-size:.7rem;color:var(--ok-m);padding-top:.3rem}
+.ok-eylem{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1.4rem}
+.ok-eylem .btn{display:inline-flex;gap:.45rem;align-items:center}
+.ok-kopya{font-size:.85rem;font-weight:700;color:var(--ok-ok)}
+.ok-cta{margin-top:1.4rem;background:#0F172A;color:#CBD5E1;border-radius:18px;padding:1.2rem 1.3rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ok-cta p{margin:0;flex:1 1 300px;font-size:.92rem}
+.ok-cta b{color:#FACC15}
+.ok-yan{display:grid;gap:1rem;position:sticky;top:88px;transition:opacity .4s}
+.okuyor .ok-yan{opacity:.3;pointer-events:none}
+.ok-kart{background:var(--ok-y);border:1px solid var(--ok-c);border-radius:20px;padding:1.1rem 1.1rem 1.2rem;color:var(--ok-b);box-shadow:0 12px 30px -24px rgba(15,23,42,.4)}
+.ok-kart h2{font-size:1rem;margin:0 0 .8rem;color:var(--ok-b);display:flex;justify-content:space-between;align-items:baseline}
+.ok-kart h2 small{font:600 .75rem Inter,sans-serif;color:var(--ok-m)}
+.ok-profil{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.ok-profil div{background:var(--ok-z);border-radius:12px;padding:.6rem .7rem}
+.ok-profil b{display:block;font:800 1.35rem "Plus Jakarta Sans",sans-serif;color:var(--ok-b)}
+.ok-profil span{font-size:.72rem;font-weight:600;color:var(--ok-m);line-height:1.2;display:block}
+.ok-kutuphane{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.ok-kutuphane button{width:100%;display:flex;align-items:center;gap:.7rem;text-align:left;background:none;border:1px solid transparent;border-radius:12px;padding:.5rem .55rem;cursor:pointer;color:var(--ok-b);font:inherit}
+.ok-kutuphane button:hover{background:var(--ok-z)}
+.ok-kutuphane button[aria-current=true]{background:var(--ok-mvz);border-color:var(--ok-c)}
+.ok-kutuphane .ik{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ok-z);color:var(--ok-m);font:800 .8rem Inter,sans-serif}
+.ok-kutuphane .ik.ok{background:var(--ok-okz);color:var(--ok-ok)}
+.ok-kutuphane b{display:block;font-size:.9rem}
+.ok-kutuphane small{font-size:.75rem;color:var(--ok-m)}
+.ok-kutuphane em{margin-left:auto;font-style:normal;font-size:.68rem;font-weight:800;color:#0F172A;background:#FACC15;border-radius:6px;padding:.15rem .4rem;white-space:nowrap}
+.ok-defter{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;max-height:260px;overflow:auto}
+.ok-defter li{font-size:.85rem;color:var(--ok-m);line-height:1.4}
+.ok-defter li b{color:var(--ok-b)}
+.ok-nasil{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:2.4rem 0 3.5rem}
+.ok-nasil h2{font-size:1rem;margin:0 0 .4rem;color:var(--ok-b)}
+.ok-nasil p{margin:0;font-size:.88rem;color:var(--ok-m);line-height:1.55}
+.ok-kon{position:fixed;top:-20px;width:9px;height:14px;z-index:60;pointer-events:none;animation:okDus 2.6s ease-in forwards}
+@keyframes okDus{to{transform:translateY(105vh) rotate(720deg)}}
+@media(max-width:980px){.ok-izgara{grid-template-columns:1fr}.ok-yan{position:static;grid-template-columns:1fr 1fr}.ok-yan #okDefter{grid-column:1/-1}.ok-nasil{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.ok-kutu{padding:1.1rem 1rem 1.4rem;border-radius:20px}.ok-kural{grid-template-columns:1fr}.ok-metin{font-size:1.06rem;line-height:1.8}.ok-uc b{font-size:1.5rem}.ok-hiz-sayi b{font-size:2.8rem}.ok-yan{grid-template-columns:1fr}.ok-nasil{grid-template-columns:1fr}.ok-kademe{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.ok-kademe button{min-width:0;padding:.5rem .3rem}.ok-adimlar li{font-size:.78rem;padding:.4rem}.ok-karne{padding:.9rem}.ok-karne img{width:52px;height:52px}}
+@media(prefers-reduced-motion:reduce){.ok-ibre,.ok-grafik i,.ok-metin{transition:none}.ok-soru{animation:none}.ok-kon{display:none}}
+</style>
+</head><body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"/><span>Kurşun Kalem Dijital Okul</span></a>
+  <nav class="links" aria-label="Ana menü">
+    <a href="canli-sinif.html">Canlı Sınıf</a><a href="kocluk.html">Koçluk</a><a href="fiyatlar.html">Fiyatlar</a><a href="market.html">Market</a><a href="hakkimizda.html">Hakkımızda</a><a href="dene.html">Ücretsiz Seviye Testi</a>
+  </nav>
+  <div class="nav-cta"><button type="button" class="tema-btn" aria-label="Gece modunu aç/kapat" title="Gece modu"><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="btn ghost" href="/uygulama.html?baslat=giris">Giriş Yap</a><a class="btn primary" href="dene.html">Ücretsiz Deneyin</a></div>
+</div></header>
+<main class="ok-sayfa">
+<section class="ok-ust"><div class="wrap">
+  <span class="ok-rozet"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Ücretsiz · Üyelik gerekmez</span>
+  <h1>Günlük Okuma</h1>
+  <p>Paragraf sorularında hız ve anlama birlikte kazanılır. Her gün bir metin oku, okuma hızını ölç, 3 soruyla anlamanı test et.</p>
+  <nav class="ok-kademe" aria-label="Kademe seçin" id="okKademe"></nav>
+</div></section>
+
+<section class="ok-govde"><div class="wrap ok-izgara">
+  <div class="ok-kutu" id="okKutu">
+    <ol class="ok-adimlar" id="okAdimlar">
+      <li data-a="1"><span>1</span>Oku</li><li data-a="2"><span>2</span>Cevapla</li><li data-a="3"><span>3</span>Karne</li>
+    </ol>
+    <div class="ok-ilerleme" aria-hidden="true"><i id="okIlerleme"></i></div>
+
+    <!-- 1. Metin -->
+    <div id="okAdim1">
+      <div class="ok-meta"><span class="ok-kat" id="okKat"></span><span id="okBilgi"></span></div>
+      <h2 class="ok-baslik" id="okBaslik"></h2>
+      <div class="ok-metin bulanik" id="okMetin" aria-hidden="true"></div>
+      <div class="ok-baslat" id="okBaslat">
+        <ul class="ok-kural">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Süre başlar.</b> Her zamanki hızında, anlayarak oku.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Metin kapanır.</b> Bitirince sorular metne bakmadan cevaplanır.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Karnen çıkar.</b> Hız, anlama ve etkili okuma puanı.</span></li>
+        </ul>
+        <button class="btn primary ok-buyuk" id="okBasla" type="button">Okumaya başla</button>
+      </div>
+    </div>
+
+    <div class="ok-alt-bar" id="okBar" hidden>
+      <span class="ok-sure"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l2.5 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><b id="okSure">0:00</b></span>
+      <button class="btn primary ok-buyuk" id="okBitti" type="button">Bitirdim</button>
+    </div>
+
+    <!-- 2. Hız + sorular -->
+    <div id="okAdim2" hidden>
+      <div class="ok-hiz">
+        <svg class="ok-gosterge" viewBox="0 0 240 140" aria-hidden="true"><g id="okYay"></g><g id="okIbre" class="ok-ibre"><line x1="120" y1="120" x2="120" y2="40" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g><circle cx="120" cy="120" r="9" fill="currentColor"/></svg>
+        <div class="ok-hiz-sayi"><b id="okWpm">0</b><span>kelime / dakika</span></div>
+        <div class="ok-bant" id="okBant"></div>
+        <p class="ok-yorum" id="okYorum"></p>
+      </div>
+      <div class="ok-soru-ust"><h3>Metne bakmadan cevapla</h3><div class="ok-noktalar" id="okNoktalar"></div></div>
+      <div id="okSorular"></div>
+    </div>
+
+    <!-- 3. Karne -->
+    <div id="okAdim3" hidden>
+      <div class="ok-karne">
+        <img src="maskot.svg" alt="" width="68" height="68"/>
+        <div><h3 id="okKarneBaslik"></h3><p id="okKarneMetin"></p></div>
+      </div>
+      <div class="ok-uc">
+        <div><b id="okK1"></b><span>okuma hızı<br/><small>kelime / dk</small></span></div>
+        <div><b id="okK2"></b><span>anlama<br/><small>doğru cevap</small></span></div>
+        <div class="vurgu"><b id="okK3"></b><span>etkili okuma<br/><small>hız × anlama</small></span></div>
+      </div>
+      <div class="ok-ipucu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><p id="okIpucu"></p></div>
+
+      <h3 class="ok-ara">Metindeki kelimeler</h3>
+      <div class="ok-kelimeler" id="okKelimeler"></div>
+
+      <h3 class="ok-ara">Gelişimin <small id="okGrafikAlt"></small></h3>
+      <div class="ok-grafik" id="okGrafik"></div>
+
+      <div class="ok-eylem">
+        <button class="btn ghost" type="button" id="okPaylas"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" stroke="currentColor" stroke-width="2"/></svg>Sonucumu paylaş</button>
+        <button class="btn ghost" type="button" id="okSonraki">Başka metin oku →</button>
+        <span class="ok-kopya" id="okKopya" role="status"></span>
+      </div>
+
+      <div class="ok-cta">
+        <p><b>Kurşun Kalem öğrencilerinin velileri</b> okuma hızının ve anlamanın haftadan haftaya nasıl değiştiğini raporda görür. Paragraf çalışmaları öğretmen onaylı sorularla ilerler.</p>
+        <a class="btn primary" href="dene.html">Ücretsiz seviye testini çöz</a>
+      </div>
+    </div>
+  </div>
+
+  <aside class="ok-yan">
+    <div class="ok-kart" id="okProfil">
+      <h2>Okuma profilin</h2>
+      <div class="ok-profil">
+        <div><b id="okPSon">–</b><span>son hız</span></div>
+        <div><b id="okPEn">–</b><span>en iyi etkili okuma</span></div>
+        <div><b id="okPSeri">0</b><span>günlük seri</span></div>
+        <div><b id="okPSay">0</b><span>okunan metin</span></div>
+      </div>
+    </div>
+    <div class="ok-kart">
+      <h2>Metin kütüphanesi <small id="okKutAlt"></small></h2>
+      <ul class="ok-kutuphane" id="okKutuphane"></ul>
+    </div>
+    <div class="ok-kart" id="okDefter" hidden>
+      <h2>Kelime defterim <small id="okDefterSay"></small></h2>
+      <ul class="ok-defter" id="okDefterListe"></ul>
+    </div>
+  </aside>
+</div>
+
+<div class="wrap"><div class="ok-nasil">
+  <div><h2>Neden okuma hızı?</h2><p>LGS ve YKS’de Türkçe sorularının büyük bölümü paragraf. Uzun metni hem hızlı hem doğru okuyan öğrenci diğer derslere zaman kazanır.</p></div>
+  <div><h2>Etkili okuma nedir?</h2><p>Okuma hızının anlama oranıyla çarpımı. 200 hızla okuyup 3 sorudan 2’sini bilen öğrencinin etkili okuması 133’tür. Hız tek başına puan getirmez.</p></div>
+  <div><h2>Ölçek nasıl okunur?</h2><p>Renkli göstergedeki aralıklar kademeye göre ayarlanmış yaklaşık bir rehberdir. Başkasıyla değil, kendi önceki sonucunla yarış.</p></div>
+  <div><h2>Verilerim nerede?</h2><p>Sonuçların ve kelime defterin yalnızca bu cihazda, tarayıcında saklanır. Hiçbir yere gönderilmez.</p></div>
+</div></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-top">
+    <div><a class="brand" href="index.html"><img src="logo.svg" alt="" width="30" height="30"/><span>Kurşun Kalem Dijital Okul</span></a>
+      <p class="muted">Canlı Sınıf ve birebir koçluk; soru bankası, denemeler ve veli raporuyla. 5–12. sınıf, LGS ve YKS.</p></div>
+    <div><b>İletişim</b><p><a href="mailto:destek@kursunkalemdijitalokul.com.tr">destek@kursunkalemdijitalokul.com.tr</a> · <a href="tel:+905339269617">0533 926 96 17</a> · <a href="https://wa.me/905339269617" rel="noopener">WhatsApp</a> · <a class="ig-link" href="https://www.instagram.com/kursunkalemdijitalokul/" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a> · <a href="ogretmen.html#basvuru">Öğretmen Başvurusu</a></p></div>
+  </div>
+  <p class="foot-kesfet"><b>Keşfedin:</b> <a href="yariyil-kampi.html">Yarıyıl LGS Kampı</a> · <a href="hakkimizda.html">Hakkımızda</a> · <a href="ortaokul.html">Ortaokul</a> · <a href="lise.html">Lise</a> · <a href="ogretmen.html">Öğretmenler</a> · <a href="fiyatlar.html">Paketler</a> · <a href="dene.html">Seviye Testi</a> · <a href="lgs-puan-hesaplama.html">LGS Puan Hesaplama</a> · <a href="hediye.html">Hediye Kartı</a> · <a href="blog.html">Blog</a> · <a href="index.html#sss">Sık Sorulanlar</a></p>
+  <p class="legal-links"><a href="kvkk.html">KVKK Aydınlatma Metni</a> · <a href="kullanim-sartlari.html">Kullanım Şartları</a> · <a href="on-bilgilendirme.html">Ön Bilgilendirme Formu</a> · <a href="mesafeli-sozlesme.html">Mesafeli Hizmet Sözleşmesi</a> · <a href="iptal-iade.html">İptal ve İade Koşulları</a> · <a href="cerez-politikasi.html">Çerez Politikası</a> · <a href="hesap-silme.html">Hesap Silme</a></p>
+  <p class="muted small">© 2026 Kurşun Kalem Dijital Okul. Bu site reklam veya takip çerezi kullanmaz.</p>
+</div></footer>
+<script>
+var KD={
+o:{ad:"Ortaokul",alt:"5–7. sınıf",band:[80,120,170],max:230,etiket:["Isınıyor","Gelişiyor","Akıcı","Çok hızlı"],M:[
+{id:"o1",b:"Ahtapotun Sırları",kat:"Fen",m:[
+"Denizlerin en ilginç canlılarından biri ahtapottur. İlk bakışta yumuşak gövdeli, sekiz kollu bir hayvan gibi görünür ama onu özel kılan şey vücudunun içinde saklıdır.",
+"Ahtapotun tek değil, üç kalbi vardır. Kalplerden ikisi kanı solungaçlara pompalar, üçüncüsü ise kanı vücudun geri kalanına gönderir. Kanı da bizimki gibi kırmızı değil, mavidir. Bunun nedeni, kanında oksijeni taşıyan maddenin bakır içermesidir.",
+"Ahtapotun kolları da sıradan değildir. Sinir hücrelerinin büyük bölümü beyninde değil, kollarında bulunur. Bu sayede her kol bir ölçüde kendi başına hareket edebilir ve vantuzlarıyla dokunduğu şeyin tadını bile alabilir.",
+"Ahtapotlar tehlike anında saklanmakta da ustadır. Derilerindeki özel hücreler sayesinde birkaç saniye içinde renk değiştirip kayaların arasında gözden kaybolabilirler. Bu da yetmezse koyu bir mürekkep püskürtüp kaçarlar.",
+"Bilim insanları kavanoz kapağı açabilen ve labirentten çıkış yolunu öğrenebilen ahtapotlar gözlemlemiştir. Kısacası bu sessiz deniz canlısı, sandığımızdan çok daha zekidir."],
+s:[["Metne göre bilgi","Metne göre ahtapotun kanının mavi olmasının nedeni nedir?",["Üç kalbinin olması","Kanındaki oksijen taşıyan maddenin bakır içermesi","Derin sularda yaşaması","Mürekkep püskürtebilmesi"],1,"Metinde kanın mavi olmasının nedeni açıkça veriliyor: oksijeni taşıyan madde bakır içerir. Üç kalp ise kanı pompalamakla ilgilidir."],
+["Ana düşünce","Bu metinde asıl anlatılmak istenen nedir?",["Ahtapotlar tehlikeli deniz canlılarıdır.","Ahtapotların yalnızca renk değiştirme yeteneği vardır.","Ahtapot, sıra dışı özelliklere sahip zeki bir canlıdır.","Ahtapotlar labirentlerde yaşar."],2,"Metin kalp, kan, kollar, saklanma ve zekâ gibi pek çok özelliği sıralayıp son cümlede ahtapotun sanıldığından zeki olduğunu vurguluyor."],
+["Sözcük anlamı","“gözden kaybolmak” sözü metinde hangi anlamda kullanılmıştır?",["Görülmez olmak","Kör olmak","Unutulmak","Yolunu şaşırmak"],0,"Ahtapot renk değiştirerek kayalarla aynı görünür, yani artık görülmez olur."]],
+k:[["solungaç","Suda yaşayan canlıların suda çözünmüş oksijeni almasını sağlayan organ."],["püskürtmek","Bir sıvıyı basınçla, dağıtarak fırlatmak."],["gözlemlemek","Bir olayı ya da canlıyı dikkatle izleyerek incelemek."]]},
+{id:"o2",b:"Bir Damla Suyun Yolculuğu",kat:"Fen",m:[
+"Bardağındaki suyun bir zamanlar okyanusta dalgalandığını, bir bulutla gökyüzünde gezdiğini ya da bir buzulun içinde yüzlerce yıl beklediğini düşündün mü? Dünya’daki su sürekli yer değiştirir ama neredeyse hiç kaybolmaz. Bu sürekli dolaşıma su döngüsü denir.",
+"Yolculuk genellikle güneşle başlar. Güneş denizleri, gölleri ve nehirleri ısıttığında suyun bir kısmı buharlaşarak havaya karışır. Bitkiler de yapraklarından su buharı salarak bu yolculuğa katılır.",
+"Havaya yükselen su buharı yukarıda soğur ve minicik damlacıklara dönüşür. Bu damlacıklar bir araya gelince bulutları oluşturur. Damlalar büyüyüp ağırlaşınca yağmur, kar ya da dolu olarak yeryüzüne düşer.",
+"Yere düşen suyun bir bölümü toprağa sızar ve yer altı sularını besler. Bir bölümü ise derelere, nehirlere karışarak yeniden denize ulaşır. Sonra her şey baştan başlar.",
+"Bu yüzden bugün içtiğimiz su, belki de milyonlarca yıl önce bir dinozorun içtiği suyla aynıdır. Suyu korumak, bu uzun yolculuğun bir parçası olduğumuzu hatırlamakla başlar."],
+s:[["Metne göre bilgi","Metne göre bulutlar nasıl oluşur?",["Rüzgârın denizden su taşımasıyla","Soğuyan su buharının damlacıklara dönüşüp bir araya gelmesiyle","Bitkilerin yapraklarından damlayan suyla","Yer altı sularının yükselmesiyle"],1,"Metinde su buharının yukarıda soğuyup damlacıklara dönüştüğü ve bu damlacıkların birleşerek bulutu oluşturduğu anlatılıyor."],
+["Çıkarım","“Bugün içtiğimiz su, belki de bir dinozorun içtiği suyla aynıdır.” cümlesinden hangisi çıkarılabilir?",["Dinozorlar çok su içerdi.","Eskiden su daha temizdi.","Dünya’daki su sürekli dolaşır ve kolay kolay yok olmaz.","Su yalnızca okyanuslarda bulunur."],2,"Yazar bu cümleyle suyun milyonlarca yıldır aynı döngüde dolaştığını, kaybolmadığını vurguluyor."],
+["Sözcük anlamı","“Toprağa sızmak” sözündeki “sızmak” sözcüğünün anlamı nedir?",["Bir sıvının ince aralıklardan yavaşça geçmesi","Hızla akıp gitmek","Donup buz olmak","Buhar olup uçmak"],0,"Yağmur suyu toprağın küçük boşluklarından yavaş yavaş içeri geçer; buna sızmak denir."]],
+k:[["döngü","Belli aşamalardan geçip yeniden başa dönen olaylar dizisi."],["sızmak","Bir sıvının ince aralıklardan yavaşça geçmesi."],["buzul","Kara üzerinde biriken, yavaşça hareket eden büyük buz kütlesi."]]}
+]},
+l:{ad:"LGS",alt:"8. sınıf",band:[100,150,210],max:270,etiket:["Isınıyor","Gelişiyor","Akıcı","Çok hızlı"],M:[
+{id:"l1",b:"Uyku ve Hafıza",kat:"Bilim",m:[
+"Sınavdan önceki gece sabaha kadar çalışan öğrenciler, çoğu zaman ertesi gün bildiklerini hatırlayamadıklarından yakınır. Bunun nedeni şaşırtıcı biçimde basittir: Beyin, öğrendiklerini uyurken yerleştirir.",
+"Gün boyunca edindiğimiz bilgiler, beynin geçici bir deposunda bekler. Bu depo, bir masanın üstüne gelişigüzel bırakılmış kâğıtlara benzer. Derin uyku sırasında beyin bu kâğıtları tek tek elden geçirir, önemli olanları ayırır ve uzun süreli belleğin raflarına yerleştirir. Önemsiz ayrıntılar ise çoğunlukla atılır. Uykusuz geçen bir gece, masadaki kâğıtların hiç toplanmadığı anlamına gelir. Ertesi sabah aradığımız bilgi belki oradadır ama hangi yığının altında kaldığını bulmak zorlaşır.",
+"Araştırmacılar, bir konuyu öğrendikten sonra uyuyan kişilerin aynı süre boyunca uyanık kalanlara göre o konuyu daha iyi hatırladığını defalarca gözlemlemiştir. Üstelik uyku yalnızca ezberi değil, problem çözmeyi de destekler. Bir soruya takılıp uyuyan öğrencinin sabah çözümü birden görmesi bu yüzden rastlantı değildir.",
+"Peki ne kadar uyku yeterlidir? Uzmanlar, ergenlik çağındaki gençlerin çoğu için gecede sekiz ila on saat arasında uyku önerir. Bu süre kısaldıkça yalnızca hafıza değil, dikkat ve ruh hâli de olumsuz etkilenir. Yatmadan hemen önce ekrana bakmak ise uykuya dalmayı geciktirebilir; çünkü parlak ışık, beyne henüz gece olmadığı mesajını verir.",
+"Demek ki iyi bir çalışma programı, uykuyu çalınacak bir zaman olarak değil, öğrenmenin bir parçası olarak görmelidir. Gece yarısı kazanılan bir saat, ertesi gün kaybedilen birkaç saate dönüşebilir."],
+s:[["Ana düşünce","Bu metinde asıl anlatılmak istenen nedir?",["Uyku, öğrenmenin ayrılmaz bir parçasıdır.","Sınavdan önceki gece hiç çalışılmamalıdır.","Uzun süreli belleğin kapasitesi sınırsızdır.","Ekran kullanımı tamamen bırakılmalıdır."],0,"Metin uykunun bilgiyi yerleştirdiğini anlatıp son paragrafta uykunun öğrenmenin bir parçası olarak görülmesi gerektiğini söylüyor. Diğer seçenekler metnin söylediğinden fazlasını iddia ediyor."],
+["Çıkarım","Metindeki “masanın üstüne gelişigüzel bırakılmış kâğıtlar” benzetmesiyle anlatılmak istenen nedir?",["Öğrencilerin masalarının dağınık olması","Gün içinde öğrenilen bilgilerin henüz düzenlenmemiş olması","Kâğıda yazılan bilginin daha kalıcı olması","Beynin bilgiyi hiç saklamaması"],1,"Kâğıtlar, gün içinde edinilen ama henüz yerine konmamış bilgileri temsil ediyor. Uyku bu kâğıtları toplayıp raflara dizen düzenleyici gibi anlatılıyor."],
+["Sözcük anlamı","“gelişigüzel” sözcüğü metinde hangi anlamda kullanılmıştır?",["Özenle, dikkatle","Hızlı bir şekilde","Rastgele, düzensizce","Bilerek, isteyerek"],2,"“Gelişigüzel bırakılmış kâğıtlar” düzenlenmemiş, rastgele bırakılmış kâğıtlardır."]],
+k:[["gelişigüzel","Rastgele, düzensiz, özensizce."],["rastlantı","Önceden düşünülmeden, kendiliğinden olan durum; tesadüf."],["edinmek","Sahip olmak, kazanmak."]]},
+{id:"l2",b:"Arıların Dansı",kat:"Doğa",m:[
+"Bir bal arısı, kovanından kilometrelerce uzakta çiçeklerle dolu bir tarla bulduğunda bu haberi diğerlerine nasıl iletir? Arıların konuşacak bir dili yoktur ama haberleşmenin çok etkili bir yolunu geliştirmişlerdir: dans.",
+"Kovana dönen işçi arı, peteklerin üzerinde sekiz rakamına benzeyen bir yol çizerek dolaşır. Bu yolun ortasındaki düz kısımda gövdesini hızla sağa sola sallar. Sallanma ne kadar uzun sürerse yiyecek de o kadar uzaktadır. Diğer arılar dansçının peşinden giderek hareketleri adeta okur, sonra kovandan çıkıp tarif edilen yere doğrudan uçarlar.",
+"Peki arı, kovanın karanlığında yönü nasıl gösterir? Petekler dik durduğu için arı yukarı yönü güneşin yeri kabul eder. Dansın düz kısmı yukarıyla kaç derecelik bir açı yapıyorsa, yiyecek de güneşin konumuna göre o açıda bulunur. Güneş gün boyunca yer değiştirdiği için arılar bu açıyı da sürekli güncellemek zorundadır.",
+"Yiyecek kovana çok yakınsa arı bu kez küçük daireler çizerek döner. Bu kısa dans, “Yakında bir şey var, etrafa bakın.” demektir.",
+"Bilim insanları bu davranışı yıllarca sabırla gözlemleyerek çözmüştür. Küçücük bir böceğin yönü, uzaklığı ve güneşin konumunu tek bir hareket dizisine sığdırabilmesi, doğadaki iletişimin ne kadar zengin olabileceğini gösterir."],
+s:[["Metne göre bilgi","Metne göre arı, yiyeceğin ne kadar uzakta olduğunu nasıl bildirir?",["Daire çizerek dönmesiyle","Kanat çırpış sesiyle","Gövdesini sallama süresiyle","Kovandan çıkış saatiyle"],2,"Metinde “Sallanma ne kadar uzun sürerse yiyecek de o kadar uzaktadır.” deniyor. Daire biçimindeki dans ise yiyeceğin yakında olduğunu gösterir."],
+["Çıkarım","Arıların dans açısını “sürekli güncellemek zorunda” olmasının nedeni nedir?",["Yiyeceğin yerinin değişmesi","Güneşin gün içinde konumunun değişmesi","Peteklerin zamanla eğilmesi","Kovandaki arı sayısının artması"],1,"Arılar yönü güneşe göre tarif ediyor. Güneş gökyüzünde ilerledikçe aynı yiyeceğin güneşle yaptığı açı da değişir."],
+["Sözcük anlamı","“Diğer arılar hareketleri adeta okur.” cümlesinde “adeta” sözcüğü cümleye hangi anlamı katar?",["Sanki, neredeyse","Kesinlikle, tamamen","Yavaş yavaş","Her zaman"],0,"“Adeta” benzetme ya da yaklaşıklık anlamı katar: Arılar gerçekten okumaz ama okur gibi hareketleri çözer."]],
+k:[["adeta","Sanki, neredeyse."],["iletmek","Bir haberi, bilgiyi başkasına ulaştırmak."],["tarif etmek","Bir yeri, bir şeyi anlaşılır biçimde anlatmak."]]},
+{id:"l3",b:"Kilden Mesajlar",kat:"Tarih",m:[
+"Bugün telefonumuza birkaç saniyede yazdığımız mesajların uzak bir atası, yaklaşık beş bin yıl önce Mezopotamya’da ıslak kile bastırılan küçük işaretlerdir. Yazıyı ilk kullananlar arasında gösterilen Sümerler, onu şiir ya da hikâye yazmak için değil, çok daha sıradan bir ihtiyaç için geliştirmişti: hesap tutmak.",
+"Kalabalık şehirlerde tapınaklara ve ambarlara girip çıkan buğdayı, koyunu, yağı akılda tutmak imkânsız hâle gelmişti. Görevliler önce sayıları ve malları gösteren basit resimler çizdiler. Zamanla bu resimler sadeleşti ve kamış kalemin kile bıraktığı çivi biçimli izlere dönüştü. Bu yazıya çivi yazısı denmesinin nedeni budur.",
+"Çivi yazısı yalnızca Sümerlerde kalmadı. Sonraki yüzyıllarda Akadlar, Babilliler ve Anadolu’da Hititler de bu yazıyı kendi dillerine uyarlayarak kullandılar. Böylece bir ticaret aracı olarak doğan yazı, zamanla yasaların, antlaşmaların ve destanların da taşıyıcısı oldu.",
+"Kil tabletler güneşte kurutulunca sertleşiyordu. Yangınlar bile onlara zarar vermiyor, tersine onları pişirerek daha dayanıklı hâle getiriyordu. Böylece binlerce yıl öncesine ait makbuzlar, mektuplar, hatta okul ödevleri günümüze kadar ulaştı.",
+"Yazı, insanların bilgiyi yalnızca hafızalarında taşımak zorunda kalmamasını sağladı. Bilgi artık kuşaktan kuşağa eksilmeden aktarılabiliyordu. Belki de bu yüzden tarih, yazının icadıyla başlatılır."],
+s:[["Metne göre bilgi","Metne göre yazı ilk olarak hangi amaçla geliştirilmiştir?",["Şiir ve hikâye yazmak","Antlaşmaları kaydetmek","Mal ve ürünlerin kaydını tutmak","Okul ödevleri hazırlamak"],2,"Metin, Sümerlerin yazıyı “hesap tutmak” için geliştirdiğini açıkça söylüyor. Antlaşmalar ve ödevler sonradan yazılanlar arasında."],
+["Çıkarım","Metinden yangınların kil tabletlere etkisiyle ilgili hangisi çıkarılabilir?",["Tabletlerin korunmasına katkı sağlamıştır.","Tabletlerin çoğunu yok etmiştir.","Tabletlerdeki yazıları silmiştir.","Tabletlerin okunmasını zorlaştırmıştır."],0,"Metne göre yangınlar tabletleri pişirip daha dayanıklı yaptı. Yani beklenenin tersine, korunmalarına yardım etti."],
+["Deyim ve ifade","“kuşaktan kuşağa” ifadesinin anlamı aşağıdakilerden hangisidir?",["Bir yerden başka bir yere","Nesilden nesile","Kişiden kişiye gizlice","Yıldan yıla azalarak"],1,"“Kuşak” nesil demektir. “Kuşaktan kuşağa” bir bilginin anne babadan çocuklara, sonra torunlara aktarılmasını anlatır."]],
+k:[["kuşak","Aynı dönemde doğmuş, yaşıt kişilerin bütünü; nesil."],["makbuz","Bir şeyin alındığını gösteren belge."],["uyarlamak","Bir şeyi başka bir duruma ya da amaca uygun hâle getirmek."]]}
+]},
+t:{ad:"Lise · YKS",alt:"9–12. sınıf",band:[120,180,250],max:320,etiket:["Isınıyor","Gelişiyor","Akıcı","Çok hızlı"],M:[
+{id:"t1",b:"Dikkat: En Kıt Kaynak",kat:"Toplum",m:[
+"Eskiden bilgiye ulaşmak zordu; kitaplar pahalı, kütüphaneler uzaktı. Bugün ise sorun tam tersine döndü. Bilgi her yerde ve her an önümüzde; kıt olan artık bilginin kendisi değil, ona ayırabileceğimiz dikkat. Bazı düşünürler bu duruma “dikkat ekonomisi” adını veriyor: Uygulamalar, videolar ve bildirimler, sınırlı dikkatimizden pay almak için birbiriyle yarışıyor.",
+"Bu yarışın bedelini çoğu zaman fark etmeden öderiz. Ders çalışırken gelen tek bir bildirim, yalnızca o mesajı okuduğumuz birkaç saniyeyi almaz. Asıl kayıp, zihnin önceki işe dönüp kaldığı yeri yeniden bulmaya çalıştığı süredir. Psikologlar buna görev değiştirme maliyeti der. Gün içinde onlarca kez tekrarlanan küçük kesintiler, toplamda saatlere varan bir verimsizlik doğurabilir.",
+"İşin ilginç yanı, birçok insanın aynı anda birden fazla iş yapabildiğine inanmasıdır. Oysa araştırmalar, zihnin dikkat gerektiren iki işi gerçekten aynı anda değil, aralarında hızla gidip gelerek yaptığını gösteriyor. Bu gidip gelme hem hataları artırır hem de yorgunluğu hızlandırır.",
+"Çözüm, teknolojiden tamamen kaçmak değildir. Önemli olan dikkatin bilinçli bir tercihle yönetilmesidir. Telefonu çalışma odasının dışında bırakmak, bildirimleri belirli saatlerde kontrol etmek ya da kısa ve kesintisiz çalışma blokları oluşturmak basit ama etkili adımlardır.",
+"Belki de bu çağın en değerli becerisi her şeye yetişmek değil, neye yetişmeyeceğine karar verebilmektir. Dikkatini koruyan kişi, aslında zamanını ve emeğini de korumuş olur."],
+s:[["Ana düşünce","Bu metnin ana düşüncesi aşağıdakilerden hangisidir?",["Bilgiye ulaşmak eskiden de kolaydı.","Günümüzde asıl kıt kaynak dikkattir ve bilinçli biçimde yönetilmelidir.","Teknoloji öğrenmeye tamamen zarar verir.","İnsanlar aynı anda birçok işi başarıyla yapabilir."],1,"Metin dikkatin kıt bir kaynak olduğunu anlatıyor ve son iki paragrafta dikkatin bilinçli yönetilmesini öneriyor. Yazar teknolojiyi tamamen reddetmiyor."],
+["Çıkarım","Metne göre ders çalışırken gelen bir bildirimin asıl zararı nedir?",["Mesajı okumak için harcanan birkaç saniye","Telefonun şarjının azalması","Zihnin önceki işe yeniden odaklanması için geçen süre","Bildirimin sesinin rahatsız etmesi"],2,"Yazar asıl kaybın mesajı okumak değil, zihnin kaldığı yeri yeniden bulmaya çalıştığı süre olduğunu söylüyor; buna görev değiştirme maliyeti deniyor."],
+["Yazarın tutumu","Yazarın teknolojiye bakışı için hangisi söylenebilir?",["Teknolojinin bilinçli kullanılmasından yanadır.","Teknolojiden tamamen uzak durulmasını savunur.","Teknolojinin hiçbir olumsuz etkisi olmadığını düşünür.","Bildirimlerin artırılması gerektiğini savunur."],0,"Yazar “Çözüm, teknolojiden tamamen kaçmak değildir.” diyerek dikkatin bilinçli yönetilmesini öneriyor."]],
+k:[["kıt","Az bulunan, yetmeyecek kadar az olan."],["verimsizlik","Harcanan emeğe ve zamana göre az sonuç alınması."],["bilinçli","Ne yaptığını bilerek, düşünerek yapılan."]]},
+{id:"t2",b:"Kâğıt mı, Ekran mı?",kat:"Bilim",m:[
+"Bir metni kâğıttan okumakla ekrandan okumak arasında fark var mı? İlk bakışta yok gibi görünüyor; sonuçta kelimeler aynı. Ancak son yıllarda yapılan pek çok araştırma, bu sorunun cevabının sanıldığı kadar basit olmadığını ortaya koydu.",
+"Bazı çalışmalar, özellikle bilgi veren uzun metinlerde kâğıttan okuyanların metni biraz daha iyi anladığını gösteriyor. Araştırmacılar bunun birkaç nedeni olabileceğini düşünüyor. Kâğıt, okura metnin neresinde olduğunu hissettiren fiziksel bir harita sunar: Sayfanın köşesi, kitabın kalınlığı, bir paragrafın sayfadaki yeri hafızaya yardımcı olur. Ekranda ise metin sonsuz bir akış gibi kayar ve bu harita silikleşir.",
+"Bir diğer neden okuma alışkanlığıdır. Ekranda çoğunlukla kısa mesajlar, başlıklar ve gönderiler okuruz. Bu yüzden ekrana baktığımızda zihnimiz, farkında olmadan hızlı tarama moduna geçebilir. Göz satırları atlar, metnin ayrıntıları gözden kaçar. Okur metni anladığından emin olsa bile sorularla karşılaşınca eksiklerini fark eder.",
+"Bu, ekranın öğrenme için kötü olduğu anlamına gelmez. Kısa metinlerde ve hikâyelerde fark çoğu zaman çok küçüktür. Üstelik ekranda okumak da bir beceridir ve geliştirilebilir. Acele etmeden okumak, önemli yerlerde durup kendine soru sormak ve okuduğunu birkaç cümleyle özetlemek, okurun hangi ortamda olursa olsun daha derin anlamasını sağlar.",
+"Kısacası belirleyici olan araçtan çok okurun tavrıdır. Kâğıt da ekran da, okurun ona ayırdığı özen kadar öğretir."],
+s:[["Ana düşünce","Bu metinde asıl vurgulanan düşünce hangisidir?",["Ekrandan okumak öğrenmeye her zaman zarar verir.","Okumada belirleyici olan araçtan çok okurun tutumudur.","Kâğıt kitaplar yakında tamamen ortadan kalkacaktır.","Kısa metinler ekranda okunmamalıdır."],1,"Son paragraf bunu açıkça söylüyor: Belirleyici olan araçtan çok okurun tavrıdır. Yazar ekranın kötü olduğunu iddia etmiyor."],
+["Metne göre bilgi","Metne göre kâğıdın “fiziksel bir harita” sunmasıyla anlatılmak istenen nedir?",["Kâğıt kitaplarda harita bulunması","Okurun metindeki yerini hissetmesinin hatırlamayı kolaylaştırması","Kâğıdın ekrandan daha ucuz olması","Kâğıt sayfaların daha büyük olması"],1,"Sayfanın köşesi, kitabın kalınlığı ve paragrafın yeri okura metnin neresinde olduğunu hissettirir; yazar bunun hafızaya yardım ettiğini söylüyor."],
+["Çıkarım","Metne göre ekranda okurken anlamayı artırmak için aşağıdakilerden hangisi önerilmez?",["Okuduklarını birkaç cümleyle özetlemek","Önemli yerlerde durup kendine soru sormak","Satırları hızla tarayarak metni bitirmek","Acele etmeden okumak"],2,"Hızlı tarama, metinde ayrıntıların gözden kaçmasının nedeni olarak anlatılıyor. Diğer üçü yazarın önerdiği davranışlar."]],
+k:[["silikleşmek","Belirginliğini yitirmek, bulanıklaşmak."],["tavır","Bir kişinin bir şey karşısındaki tutumu, davranış biçimi."],["belirleyici","Bir sonucu asıl etkileyen, ona yön veren."]]}
+]}};
+(function(){
+var $=function(i){return document.getElementById(i)};
+var KEY="kkOkuma2",V;
+try{V=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){V={}}
+V.g=V.g||[];V.d=V.d||[];
+function kaydet(){try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}}
+function gun(d){d=d||new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function dun(){return gun(new Date(Date.now()-864e5))}
+var gunNo=Math.floor((new Date(gun()+"T12:00:00").getTime()-new Date("2026-12-01T12:00:00").getTime())/864e5);
+var qk=(location.search.match(/[?&]k=([olt])/)||[])[1];
+var kad=qk||V.k||"l",ix=0,t0=0,tik=null,wpm=0,dogru=0,kel=0,soruNo=0;
+var HARF="ABCD";
+function K(){return KD[kad]}
+function metin(){return K().M[ix]}
+function bugunIx(k){return gunNo%KD[k].M.length}
+function kelimeSay(a){return a.join(" ").split(/\s+/).filter(function(w){return /[0-9A-Za-zÇĞİÖŞÜçğıöşüâîû]/.test(w)}).length}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* Kademe sekmeleri */
+Object.keys(KD).forEach(function(k){
+  var b=document.createElement("button");b.type="button";b.dataset.k=k;
+  b.innerHTML=esc(KD[k].ad)+"<small>"+esc(KD[k].alt)+"</small>";
+  b.onclick=function(){kad=k;V.k=k;kaydet();try{history.replaceState(null,"","?k="+k)}catch(e){}yukle(bugunIx(k))};
+  $("okKademe").appendChild(b);
+});
+
+function adim(n){
+  [].forEach.call($("okAdimlar").children,function(li){var a=+li.dataset.a;li.className=a===n?"aktif":a<n?"bitti":""});
+  $("okAdim1").hidden=n!==1;$("okAdim2").hidden=n!==2;$("okAdim3").hidden=n!==3;
+}
+
+function yukle(i){
+  clearInterval(tik);document.body.classList.remove("okuyor");
+  ix=i;var m=metin();
+  [].forEach.call($("okKademe").children,function(b){b.setAttribute("aria-pressed",b.dataset.k===kad?"true":"false")});
+  $("okKat").textContent=m.kat;
+  kel=kelimeSay(m.m);
+  $("okBilgi").textContent=kel+" kelime · yaklaşık "+Math.max(1,Math.round(kel/K().band[1]))+" dk"+(i===bugunIx(kad)?" · bugünün metni":"");
+  $("okBaslik").textContent=m.b;
+  var mt=$("okMetin");mt.innerHTML=m.m.map(function(p){return "<p>"+esc(p)+"</p>"}).join("");
+  mt.className="ok-metin bulanik";mt.setAttribute("aria-hidden","true");
+  $("okBaslat").hidden=false;$("okBar").hidden=true;$("okIlerleme").style.width="0";
+  $("okSorular").innerHTML="";$("okKopya").textContent="";
+  adim(1);kutuphane();profil();
+}
+
+$("okBasla").onclick=function(){
+  $("okBaslat").hidden=true;
+  var mt=$("okMetin");mt.className="ok-metin";mt.removeAttribute("aria-hidden");
+  $("okBar").hidden=false;document.body.classList.add("okuyor");
+  t0=performance.now();$("okSure").textContent="0:00";
+  tik=setInterval(function(){var s=Math.floor((performance.now()-t0)/1000);$("okSure").textContent=Math.floor(s/60)+":"+("0"+s%60).slice(-2)},250);
+  $("okBaslik").scrollIntoView({behavior:"smooth",block:"start"});
+  ilerle();
+};
+function ilerle(){
+  if($("okBar").hidden)return;
+  var r=$("okMetin").getBoundingClientRect(),vh=innerHeight;
+  var p=Math.max(0,Math.min(1,(vh*.85-r.top)/(r.height)));
+  $("okIlerleme").style.width=(p*100)+"%";
+}
+addEventListener("scroll",ilerle,{passive:true});
+
+/* Gösterge yayı */
+function nokta(f,r){var a=Math.PI*(1-f);return [120+r*Math.cos(a),120-r*Math.sin(a)]}
+function yay(f1,f2,renk){var a=nokta(f1,92),b=nokta(f2,92);return '<path d="M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' A92 92 0 0 1 '+b[0].toFixed(1)+' '+b[1].toFixed(1)+'" stroke="'+renk+'" stroke-width="18" fill="none"/>'}
+var RENK=["#F87171","#FBBF24","#34D399","#60A5FA"],RENKZ=["#FEE2E2","#FEF3C7","#D1FAE5","#DBEAFE"],YAZI=["#B91C1C","#B45309","#047857","#1D4ED8"];
+function gosterge(){
+  var k=K(),s=[0].concat(k.band.map(function(b){return b/k.max})).concat([1]),h="";
+  for(var i=0;i<4;i++)h+=yay(s[i]+(i?.006:0),s[i+1]-(i<3?.006:0),RENK[i]);
+  $("okYay").innerHTML=h;
+}
+function bantNo(w){var b=K().band;return w<b[0]?0:w<b[1]?1:w<b[2]?2:3}
+
+$("okBitti").onclick=function(){
+  clearInterval(tik);document.body.classList.remove("okuyor");
+  var dk=(performance.now()-t0)/60000;wpm=Math.round(kel/Math.max(dk,.05));
+  $("okBar").hidden=true;$("okIlerleme").style.width="100%";
+  adim(2);gosterge();
+  var ib=$("okIbre");ib.style.transition="none";ib.style.transform="rotate(-90deg)";ib.getBoundingClientRect();ib.style.transition="";
+  if(wpm>Math.round(K().max*1.9)){
+    $("okWpm").textContent=wpm;$("okBant").textContent="";$("okBant").style.cssText="";
+    $("okYorum").innerHTML="Bu, metni gerçekten okuyarak ulaşılabilecek bir hızın çok üstünde. Ölçüm anlamlı olsun diye metni baştan, anlayarak okumanı öneririz.";
+    var b=document.createElement("button");b.className="btn primary";b.type="button";b.textContent="Baştan oku";b.style.marginTop="1rem";b.onclick=function(){yukle(ix)};
+    $("okYorum").appendChild(document.createElement("br"));$("okYorum").appendChild(b);
+    $("okNoktalar").innerHTML="";$("okSorular").innerHTML="";
+    requestAnimationFrame(function(){ib.style.transform="rotate(90deg)"});
+    return;
+  }
+  sayac($("okWpm"),wpm);
+  var f=Math.min(1,wpm/K().max);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){ib.style.transform="rotate("+(f*180-90)+"deg)"})});
+  var n=bantNo(wpm),bt=$("okBant");bt.textContent=K().etiket[n];bt.style.background=RENKZ[n];bt.style.color=YAZI[n];
+  $("okYorum").textContent=[
+    "Okuma hızın şimdilik bu kademenin ortalamasının altında. Her gün bir metin okuyarak bu sayıyı birkaç hafta içinde belirgin biçimde yükseltebilirsin.",
+    "Gelişiyorsun. Düzenli okumayla akıcı bölgeye çok yakınsın.",
+    "Akıcı okuyorsun. Şimdi asıl önemli olana bakalım: Ne kadar anladın?",
+    "Çok hızlı okuyorsun. Hız anlamayla birleşirse gerçek avantaja dönüşür; sorulara bakalım."][n];
+  dogru=0;soruNo=0;$("okSorular").innerHTML="";
+  $("okNoktalar").innerHTML="<i></i><i></i><i></i>";
+  soru(0);
+  $("okKutu").scrollIntoView({behavior:"smooth",block:"start"});
+};
+function sayac(el,n){var s=performance.now();(function f(){var k=Math.max(0,Math.min(1,(performance.now()-s)/1100));el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})()}
+
+function soru(i){
+  var q=metin().s[i],kap=$("okSorular");
+  $("okNoktalar").children[i].className="a";
+  var d=document.createElement("div");d.className="ok-soru";
+  d.innerHTML="<b><small>Soru "+(i+1)+" / 3 · "+esc(q[0])+"</small>"+esc(q[1])+"</b><div class='ok-sec'></div>";
+  var sec=d.querySelector(".ok-sec");
+  q[2].forEach(function(o,j){
+    var b=document.createElement("button");b.type="button";b.innerHTML="<i>"+HARF[j]+"</i><span>"+esc(o)+"</span>";
+    b.onclick=function(){
+      [].forEach.call(sec.children,function(x){x.disabled=true});
+      sec.children[q[3]].classList.add("dogru");
+      var ok=j===q[3];if(ok)dogru++;else b.classList.add("yanlis");
+      $("okNoktalar").children[i].className=ok?"d":"y";
+      var a=document.createElement("p");a.className="ok-aciklama";
+      a.innerHTML=(ok?"<b>Doğru.</b> ":"<b>Doğru cevap "+HARF[q[3]]+".</b> ")+esc(q[4]);d.appendChild(a);
+      var n=document.createElement("div");n.className="ok-ileri";
+      var nb=document.createElement("button");nb.type="button";nb.className="btn primary";nb.textContent=i<2?"Sonraki soru →":"Karnemi göster";
+      nb.onclick=function(){n.remove();if(i<2)soru(i+1);else karne()};
+      n.appendChild(nb);d.appendChild(n);nb.focus({preventScroll:true});
+      setTimeout(function(){n.scrollIntoView({behavior:"smooth",block:"nearest"})},50);
+    };
+    sec.appendChild(b);
+  });
+  kap.appendChild(d);
+  if(i>0)setTimeout(function(){d.scrollIntoView({behavior:"smooth",block:"center"})},30);
+}
+
+function karne(){
+  var e=Math.round(wpm*dogru/3),m=metin();
+  var once=V.g.filter(function(x){return x.k===kad}).slice(-1)[0];
+  $("okK1").textContent=wpm;$("okK2").textContent=dogru+"/3";$("okK3").textContent=e;
+  $("okKarneBaslik").textContent=dogru===3?"Harika! Hem hızlı okudun hem tam anladın.":dogru===2?"Güzel iş, bir adım kaldı.":dogru===1?"Hız iyi, sıra anlamada.":"Bu metin zorlayıcıydı, sorun değil.";
+  var fark=once?e-once.e:null;
+  $("okKarneMetin").textContent=fark===null?"İlk ölçümün kaydedildi. Yarın yeni bir metinle gelişimini görmeye başlayacaksın.":fark>0?"Etkili okuman bir önceki ölçümüne göre "+fark+" puan arttı.":fark<0?"Bir önceki ölçümünün "+(-fark)+" puan gerisindesin. Her gün aynı olmaz; yarın telafi edersin.":"Bir önceki ölçümünle aynı seviyedesin.";
+  var n=bantNo(wpm);
+  $("okIpucu").innerHTML=dogru<2&&n>=2?"<b>Hızını biraz düşür.</b> Her paragrafın sonunda bir saniye durup “Burada ne anlatıldı?” diye kendine sor. Anlama artınca etkili okuman da artar.":dogru<3&&n<2?"<b>Göz geri dönmesin.</b> Okurken satır başlarına geri dönmek hızı en çok düşüren alışkanlıktır. Parmağını ya da kalemini satır boyunca kaydırarak oku.":n<2?"<b>Anlaman çok iyi.</b> Şimdi hızına odaklan: Kelimeleri tek tek değil, ikişer üçer grup hâlinde görmeye çalış.":"<b>Hız ve anlama dengede.</b> Bir üst kademenin metinlerini deneyerek kendini zorlayabilirsin.";
+  var bg=gun();
+  V.g.push({t:bg,w:wpm,d:dogru,e:e,k:kad,id:m.id});V.g=V.g.slice(-60);
+  if(V.son!==bg){V.seri=V.son===dun()?(V.seri||0)+1:1;V.son=bg}
+  kaydet();
+  adim(3);kelimeler();grafik();kutuphane();profil();defter();
+  if(dogru===3)konfeti();
+  $("okKutu").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function kelimeler(){
+  var kap=$("okKelimeler");kap.innerHTML="";
+  metin().k.forEach(function(k){
+    var var_=V.d.some(function(x){return x[0]===k[0]});
+    var d=document.createElement("div");d.className="ok-kel";
+    d.innerHTML="<div><b>"+esc(k[0])+"</b><span>"+esc(k[1])+"</span></div>";
+    var b=document.createElement("button");b.type="button";
+    function ciz(v){b.setAttribute("aria-pressed",v?"true":"false");b.textContent=v?"✓ Defterde":"+ Deftere ekle"}
+    ciz(var_);
+    b.onclick=function(){var ic=b.getAttribute("aria-pressed")==="true";
+      if(ic)V.d=V.d.filter(function(x){return x[0]!==k[0]});else V.d.push(k);
+      ciz(!ic);kaydet();defter()};
+    d.appendChild(b);kap.appendChild(d);
+  });
+}
+
+function grafik(){
+  var g=V.g.filter(function(x){return x.k===kad}).slice(-8);
+  var mx=Math.max.apply(null,g.map(function(x){return x.e}).concat([K().band[1]]));
+  $("okGrafikAlt").textContent="· etkili okuma, son "+g.length+" ölçüm";
+  $("okGrafik").innerHTML=g.map(function(x,i){return "<div"+(i===g.length-1?" class='son'":"")+"><span>"+x.e+"</span><i style='height:0'></i></div>"}).join("");
+  var alt=document.querySelector(".ok-grafik-alt");if(!alt){alt=document.createElement("div");alt.className="ok-grafik-alt";$("okGrafik").after(alt)}
+  alt.innerHTML=g.map(function(x){return "<span>"+x.t.slice(8)+"."+x.t.slice(5,7)+"</span>"}).join("");
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    [].forEach.call($("okGrafik").querySelectorAll("i"),function(el,i){el.style.height=Math.max(4,Math.round(g[i].e/mx*78))+"%"})})});
+}
+
+function kutuphane(){
+  var ul=$("okKutuphane");ul.innerHTML="";
+  $("okKutAlt").textContent=K().ad;
+  K().M.forEach(function(m,i){
+    var kay=V.g.filter(function(x){return x.id===m.id});
+    var en=kay.length?Math.max.apply(null,kay.map(function(x){return x.e})):null;
+    var li=document.createElement("li"),b=document.createElement("button");b.type="button";
+    b.setAttribute("aria-current",i===ix?"true":"false");
+    b.innerHTML="<span class='ik"+(en!==null?" ok":"")+"'>"+(en!==null?"✓":(i+1))+"</span><span><b>"+esc(m.b)+"</b><small>"+esc(m.kat)+" · "+kelimeSay(m.m)+" kelime"+(en!==null?" · en iyi "+en:"")+"</small></span>"+(i===bugunIx(kad)?"<em>Bugün</em>":"");
+    b.onclick=function(){yukle(i);$("okKutu").scrollIntoView({behavior:"smooth",block:"start"})};
+    li.appendChild(b);ul.appendChild(li);
+  });
+}
+
+function profil(){
+  var g=V.g.filter(function(x){return x.k===kad});
+  $("okPSon").textContent=g.length?g[g.length-1].w:"–";
+  $("okPEn").textContent=g.length?Math.max.apply(null,g.map(function(x){return x.e})):"–";
+  $("okPSeri").textContent=(V.son===gun()||V.son===dun())?(V.seri||0):0;
+  $("okPSay").textContent=V.g.length;
+}
+
+function defter(){
+  $("okDefter").hidden=!V.d.length;
+  $("okDefterSay").textContent=V.d.length+" kelime";
+  $("okDefterListe").innerHTML=V.d.slice().reverse().map(function(k){return "<li><b>"+esc(k[0])+"</b> · "+esc(k[1])+"</li>"}).join("");
+}
+
+$("okSonraki").onclick=function(){yukle((ix+1)%K().M.length);$("okKutu").scrollIntoView({behavior:"smooth",block:"start"})};
+$("okPaylas").onclick=function(){
+  var e=$("okK3").textContent;
+  var t="Okuma hızım "+wpm+" kelime/dk, anlamam "+dogru+"/3, etkili okumam "+e+". Seninki kaç? 📖";
+  var u="https://kursunkalemdijitalokul.com.tr/okuma.html?k="+kad;
+  if(navigator.share){navigator.share({title:"Günlük Okuma",text:t,url:u}).catch(function(){});return}
+  var y=t+" "+u;
+  (navigator.clipboard?navigator.clipboard.writeText(y):Promise.reject()).then(function(){$("okKopya").textContent="Kopyalandı, istediğin yere yapıştırabilirsin."},function(){$("okKopya").textContent=y});
+};
+
+function konfeti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var r=["#FACC15","#1D4ED8","#16A34A","#F97316","#60A5FA"];for(var i=0;i<70;i++){var c=document.createElement("i");c.className="ok-kon";c.style.left=Math.random()*100+"vw";c.style.background=r[i%5];c.style.animationDelay=Math.random()*.6+"s";c.style.animationDuration=(2+Math.random()*1.4)+"s";document.body.appendChild(c);setTimeout(c.remove.bind(c),4500)}}
+
+yukle(bugunIx(kad));defter();
+})();
+</script>
+<script src="/menu.js" defer></script>
+</body></html>
