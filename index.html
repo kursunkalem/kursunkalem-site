@@ -1156,6 +1156,23 @@ html[data-theme=dark] .arx-bas h2 span{background:linear-gradient(transparent 58
 .sg-son p{text-align:center!important;background:rgba(255,255,255,.92);padding:.45em 1em;border-radius:999px;box-shadow:0 8px 20px -14px rgba(16,23,42,.5)}
 html[data-theme=dark] .sg-son p{background:rgba(15,23,42,.9)}
 </style>
+<style id="kk-hero-amac">
+/* Hero: ne olduğumuzu ilk ekranda söyle (1 Ocak 2027) */
+.sg-ust{margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:600 clamp(.85rem,1.1vw,1rem)/1.3 Inter,sans-serif;color:#475569;animation:sgBel .8s ease-out both}
+.sg-ust span{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.8em;color:#1D4ED8;background:#E0E9FF;padding:.38em .75em;border-radius:999px}
+.sg-uc{list-style:none;margin:clamp(14px,1.8vw,20px) 0 0;padding:0;display:grid;gap:10px;max-width:31em;animation:sgBel .8s ease-out .42s both}
+.sg-uc li{display:flex;gap:12px;align-items:center;font:500 clamp(.92rem,1.15vw,1.02rem)/1.35 Inter,sans-serif;color:#475569}
+.sg-uc b{display:block;font-weight:700;color:#0F172A;font-size:1.04em}
+.sg-uc i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#EEF3FF}
+.sg-uc li:nth-child(2) i{background:#E9F9EF}.sg-uc li:nth-child(3) i{background:#F3ECFF}
+.sg-uc svg{width:21px;height:21px;fill:none;stroke:#1D4ED8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sg-uc li:nth-child(2) svg{stroke:#16A34A}.sg-uc li:nth-child(3) svg{stroke:#7C3AED}
+.sg-not a{color:#1D4ED8;font-weight:700;text-decoration:none}.sg-not a:hover{text-decoration:underline}
+.sg-yap.y1,.sg-yap.y2,.sg-yap.y3,.sg-yap.y4{display:none!important}
+html[data-theme=dark] .sg-ust{color:#A9B3C5}html[data-theme=dark] .sg-ust span{background:#1E2A4A;color:#93C5FD}
+html[data-theme=dark] .sg-uc li{color:#A9B3C5}html[data-theme=dark] .sg-uc b{color:#F1F5F9}html[data-theme=dark] .sg-uc i{background:#1B2540}
+html[data-theme=dark] .sg-not a{color:#93C5FD}
+</style>
 </head><body>
 <div class="intro" id="intro" aria-hidden="true"><svg class="on2" id="on2" preserveAspectRatio="xMidYMid meet"></svg><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
 <style id="on2-css">html.intro-on .intro{background:#FDEBC4!important;overflow:hidden}#intro::before,#intro::after{display:none!important}.on2{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.on2 .el{font-family:Caveat,"Segoe Print",cursive;font-weight:700}.on2 .ad{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800}</style>
@@ -1178,13 +1195,19 @@ html[data-theme=dark] .sg-son p{background:rgba(15,23,42,.9)}
 <div class="sg-renk" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
 <div class="sg-in">
  <div class="sg-sol">
+  <p class="sg-ust"><span>Online okul</span> 5. sınıftan YKS’ye · gerçek öğretmenlerle</p>
   <h1 id="sgBaslik"><span class="sg-sat"><span>Çocuğunuz çalışıyor.</span></span> <span class="sg-sat"><span class="sg-fos">Peki öğreniyor mu?<svg class="sg-cizgi" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 80 6, 160 22, 240 12 S 360 8, 396 14"/></svg></span></span></h1>
-  <p class="sg-lead">Çok soru çözmek yetmez, yanlışı silip geçmek de. Hangi soruda neden takıldığını bulan bir öğretmen gerekir. Kurşun Kalem tam olarak bunu yapar.</p>
+  <p class="sg-lead">Çok soru çözmek yetmez; hangi soruda neden takıldığını bulan bir öğretmen gerekir. Kurşun Kalem’de bunu üç yolla yapıyoruz:</p>
+  <ul class="sg-uc">
+   <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><circle cx="12" cy="10" r="2.2"/></svg></i><span><b>Canlı ders</b>En fazla 20 kişilik sınıfta, gerçek öğretmenle</span></li>
+   <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9a7 7 0 0 1 14 0"/></svg></i><span><b>Birebir destek ve koçluk</b>Takıldığı soruyu öğretmen adım adım çözer</span></li>
+   <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V6M19 20v-9"/></svg></i><span><b>Haftalık veli raporu</b>Neyi öğrendiğini, nerede zorlandığını görürsünüz</span></li>
+  </ul>
   <div class="sg-cta">
    <a class="sg-b1" href="dene.html">Ücretsiz seviye testini başlat</a>
    <button type="button" class="sg-b2" id="sgFilm"><span class="sg-oy" aria-hidden="true"></span>Hikâyemizi izleyin</button>
   </div>
-  <p class="sg-not">Seviye testi için kart bilgisi gerekmez.</p>
+  <p class="sg-not">Seviye testi ücretsiz, kart bilgisi gerekmez · <a href="fiyatlar.html">Paketler ve fiyatlar →</a></p>
   <div class="sg-akis" aria-label="5. sınıftan YKS’ye tüm dersler"><div class="sg-akis-ic">
    <span class="c1">Matematik</span><span class="c2">Türkçe</span><span class="c3">Fen Bilimleri</span><span class="c4">İngilizce</span><span class="c5">İnkılap Tarihi</span><span class="c6">Din Kültürü</span><span class="c1">Fizik</span><span class="c2">Kimya</span><span class="c3">Biyoloji</span><span class="c4">Edebiyat</span>
    <span class="c1" aria-hidden="true">Matematik</span><span class="c2" aria-hidden="true">Türkçe</span><span class="c3" aria-hidden="true">Fen Bilimleri</span><span class="c4" aria-hidden="true">İngilizce</span><span class="c5" aria-hidden="true">İnkılap Tarihi</span><span class="c6" aria-hidden="true">Din Kültürü</span><span class="c1" aria-hidden="true">Fizik</span><span class="c2" aria-hidden="true">Kimya</span><span class="c3" aria-hidden="true">Biyoloji</span><span class="c4" aria-hidden="true">Edebiyat</span>
