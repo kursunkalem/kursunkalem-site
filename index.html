@@ -1172,6 +1172,15 @@ html[data-theme=dark] .sg-son p{background:rgba(15,23,42,.9)}
 html[data-theme=dark] .sg-ust{color:#A9B3C5}html[data-theme=dark] .sg-ust span{background:#1E2A4A;color:#93C5FD}
 html[data-theme=dark] .sg-uc li{color:#A9B3C5}html[data-theme=dark] .sg-uc b{color:#F1F5F9}html[data-theme=dark] .sg-uc i{background:#1B2540}
 html[data-theme=dark] .sg-not a{color:#93C5FD}
+.sg-uc a{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none;padding:6px 10px 6px 6px;margin:-6px -10px -6px -6px;border-radius:14px;transition:background .15s}
+.sg-uc a:hover,.sg-uc a:focus-visible{background:rgba(29,78,216,.07)}
+.sg-uc a:hover b{color:#1D4ED8}
+.sg-uc em{margin-left:auto;font-style:normal;font-weight:700;color:#1D4ED8;opacity:0;transform:translateX(-6px);transition:.15s}
+.sg-uc a:hover em,.sg-uc a:focus-visible em{opacity:1;transform:none}
+@media(hover:none){.sg-uc em{opacity:.55;transform:none}}
+.sg-akis a{padding:.5rem .9rem;border-radius:999px;font:700 .85rem/1 Inter,sans-serif;white-space:nowrap;text-decoration:none;transition:filter .15s}
+.sg-akis a:hover{filter:brightness(.93);text-decoration:underline}
+html[data-theme=dark] .sg-uc a:hover{background:rgba(147,197,253,.08)}html[data-theme=dark] .sg-uc a:hover b,html[data-theme=dark] .sg-uc em{color:#93C5FD}
 </style>
 </head><body>
 <div class="intro" id="intro" aria-hidden="true"><svg class="on2" id="on2" preserveAspectRatio="xMidYMid meet"></svg><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
@@ -1199,9 +1208,9 @@ html[data-theme=dark] .sg-not a{color:#93C5FD}
   <h1 id="sgBaslik"><span class="sg-sat"><span>Çocuğunuz çalışıyor.</span></span> <span class="sg-sat"><span class="sg-fos">Peki öğreniyor mu?<svg class="sg-cizgi" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 80 6, 160 22, 240 12 S 360 8, 396 14"/></svg></span></span></h1>
   <p class="sg-lead">Çok soru çözmek yetmez; hangi soruda neden takıldığını bulan bir öğretmen gerekir. Kurşun Kalem’de bunu üç yolla yapıyoruz:</p>
   <ul class="sg-uc">
-   <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><circle cx="12" cy="10" r="2.2"/></svg></i><span><b>Canlı ders</b>En fazla 20 kişilik sınıfta, gerçek öğretmenle</span></li>
-   <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9a7 7 0 0 1 14 0"/></svg></i><span><b>Birebir destek ve koçluk</b>Takıldığı soruyu öğretmen adım adım çözer</span></li>
-   <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V6M19 20v-9"/></svg></i><span><b>Haftalık veli raporu</b>Neyi öğrendiğini, nerede zorlandığını görürsünüz</span></li>
+   <li><a href="canli-sinif.html"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><circle cx="12" cy="10" r="2.2"/></svg></i><span><b>Canlı ders</b>En fazla 20 kişilik sınıfta, gerçek öğretmenle</span><em aria-hidden="true">→</em></a></li>
+   <li><a href="kocluk.html"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9a7 7 0 0 1 14 0"/></svg></i><span><b>Birebir destek ve koçluk</b>Takıldığı soruyu öğretmen adım adım çözer</span><em aria-hidden="true">→</em></a></li>
+   <li><a href="#fark"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V6M19 20v-9"/></svg></i><span><b>Haftalık veli raporu</b>Neyi öğrendiğini, nerede zorlandığını görürsünüz</span><em aria-hidden="true">→</em></a></li>
   </ul>
   <div class="sg-cta">
    <a class="sg-b1" href="dene.html">Ücretsiz seviye testini başlat</a>
@@ -1209,8 +1218,8 @@ html[data-theme=dark] .sg-not a{color:#93C5FD}
   </div>
   <p class="sg-not">Seviye testi ücretsiz, kart bilgisi gerekmez · <a href="fiyatlar.html">Paketler ve fiyatlar →</a></p>
   <div class="sg-akis" aria-label="5. sınıftan YKS’ye tüm dersler"><div class="sg-akis-ic">
-   <span class="c1">Matematik</span><span class="c2">Türkçe</span><span class="c3">Fen Bilimleri</span><span class="c4">İngilizce</span><span class="c5">İnkılap Tarihi</span><span class="c6">Din Kültürü</span><span class="c1">Fizik</span><span class="c2">Kimya</span><span class="c3">Biyoloji</span><span class="c4">Edebiyat</span>
-   <span class="c1" aria-hidden="true">Matematik</span><span class="c2" aria-hidden="true">Türkçe</span><span class="c3" aria-hidden="true">Fen Bilimleri</span><span class="c4" aria-hidden="true">İngilizce</span><span class="c5" aria-hidden="true">İnkılap Tarihi</span><span class="c6" aria-hidden="true">Din Kültürü</span><span class="c1" aria-hidden="true">Fizik</span><span class="c2" aria-hidden="true">Kimya</span><span class="c3" aria-hidden="true">Biyoloji</span><span class="c4" aria-hidden="true">Edebiyat</span>
+   <a class="c1" href="ders.html">Matematik</a><a class="c2" href="ders.html">Türkçe</a><a class="c3" href="ders.html">Fen Bilimleri</a><a class="c4" href="ders.html">İngilizce</a><a class="c5" href="ders.html">İnkılap Tarihi</a><a class="c6" href="ders.html">Din Kültürü</a><a class="c1" href="ders.html">Fizik</a><a class="c2" href="ders.html">Kimya</a><a class="c3" href="ders.html">Biyoloji</a><a class="c4" href="ders.html">Edebiyat</a>
+   <a class="c1" href="ders.html" tabindex="-1" aria-hidden="true">Matematik</a><a class="c2" href="ders.html" tabindex="-1" aria-hidden="true">Türkçe</a><a class="c3" href="ders.html" tabindex="-1" aria-hidden="true">Fen Bilimleri</a><a class="c4" href="ders.html" tabindex="-1" aria-hidden="true">İngilizce</a><a class="c5" href="ders.html" tabindex="-1" aria-hidden="true">İnkılap Tarihi</a><a class="c6" href="ders.html" tabindex="-1" aria-hidden="true">Din Kültürü</a><a class="c1" href="ders.html" tabindex="-1" aria-hidden="true">Fizik</a><a class="c2" href="ders.html" tabindex="-1" aria-hidden="true">Kimya</a><a class="c3" href="ders.html" tabindex="-1" aria-hidden="true">Biyoloji</a><a class="c4" href="ders.html" tabindex="-1" aria-hidden="true">Edebiyat</a>
   </div></div>
  </div>
  <div class="sg-sag">
