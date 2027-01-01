@@ -1158,8 +1158,17 @@ html[data-theme=dark] .sg-son p{background:rgba(15,23,42,.9)}
 </style>
 <style id="kk-hero-amac">
 /* Hero: ne olduğumuzu ilk ekranda söyle (1 Ocak 2027) */
-.sg-ust{margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:600 clamp(.85rem,1.1vw,1rem)/1.3 Inter,sans-serif;color:#475569;animation:sgBel .8s ease-out both}
-.sg-ust span{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.8em;color:#1D4ED8;background:#E0E9FF;padding:.38em .75em;border-radius:999px}
+.sg-ust{margin:0 0 10px;display:flex;align-items:center;gap:10px;animation:sgBel .8s ease-out both}
+.sg-ust-k{flex:none;width:clamp(26px,2.1vw,32px);height:auto;transform-origin:70% 80%;animation:sgUstK 2.4s ease-in-out 1.2s 2}
+@keyframes sgUstK{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) translateY(-2px)}50%{transform:rotate(6deg)}75%{transform:rotate(-4deg)}}
+.sg-ust-y{font:800 clamp(1.08rem,1.45vw,1.38rem)/1.35 'Plus Jakarta Sans',Inter,sans-serif;color:#334155;letter-spacing:-.01em}
+.sg-ust-y b{position:relative;white-space:nowrap;color:#0F172A;font-weight:800;padding:0 .2em;margin-left:.05em;border-radius:.3em;background:linear-gradient(#FDE047,#FDE047) no-repeat 0 0/0% 100%;animation:sgUstF .7s ease-out 1s forwards}
+@keyframes sgUstF{to{background-size:100% 100%}}
+.sg-ust-y b svg{display:none}
+.sg-ust-y b svg{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.32em;overflow:visible}
+.sg-ust-y b path{fill:none;stroke:#FACC15;stroke-width:5;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;animation:sgUstC .9s ease-out 1s forwards}
+@keyframes sgUstC{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.sg-ust-k{animation:none}.sg-ust-y b{animation:none;background-size:100% 100%}}
 .sg-uc{list-style:none;margin:clamp(14px,1.8vw,20px) 0 0;padding:0;display:grid;gap:10px;max-width:31em;animation:sgBel .8s ease-out .42s both}
 .sg-uc li{display:flex;gap:12px;align-items:center;font:500 clamp(.92rem,1.15vw,1.02rem)/1.35 Inter,sans-serif;color:#475569}
 .sg-uc b{display:block;font-weight:700;color:#0F172A;font-size:1.04em}
@@ -1169,7 +1178,7 @@ html[data-theme=dark] .sg-son p{background:rgba(15,23,42,.9)}
 .sg-uc li:nth-child(2) svg{stroke:#16A34A}.sg-uc li:nth-child(3) svg{stroke:#7C3AED}
 .sg-not a{color:#1D4ED8;font-weight:700;text-decoration:none}.sg-not a:hover{text-decoration:underline}
 .sg-yap.y1,.sg-yap.y2,.sg-yap.y3,.sg-yap.y4{display:none!important}
-html[data-theme=dark] .sg-ust{color:#A9B3C5}html[data-theme=dark] .sg-ust span{background:#1E2A4A;color:#93C5FD}
+html[data-theme=dark] .sg-ust-y{color:#CBD5E1}html[data-theme=dark] .sg-ust-y b{color:#0F172A}
 html[data-theme=dark] .sg-uc li{color:#A9B3C5}html[data-theme=dark] .sg-uc b{color:#F1F5F9}html[data-theme=dark] .sg-uc i{background:#1B2540}
 html[data-theme=dark] .sg-not a{color:#93C5FD}
 .sg-uc a{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none;padding:6px 10px 6px 6px;margin:-6px -10px -6px -6px;border-radius:14px;transition:background .15s}
@@ -1180,7 +1189,7 @@ html[data-theme=dark] .sg-not a{color:#93C5FD}
 @media(hover:none){.sg-uc em{opacity:.55;transform:none}}
 .sg-akis a{padding:.5rem .9rem;border-radius:999px;font:700 .85rem/1 Inter,sans-serif;white-space:nowrap;text-decoration:none;transition:filter .15s}
 .sg-akis a:hover{filter:brightness(.93);text-decoration:underline}
-html[data-theme=dark] .sg-uc a:hover{background:rgba(147,197,253,.08)}html[data-theme=dark] .sg-uc a:hover b,html[data-theme=dark] .sg-uc em{color:#93C5FD}
+html[data-theme=dark] .sg-uc a{color:#A9B3C5}html[data-theme=dark] .sg-uc a:hover{background:rgba(147,197,253,.08)}html[data-theme=dark] .sg-uc a:hover b,html[data-theme=dark] .sg-uc em{color:#93C5FD}
 </style>
 </head><body>
 <div class="intro" id="intro" aria-hidden="true"><svg class="on2" id="on2" preserveAspectRatio="xMidYMid meet"></svg><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
@@ -1204,7 +1213,7 @@ html[data-theme=dark] .sg-uc a:hover{background:rgba(147,197,253,.08)}html[data-
 <div class="sg-renk" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
 <div class="sg-in">
  <div class="sg-sol">
-  <p class="sg-ust"><span>Online okul</span> 5. sınıftan YKS’ye · gerçek öğretmenlerle</p>
+  <p class="sg-ust"><svg class="sg-ust-k" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(35 16 16)"><rect x="12" y="3" width="8" height="19" rx="1.5" fill="#FACC15" stroke="#0F172A" stroke-width="1.6"/><rect x="12" y="3" width="8" height="4" rx="1.2" fill="#F472B6" stroke="#0F172A" stroke-width="1.6"/><path d="M12 22 L16 29 L20 22Z" fill="#FDE8C8" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 27.2 L16 29 L17 27.2Z" fill="#0F172A"/></g></svg><span class="sg-ust-y">5. sınıftan YKS’ye her kalem <b>Kurşun Kalem!<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 40 3, 80 13, 120 7 S 180 4, 197 8"/></svg></b></span></p>
   <h1 id="sgBaslik"><span class="sg-sat"><span>Çocuğunuz çalışıyor.</span></span> <span class="sg-sat"><span class="sg-fos">Peki öğreniyor mu?<svg class="sg-cizgi" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 80 6, 160 22, 240 12 S 360 8, 396 14"/></svg></span></span></h1>
   <p class="sg-lead">Çok soru çözmek yetmez; hangi soruda neden takıldığını bulan bir öğretmen gerekir. Kurşun Kalem’de bunu üç yolla yapıyoruz:</p>
   <ul class="sg-uc">
