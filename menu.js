@@ -520,3 +520,13 @@
     });
   });
 })();
+
+/* Tarayıcının zorla karartmasını önle: site kendi açık/koyu temasını bildirir (Samsung Internet vb.) */
+(function () {
+  if (!document.querySelector('meta[name="color-scheme"]')) {
+    var m = document.createElement("meta"); m.name = "color-scheme"; m.content = "light dark"; document.head.appendChild(m);
+  }
+  var st = document.createElement("style");
+  st.textContent = "html{color-scheme:light}html[data-theme=dark]{color-scheme:dark}";
+  document.head.appendChild(st);
+})();
