@@ -510,3 +510,13 @@
     "@media(min-width:1100px) and (max-width:1180px){html body .nav .links{font-size:14.5px;gap:.65rem}}";
   document.head.appendChild(st);
 })();
+
+/* Alt bilgideki telif yılı her zaman güncel kalsın */
+(function () {
+  var y = String(new Date().getFullYear());
+  [].forEach.call(document.querySelectorAll("footer p, .foot p, .alt-dip p"), function (p) {
+    [].forEach.call(p.childNodes, function (n) {
+      if (n.nodeType === 3 && /©\s*20\d\d/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/©\s*20\d\d/, "© " + y);
+    });
+  });
+})();
