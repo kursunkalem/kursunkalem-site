@@ -134,11 +134,11 @@
   var simdi = new Date(), burasi = location.pathname.split("/").pop() || "index.html";
   function gun(h) { return Math.ceil((T(h) - simdi) / 864e5); }
   var DONEM = [
-    { id: "erken", bitis: "2027-01-01", rozet: "SON GÜNLER", link: "/index.html#kamplar", dugme: "Yerini ayırt →",
+    { id: "erken", bitis: "2027-01-05", rozet: "SON GÜNLER", link: "/index.html#kamplar", dugme: "Yerini ayırt →",
       atla: ["yariyil-kampi.html", "yariyil-tyt-kampi.html"],
-      uz: "Yarıyıl LGS ve TYT Kampları · 2.490 ₺ erken kayıt fiyatı 31 Aralık’ta bitiyor",
+      uz: "Yarıyıl LGS ve TYT Kampları · 2.490 ₺ erken kayıt fiyatı 4 Ocak’ta bitiyor",
       kisa: "Kamp erken kayıt ·",
-      sayac: function () { var g = gun("2027-01-01"); return g <= 1 ? "<b>son gün!</b>" : "son <b>" + g + "</b> gün"; } },
+      sayac: function () { var g = gun("2027-01-05"); return g <= 1 ? "<b>son gün!</b>" : "son <b>" + g + "</b> gün"; } },
     { id: "acilis", bitis: "2027-01-08", rozet: "AÇILDIK", link: "/fiyatlar.html", dugme: "Fırsatı gör →",
       atla: [],
       uz: "Kurşun Kalem Dijital Okul açıldı · Yıllık Paket açılışa özel 3.200 ₺ yerine 1.996 ₺",

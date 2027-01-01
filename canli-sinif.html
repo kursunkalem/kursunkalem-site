@@ -677,7 +677,7 @@ html[data-theme=dark] .an-sik span.an-dogru{background:#052E16;color:#4ADE80}
       <div class="cs-k-alt"><span>Planlanan</span><b>Haftada 3 canlı ders</b></div><p class="cs-k-ucret"><b>1.990 ₺</b> / ay · KDV dahil</p></article>
   </div>
 
-  <div class="cx-kamp" id="cxKamp"><div><h3>8. sınıf beklemesin: Yarıyıl LGS Kampı</h3><p>Canlı Sınıf grupları açılmadan önce, 25 Ocak – 5 Şubat arasında 10 gün evden canlı ders. Kampa katılanlar Şubat’ta açılacak gruplarda öncelikli yer alır.</p><p><b id="cxKf">2.490 ₺</b> <span id="cxKn">erken kayıt, 31 Aralık’a kadar · sonrasında 2.990 ₺ · KDV dahil</span></p><a class="btn primary" style="background:#0F172A;border-color:#0F172A;color:#fff" href="yariyil-kampi.html">Kampı İnceleyin</a></div>
+  <div class="cx-kamp" id="cxKamp"><div><h3>8. sınıf beklemesin: Yarıyıl LGS Kampı</h3><p>Canlı Sınıf grupları açılmadan önce, 25 Ocak – 5 Şubat arasında 10 gün evden canlı ders. Kampa katılanlar Şubat’ta açılacak gruplarda öncelikli yer alır.</p><p><b id="cxKf">2.490 ₺</b> <span id="cxKn">erken kayıt, 4 Ocak’a kadar · sonrasında 2.990 ₺ · KDV dahil</span></p><a class="btn primary" style="background:#0F172A;border-color:#0F172A;color:#fff" href="yariyil-kampi.html">Kampı İnceleyin</a></div>
   <div class="cx-gun" aria-label="Kamp takvimi"><span style="--i:0">25</span><span style="--i:1">26</span><span style="--i:2">27</span><span style="--i:3">28</span><span class=dnm style="--i:4">29</span><span style="--i:5">1</span><span style="--i:6">2</span><span style="--i:7">3</span><span style="--i:8">4</span><span class=dnm style="--i:9">5</span><small>20 canlı ders · 29 Ocak ve 5 Şubat LGS denemesi</small></div></div>
 </div></section>
 <section class="sec" id="takip"><div class="wrap">
@@ -923,14 +923,14 @@ html[data-theme=dark] .cs-sss details{background:#111A2E;border-color:#23304A}ht
   var az=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* 1) Yarıyıl kampı geri sayımı */
   var kart=document.getElementById('csKampSay');
-  var BAS=Date.parse('2027-01-25T00:00:00+03:00'), ERKEN=Date.parse('2027-01-01T00:00:00+03:00');
+  var BAS=Date.parse('2027-01-25T00:00:00+03:00'), ERKEN=Date.parse('2027-01-05T00:00:00+03:00');
   function iki(n){return (n<10?'0':'')+n}
   function say(){ if(!kart) return; var t=Date.now(), k=BAS-t;
     if(k<=0){kart.hidden=true;return} kart.hidden=false;
     var g=Math.floor(k/864e5), s=Math.floor(k%864e5/36e5), d=Math.floor(k%36e5/6e4);
     document.getElementById('csKsG').textContent=g; document.getElementById('csKsS').textContent=iki(s); document.getElementById('csKsD').textContent=iki(d);
     var alt=document.getElementById('csKsAlt'), e=ERKEN-t;
-    if(e>0){var eg=Math.ceil(e/864e5); alt.innerHTML='Erken kayıt fiyatı (<b>2.490 ₺</b>) 31 Aralık’ta bitiyor · '+(eg<=1?'<b>son gün</b>':'<b>'+eg+' gün</b> kaldı')+' →'}
+    if(e>0){var eg=Math.ceil(e/864e5); alt.innerHTML='Erken kayıt fiyatı (<b>2.490 ₺</b>) 4 Ocak’ta bitiyor · '+(eg<=1?'<b>son gün</b>':'<b>'+eg+' gün</b> kaldı')+' →'}
     else alt.innerHTML='20 canlı ders ve 2 LGS denemesi · kampı inceleyin →';
   }
   say(); setInterval(say,30000);
@@ -1068,7 +1068,7 @@ html[data-theme=dark] .cs-sss details{background:#111A2E;border-color:#23304A}ht
     A('.dn-mail .dn-satir li,.dn-mail .dn-oneri').forEach(function(c,i){c.style.setProperty('--i',i)});
     A('.cs-oz-grid,.cs-kademe,.cs-olcme,.cs-guven,.cs-ogrt,.cs-teknik,.cx-graf,.dn-mail,.cx-kamp').forEach(function(k){if('IntersectionObserver' in window){var o=new IntersectionObserver(function(x){if(x[0].isIntersecting){k.classList.add('cx-gir');o.disconnect()}});o.observe(k)}})}
   // 5) Kamp: tarihe göre fiyat, kamp başlayınca gizlen
-  var simdi=new Date();if(simdi>=new Date(2027,0,25))$('cxKamp').hidden=true;else if(simdi>=new Date(2027,0,1)){$('cxKf').textContent='2.990 ₺';$('cxKn').textContent='tüm kamp · KDV dahil'}
+  var simdi=new Date();if(simdi>=new Date(2027,0,25))$('cxKamp').hidden=true;else if(simdi>=new Date(2027,0,5)){$('cxKf').textContent='2.990 ₺';$('cxKn').textContent='tüm kamp · KDV dahil'}
   // 6) Ön kayıt mesajı
   function mesaj(){var z=document.querySelector('[name=cxz]:checked').value;A('.cs-sinif').forEach(function(a){a.href='https://wa.me/905339269617?text='+encodeURIComponent('Merhaba, Canlı Sınıf için ön kayıt bırakmak istiyorum. Sınıf: '+a.getAttribute('data-s')+'. Uygun zaman: '+z+'.')})}
   A('[name=cxz]').forEach(function(r){r.addEventListener('change',mesaj)});mesaj();

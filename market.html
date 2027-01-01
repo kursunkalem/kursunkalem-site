@@ -132,7 +132,7 @@ s.querySelector('[data-grup=kitap]').hidden=s.querySelector('.kt-grid').hidden=(
 </main>
 <section class="sec mk-kamp" id="kampHediye" hidden><div class="wrap"><div class="mk-kamp-in">
   <img src="maskot.svg?v=2" alt="" width="70" height="86"/>
-  <div><span class="mk-etiket">31 Aralık’a kadar</span><h3>Kampa Kayıt Olana Sticker ve Rozet Seti Hediye</h3><p>Yarıyıl LGS Kampı’na erken kayıt fiyatıyla yerini ayırtan her öğrenciye Sticker Seti ve Kalem Seviyeleri Rozet Seti kargoyla gönderilir.</p></div>
+  <div><span class="mk-etiket">4 Ocak’a kadar</span><h3>Kampa Kayıt Olana Sticker ve Rozet Seti Hediye</h3><p>Yarıyıl LGS Kampı’na erken kayıt fiyatıyla yerini ayırtan her öğrenciye Sticker Seti ve Kalem Seviyeleri Rozet Seti kargoyla gönderilir.</p></div>
   <a class="btn primary" href="yariyil-kampi.html">Kampı İncele</a>
 </div></div></section>
 <footer class="foot"><div class="wrap">
@@ -201,7 +201,7 @@ s.querySelector('[data-grup=kitap]').hidden=s.querySelector('.kt-grid').hidden=(
 /* Diji Kantin · sepet, adına özel önizleme, puan hesaplayıcı.
    Ayarlar: kargo ücreti, ücretsiz kargo sınırı, ad baskısı farkı, WhatsApp numarası. */
 (function(){
-  var AYAR={kargo:99, ucretsizKargo:500, adFarki:50, tel:'905339269617', kampHediyeBitis:'2027-01-01T00:00:00+03:00'};
+  var AYAR={kargo:99, ucretsizKargo:500, adFarki:50, tel:'905339269617', kampHediyeBitis:'2027-01-05T00:00:00+03:00'};
   var $=function(id){return document.getElementById(id)};
   function tl(n){return n.toLocaleString('tr-TR')+' ₺'}
   function sayi(t){return parseInt(String(t).replace(/[^\d]/g,''),10)||0}
@@ -305,7 +305,7 @@ s.querySelector('[data-grup=kitap]').hidden=s.querySelector('.kt-grid').hidden=(
   }
   ['phD','phG','phN'].forEach(function(i){$(i).addEventListener('input',ph)});ph();
 
-  /* ---- Kamp hediyesi bandı: 31 Aralık’a kadar ---- */
+  /* ---- Kamp hediyesi bandı: 4 Ocak’a kadar ---- */
   if(new Date()<new Date(AYAR.kampHediyeBitis))$('kampHediye').hidden=false;
 })();
 </script>
