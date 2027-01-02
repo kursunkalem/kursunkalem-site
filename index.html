@@ -1205,6 +1205,58 @@ html[data-theme=dark] .sg-uc a{color:#A9B3C5}html[data-theme=dark] .sg-uc a:hove
 @media(prefers-reduced-motion:reduce){.alt-sm a{transition:none}}
 </style>
 <script>document.addEventListener("DOMContentLoaded",function(){var y=document.getElementById("altYil");if(y)y.textContent=new Date().getFullYear()})</script>
+<style id="kk-hero-gk">
+/* Hero: üç hizmet, mini gerçek ekran görüntüleriyle */
+.sg-gk{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;max-width:42em!important;margin-top:clamp(16px,2vw,24px)!important}
+.sg-gk li{animation:gkGir .7s cubic-bezier(.2,.8,.2,1) both}
+.sg-gk li:nth-child(1){animation-delay:.45s}.sg-gk li:nth-child(2){animation-delay:.55s}.sg-gk li:nth-child(3){animation-delay:.65s}.sg-gk li:nth-child(4){animation-delay:.75s}
+@keyframes gkGir{from{opacity:0;transform:translateY(18px)}}
+.sg-gk a{flex-direction:row;align-items:center!important;gap:12px!important;padding:8px!important;margin:0!important;background:#fff;border:1px solid rgba(15,23,42,.06);border-radius:22px!important;box-shadow:0 1px 2px rgba(15,23,42,.05),0 18px 36px -22px rgba(15,23,42,.45);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s!important;height:100%;box-sizing:border-box}
+
+.sg-gk li a:hover,.sg-gk li a:focus-visible{transform:translateY(-5px)!important;box-shadow:0 1px 2px rgba(15,23,42,.05),0 26px 40px -22px color-mix(in srgb,var(--t) 70%,transparent);background:#fff!important}
+.sg-gk a:hover b{color:var(--t)!important}
+.sg-gk em{display:none!important;position:static;margin:5px 0 0!important;font:700 .76rem Inter,sans-serif;color:var(--t)!important;opacity:1!important;transform:none!important}
+.gk-yz{display:block;min-width:0;font:500 .8rem/1.38 Inter,sans-serif;color:#475569;padding:0 4px 0 0}
+.sg-gk a::after{content:"→";margin-left:auto;padding:0 6px 0 2px;font:700 1rem Inter,sans-serif;color:var(--t);opacity:.55;transition:transform .2s,opacity .2s}.sg-gk a:hover::after{opacity:1;transform:translateX(3px)}
+.gk-yz b{font:800 1rem/1.25 "Plus Jakarta Sans",Inter,sans-serif!important;margin-bottom:4px;letter-spacing:-.01em}
+.gk-ek{flex:none;width:136px;display:flex;flex-direction:column;gap:5px;height:108px;box-sizing:border-box;border-radius:16px;padding:10px;background:linear-gradient(160deg,var(--z1),var(--z2));overflow:hidden;font:600 10px/1.25 Inter,sans-serif;color:#0F172A}
+.sg-gk .gk-ek i{font-style:normal;display:inline-block;width:auto;height:auto;background:none;border-radius:0;flex:0 1 auto}
+.gk-ust{display:flex;justify-content:space-between;align-items:center}
+.sg-gk .gk-ek .gk-say{font-weight:700;color:#334155;font-size:9.5px}
+.sg-gk .gk-ek .gk-canli{background:#DC2626;color:#fff;border-radius:5px;padding:2px 6px;font-size:9px;font-weight:800;letter-spacing:.05em}
+.gk-canli::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#fff;margin-right:4px;vertical-align:1px;animation:gkYan 1.2s steps(2) infinite}
+@keyframes gkYan{50%{opacity:.2}}
+.gk-tahta{position:relative;flex:1;display:grid;place-items:center;background:linear-gradient(#166534,#14532D);border:3px solid #A16207;border-radius:9px;color:#fff;font:700 15px "Plus Jakarta Sans",sans-serif;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.gk-tahta strong{color:#FDE047}.gk-tahta span{white-space:nowrap}
+.sg-gk .gk-ek .gk-ogr{position:absolute;left:-7px;bottom:-7px;width:22px;height:22px;border-radius:50%;background:#F472B6;border:2px solid #fff;display:grid;place-items:center;font:800 10px Inter,sans-serif;color:#fff}
+.gk-kisi{display:flex;gap:4px;align-items:center;padding-left:18px}
+.sg-gk .gk-ek .gk-kisi i{width:16px;height:16px;border-radius:50%;background:var(--r);border:2px solid #fff;margin-left:-7px;flex:none}
+.gk-kisi b{margin-left:auto;display:grid!important;place-items:center;width:22px;height:22px;border-radius:50%;background:#FDE047;font-size:11px!important;box-shadow:0 2px 0 #CA8A04;animation:gkEl 2.6s ease-in-out infinite}
+@keyframes gkEl{0%,70%,100%{transform:none}80%{transform:translateY(-4px) rotate(-14deg)}90%{transform:translateY(-1px) rotate(8deg)}}
+.gk2{gap:4px}.gk-p{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.8);border-radius:6px;padding:2px 6px;font-size:9px;color:#334155}.gk-p::before{content:"";flex:none;width:9px;height:9px;border-radius:3px;border:1.5px solid #94A3B8;box-sizing:border-box}.gk-p.d{color:#64748B}.gk-p.d::before{content:"✓";border:0;background:#16A34A;color:#fff;font:800 7px/9px Inter,sans-serif;text-align:center}
+.gk4{justify-content:center}.gk-bb{display:flex;align-items:flex-end;gap:4px}.gk-bb.s{justify-content:flex-end}.sg-gk .gk-ek .gk-av{flex:none;width:18px;height:18px;border-radius:50%;background:var(--r);border:2px solid #fff;display:grid;place-items:center;font:800 8px Inter,sans-serif;color:#0F172A}.sg-gk .gk-ek .gk-sure{font-weight:800;font-size:9px;color:#EA580C;font-variant-numeric:tabular-nums}.gk4 .gk-b{font-size:9px;padding:4px 7px}.gk4 .gk-b strong{color:#EA580C}
+.gk-b{display:block;max-width:92%;padding:5px 8px;border-radius:11px;line-height:1.4;box-shadow:0 4px 10px -6px rgba(15,23,42,.35)}
+.gk-b.o{align-self:flex-end;background:#1D4ED8;color:#fff;border-bottom-right-radius:3px}
+.gk-b.h{align-self:flex-start;background:#fff;border-bottom-left-radius:3px}
+.gk-b u{display:block;text-decoration:none;color:#16A34A;font-weight:800;font-size:9px}
+.gk-b strong{color:#16A34A}
+.gk-pdf{display:block;margin-top:5px;font:700 .78rem Inter,sans-serif;color:#7C3AED;text-decoration:underline}
+.gk-tamam{align-self:flex-end;background:#16A34A;color:#fff;font-weight:800;font-size:9px;border-radius:99px;padding:2px 8px}
+.gk3{gap:7px}
+.sg-gk .gk-ek .gk-gun{background:#16A34A;color:#fff;border-radius:99px;padding:2px 7px;font-size:9px;font-weight:800}
+.gk-c u{display:flex;justify-content:space-between;text-decoration:none;font-size:9.5px;font-weight:700;color:#334155;margin-bottom:3px}
+.gk-c s{text-decoration:none;color:#64748B}
+.sg-gk .gk-ek .gk-c i{display:block;height:8px;border-radius:8px;background:rgba(255,255,255,.85);position:relative;overflow:hidden}
+.sg-gk .gk-ek .gk-c i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--gw);border-radius:8px;background:var(--c,#16A34A);transform-origin:left;animation:gkDol 1.2s cubic-bezier(.2,.8,.2,1) 1.2s both}
+@keyframes gkDol{from{transform:scaleX(0)}}
+@media(max-width:1180px){.sg-gk{grid-template-columns:1fr;max-width:30em!important;gap:10px!important}.gk-ek{width:146px}}@media(max-width:700px){.sg-gk{max-width:none!important}}
+@media(prefers-reduced-motion:reduce){.sg-gk li,.gk-canli::before,.gk-kisi b,.sg-gk .gk-ek .gk-c i::after{animation:none}}
+html[data-theme=dark] .sg-gk a{background:#131D33!important;border-color:#26324D}
+html[data-theme=dark] .gk-yz{color:#A9B3C5}html[data-theme=dark] .gk-pdf{color:#C4B5FD}
+html[data-theme=dark] .sg-gk .gk-ek i{background:none}html[data-theme=dark] .sg-gk .gk-ek .gk-canli{background:#DC2626}html[data-theme=dark] .sg-gk .gk-ek .gk-gun{background:#16A34A}html[data-theme=dark] .sg-gk .gk-ek .gk-ogr{background:#F472B6}html[data-theme=dark] .sg-gk .gk-ek .gk-kisi i,html[data-theme=dark] .sg-gk .gk-ek .gk-av{background:var(--r)}html[data-theme=dark] .sg-gk .gk-ek .gk-c i{background:rgba(255,255,255,.85)}
+html[data-theme=dark] .sg-gk em{color:color-mix(in srgb,var(--t) 55%,#fff)!important}
+html[data-theme=dark] .sg-gk a:hover b{color:color-mix(in srgb,var(--t) 50%,#fff)!important}
+</style>
 </head><body>
 <div class="intro" id="intro" aria-hidden="true"><svg class="on2" id="on2" preserveAspectRatio="xMidYMid meet"></svg><button type="button" class="intro-gec" id="introGec">Geç ›</button></div>
 <style id="on2-css">html.intro-on .intro{background:#FDEBC4!important;overflow:hidden}#intro::before,#intro::after{display:none!important}.on2{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.on2 .el{font-family:Caveat,"Segoe Print",cursive;font-weight:700}.on2 .ad{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800}</style>
@@ -1229,11 +1281,12 @@ html[data-theme=dark] .sg-uc a{color:#A9B3C5}html[data-theme=dark] .sg-uc a:hove
  <div class="sg-sol">
   <p class="sg-ust"><svg class="sg-ust-k" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(35 16 16)"><rect x="12" y="3" width="8" height="19" rx="1.5" fill="#FACC15" stroke="#0F172A" stroke-width="1.6"/><rect x="12" y="3" width="8" height="4" rx="1.2" fill="#F472B6" stroke="#0F172A" stroke-width="1.6"/><path d="M12 22 L16 29 L20 22Z" fill="#FDE8C8" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 27.2 L16 29 L17 27.2Z" fill="#0F172A"/></g></svg><span class="sg-ust-y">5. sınıftan YKS’ye her kalem <b>Kurşun Kalem!<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 40 3, 80 13, 120 7 S 180 4, 197 8"/></svg></b></span></p>
   <h1 id="sgBaslik"><span class="sg-sat"><span>Çocuğunuz çalışıyor.</span></span> <span class="sg-sat"><span class="sg-fos">Peki öğreniyor mu?<svg class="sg-cizgi" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 80 6, 160 22, 240 12 S 360 8, 396 14"/></svg></span></span></h1>
-  <p class="sg-lead">Çok soru çözmek yetmez; hangi soruda neden takıldığını bulan bir öğretmen gerekir. Kurşun Kalem’de bunu üç yolla yapıyoruz:</p>
-  <ul class="sg-uc">
-   <li><a href="canli-sinif.html"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><circle cx="12" cy="10" r="2.2"/></svg></i><span><b>Canlı ders</b>En fazla 20 kişilik sınıfta, gerçek öğretmenle</span><em aria-hidden="true">→</em></a></li>
-   <li><a href="kocluk.html"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9a7 7 0 0 1 14 0"/></svg></i><span><b>Birebir destek ve koçluk</b>Takıldığı soruyu öğretmen adım adım çözer</span><em aria-hidden="true">→</em></a></li>
-   <li><a href="#fark"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V6M19 20v-9"/></svg></i><span><b>Haftalık veli raporu</b>Neyi öğrendiğini, nerede zorlandığını görürsünüz</span><em aria-hidden="true">→</em></a></li>
+  <p class="sg-lead">Çok soru çözmek yetmez; hangi soruda neden takıldığını bulan bir öğretmen gerekir. Kurşun Kalem’de bunu dört yolla yapıyoruz:</p>
+  <ul class="sg-uc sg-gk">
+   <li><a href="canli-sinif.html" style="--t:#1D4ED8;--z1:#EAF1FF;--z2:#D6E4FF"><span class="gk-ek gk1" aria-hidden="true"><span class="gk-ust"><i class="gk-canli">CANLI</i><i class="gk-say">18/20 öğrenci</i></span><span class="gk-tahta"><i class="gk-ogr">E</i><span>√72 = <strong>6√2</strong></span></span><span class="gk-kisi"><i style="--r:#F472B6"></i><i style="--r:#60A5FA"></i><i style="--r:#34D399"></i><i style="--r:#A78BFA"></i><i style="--r:#FB923C"></i><b>✋</b></span></span><span class="gk-yz"><b>Canlı Sınıf</b>En fazla 20 kişilik sınıfta canlı dersler</span><em aria-hidden="true">İncele →</em></a></li>
+   <li><a href="ozel-ders.html" style="--t:#EA580C;--z1:#FFF4E8;--z2:#FFE3C4"><span class="gk-ek gk4" aria-hidden="true"><span class="gk-ust"><i class="gk-say">Birebir ders</i><i class="gk-sure">00:24:10</i></span><span class="gk-bb"><i class="gk-av" style="--r:#F472B6">B</i><span class="gk-b h">3 işçi → 12 gün<br>6 işçi → <strong>6 gün</strong> ✓</span></span><span class="gk-bb s"><span class="gk-b o">Şimdi anladım!</span><i class="gk-av" style="--r:#FACC15">K</i></span></span><span class="gk-yz"><b>Kalemdaş</b>Birebir özel ders, her hafta aynı öğretmenle</span><em aria-hidden="true">İncele →</em></a></li>
+   <li><a href="kocluk.html" style="--t:#16A34A;--z1:#E9FBF0;--z2:#D3F5E0"><span class="gk-ek gk2" aria-hidden="true"><span class="gk-ust"><i class="gk-say">Bu haftanın planı</i><i class="gk-gun">3/4</i></span><span class="gk-p d">Karekök · 40 soru</span><span class="gk-p d">2 süreli paragraf</span><span class="gk-p d">Birebir etüt · 20 dk</span><span class="gk-p">Hata defteri tekrarı</span></span><span class="gk-yz"><b>Koçluk</b>Haftalık plan, birebir etüt ve kişisel koç notu</span><em aria-hidden="true">İncele →</em></a></li>
+   <li><a href="ornek-veli-raporu.pdf" target="_blank" rel="noopener" style="--t:#7C3AED;--z1:#F4EEFF;--z2:#E6DAFF"><span class="gk-ek gk3" aria-hidden="true"><span class="gk-ust"><i class="gk-say">Haftalık rapor</i><i class="gk-gun">5/7 gün</i></span><span class="gk-c"><u>Matematik <s>%82</s></u><i style="--gw:82%"></i></span><span class="gk-c"><u>Türkçe <s>%64</s></u><i style="--gw:64%;--c:#7C3AED"></i></span><span class="gk-c"><u>Fen <s>%48</s></u><i style="--gw:48%;--c:#F59E0B"></i></span></span><span class="gk-yz"><b>Veli raporu</b>Her hafta neyi öğrendiğini görürsünüz<small class="gk-pdf">Örnek rapor (PDF)</small></span><em aria-hidden="true">Örnek rapor (PDF) ↓</em></a></li>
   </ul>
   <div class="sg-cta">
    <a class="sg-b1" href="dene.html">Ücretsiz seviye testini başlat</a>
@@ -1246,7 +1299,7 @@ html[data-theme=dark] .sg-uc a{color:#A9B3C5}html[data-theme=dark] .sg-uc a:hove
   </div></div>
  </div>
  <div class="sg-sag">
-  <div class="sg-yap y1"><span class="sg-nab"></span>Canlı ders</div>
+  <div class="sg-yap y1"><span class="sg-nab"></span>Canlı Sınıf</div>
   <div class="sg-yap y2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9a7 7 0 0 1 14 0"/></svg>Birebir destek</div>
   <div class="sg-yap y3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V6M19 20v-9"/></svg>Haftalık veli raporu</div>
   <div class="sg-yap y4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Koçluk</div>
@@ -1980,10 +2033,10 @@ html[data-theme=dark] .arx h2{color:#F1F5F9}html[data-theme=dark] .arx a{backgro
   </div></div></div>
 
   <ol class="hf-gunler">
-   <li class="hf-gun" data-g="0"><span class="hf-g">Pazartesi</span><h3>Canlı derste çekinmeden sorar</h3><p>En fazla 20 kişilik sınıfta Kurthan “Anlamadım” butonuna basar. Elif Öğretmen konuyu bir kez daha, adım adım anlatır. Kimse kimseye gülmez.</p><a href="canli-sinif.html">Canlı Sınıf’ı inceleyin →</a></li>
+   <li class="hf-gun" data-g="0"><span class="hf-g">Pazartesi</span><h3>Canlı Sınıf’ta çekinmeden sorar</h3><p>En fazla 20 kişilik sınıfta Kurthan “Anlamadım” butonuna basar. Elif Öğretmen konuyu bir kez daha, adım adım anlatır. Kimse kimseye gülmez.</p><a href="canli-sinif.html">Canlı Sınıf’ı inceleyin →</a></li>
    <li class="hf-gun" data-g="1"><span class="hf-g">Çarşamba</span><h3>Ödevde takıldığı soruyu gönderir</h3><p>Soruyu telefonla çeker, gönderir. Öğretmeni cevabı değil, çözüm yolunu adım adım yazar; Kurthan nerede takıldığını görür.</p><a href="kocluk.html">Birebir destek ve koçluk →</a></li>
    <li class="hf-gun" data-g="2"><span class="hf-g">Cuma</span><h3>Yanlışını bir daha yapmaz</h3><p>Yanlış yaptığı her soru hata defterine düşer ve birkaç gün sonra yeniden karşısına çıkar. Bu sefer doğru yapınca defterden çıkar.</p><a href="hata-defteri.html">Hata defterini deneyin →</a></li>
-   <li class="hf-gun" data-g="3"><span class="hf-g">Pazar</span><h3>Veli her şeyi görür</h3><p>Burcu Hanım’ın telefonuna haftalık rapor gelir: kaç gün çalıştı, hangi konuda ilerledi, nerede zorlandı ve öğretmen ne dedi.</p><a href="#fark">Veli ekranını görün →</a></li>
+   <li class="hf-gun" data-g="3"><span class="hf-g">Pazar</span><h3>Veli her şeyi görür</h3><p>Burcu Hanım’ın telefonuna haftalık rapor gelir: kaç gün çalıştı, hangi konuda ilerledi, nerede zorlandı ve öğretmen ne dedi.</p><a href="ornek-veli-raporu.pdf" target="_blank" rel="noopener">Örnek raporu açın (PDF) →</a></li>
   </ol>
  </div>
  <div class="hf-son"><a class="hf-btn" href="dene.html">Kurthan gibi başlayın: ücretsiz seviye testi</a><span>Kart bilgisi gerekmez</span></div>
